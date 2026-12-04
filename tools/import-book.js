@@ -5,7 +5,33 @@
 const fs = require("fs"), path = require("path");
 const SUIT = { "♠": "S", "♡": "H", "♢": "D", "♣": "C" };
 const mapCall = (b) => ({ pass: "Pass", X: "Double", XX: "Redouble" }[b] || String(b).toUpperCase());
-const clean = (t) => String(t || "").replace(/♡/g, "♥").replace(/♢/g, "♦").replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").trim();
+// Rensar OCR-text: bokens symboler, radbrytningar mitt i meningar och lösa ”|”-tecken.
+const clean = (t) => String(t || "")
+  .replace(/♡/g, "♥").replace(/♢/g, "♦").replace(/\r/g, "")
+  .replace(/ ?\| ?/g, " ")
+  .replace(/[ \t]+\n/g, "\n")
+  .replace(/([^.!?:)\n])\n(?!\n)/g, "$1 ")
+  .replace(/2-0ppning/g, "2-öppning")
+  .replace(/(\d)- (\d)/g, "$1-$2")
+  .replace(/ {2,}/g, " ").trim();
+
+// Handrättade fel: tools/text-fixes/*.json = { "B1-3": { "play": [["gammalt","nytt"], ...], "explanation": [...] } }
+function loadFixes() {
+  const dir = path.join(__dirname, "text-fixes"), out = {};
+  if (!fs.existsSync(dir)) return out;
+  for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) Object.assign(out, JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")));
+  return out;
+}
+const FIXES = loadFixes();
+function applyFixes(id, field, text) {
+  const fx = (FIXES[id] && FIXES[id][field]) || [];
+  if (typeof fx === "string") return fx; // hela texten omskriven
+  for (const [from, to] of fx) {
+    if (!text.includes(from)) throw new Error(id + " (" + field + "): hittar inte \"" + from + "\"");
+    text = text.split(from).join(to);
+  }
+  return text;
+}
 
 function convertDeal(x) {
   const t = x.training, hands = {};
@@ -20,7 +46,7 @@ function convertDeal(x) {
     hands,
     auction: t.auction.map((a) => Object.assign({ seat: a.seat, call: mapCall(a.bid) }, a.alert ? { alert: true } : {}, a.annotation ? { annotation: a.annotation } : {})),
     openingLead: t.opening_lead ? t.opening_lead.code : undefined,
-    answer: { contract: fc.level + fc.strain, declarer: fc.declarer, doubled: fc.doubled || undefined, explanation: clean(t.texts.budgivning), play: clean(t.texts.spelet) },
+    answer: { contract: fc.level + fc.strain, declarer: fc.declarer, doubled: fc.doubled || undefined, explanation: applyFixes(x.id, "explanation", clean(t.texts.budgivning)), play: applyFixes(x.id, "play", clean(t.texts.spelet)) },
     notes: x.notes && x.notes.length ? x.notes.map(clean) : undefined,
     flags: { rotatedToNS: !!x.flags.rotated_to_NS, disturbedBidding: !!x.flags.DUAL_PERSPECTIVE_DISTURBED_BIDDING, misprintCorrected: !!x.flags.book_misprint_corrected, textQuality: x.flags.text_quality },
     source: x.source,
