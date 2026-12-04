@@ -134,6 +134,19 @@ function renderAuctionState(){
   renderCurrentHand();drawBids();
 }
 
+function bidOrder(call){
+  const m=String(call??"").trim().match(/^([1-7])\s*(C|D|H|S|NT)$/i);
+  if(!m)return null;
+  const suitRank={C:0,D:1,H:2,S:3,NT:4};
+  return Number(m[1])*5+suitRank[m[2].toUpperCase()];
+}
+function currentContractOrder(){
+  for(let i=s.bids.length-1;i>=0;i--){
+    const order=bidOrder(s.bids[i].call);
+    if(order!==null)return order;
+  }
+  return 0;
+}
 function drawBids(){
   const root=$("#bid-controls");
   if(!root)return;
@@ -144,7 +157,7 @@ function drawBids(){
   for(let n=1;n<=7;n++){const b=document.createElement("button");b.type="button";b.className="bid-level"+(level===n?" selected":"");b.textContent=String(n);b.setAttribute("aria-label","Välj nivå "+n);b.onclick=()=>{s.selectedLevel=n;drawBids()};levels.append(b)}
   root.append(levels);
   const denominations=document.createElement("div");denominations.className="suits";
-  [["C","♣"],["D","♦"],["H","♥"],["S","♠"],["NT","NT"]].forEach(([suit,label])=>{const b=document.createElement("button");b.type="button";b.className="suit-btn";b.textContent=label;b.setAttribute("aria-label",suit==="NT"?"Sang":suit);b.onclick=()=>{if(!level){const hint=root.querySelector(".hint");if(hint)hint.textContent="Välj först en budnivå.";return}submitHumanCall(level+suit)};denominations.append(b)});
+  [["C","♣"],["D","♦"],["H","♥"],["S","♠"],["NT","NT"]].forEach(([suit,label])=>{const b=document.createElement("button");b.type="button";b.className="suit-btn";b.textContent=label;b.setAttribute("aria-label",suit==="NT"?"Sang":suit);const order=bidOrder(String(level||1)+suit);b.disabled=level!==null&&order<=currentContractOrder();b.title=b.disabled?"Budet måste vara högre än föregående kontrakt":"";b.onclick=()=>{if(!level){const hint=root.querySelector(".hint");if(hint)hint.textContent="Välj först en budnivå.";return}submitHumanCall(level+suit)};denominations.append(b)});
   root.append(denominations);
   const extras=document.createElement("div");extras.className="extras";
   [["Pass","Pass"],["Double","Dbl"],["Redouble","Rdbl"]].forEach(([call,label])=>{const b=document.createElement("button");b.type="button";b.className=call==="Pass"?"pass":"double";b.textContent=label;b.onclick=()=>submitHumanCall(call);extras.append(b)});
@@ -153,6 +166,8 @@ function drawBids(){
 }
 function submitHumanCall(call){
   if(s.ended)return;
+  const proposed=bidOrder(call);
+  if(proposed!==null&&proposed<=currentContractOrder())return;
   const seat=auctionSeat();
   const expected=s.deal?.auction?.[s.turnIndex];
   if(s.deal&&expected&&expected.seat===seat)s.checks.push({seat,call,expected:expected.call,ok:call===expected.call});
