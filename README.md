@@ -31,7 +31,7 @@ Bygga en robust, testbar grund för själva kortspelet: kortgivor, spelregler, s
 
 ## Givformat
 
-Varje fil i `data/` är `{ "section": "B4", "deals": [ ... ] }`. En giv:
+Varje fil i `data/` är `{ "section": "B4", "deals": [ ... ] }`, en per sektion i boken (`B1.json` … `B11.json` hör till Bok A, tema 1–11). Importera fler givar från en bokexport med `node tools/import-book.js <export.json>`. En giv:
 
 ```json
 {
@@ -39,7 +39,7 @@ Varje fil i `data/` är `{ "section": "B4", "deals": [ ... ] }`. En giv:
   "hands": { "N": {"S":"AJ85","H":"Q943","D":"7","C":"AJ73"}, "E": {...}, "S": {...}, "W": {...} },
   "auction": [ {"seat":"S","call":"1H"}, {"seat":"W","call":"Pass"}, {"seat":"N","call":"2NT","convention":"Stenberg"} ],
   "openingLead": "DA",
-  "answer": { "contract": "4H", "declarer": "S", "explanation": "…" }
+  "answer": { "contract": "4H", "declarer": "S", "explanation": "Budtexten …", "play": "Spelet – texten som visas efter spelat kontrakt" }
 }
 ```
 

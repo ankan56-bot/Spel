@@ -203,7 +203,14 @@
     else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
     $("#play-msg").textContent = msg;
     const pr = $("#play-result");
-    if (st.done) { pr.innerHTML = "<h2>Spelet</h2><p></p>"; pr.querySelector("p").textContent = msg; pr.classList.remove("hidden"); if (ENABLE_DDS) startDds(pl); }
+    if (st.done) {
+      pr.innerHTML = "<h2>Spelet</h2><p class=\"res\"></p><p class=\"book\"></p>";
+      pr.querySelector(".res").textContent = msg;
+      const ans = (s.deal && s.deal.answer) || {};
+      if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
+      pr.classList.remove("hidden");
+      if (ENABLE_DDS) startDds(pl);
+    }
     else pr.classList.add("hidden");
   }
 

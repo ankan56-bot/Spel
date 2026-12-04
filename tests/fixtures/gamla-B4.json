@@ -1,0 +1,185 @@
+{
+  "section": "B4",
+  "source": "User-uploaded photograph of the Nordisk Standard example page",
+  "deals": [
+    {
+      "id": "B4-3",
+      "board": 3,
+      "vulnerability": "S/ÖV (as printed)",
+      "dealer": "S",
+      "hands": {
+        "N": {
+          "S": "AJ85",
+          "H": "Q943",
+          "D": "7",
+          "C": "AJ73"
+        },
+        "E": {
+          "S": "KQ743",
+          "H": "5",
+          "D": "6542",
+          "C": "T94"
+        },
+        "S": {
+          "S": "9",
+          "H": "KJT62",
+          "D": "QJT9",
+          "C": "KQ8"
+        },
+        "W": {
+          "S": "T62",
+          "H": "A87",
+          "D": "AK83",
+          "C": "652"
+        }
+      },
+      "auction": [
+        {
+          "seat": "S",
+          "call": "1H"
+        },
+        {
+          "seat": "W",
+          "call": "Pass"
+        },
+        {
+          "seat": "N",
+          "call": "2NT",
+          "convention": "Stenberg"
+        },
+        {
+          "seat": "E",
+          "call": "Pass"
+        },
+        {
+          "seat": "S",
+          "call": "4H"
+        },
+        {
+          "seat": "W",
+          "call": "Pass"
+        },
+        {
+          "seat": "N",
+          "call": "Pass"
+        },
+        {
+          "seat": "E",
+          "call": "Pass"
+        }
+      ],
+      "openingLead": "DA",
+      "answer": {
+        "contract": "4H",
+        "declarer": "S",
+        "explanation": "Syd har 14 hfp och öppnar med 1♥. Nord har också 14 hfp och bjuder Stenbergs 2NT, som visar minst 13 hfp och 4+ hjärter. Syd har en öppning i minimiklassen och visar detta med ett hopp till utgång 4♥. Nord ser att man inte når 33 hfp och passar."
+      },
+      "notes": "Öst/Väst följer facit; Nord/Syd bjuder fritt och rättas efter tre pass i följd."
+    },
+    {
+      "id": "B4-4",
+      "board": 4,
+      "vulnerability": "V/Alla (as printed)",
+      "dealer": "W",
+      "hands": {
+        "N": {
+          "S": "AJT84",
+          "H": "Q6",
+          "D": "K4",
+          "C": "A762"
+        },
+        "E": {
+          "S": "KQ92",
+          "H": "KJ75",
+          "D": "A32",
+          "C": "K3"
+        },
+        "S": {
+          "S": "765",
+          "H": "42",
+          "D": "Q976",
+          "C": "Q854"
+        },
+        "W": {
+          "S": "3",
+          "H": "AT983",
+          "D": "JT85",
+          "C": "JT9"
+        }
+      },
+      "auction": [
+        {
+          "seat": "W",
+          "call": "1S"
+        },
+        {
+          "seat": "N",
+          "call": "Pass"
+        },
+        {
+          "seat": "E",
+          "call": "2NT",
+          "convention": "Stenberg"
+        },
+        {
+          "seat": "S",
+          "call": "Pass"
+        },
+        {
+          "seat": "W",
+          "call": "3C",
+          "convention": "Visar 5+ spader och 4+ klöver enligt facit"
+        },
+        {
+          "seat": "N",
+          "call": "Pass"
+        },
+        {
+          "seat": "E",
+          "call": "4NT",
+          "convention": "Blackwood"
+        },
+        {
+          "seat": "S",
+          "call": "Pass"
+        },
+        {
+          "seat": "W",
+          "call": "5H",
+          "convention": "Visar två ess enligt facit"
+        },
+        {
+          "seat": "N",
+          "call": "Pass"
+        },
+        {
+          "seat": "E",
+          "call": "6S"
+        },
+        {
+          "seat": "S",
+          "call": "Pass"
+        },
+        {
+          "seat": "W",
+          "call": "Pass"
+        },
+        {
+          "seat": "N",
+          "call": "Pass"
+        },
+        {
+          "seat": "E",
+          "call": "Pass"
+        }
+      ],
+      "openingLead": "CJ",
+      "answer": {
+        "contract": "6S",
+        "declarer": "W",
+        "explanation": "Väst har 16 hfp och öppnar i andra hand med 1♠. Öst har hela 17 hfp och berättar med Stenbergs 2NT om 13+ och 4 spader. Väst visar att han har minst 16 hfp genom att inte bjuda 4♠, utan naturligt visa 5+ sp och 4+ kl. Öst kan räkna till minst 16+17=33 hfp (och nio trumf). Han kontrollerar ess med Blackwoods 4NT. Väst visar två ess. Då saknas bara ett och Öst går till 6♠."
+      },
+      "notes": "Öst/Väst följer facit; Nord/Syd bjuder fritt och rättas efter tre pass i följd."
+    }
+  ]
+}

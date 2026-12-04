@@ -1,0 +1,762 @@
+{
+ "section": "B7",
+ "source": "B-boken.pdf",
+ "deals": [
+  {
+   "id": "B7-1",
+   "section": "B:7",
+   "board": 1,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A2",
+     "H": "QJT",
+     "D": "AJT742",
+     "C": "85"
+    },
+    "E": {
+     "S": "QJ954",
+     "H": "8543",
+     "D": "K9",
+     "C": "76"
+    },
+    "S": {
+     "S": "KT7",
+     "H": "972",
+     "D": "Q86",
+     "C": "A942"
+    },
+    "W": {
+     "S": "863",
+     "H": "AK6",
+     "D": "53",
+     "C": "KQJT3"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1C"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "1S"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "C7",
+   "answer": {
+    "contract": "2D",
+    "declarer": "N",
+    "explanation": "Väst öppnar med 1♣ och nord kliver in med 1♦. Öst bjuder (som han gjort\nom nord inte klivit in) 1♠. Syd vet att nord har minst 5 ruter så han skall absolut stödja färgen till 2♦. Där tar det troligen slut. Om ÖV hittar på att bjuda en gång till lär nord bjuda",
+    "play": "Öst startar i partnerns färg. Med en dubbelton spelar han ut högsta kortet. Träkarlen får ta ♣A. Det är ganska troligt att väst har ♦K eftersom han öppnat. Syd får därför spela ♦Q som släpps runt. Aj, öst tar ♦K och spelar mera klöver.\nDen tredje klövern måste Nord stjäla högt (med ♦T). Han trumfar sedan ut och odlar hjärtern.\nResultatet blir tre trick och 110 till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": true,
+    "misprintCorrected": false,
+    "textQuality": "god"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 13
+   }
+  },
+  {
+   "id": "B7-2",
+   "section": "B:7",
+   "board": 2,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "JT32",
+     "H": "JT",
+     "D": "A875",
+     "C": "KQT"
+    },
+    "E": {
+     "S": "A7",
+     "H": "KQ986",
+     "D": "43",
+     "C": "A953"
+    },
+    "S": {
+     "S": "KQ954",
+     "H": "A72",
+     "D": "KQT",
+     "C": "76"
+    },
+    "W": {
+     "S": "86",
+     "H": "543",
+     "D": "J962",
+     "C": "J842"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "1H"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H3",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "När öst öppnar med 1♥ skall syd absolut kliva in med 1♠. Med 4-kortsstöd\nskall nord bjuda som syd öppnat med 1♠. Han dubbelhöjer till 3♠ som visar runt 11\nhfp (10-12). Syd har 15 hfp och accepterar inviten. |",
+    "play": "Väst har mest lump men kommer ihåg vad partnern öppnat med s han spelar ut hjärter. Syd tar esset och spelar genast trumf. Öst tar 4♠ och ett hjärterstick.\nNär syd kommer in drar han ut trumfen (han har naturligtvis koll på att försvaret hade fyra från början). Två har redan gått och de två som återstår kommer ny,\nEtt klöverstick odlas och försvaret får sitt tredje och sista stick.\nJämn hemgång och 620 tål] NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "god"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 13
+   }
+  },
+  {
+   "id": "B7-3",
+   "section": "B:7",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "KJ842",
+     "H": "976",
+     "D": "Q76",
+     "C": "A8"
+    },
+    "E": {
+     "S": "6",
+     "H": "KQ42",
+     "D": "9543",
+     "C": "T932"
+    },
+    "S": {
+     "S": "AQ73",
+     "H": "3",
+     "D": "AKJ82",
+     "C": "764"
+    },
+    "W": {
+     "S": "T95",
+     "H": "AJT85",
+     "D": "T",
+     "C": "KQJ5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "1H"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "2H"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd öppnar med sin längsta färg och väst kliver in med sin femkorts hjärter. Nord störs inte av det utan bjuder 1 a. Öst har precis så han kan höja till 2♥ och syd skall visa sitt spaderstöd. Eftersom han har 16 hfp skall han hoppa till 3♠ (16-18 hfp). Nord får då lätt att bjuda utgång.",
+    "play": "Öst startar med ♥K. Spelet blir inte så spännande. Så fort spelföraren kommer in skall han trumfa ut och det tar tre ronder att få ut ÖVs trumf.\nSedan spelas fem ronder ruter varvid nord sakar en klöver och en hjärter. Den sista hjärterhackan kan avslutningsvis stjälas. Trots att NS bara hade 27 hfp klarade de alltså lillslam! Klarade ni att bjuda 647 Ni knackar på dörren till landslaget!\n480 till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "medel"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 13
+   }
+  },
+  {
+   "id": "B7-4",
+   "section": "B:7",
+   "board": 4,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "75",
+     "H": "KT85",
+     "D": "K542",
+     "C": "QT8"
+    },
+    "E": {
+     "S": "A9843",
+     "H": "742",
+     "D": "T7",
+     "C": "974"
+    },
+    "S": {
+     "S": "K62",
+     "H": "AQ93",
+     "D": "A63",
+     "C": "AJ2"
+    },
+    "W": {
+     "S": "QJT",
+     "H": "J6",
+     "D": "QJ98",
+     "C": "K653"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SQ",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd har 18 hp och en jämn hand vilket passar perfekt för 1NT. Nord med\n8 hp bör intressera sig för utgång. Eftersom han har fyra hjärter kan den färgen kanske vara en lämplig trumf. Högfärgsfrågan 2♣ (Stayman) ger besked. Det blir napp och nords hand växer till 9 hfp. Han får ända nöja sig med inviten 3♥. Syd har max och höjer till",
+    "play": "Väst startar från sin sekvens med ♠Q (längsta färg är inte så intressant mot trumf). När syd kommer in skall han snarast dra ut trumfen. Försvaret har sammanlagt fem hjärter. Det visar sig att färgen sitter jämnt så efter tre ronder är det uttrumfat. Ett stick måste förloras i spader och ett i ruter. 1 klöver finns chans att maska. Syd hoppas att öst har kungen och spelar damen från nords hand. Masken spricker dock!\nJämn hemgång i 4♥ och 620 till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "god"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 13
+   }
+  },
+  {
+   "id": "B7-5",
+   "section": "B:7",
+   "board": 5,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "73",
+     "H": "KJ9854",
+     "D": "AQ4",
+     "C": "Q7"
+    },
+    "E": {
+     "S": "AK5",
+     "H": "63",
+     "D": "J952",
+     "C": "T943"
+    },
+    "S": {
+     "S": "T964",
+     "H": "QT72",
+     "D": "T",
+     "C": "KJ65"
+    },
+    "W": {
+     "S": "QJ82",
+     "H": "A",
+     "D": "K8763",
+     "C": "A82"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1D"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "2D"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "3D"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SA",
+   "answer": {
+    "contract": "3H",
+    "declarer": "N",
+    "explanation": "Väst har en självklar öppning med 1♦ och nord ett lika självklart inkliv med\n1♥. Öst hade utan inklivet bjudit 2♦ och det gör han nu också. Syd stöder hjärtern och kanske tar det slut där, kanske blir det något varv till ...",
+    "play": "Öst startar med ♠A och väst markerar positivt med ♠2. Öst fortsätter med ♠K och ännu en spader. Nord stjäl och spelar trumf. Väst kommer in och spelar kanske ruter. Nord har ingen anledning att maska utan tar esset och drar ut den sista trumfen.\nHan odlar slutligen klöverfärgen genom att spela damen. Väst får försvarets fjärde och sista stick på ♣A.\nNio stick och 140 till NS.\nSkulle ÖV bjuda 4♦ så blir det en straff."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": true,
+    "misprintCorrected": false,
+    "textQuality": "god"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 14
+   }
+  },
+  {
+   "id": "B7-6",
+   "section": "B:7",
+   "board": 6,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQ2",
+     "H": "75",
+     "D": "AQJT74",
+     "C": "JT"
+    },
+    "E": {
+     "S": "9854",
+     "H": "862",
+     "D": "K9",
+     "C": "8542"
+    },
+    "S": {
+     "S": "KT7",
+     "H": "AJ3",
+     "D": "862",
+     "C": "K973"
+    },
+    "W": {
+     "S": "J63",
+     "H": "KQT94",
+     "D": "53",
+     "C": "AQ6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "1H"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Väst med 13 hfp öppnar i tredje hand med 1♥. Nord kliver in med 2♦. Syd har 11 hp och hjärterhåll och inviterar med 2NT. Nord höjer till 3NT.,",
+    "play": "Väst startar med ♥K från sin falska sekvens. Öst markerar negativt med sin högsta hacka, U8. Nu avgörs kontraktets de. Syd skall lägga lågt! Om väst ind3 fortsätter i färgen får syd ett extrastick. Väst skiftar kanske därför till spader. Syd tar den p43 sin hand och spelar ruter tj] mask med tian. Överraskande nog tar öst för kungen. Han spelar tillbaka hjärter men ny tar syd ♥A. Han har nio stick Klara: tre i spader, ett i hjärter och fem i ruter., Syds manöver i första stick h namn, Bath Coup (den upp första gången i den engelska Nio stick och 600 tål] ÖV.\nÄr fått ett eget uppmärksammades Orten Bath),"
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "medel"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 14
+   }
+  },
+  {
+   "id": "B7-7",
+   "section": "B:7",
+   "board": 7,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q43",
+     "H": "KQ764",
+     "D": "KQ7",
+     "C": "95"
+    },
+    "E": {
+     "S": "T76",
+     "H": "T932",
+     "D": "J654",
+     "C": "Q3"
+    },
+    "S": {
+     "S": "AKJ852",
+     "H": "5",
+     "D": "A98",
+     "C": "T82"
+    },
+    "W": {
+     "S": "9",
+     "H": "AJ8",
+     "D": "T32",
+     "C": "AKJ764"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "2C"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CA",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Syd öppnar med 1♠ och väst kliver in med 2♣. Det stor inte nord som bjuder 2♥. Öst passar och syd bjuder om sin spaderfärg. Nord har 13 hfp och höjer direkt till utgång, 4♠.",
+    "play": "Väst startar med ♣A och öst, som vet att väst då lovar att han har kungen, markerar positive med ♣3. Väst fortsätter med ♣K och när damen faller vet han att öst är ute efter att få stjäla. Han fortsätter därför med ♣J.\nSyd ser också vad som är på gång och stjäl vaket med ♠Q. Då kommer inte öst över! Sedan drar syd skyndsamt ut trumfen. Han försöker därefter med en hjärter men är väst på bettet så tar han esset och håller på så satt kontraktet nere i fyra trick.\nJämn hemgång och 620 till NS om alla spelar\npå topp."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": true,
+    "misprintCorrected": false,
+    "textQuality": "god"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 14
+   }
+  },
+  {
+   "id": "B7-8",
+   "section": "B:7",
+   "board": 8,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KJ8",
+     "H": "AQT83",
+     "D": "2",
+     "C": "KJT9"
+    },
+    "E": {
+     "S": "A753",
+     "H": "6",
+     "D": "KQ98",
+     "C": "8765"
+    },
+    "S": {
+     "S": "Q42",
+     "H": "KJ742",
+     "D": "A6",
+     "C": "AQ2"
+    },
+    "W": {
+     "S": "T96",
+     "H": "95",
+     "D": "JT7543",
+     "C": "43"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3C",
+     "alert": true
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5D",
+     "alert": true
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DK",
+   "answer": {
+    "contract": "6H",
+    "declarer": "N",
+    "explanation": "Syd blir glatt överraskad när nord öppnar med 1♥. Med Stenbergs 2NT berättar han om 13+ hfp och 4+ hjärter. Nords satt att visa en minimiöppning (13- 15) hade varit 4♥. Med bättre bjuder han något annat. Har passar det att med 3♣ berätta om 5+sp och 4+kl och 16+ hfp. Med 17 hfp ser syd att man har minst 33 hfp, vilket räcker till slam. Essfrågan 4NT (Blackwood) ger besked om att nord har ett ess. Då får 6♥ bli lagom.",
+    "play": "Det kan vara frestande för öst att direkt ta för ett ess mot slam. Det är sällan rätt! I stället försöker öst odla ett ruterstick genom att spela ut ♦K medan han har ♠A kvar.\nDen har gången har han inget för detta fina resonemang för spelföraren tar för ♦A, trumfar ut och odlar spadern.\nTolv stick och 980 till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "god"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 14
+   }
+  }
+ ]
+}
