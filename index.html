@@ -175,8 +175,9 @@ function submitHumanCall(call){
   recordCall(seat,call);
   if(s.deal)advanceForcedEW();
 }
-function recordCall(seat,call){s.bids.push({seat,call});s.turnIndex++;s.passes=call==="Pass"?s.passes+1:0;if(s.passes>=3)s.ended=true;renderAuctionState()}
-function advanceForcedEW(){while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal.auction[s.turnIndex];if(!expected||expected.seat!==seat){s.ended=true;break}recordCall(seat,expected.call);if(s.ended)break}renderAuctionState();if(s.ended)showB4Answer()}
+function hasContractBid(){return s.bids.some(bid=>bidOrder(bid.call)!==null)}
+function recordCall(seat,call){s.bids.push({seat,call});s.turnIndex++;s.passes=call==="Pass"?s.passes+1:0;const requiredPasses=hasContractBid()?3:4;if(s.passes>=requiredPasses)s.ended=true;renderAuctionState()}
+function advanceForcedEW(){while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal?.auction?.[s.turnIndex];const call=expected&&expected.seat===seat?expected.call:"Pass";recordCall(seat,call)}renderAuctionState();if(s.ended&&s.deal)showB4Answer()}
 function showB4Answer(){let box=$("#answer");box.classList.remove("hidden");let correct=s.checks.length>0&&s.checks.every(x=>x.ok);let rows=s.checks.map(x=>"<li>"+seatName[x.seat]+": ditt bud "+formatCall(x.call)+" · facit "+formatCall(x.expected)+(x.ok?" ✓":" ✗")+"</li>").join("");box.innerHTML="<strong>"+(correct?"Rätt budgivning":"Fel budgivning")+"</strong><p>Facit: "+s.deal.answer.contract+" · Spelförare: "+seatName[s.deal.answer.declarer]+" · Utspel: "+formatCall(s.deal.openingLead)+"</p>"+(rows?"<ul>"+rows+"</ul>":"");$("#explanation-box").classList.remove("hidden");$("#explanation").textContent=s.deal.answer.explanation;let next=document.createElement("button");next.id="next-b4";next.textContent="Nästa B4-giv";next.style.marginTop="10px";next.onclick=beginB4;$("#explanation-box").append(next)}function drawHand(){let sample={S:["A","K","T","6"],H:["3","J","8","4","2"],D:["Q","9","4","2"],C:["K"]};renderCards($("#south-hand"),sample);$("#north-hand").innerHTML="";}
 $("#play").onclick=()=>{$("#answer").classList.add("hidden");$("#contract").innerHTML="Spel<small>Spelmotorn kopplas in senare</small>"};
 $("#correct").onclick=()=>{if(s.deal&&s.ended)showB4Answer();else $("#answer").classList.toggle("hidden")};
