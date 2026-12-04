@@ -11,7 +11,10 @@
 - [x] **Snabbare dubbeldummy**: DDS 3.1 som WebAssembly (`dds/`). Kontrollera på iPad att tabellen kommer fram på någon sekund.
 - [ ] Riktigt par-resultat (med poäng och zon) i stället för "högsta kontrakt som går hem".
 - [ ] **Generera givar själva** med facit (slumpa händer per tema, låt lösaren och budreglerna kontrollera).
-- [ ] Datorns utspelsregler och markeringar (högt–lågt m.m.) som val bland de kort lösaren anser lika bra – `js/defense.js`.
+- [x] Datorns utspelsregler och markeringar ur boken *Spelföring* – `js/play-rules.js` (utspel: samma kort som boken i 195 av 208 givar, se `node tools/check-leads.js`).
+- [x] Ärlig dator: slumpar de dolda händerna i stället för att se dem (`js/single-dummy.js`).
+- [ ] Ärlig dator: använd budgivningen (poäng och längder) och partnerns utspel/markeringar när händerna slumpas.
+- [ ] Välja markeringssystem (bokens låg = positiv, eller hög = positiv) i inställningarna.
 - [ ] Poängräkning (kontrakt, överstick/straff, zon).
 - [ ] Mer struktur: flytta CSS till en egen fil och budmotorn till en egen modul.
 - [ ] Träna försvarsspel med en spelare (datorn spelar partnern).
