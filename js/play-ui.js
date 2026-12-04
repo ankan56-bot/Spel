@@ -455,8 +455,8 @@
       return Engine.legalCards(st, st.turn).some((c) => c.suit === lead.suit && c.rank === lead.rank) ? lead : null;
     } catch (e) { return null; }
   }
-  // Kort förklaring till datorns kort, t.ex. "Öst ♥9: markering". Rutinkort (lågt, billigaste vinnaren) förklaras inte.
-  const ROUTINE = /^(lägger lågt|partnern vinner|lösarens val|vinner så billigt|stjäl så billigt|lågt i andra hand|sakar$)/;
+  // Kort förklaring till datorns kort, t.ex. "Öst ♥9: markering". Rutinkort (lågt, billigaste vinnaren) och sakningar förklaras inte.
+  const ROUTINE = /^(lägger lågt|partnern vinner|lösarens val|vinner så billigt|stjäl så billigt|lågt i andra hand|sakar)/;
   function whyNote(seat, card) {
     if (!card || !card.why || ROUTINE.test(card.why)) return "";
     return seatName[Engine.SEATS[seat]] + " " + glyph(card.suit) + rankLabel(card.rank) + ": " + card.why;
