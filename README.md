@@ -21,6 +21,30 @@ Bygga en robust, testbar grund för själva kortspelet: kortgivor, spelregler, s
 - DDS ska inte vara den enda källan till spelets regler.
 - Prioritera korrekthet och tydliga tester före avancerad UI.
 
+## Struktur
+
+- `index.html` – gränssnitt (rum, teman, bord, budgivning).
+- `js/engine.js` – spelregler: färgtvång, stickvinnare, räkna stick. Ingen DOM.
+- `js/dds.js` – dubbeldummy-lösare (optimalt spel när alla händer är kända). Körs i en Web Worker.
+- `js/play-ui.js` – spelvyn: utspel, klickbara kort, stickyta, datorn som spelar Öst/Väst.
+- `tests/` – `node tests/engine.test.js` och `node tests/solver.test.js` (lösaren jämförs mot enkel minimax).
+
+## Givformat
+
+Varje fil i `data/` är `{ "section": "B4", "deals": [ ... ] }`. En giv:
+
+```json
+{
+  "id": "B4-3", "board": 3, "dealer": "S", "vulnerability": "S/ÖV",
+  "hands": { "N": {"S":"AJ85","H":"Q943","D":"7","C":"AJ73"}, "E": {...}, "S": {...}, "W": {...} },
+  "auction": [ {"seat":"S","call":"1H"}, {"seat":"W","call":"Pass"}, {"seat":"N","call":"2NT","convention":"Stenberg"} ],
+  "openingLead": "DA",
+  "answer": { "contract": "4H", "declarer": "S", "explanation": "…" }
+}
+```
+
+Korten skrivs i fallande ordning, tian som `T`. Utspelet skrivs färg först (`DA` = ruter ess). Kontrollera filen med `node tools/validate-deals.js data/B4.json` (lägg till `--dds` för att se om kontraktet går hem).
+
 ## Status
 
-Projektet är initierat. Nästa steg är att specificera datamodellen och första testfallen för stickspel.
+Budgivning och stickspel fungerar för B4-givarna (kontrakt och spelförare tas från facit). Poängräkning, försvarsträning med flera spelare och fler givar återstår.

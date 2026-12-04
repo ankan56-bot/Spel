@@ -5,75 +5,226 @@
 <title>Spel · Bridge</title>
 <style>
 :root{color-scheme:dark;--bg:#06251e;--panel:#10372d;--panel2:#0b3027;--line:#205444;--cream:#f4efdc;--muted:#a1b9ad;--green:#17624d;--gold:#a18a3d;--red:#e65b61}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font:16px system-ui,-apple-system,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 15px;font-weight:650}button:focus-visible,input:focus-visible{outline:3px solid #d5bd62;outline-offset:2px}.hidden{display:none!important}.wrap{width:100%;max-width:none;min-height:100dvh;margin:0;padding:clamp(12px,2vw,28px)}.brand-space{height:clamp(170px,25vw,280px);max-width:950px;margin:0 auto 18px;display:grid;place-items:center}.brand-space img{width:100%;height:100%;object-fit:contain}.brand-placeholder{width:100%;height:100%;display:grid;place-items:center;border:1px dashed #326451;border-radius:20px;color:#c7c29f;text-align:center;font-weight:800;letter-spacing:.1em}.brand-placeholder small{display:block;font-size:.8rem;letter-spacing:.2em}.hero h1,.page-title{font:700 clamp(2.5rem,5vw,4rem) Georgia,serif;margin:0 0 12px}.hero p,.note,.roomline{color:var(--muted);font-weight:600;line-height:1.5}.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin:18px 0}.panel h2,.panel h3{font:700 1.4rem Georgia,serif;margin:0 0 12px}.field{display:grid;gap:8px;margin:14px 0}.field label{font:700 1.3rem Georgia,serif}.field input{width:100%;background:var(--bg);color:var(--cream);border:2px solid var(--line);border-radius:15px;padding:16px}.actions,.footer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.theme-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.theme-head .primary{position:sticky;top:10px;flex:none}.primary{background:var(--green);border-color:var(--green)}.actions .primary{flex:1}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.seat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.seat-grid .choice{min-width:0;padding:12px 8px;text-align:center;font-size:1.05rem}.seat-grid .choice small{font-size:.78rem;line-height:1.25}#seat-section{min-height:270px}.choice{min-height:82px;text-align:left;background:transparent;border:2px solid var(--line);font:700 1.4rem Georgia,serif}.choice.selected,.topic.selected,.book-toggle.selected{background:#17624d;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.choice:disabled{opacity:.25;cursor:not-allowed}.choice small{display:block;color:var(--muted);font:600 .9rem system-ui;margin-top:5px}.section-label{font:700 1.35rem Georgia,serif;margin:22px 0 10px}.ready{color:var(--muted);font-weight:650}.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.book{border:1px solid var(--line);border-radius:16px;background:var(--panel2);padding:12px}.book-toggle{width:100%;text-align:left;font:700 1.35rem Georgia,serif;margin-bottom:8px}.topic{display:block;width:100%;text-align:left;background:#0d3329;border:1px solid var(--line);border-radius:10px;margin:7px 0;padding:12px;font-size:.92rem;line-height:1.3}.game-toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel2)}.game-toolbar button{padding:8px 12px;font-size:.9rem;background:transparent}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;padding:12px;max-width:1500px;margin:auto}.table-area{background:#104b39;border:2px solid var(--gold);border-radius:24px;padding:clamp(12px,2vw,24px);min-height:calc(100dvh - 75px);display:flex;flex-direction:column;justify-content:space-between}.hand-label{font-weight:750;margin-bottom:8px}.cards{display:flex;overflow-x:auto;padding:3px 0 12px}.card{flex:0 0 clamp(43px,4.6vw,62px);height:clamp(100px,10.8vw,132px);border:1px solid #d5d0c3;border-radius:9px;background:#fffdf6;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px;margin-right:-5px;font:800 clamp(1.8rem,3.2vw,2.8rem) Georgia,serif;box-shadow:0 2px 4px #001a1270}.card span:last-child{font-size:1.18em;line-height:1}.card.red{color:#c62832}.card.gray-suit{background:#d7d9d7;color:#151515}.card.gray-suit.red{color:#c62832}.card.chosen{transform:translateY(-9px);box-shadow:0 0 0 2px var(--gold)}.center-board{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1.35fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;align-items:center;gap:10px;min-height:0}.center-stack{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0}.seat-hand{display:flex;justify-content:center;overflow-x:auto;padding:6px 0 2px;max-width:100%}.seat-hand .card{flex-basis:clamp(24px,2.7vw,39px);height:70px;font-size:1.55rem;margin-right:-7px;padding:4px 1px}.seat-hand .card span:last-child{font-size:1em}.north,.south{min-width:0}.north{grid-column:2;grid-row:1}.south{grid-column:2;grid-row:3}.west{grid-column:1;grid-row:2}.east{grid-column:3;grid-row:2}.center-stack .bid-panel{padding:12px}.center-stack .bid-panel-head h2{font-size:1.25rem}.center-stack .bid-controls{gap:6px}.center-stack .bid-controls button{min-height:48px}.center-stack .bid-controls .levels button{font-size:1.6rem}.center-stack .bid-controls .suits button{font-size:1.7rem}.dummy{position:relative;border-radius:14px;background:#082f25;border:1px solid #28604c;padding:12px;text-align:center;min-width:0}.dummy strong{display:block}.dummy.active{border:2px solid #e6c45f;box-shadow:0 0 0 2px #e6c45f35}.dummy.active:after{content:"Bjuder";display:block;margin:5px auto 0;background:#e6c45f;color:#14251e;border-radius:7px;padding:2px 8px;font-size:.75rem;font-weight:800;width:max-content}.dummy .player-name{font-size:.92rem}.dummy .seat-badge{display:inline-block;background:#d7b34b;color:#1b271e;border-radius:5px;padding:1px 5px;font-size:.75rem;margin-left:4px}.backs{color:#f5e8ce;letter-spacing:-.3em;font-size:1.1rem;white-space:nowrap;overflow:hidden}.north{grid-column:2}.west{grid-column:1;grid-row:2}.east{grid-column:3;grid-row:2}.south{grid-column:2;grid-row:3}.contract{text-align:center;font:700 clamp(2.5rem,5vw,4rem) Georgia,serif}.contract .last-bid{display:block;font-size:clamp(2rem,3.5vw,3rem);color:#e6c45f;line-height:1.1}.contract small{display:block;font:600 .9rem system-ui;color:var(--muted);margin-top:8px}.bid-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 18px}.bid-panel-head h2{font:700 1.5rem Georgia,serif;margin:0 0 12px}.bid-controls{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:8px}.bid-controls button{border-radius:16px;background:transparent;padding:12px 2px;min-height:70px;font-size:1.1rem}.bid-controls .levels button{font:700 2rem Georgia,serif}.bid-controls .suits button{font-size:2rem}.bid-controls .pass{grid-column:span 3;background:#288957;color:#fff;border-color:#288957;font-size:1.35rem}.bid-controls .double{grid-column:span 2;font-size:1.3rem}.bid-controls .double:nth-child(2){background:#4b3329}.bid-controls .double:nth-child(3){background:#174554}.bid-controls .hint{grid-column:1/-1;color:var(--muted);font-size:.8rem;text-align:center;padding:3px;min-height:0}.bid-controls button{padding:9px 2px;background:#0b3027}.bid-controls .levels,.bid-controls .suits,.bid-controls .extras{display:contents}.bid-controls .bid-level{font-weight:800}.bid-controls .selected{background:var(--gold);color:#071e17}.bid-controls .suit-btn{font-size:1.25rem}.bid-controls .pass{grid-column:span 2;background:var(--green)}.bid-controls .double{grid-column:span 1}.bid-controls .hint{grid-column:1/-1;color:var(--muted);font-size:.8rem;text-align:center;padding:3px}.center-stack .bid-controls .pass{grid-column:span 3;background:#288957;color:#fff;border-color:#288957;font-size:1.35rem}.center-stack .bid-controls .double{grid-column:span 2;font-size:1.3rem}.center-stack .bid-controls .double:nth-child(2){background:#4b3329}.center-stack .bid-controls .double:nth-child(3){background:#174554}.center-stack .bid-controls .hint{grid-column:1/-1}.dummy.hand-active{border-color:#e6c45f;box-shadow:0 0 0 2px #e6c45f35}.side{display:flex;flex-direction:column;gap:10px}.bid-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px}.bid-box h2{font:700 1.35rem Georgia,serif;margin:0 0 10px}.bid-history h2{font-size:1.2rem;margin:0 0 10px}.auction-call{display:flex;align-items:center;justify-content:center;gap:2px;min-height:34px;padding:5px 1px;border-radius:8px;background:#193e33;border:1px solid #285647;font-weight:750;font-size:.95rem;overflow-wrap:anywhere}.auction-call.latest{background:#e6c45f;color:#13261f;border-color:#e6c45f}.side-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.side-actions h2{grid-column:1/-1}.side-actions button{padding:10px 5px;font-size:.88rem}.answer{grid-column:1/-1;background:var(--panel2);border-radius:10px;padding:10px}.error{color:#ffb1ad}
-.game-layout{grid-template-columns:minmax(0,1fr) minmax(320px,360px);gap:14px;align-items:start}.contract small{display:none!important}.dummy.east,.dummy.west{background:transparent;border:0;box-shadow:none;padding:4px 2px;align-self:center}.dummy.east .backs,.dummy.west .backs{display:none}.dummy.east strong,.dummy.west strong{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.15}.dummy.east .seat-badge,.dummy.west .seat-badge{order:-1;margin:0;background:transparent;color:var(--muted);font-size:.82rem;padding:0}.dummy.east .player-name,.dummy.west .player-name{font-size:.95rem}.dummy.east.active,.dummy.west.active{border:0;box-shadow:none}.dummy.east.active:after,.dummy.west.active:after{display:none}.center-stack{gap:7px}.center-stack .bid-panel{padding:9px 10px}.center-stack .bid-panel-head h2{margin-bottom:5px;font-size:1.05rem}.center-stack .bid-controls{gap:4px;margin-top:3px}.center-stack .bid-controls button{min-height:39px;padding:4px 1px;font-size:.95rem;border-radius:10px}.center-stack .bid-controls .levels button{font-size:1.35rem}.center-stack .bid-controls .suits button{font-size:1.3rem}.center-stack .bid-controls .pass{font-size:1rem}.center-stack .bid-controls .double{font-size:1rem}.table-area{min-height:0;padding:12px}.center-board{gap:6px}.north,.south{padding:8px 4px}.seat-hand{min-height:0;padding:3px 0}.seat-hand .card{height:clamp(54px,8vh,82px);flex-basis:clamp(20px,3vw,34px);font-size:clamp(1rem,2vw,1.35rem);margin-right:-7px}.contract{font-size:1.6rem}.contract .last-bid{font-size:1.5rem}.table-area{min-height:calc(100dvh - 60px);padding:clamp(16px,2vw,28px)}.center-board{grid-template-columns:minmax(0,.6fr) minmax(300px,2fr) minmax(0,.6fr);gap:10px}.center-stack{gap:10px}.center-stack .bid-panel{padding:12px 14px}.center-stack .bid-panel-head h2{font-size:1.25rem;margin-bottom:8px}.center-stack .bid-panel-head h2{font-size:1.1rem}.center-stack .bid-controls{gap:5px}.center-stack .bid-controls button{min-height:42px;padding:5px 1px}.center-stack .bid-controls .levels button,.center-stack .bid-controls .suits button{font-size:1.25rem}.center-stack .bid-controls{gap:6px;margin-top:4px}.center-stack .bid-controls button{min-height:52px;font-size:1.05rem;padding:7px 2px}.center-stack .bid-controls .levels button{font-size:1.55rem}.center-stack .bid-controls .suits button{font-size:1.55rem}.center-stack .bid-controls .pass{grid-column:span 3}.center-stack .bid-controls .double{grid-column:span 2}.seat-hand{min-height:154px;align-items:center;padding:12px 0}.seat-hand .card{flex-basis:clamp(34px,4.2vw,58px);height:124px;font-size:clamp(1.7rem,2.6vw,2.3rem);margin-right:-8px;padding:7px 2px}.dummy.north,.dummy.south{padding:14px 8px}.dummy.north{min-height:180px}.dummy.south{min-height:180px}@media(max-width:1100px){.game-toolbar{padding:5px 8px;gap:5px}.game-toolbar button{padding:6px 9px;font-size:.8rem}.game-layout{grid-template-columns:minmax(0,1fr);gap:7px;padding:7px}.table-area{min-height:0;padding:8px;border-radius:16px}.center-board{grid-template-columns:minmax(0,.45fr) minmax(0,2.4fr) minmax(0,.45fr);grid-template-rows:auto 1fr auto;gap:4px}.center-stack{gap:5px}.center-stack .bid-panel{padding:7px}.center-stack .bid-panel-head h2{font-size:.95rem;margin-bottom:4px}.center-stack .bid-controls{gap:3px}.center-stack .bid-controls button{min-height:34px;padding:3px 0;font-size:.85rem;border-radius:8px}.center-stack .bid-controls .levels button,.center-stack .bid-controls .suits button{font-size:1.15rem}.north,.south{min-height:0;padding:5px 2px}.seat-hand{min-height:0;padding:2px 0}.seat-hand .card{height:clamp(46px,7vh,68px);flex-basis:clamp(17px,2.7vw,27px);font-size:clamp(.85rem,1.7vw,1.1rem);margin-right:-7px}.dummy.east,.dummy.west{padding:2px 0;font-size:.72rem}.dummy.east .player-name,.dummy.west .player-name{font-size:.78rem}.contract{font-size:1.25rem}.contract .last-bid{font-size:1.2rem}.side{gap:6px}.side-actions button{padding:6px 4px;font-size:.75rem}}@media(max-width:800px){.game-layout{grid-template-columns:minmax(0,1fr);}.center-board{grid-template-columns:minmax(0,.4fr) minmax(0,2.8fr) minmax(0,.4fr);gap:6px}.center-stack .bid-panel{padding:10px}.center-stack .bid-controls{gap:5px}.center-stack .bid-controls button{min-height:48px}.seat-hand{min-height:112px;padding:8px 0}.seat-hand .card{flex-basis:clamp(26px,6.5vw,43px);height:92px;font-size:clamp(1.3rem,3.8vw,1.8rem);margin-right:-8px}.dummy.north,.dummy.south{min-height:130px;padding:9px 4px}.center-stack{gap:9px}.center-stack .bid-panel-head h2{font-size:1.15rem}.center-stack .bid-controls .pass{grid-column:span 3}.center-stack .bid-controls .double{grid-column:span 2}}@media(max-width:800px){.bid-panel{padding:12px}.bid-controls{gap:6px}.bid-controls button{min-height:58px}.bid-controls .levels button{font-size:1.5rem}.bid-controls .suits button{font-size:1.6rem}.wrap{padding:14px}.brand-space{height:150px}.choice-grid,.book-grid{grid-template-columns:1fr}.seat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.seat-grid .choice{font-size:.95rem;padding:10px 5px}.seat-grid .choice small{font-size:.72rem}#seat-section{min-height:250px}.game-layout{grid-template-columns:1fr;padding:7px}.side{display:flex;flex-direction:column}.table-area{min-height:75vh;padding:10px}.center-board{min-height:0;grid-template-columns:minmax(0,.65fr) minmax(0,2fr) minmax(0,.65fr);grid-template-rows:auto 1fr auto;gap:5px}.center-stack{gap:8px}.seat-hand .card{flex-basis:clamp(20px,5vw,31px);height:56px;font-size:1.25rem;margin-right:-8px}.center-stack .bid-panel{padding:8px}.center-stack .bid-panel-head h2{font-size:1.1rem}.center-stack .bid-controls{gap:4px}.center-stack .bid-controls button{min-height:42px;border-radius:10px}.center-stack .bid-controls .levels button{font-size:1.25rem}.center-stack .bid-controls .suits button{font-size:1.35rem}.dummy{padding:8px 3px;font-size:.8rem}.contract{font-size:2.1rem}.card{flex-basis:clamp(36px,7vw,46px);height:92px;font-size:2.8rem}.game-toolbar{gap:4px;padding:7px}.game-toolbar button{font-size:.76rem;padding:8px}.side{display:grid;grid-template-columns:1fr}.side-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.side-actions h2,.answer{grid-column:1/-1}.side-actions button{font-size:.76rem;padding:9px 3px}}
-.dummy.north,.dummy.south,.dummy.north.active,.dummy.south.active,.dummy.north.hand-active,.dummy.south.hand-active{background:transparent!important;border:0!important;box-shadow:none!important}.dummy.north.active:after,.dummy.south.active:after{display:none!important}
-/* Force a single 13-card row; grid prevents wrapping on iPad and mobile. */
-.seat-hand{display:grid!important;grid-template-columns:repeat(13,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;flex-wrap:nowrap!important;align-items:center;justify-content:stretch;gap:0!important;overflow:visible!important;width:100%;min-width:0;padding:8px 2px}
-.seat-hand .card{display:flex;flex:none!important;grid-row:1!important;grid-column:auto!important;width:100%!important;min-width:0!important;height:clamp(60px,10vw,112px);margin:0!important;padding:5px 1px;font-size:clamp(.85rem,2.1vw,1.8rem);transform:none}
-.seat-hand .card.chosen{transform:translateY(-5px)}
-.dummy.north,.dummy.south{min-height:0;height:auto}
-@media(max-width:800px){
- .seat-hand{grid-template-columns:repeat(13,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr)!important;gap:0!important;padding:7px 1px}
- .seat-hand .card{height:clamp(60px,17vw,84px);font-size:clamp(.85rem,3.6vw,1.4rem);margin:0!important}
- .dummy.north,.dummy.south{min-height:0;height:auto;padding:8px 3px}
-}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font:16px system-ui,-apple-system,sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 15px;font-weight:650}button:focus-visible,input:focus-visible{outline:3px solid #d5bd62;outline-offset:2px}.hidden{display:none!important}.wrap{width:100%;max-width:none;min-height:100dvh;margin:0;padding:clamp(12px,2vw,28px)}.brand-space{height:clamp(170px,25vw,280px);max-width:950px;margin:0 auto 18px;display:grid;place-items:center}.brand-space img{width:100%;height:100%;object-fit:contain}.brand-placeholder{width:100%;height:100%;display:grid;place-items:center;border:1px dashed #326451;border-radius:20px;color:#c7c29f;text-align:center;font-weight:800;letter-spacing:.1em}.brand-placeholder small{display:block;font-size:.8rem;letter-spacing:.2em}.hero h1,.page-title{font:700 clamp(2.5rem,5vw,4rem) Georgia,serif;margin:0 0 12px}.hero p,.note,.roomline{color:var(--muted);font-weight:600;line-height:1.5}.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin:18px 0}.panel h2,.panel h3{font:700 1.4rem Georgia,serif;margin:0 0 12px}.field{display:grid;gap:8px;margin:14px 0}.field label{font:700 1.3rem Georgia,serif}.field input{width:100%;background:var(--bg);color:var(--cream);border:2px solid var(--line);border-radius:15px;padding:16px}.actions,.footer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.theme-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.theme-head .primary{position:sticky;top:10px;flex:none}.primary{background:var(--green);border-color:var(--green)}.actions .primary{flex:1}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.seat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.seat-grid .choice{min-width:0;padding:12px 8px;text-align:center;font-size:1.05rem}.seat-grid .choice small{font-size:.78rem;line-height:1.25}#seat-section{min-height:270px}.choice{min-height:82px;text-align:left;background:transparent;border:2px solid var(--line);font:700 1.4rem Georgia,serif}.choice.selected,.topic.selected,.book-toggle.selected{background:#17624d;border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.choice:disabled{opacity:.25;cursor:not-allowed}.choice small{display:block;color:var(--muted);font:600 .9rem system-ui;margin-top:5px}.section-label{font:700 1.35rem Georgia,serif;margin:22px 0 10px}.ready{color:var(--muted);font-weight:650}.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.book{border:1px solid var(--line);border-radius:16px;background:var(--panel2);padding:12px}.book-toggle{width:100%;text-align:left;font:700 1.35rem Georgia,serif;margin-bottom:8px}.topic{display:block;width:100%;text-align:left;background:#0d3329;border:1px solid var(--line);border-radius:10px;margin:7px 0;padding:12px;font-size:.92rem;line-height:1.3}/* ===== Spelbord (bud + kortspel delar samma layout) ===== */
+:root{--felt:#14513c;--felt-d:#0c3a2b;--ivory:#fbf8ee;--ink:#15191b;--card-red:#c4303a;--brass:#d2b45a}
+body.in-game{background:radial-gradient(120% 80% at 50% 0,#0d3a2d,#06251e 70%) fixed}
+.game-toolbar{display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.2)}
+.game-toolbar button{padding:8px 14px;font-size:.88rem;background:transparent;border-radius:999px}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:12px;max-width:1500px;margin:0 auto}
+@media(min-width:1000px){.game-layout{grid-template-columns:minmax(0,1fr) 340px;align-items:start;padding:16px}.table-area{min-height:calc(100dvh - 110px)}}
+.table-area{display:flex;flex-direction:column;gap:10px;padding:clamp(14px,2.4vw,30px);border-radius:28px;background:radial-gradient(ellipse at 50% 45%,#1b6a50 0%,var(--felt) 52%,var(--felt-d) 100%);box-shadow:inset 0 0 0 7px #0a2f24,inset 0 0 0 8px rgba(210,180,90,.5),inset 0 0 90px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.35)}
+.deal-info{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:.82rem;color:#bfd3c8}.deal-info:empty{display:none}
+.deal-info b,.deal-info span{padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.26)}.deal-info b{color:var(--cream)}
+.center-board{flex:1;display:grid;grid-template-columns:minmax(54px,.45fr) minmax(0,3fr) minmax(54px,.45fr);grid-template-rows:auto 1fr auto;gap:10px 8px;align-items:center}
+.dummy{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;background:none;border:0;padding:0}
+.dummy.north,.dummy.south{grid-column:1/-1;align-items:stretch;container-type:inline-size}
+.dummy.north{grid-row:1}.dummy.south{grid-row:3;flex-direction:column-reverse}
+.dummy.west{grid-column:1;grid-row:2}.dummy.east{grid-column:3;grid-row:2}
+.dummy strong{display:inline-flex;align-items:center;align-self:center;gap:8px;padding:6px 13px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);font-size:.92rem;white-space:nowrap;transition:box-shadow .2s,border-color .2s}
+.dummy.west strong,.dummy.east strong{flex-direction:column;gap:4px;padding:8px 8px;border-radius:16px}
+.dummy.active strong{border-color:var(--brass);background:rgba(210,180,90,.16);box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35)}
+.seat-badge{color:#b4cbbf;font-weight:600;font-size:.78rem}
+.player-last-bid{padding:1px 7px;min-width:2.2ch;text-align:center;border-radius:6px;background:var(--ivory);color:var(--ink);font-weight:800}.player-last-bid:empty{display:none}
+.suit-symbol.red{color:var(--card-red)!important}.suit-symbol.black{color:var(--ink)!important}
+#contract{display:none}
+.backs{display:block;font-size:0;width:clamp(34px,5vw,46px);aspect-ratio:5/7;margin:4px 6px 6px 0;border:2px solid var(--ivory);border-radius:6px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),#1f4379;box-shadow:3px 3px 0 #e4dec9,3px 3px 0 1px #1a2f52,6px 6px 0 #e4dec9,6px 6px 0 1px #1a2f52,0 10px 16px rgba(0,0,0,.35)}
+/* Hand: överlappande kort med färggrupper, index uppe till vänster */
+.seat-hand{--w:min(78px,12.3cqw);display:flex;justify-content:center;width:100%;padding:8px 0 4px;min-height:calc(var(--w)*1.4 + 12px)}
+.seat-hand:empty{min-height:0;padding:0}
+.seat-hand .backs{width:calc(var(--w)*.75);margin:0}
+.card{position:relative;flex:none;width:var(--w);aspect-ratio:5/7;margin:0 0 0 calc(var(--w)*-.5);padding:0;border:1px solid #cfc8b4;border-radius:calc(var(--w)*.12);background:linear-gradient(160deg,#fff,var(--ivory) 60%,#efe9d6);color:var(--ink);font-family:Georgia,serif;box-shadow:-2px 0 5px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.2);transition:transform .15s,box-shadow .15s}
+.card.gap{margin-left:calc(var(--w)*-.2)}.seat-hand .card:first-child{margin-left:0}.card.red{color:var(--card-red)}
+.card .r{position:absolute;left:calc(var(--w)*.08);top:calc(var(--w)*.05);font-size:calc(var(--w)*.34);font-weight:800;line-height:1;letter-spacing:-.05em}
+.card .s{position:absolute;left:calc(var(--w)*.1);top:calc(var(--w)*.4);font-size:calc(var(--w)*.28);line-height:1}
+.card .pip{display:none;position:absolute;right:calc(var(--w)*.1);bottom:calc(var(--w)*.06);font-size:calc(var(--w)*.62);line-height:1}
+.card:last-child .pip{display:block}
+@media(hover:hover){.card:hover{transform:translateY(-8px);z-index:2}}
+.card.chosen{transform:translateY(-12px);z-index:2;box-shadow:0 0 0 2px var(--brass),0 6px 12px rgba(0,0,0,.35)}
+.card:disabled{filter:brightness(.72)}
+/* Mitten: budlåda nu, stickyta senare */
+.center-stack{grid-column:2;grid-row:2;justify-self:center;display:flex;flex-direction:column;gap:10px;width:100%;max-width:520px;min-width:0}
+.bid-panel{padding:12px;border-radius:20px;background:rgba(5,28,22,.62);border:1px solid rgba(255,255,255,.1)}
+.bid-panel-head h2{margin:0 0 10px;font:700 1.05rem Georgia,serif;text-align:center}
+.bid-controls{display:grid;gap:7px}
+.bid-controls .levels{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.bid-controls .suits{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.bid-controls .extras{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px}
+.bid-controls button{min-height:48px;padding:4px 2px;border-radius:10px;font-weight:800}
+.bid-controls .bid-level{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);font:700 1.35rem Georgia,serif}
+.bid-controls .bid-level.selected{background:var(--brass);border-color:var(--brass);color:#14251e}
+.bid-controls .suit-btn{border:0;background:var(--ivory);color:var(--ink);font-size:1.5rem}
+.bid-controls .suit-btn:nth-child(2),.bid-controls .suit-btn:nth-child(3){color:var(--card-red)}
+.bid-controls .suit-btn:nth-child(5){font-size:1.05rem}
+.bid-controls .suit-btn:disabled{opacity:.28;cursor:not-allowed}
+.bid-controls .pass{border:0;background:#2a8a58;color:#fff;font-size:1.1rem}
+.bid-controls .double{border:0;background:#b6353d;color:#fff;font-size:.95rem}.bid-controls .double:last-child{background:#2c64a8}
+.bid-controls .hint{text-align:center;color:var(--muted);font-size:.9rem;padding:6px}
+/* Sidopanel */
+.side{display:flex;flex-direction:column;gap:12px}
+.bid-box{padding:14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
+.bid-box h2{margin:0 0 10px;font:700 1.15rem Georgia,serif}
+.auction-history{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.auction-heading{margin:0 0 2px;text-align:center;font:700 .85rem system-ui;color:var(--muted)}
+.auction-call{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:8px;background:var(--ivory);color:var(--ink);font-weight:800;font-size:.95rem}
+.auction-call.latest{box-shadow:0 0 0 2px var(--brass)}
+.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.side-actions h2{grid-column:1/-1;margin:0}
+.side-actions button{padding:10px 6px;font-size:.9rem}.side-actions #play{background:var(--green);border-color:var(--green)}
+.answer{padding:14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);line-height:1.45}.answer p{margin:6px 0}.answer ul{margin:8px 0 0;padding-left:18px}
+#explanation{line-height:1.5;color:#d9e5dc}#next-b4{background:var(--green);border-color:var(--green);width:100%}
+.error{color:#ffb1ad}
+@media(max-width:600px){.game-toolbar{gap:6px;padding:8px}.game-toolbar button{padding:6px 10px;font-size:.78rem}.table-area{padding:12px}.bid-controls button{min-height:44px}.dummy strong{font-size:.85rem;padding:5px 10px}.table-area{border-radius:22px}}
 
-/* Latest call sits by its bidder; remove the central call and reclaim its height. */
-#contract{display:none!important}
-.dummy.north strong,.dummy.south strong{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;line-height:1.15}
-.dummy.east strong,.dummy.west strong{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.15}
-.player-last-bid{font:inherit;font-size:inherit;font-weight:800;line-height:1.1;color:#e6c45f;white-space:nowrap}
-.dummy.north .player-last-bid,.dummy.south .player-last-bid{min-width:1ch}
-.dummy.east .player-last-bid,.dummy.west .player-last-bid{min-height:1em}
-.table-area{min-height:0!important;height:auto}
-.center-board{flex:0 1 auto;min-height:0;grid-template-rows:auto auto auto}
-.center-stack{grid-row:2;align-self:center}
-.dummy.north,.dummy.south{min-height:0!important;padding:5px 3px!important}
-@media(max-width:800px){
- .table-area{min-height:0!important;height:auto}
- .center-board{min-height:0;grid-template-rows:auto auto auto}
- .dummy.north,.dummy.south{padding:5px 2px!important}
-}
+/* v2 */
+.seat-hand{--w:min(84px,12.3cqw)}
+.card{border:1px solid rgba(20,25,28,.22);border-radius:calc(var(--w)*.11);background:linear-gradient(165deg,#fff 0%,#fbf8ee 55%,#efe8d4 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),-3px 0 6px rgba(0,0,0,.3),0 4px 8px rgba(0,0,0,.22)}
+.card{color:#171a1f}.card.red{color:#c8202f}
+.card .r{font-size:calc(var(--w)*.38);left:calc(var(--w)*.075);top:calc(var(--w)*.04)}.card .s{font-size:calc(var(--w)*.3);top:calc(var(--w)*.43)}
+.card:last-child .pip{font-size:calc(var(--w)*.7)}
+.dummy.south{flex-direction:column}.dummy.north strong{order:1}.dummy.north .seat-hand{order:2}.dummy.north .hand-stats{order:3}
+.dummy.south .seat-hand{order:1}.dummy.south .hand-stats{order:2}.dummy.south strong{order:3}
+.hand-stats{display:flex;justify-content:center}.hand-stats:empty{display:none}
+.stats-btn{padding:6px 16px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.16);font-size:.92rem;font-weight:600;color:var(--cream)}
+.stats-btn b{color:var(--brass);font-size:1.02em}.stats-btn i{display:inline-block;width:4px;height:4px;margin:0 11px;border-radius:50%;background:#8fb0a0;vertical-align:middle}
+.tb-right{display:flex;gap:8px;margin-left:auto}.tb-right button{background:var(--brass);border-color:var(--brass);color:#14251e;font-weight:750}
+.bid-history{padding:10px}.auction-heading{font-size:.8rem}
+.auction-call{background:linear-gradient(180deg,#eaf1ed,#d3dfd8);border:1px solid rgba(255,255,255,.55);color:#16201b;min-height:38px}
+.auction-call .suit-symbol.black{color:var(--ink)!important}.auction-call .suit-symbol.red{color:var(--card-red)!important}
+.auction-call.latest{background:linear-gradient(180deg,#f8efc9,#ecdc9c);border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.play-wrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.play-btn{width:100%;max-width:360px;min-height:60px;border:0;border-radius:16px;background:var(--brass);color:#14251e;font:800 1.25rem Georgia,serif;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.play-note{margin:0;color:#c3d6ca;font-size:.9rem}
+.bid-controls .double{font-size:1.25rem;font-family:Georgia,serif}.bid-controls button:disabled{opacity:.3;cursor:not-allowed}
+.seat-hand .backs{align-self:center;height:auto}
+.card.gray-suit{background:linear-gradient(165deg,#eceded 0%,#dfe0e2 55%,#d3d5d8 100%)}
+.auction-history{gap:5px 6px}.auction-heading{margin:0;line-height:1.1}
+.bid-history.ok{background:#a6e6bb;border-color:#d4f6df}.bid-history.bad{background:#ffa5ac;border-color:#ffd3d7}
+.bid-history.ok .auction-call,.bid-history.bad .auction-call{background:rgba(255,255,255,.8);border-color:rgba(0,0,0,.12)}
+.bid-history.ok .auction-heading,.bid-history.bad .auction-heading{color:#16221b}
+html{scrollbar-gutter:stable}
+.deal-chip{margin-left:auto;align-self:center;padding:6px 18px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);font-weight:700}.deal-chip:empty{display:none}
+.tb-right button{padding:8px 18px}#new-deal{min-width:130px}
+/* Passa höjden: hela bordet ska rymmas på skärmen (t.ex. iPad liggande) */
+.seat-hand{--w:min(84px,12.3cqw,9.5dvh)}
+.table-area{gap:clamp(4px,1dvh,10px);padding:clamp(12px,min(2.4vw,3dvh),30px)}
+.center-board{gap:clamp(4px,1.2dvh,10px) 8px}.dummy{gap:clamp(4px,1dvh,8px)}
+.bid-controls button{min-height:clamp(38px,6.4dvh,48px)}.bid-controls{gap:clamp(5px,.9dvh,7px)}
+.seat-hand:has(.backs){min-height:0;padding:0}
+/* v6: logotyp på startsidan, stabil laddning, startknapp */
+#home.wrap{max-width:900px;margin:0 auto;padding-top:clamp(8px,1.5dvh,20px)}
+.brand-space{height:auto;max-width:min(680px,100%,calc(33dvh*1.743));margin:0 auto 6px;display:block;aspect-ratio:1318/756}
+.brand-space img{display:block;width:100%;height:auto;aspect-ratio:1318/756;object-fit:contain}
+.hero{text-align:center}.hero h1{margin:0 0 4px;font-size:clamp(1.8rem,4.5dvh,2.6rem)}.hero p{margin:0}
+#home .panel{margin:12px 0 0;padding:clamp(12px,2dvh,18px)}#home .field{margin:8px 0}#home .field input{padding:clamp(10px,1.8dvh,16px)}#home .actions{margin-top:12px}#home .note{margin:8px 0 0}#home .field label{font-size:1.15rem}
+.theme-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.theme-head>div{grid-column:1}.theme-head #start{grid-column:2;grid-row:1}
+#start{position:sticky;top:10px;min-width:min(360px,100%);min-height:78px;padding:18px 44px;border-radius:20px;background:var(--brass);border:0;color:#14251e;font:800 1.6rem Georgia,serif;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+@media(max-width:700px){.theme-head{grid-template-columns:1fr}.theme-head>div,.theme-head #start{grid-column:1}.theme-head #start{grid-row:2;width:100%}}
+/* v7 */
+html{scroll-behavior:auto!important}.wrap{min-height:100svh}
+#home.wrap{padding-top:clamp(12px,3dvh,28px)}
+.theme-head{display:grid;grid-template-columns:minmax(max-content,1.5fr) auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:16px;row-gap:0}
+.theme-title{display:contents}.theme-title .page-title{grid-column:1;grid-row:1;margin:0}.theme-title .roomline{grid-column:1;grid-row:2;margin:6px 0 0}
+.theme-head #start{grid-column:2;grid-row:1;position:static;align-self:center}
+@media(max-width:700px){.theme-head{grid-template-columns:1fr}.theme-title .page-title,.theme-title .roomline,.theme-head #start{grid-column:1}.theme-head #start{grid-row:3;width:100%;margin-top:12px}}
+/* v8: spelvy */
+@media(max-width:600px){.rchip{min-width:21px;height:27px;font-size:.82rem;padding:0 2px}.sgl{font-size:.9rem}.suitrow{gap:2px}.center-board.wide-sides{grid-template-columns:minmax(112px,1fr) minmax(0,1.6fr) minmax(112px,1fr)}}
+.dummy.show-hand .backs{display:none}.side-hand:empty{display:none}
+.center-board.wide-sides{grid-template-columns:minmax(118px,.95fr) minmax(0,2.3fr) minmax(118px,.95fr)}
+.side-hand{display:flex;flex-direction:column;gap:3px;width:100%;align-items:center}
+.side-hand .backs{margin:2px 6px 6px 0}
+.suitrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px}
+.sgl{width:1.1em;text-align:center;font-size:1.05rem;color:#f2eddc}.sgl.red,.rd{color:#ff8e96}
+.rchip{min-width:25px;height:31px;padding:0 3px;border-radius:6px;border:1px solid rgba(20,25,28,.25);background:linear-gradient(165deg,#fff,#fbf8ee 55%,#efe8d4);color:#171a1f;font:800 .95rem Georgia,serif;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.rchip.gray-suit{background:linear-gradient(165deg,#eceded,#dfe0e2 55%,#d3d5d8)}.rchip.red{color:#c8202f}
+.rchip.playable,.card.playable{box-shadow:0 0 0 2px var(--brass),0 4px 8px rgba(0,0,0,.3)}
+.rchip.illegal,.card.illegal{filter:brightness(.62);cursor:not-allowed}
 
-/* Suit colors for latest bids and auction history. */
-.player-last-bid.suit-hearts,.player-last-bid.suit-diamonds,.auction-call.suit-hearts,.auction-call.suit-diamonds{color:#e54855!important}
-.player-last-bid.suit-clubs,.player-last-bid.suit-spades,.auction-call.suit-clubs,.auction-call.suit-spades{color:#111!important}
-.auction-call.latest.suit-clubs,.auction-call.latest.suit-spades{color:#111!important}
-.auction-call.latest.suit-hearts,.auction-call.latest.suit-diamonds{color:#e54855!important}
-
-/* Color only the suit glyph, not the level or surrounding bid text. */
-.player-last-bid.suit-hearts,.player-last-bid.suit-diamonds,.auction-call.suit-hearts,.auction-call.suit-diamonds,.player-last-bid.suit-clubs,.player-last-bid.suit-spades,.auction-call.suit-clubs,.auction-call.suit-spades{color:inherit!important}
-.suit-symbol.red{color:#e54855!important}
-.suit-symbol.black{color:#111!important}
+.card.playable{cursor:pointer}
+.trick-area{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%}
+.play-info{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.pchip{padding:3px 10px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);font-size:.8rem;white-space:nowrap}.pchip b{color:var(--brass)}.pchip b .rd{color:#ff8e96}
+.trick-grid{--w:clamp(38px,min(6.2dvh,8.5vw),54px);display:grid;grid-template-columns:repeat(3,var(--w));grid-template-rows:repeat(3,calc(var(--w)*1.4));gap:4px;justify-content:center}
+.tc{display:flex;align-items:center;justify-content:center}
+.tc.n{grid-column:2;grid-row:1}.tc.w{grid-column:1;grid-row:2}.tc.e{grid-column:3;grid-row:2}.tc.s{grid-column:2;grid-row:3}
+.trick-card{margin:0!important;box-shadow:0 3px 8px rgba(0,0,0,.4)}.trick-card.winner{box-shadow:0 0 0 3px var(--brass),0 0 16px rgba(210,180,90,.5)}
+.play-msg{margin:0;min-height:1.3em;text-align:center;font-weight:650;color:#e8eee9;font-size:.95rem}
+.play-mode .trick-area{cursor:default}
+/* v9: ramar, kompakt layout, större utspelskort */
+.north-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:8px}
+.north-head strong{grid-column:2}.north-head .play-info{grid-column:1;justify-content:flex-start}
+.dummy.north .north-head{order:1}.dummy.north strong{order:0}
+.play-info:empty{display:none}
+.play-info .pchip{padding:4px 11px;font-size:.88rem;font-weight:800;text-transform:uppercase;letter-spacing:.02em}
+.play-info .pchip b{font-size:1.05em}
+@media(max-width:699px){.north-head{grid-template-columns:1fr;row-gap:6px}.north-head strong,.north-head .play-info{grid-column:1}.north-head .play-info{justify-content:center}}
+.sgroup{display:flex;margin-left:5px;padding:4px 5px 4px 4px;border:2px solid transparent;border-radius:13px}
+.sgroup:first-child{margin-left:0}
+.sgroup.active{border-color:var(--brass);box-shadow:0 0 0 1px rgba(210,180,90,.3),0 0 14px rgba(210,180,90,.45)}
+.suitrow{padding:2px 4px;border:2px solid transparent;border-radius:9px}
+.suitrow.active{border-color:var(--brass);box-shadow:0 0 12px rgba(210,180,90,.45)}
+.card.playable,.rchip.playable{box-shadow:-3px 0 6px rgba(0,0,0,.3),0 4px 8px rgba(0,0,0,.22)}
+.rchip.playable{box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.card.illegal,.rchip.illegal{filter:brightness(.93) saturate(.85);cursor:default;pointer-events:none}
+.play-mode .seat-hand{--w:min(84px,calc((100cqw - 64px)/8.6),8.6dvh)}.card:disabled{color:var(--ink)}.card.red:disabled{color:var(--card-red)}.rchip:disabled{color:#171a1f}.rchip.red:disabled{color:#c8202f}
+@media(hover:hover){.card:hover{transform:none}button.card.playable:hover{transform:translateY(-8px);z-index:3}}
+.trick-area{gap:4px}
+.trick-grid{--w:clamp(48px,min(8.8dvh,11vw),78px);display:block;position:relative;width:calc(var(--w)*2.25);height:calc(var(--w)*2.72);margin:0 auto}
+.tc{position:absolute;display:flex}
+.tc.n{top:0;left:50%;transform:translateX(-50%);grid-column:auto;grid-row:auto}
+.tc.s{bottom:0;left:50%;transform:translateX(-50%);grid-column:auto;grid-row:auto}
+.tc.w{left:0;top:50%;transform:translateY(-50%);grid-column:auto;grid-row:auto}
+.tc.e{right:0;top:50%;transform:translateY(-50%);grid-column:auto;grid-row:auto}
+.trick-card{box-shadow:-2px 0 6px rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.35)}
+.play-msg{margin:0;font-size:.92rem}
+/* v10: träkarl, poäng till höger, större stickkort, grupper även i budgivningen */
+.north-head .play-score{grid-column:3;justify-content:flex-end}
+.north-head .play-info{display:flex;flex-wrap:wrap;gap:6px}.north-head .play-info:empty{display:none}
+@media(max-width:699px){.north-head .play-score{grid-column:1;grid-row:3;justify-content:center}.north-head .play-info:first-child{grid-row:2;justify-content:center}.north-head strong{grid-row:1}}
+.seat-hand{--w:min(84px,calc((100cqw - 64px)/8.6),9.2dvh)}
+.play-mode .seat-hand{--w:min(84px,calc((100cqw - 64px)/8.6),8.6dvh)}
+.trick-grid{--w:clamp(52px,min(10.2dvh,12.8vw),88px);width:calc(var(--w)*2.5);height:calc(var(--w)*2.85)}
+.play-msg{display:none;margin:0;text-align:center;font-weight:650;color:#e8eee9;font-size:.95rem;order:0}
+.play-mode .play-msg{display:block;min-height:1.3em}
+.dummy.south{gap:4px}
+/* v11: synk */
+.sync-chip{align-self:center;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.14);font-size:.82rem;color:#bfe8cb;white-space:nowrap}
+.sync-chip.off{color:#ffb9bd}
 </style></head>
 <body>
 <section id="home" class="wrap">
-<div class="brand-space" aria-label="Logotyp"><div class="brand-placeholder">LOGOTYP<br><small>JONAS BRIDGE · NORDISK STANDARD</small></div></div>
-<header class="hero"><h1>Spel</h1><p>Bridgebordet – välj rum och sätt upp spelarna.</p></header>
+<div class="brand-space"><img src="./assets/logo.webp" width="1318" height="756" alt="Jonas Bridge budgivning – Nordisk standard" decoding="async" fetchpriority="high"></div>
+
 <section class="panel"><div class="field"><label for="room">Rumskod</label><input id="room" placeholder="T.EX. K7M2QX" maxlength="12" autocomplete="off"></div><div class="field"><label for="name">Namn (valfritt)</label><input id="name" placeholder="Ditt namn" maxlength="24"></div><div class="actions"><button id="make">Skapa ny kod</button><button id="join" class="primary">Anslut</button></div><p id="home-msg" class="note">Skriv samma rumskod på enheterna för att spela tillsammans.</p></section>
 </section>
 <section id="players" class="wrap hidden"><h1 class="page-title">Spelarrum</h1><p id="roomline" class="roomline"></p><section class="panel"><h2>Hur många spelare?</h2><div class="choice-grid"><button class="choice" data-count="1">1 spelare</button><button class="choice" data-count="2">2 spelare</button></div><div id="seat-section"><h2 class="section-label">Var vill du sitta?</h2><p id="seat-help" class="note"></p><div id="seat-grid" class="choice-grid seat-grid"></div><p id="seat-status" class="ready"></p></div><div class="footer-actions"><button id="back-home">Byt rum</button><button id="to-themes" class="primary" disabled>Fortsätt</button></div></section></section>
-<section id="themes" class="wrap hidden"><div class="theme-head"><div><h1 class="page-title">Välj speltema</h1><p id="theme-line" class="roomline"></p></div><button id="start" class="primary">Starta träning</button></div><div id="book-grid" class="book-grid"></div><div class="footer-actions"><button id="back-players">Tillbaka</button></div></section>
-<section id="game" class="hidden"><nav class="game-toolbar"><button id="change-theme">Byt tema</button><button id="change-seat">Byt plats</button><button id="change-room">Byt rum</button><button id="fullscreen">Helskärm av/på</button></nav><main class="game-layout"><section class="table-area"><div class="center-board"><div class="dummy north"><strong>Nord</strong><div id="north-hand" class="seat-hand"></div></div><div class="dummy west"><strong>Väst</strong><span class="backs">▧ ▧ ▧ ▧</span></div><div class="dummy east"><strong>Öst</strong><span class="backs">▧ ▧ ▧ ▧</span></div><div class="center-stack"><div id="contract" class="contract">—<small>Budgivning</small></div><section class="bid-panel"><div class="bid-panel-head"><h2>Din tur att bjuda</h2></div><div id="bid-controls" class="bid-controls"></div></section></div><div class="dummy south"><strong>Syd</strong><div id="south-hand" class="seat-hand"></div></div></section><aside class="side"><section id="history-box" class="bid-box bid-history"><h2>Budhistorik</h2><div id="history" class="auction-history" aria-live="polite"><div class="auction-col" data-seat="N"><h3>Norr</h3><div class="auction-calls"></div></div><div class="auction-col" data-seat="E"><h3>Öst</h3><div class="auction-calls"></div></div><div class="auction-col" data-seat="S"><h3>Syd</h3><div class="auction-calls"></div></div><div class="auction-col" data-seat="W"><h3>Väst</h3><div class="auction-calls"></div></div></div></section><section class="bid-box side-actions"><h2>Åtgärder</h2><button id="play">Spela</button><button id="correct">Rätta</button><button id="rebid">Bjud om</button><button id="new-deal">Ny giv</button></section><section id="explanation-box" class="bid-box hidden"><h2>Budgivning</h2><div id="explanation"></div></section><div id="answer" class="answer hidden"></div></aside></main></section>
+<section id="themes" class="wrap hidden"><div class="theme-head"><div class="theme-title"><h1 class="page-title">Välj speltema</h1><p id="theme-line" class="roomline"></p></div><button id="start" class="primary">Starta träning</button></div><div id="book-grid" class="book-grid"></div><div class="footer-actions"><button id="back-players">Tillbaka</button></div></section>
+<section id="game" class="hidden"><nav class="game-toolbar"><button id="change-theme">Byt tema</button><button id="change-seat">Byt plats</button><button id="change-room">Byt rum</button><button id="fullscreen">Helskärm av/på</button><span id="deal-chip" class="deal-chip"></span><span id="sync-chip" class="sync-chip hidden"></span><div class="tb-right"><button id="rebid">Bjud om handen</button><button id="new-deal">Nästa giv</button></div></nav><main class="game-layout"><section class="table-area"><div class="center-board"><div class="dummy north"><div class="north-head"><div id="play-info" class="play-info"></div><strong>Nord</strong><div id="play-score" class="play-info play-score"></div></div><div id="north-hand" class="seat-hand"></div><div id="north-stats" class="hand-stats"></div></div><div class="dummy west"><strong>Väst</strong><span class="backs" aria-label="13 kort"></span><div id="west-hand" class="side-hand"></div></div><div class="dummy east"><strong>Öst</strong><span class="backs" aria-label="13 kort"></span><div id="east-hand" class="side-hand"></div></div><div class="center-stack"><div id="contract" class="contract">—<small>Budgivning</small></div><section class="bid-panel"><div id="bid-controls" class="bid-controls"></div></section><div id="play-wrap" class="play-wrap hidden"><button id="play" class="play-btn">Spela korten</button><p id="play-note" class="play-note"></p></div><div id="trick-area" class="trick-area hidden"><div id="trick-grid" class="trick-grid"><div class="tc n"></div><div class="tc w"></div><div class="tc e"></div><div class="tc s"></div></div></div></div><div class="dummy south"><p id="play-msg" class="play-msg" aria-live="polite"></p><strong>Syd</strong><div id="south-hand" class="seat-hand"></div><div id="south-stats" class="hand-stats"></div></div></section><aside class="side"><section id="history-box" class="bid-box bid-history"><div id="history" class="auction-history" aria-label="Budhistorik" aria-live="polite"><div class="auction-col" data-seat="N"><h3>Nord</h3><div class="auction-calls"></div></div><div class="auction-col" data-seat="E"><h3>Öst</h3><div class="auction-calls"></div></div><div class="auction-col" data-seat="S"><h3>Syd</h3><div class="auction-calls"></div></div><div class="auction-col" data-seat="W"><h3>Väst</h3><div class="auction-calls"></div></div></div></section><section id="history-correct-box" class="bid-box bid-history ok hidden"><div id="history-correct" class="auction-history" aria-label="Rätt budgivning"></div></section><section id="explanation-box" class="bid-box hidden"><h2>Budgivning</h2><div id="explanation"></div></section><div id="answer" class="answer hidden"></div></aside></main></section>
+<script src="./js/engine.js"></script>
+<script src="./js/dds.js"></script>
+<script src="./js/sync.js"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game"],s={room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
 const books=[{name:"Bok A",topics:["Uppvärmning – sangspel","Uppvärmning – färgspel","Staymans 2♣","Stenbergs 2NT","Öppning i färg – SH har inte trumfstöd","Öppning i färg – SHs andra bud","Inkliv","Upplysningsdubbling","Starka öppningar","Svaga 2-öppningar","Spärrbudgivning"]},{name:"Bok B",topics:["Alla slags givar","1NT, Stayman och överföringar","Stenberg 2NT (stöd i hög- och lågfärg)","B4 – Exempelgivar","Essfråga (RKC) – alla färger","Slambudgivning i färg (kontrollbud och RKC)","Slambudgivning i sang","Trumfstöd (stödbud i färg)","Sanghänder (1NT/2NT och svar)","Inviter (invit eller utgång)","Tvåfärgshänder (andra bud)","Svaga öppningar och spärrbud","Upplysningsdubbling (dubbla och svara, alltid störd)","Inkliv och dubbling (alla bjuder)"]},{name:"Bok C",topics:["Öppningar","Svar på öppning","Fortsatt budgivning","Störd budgivning","Slutbud och utspel"]}];
-function page(p){pages.forEach(x=>$("#"+x).classList.toggle("hidden",x!==p));document.body.classList.toggle("in-game",p==="game");window.scrollTo(0,0)}
-function enter(create){let code=create?Math.random().toString(36).slice(2,8).toUpperCase():$("#room").value.trim().toUpperCase().replace(/\s/g,"");if(code.length<5){$("#home-msg").textContent="Rumskoden måste vara minst 5 tecken.";return}s.room=code;s.name=$("#name").value.trim();$("#room").value=code;$("#roomline").textContent="Rum "+code+" · Ansluten";$("#home-msg").textContent="";page("players")}
-$("#make").onclick=()=>enter(true);$("#join").onclick=()=>enter(false);$("#back-home").onclick=()=>page("home");$("#back-players").onclick=()=>page("players");
-all("[data-count]").forEach(b=>b.onclick=()=>{s.count=+b.dataset.count;s.seats=[];all("[data-count]").forEach(x=>x.classList.toggle("selected",x===b));$("#seat-section").classList.remove("hidden");$("#seat-help").textContent=s.count===1?"En spelare kan välja Nord, Syd eller styra båda händerna.":"Välj en plats per spelare. En plats kan bara väljas en gång.";drawSeats()});
-function drawSeats(){let root=$("#seat-grid");root.innerHTML="";let opts=s.count===1?[["N","Nord","Datorn spelar Syd"],["S","Syd","Datorn spelar Nord"],["NS","Nord och Syd","Du styr båda händerna"]]:[["N","Nord","Spelare 1"],["S","Syd","Spelare 2"]];opts.forEach(([id,label,desc])=>{let b=document.createElement("button");b.className="choice"+(s.seats.includes(id)?" selected":"");b.innerHTML=label+"<small>"+desc+"</small>";b.onclick=()=>{if(s.count===1)s.seats=[id];else if(s.seats.includes(id))s.seats=s.seats.filter(x=>x!==id);else if(s.seats.length<2)s.seats.push(id);drawSeats()};root.append(b)});$("#seat-status").textContent=s.count===1?(s.seats.length?"Valt: "+({N:"Nord",S:"Syd",NS:"Nord och Syd"}[s.seats[0]]):"Välj din plats."):s.seats.length===0?"Välj Nord eller Syd.":s.seats.length===1?"Välj den andra platsen på den andra enheten.":"Nord och Syd valda.";$("#to-themes").disabled=s.count===1?!s.seats.length:s.seats.length!==2;if(s.count===1&&s.seats.length){$("#to-themes").click()}else if(s.count===2&&s.seats.length===1){$("#seat-status").textContent="Väntar på anslutning – när båda spelarna valt plats går ni vidare automatiskt."}else if(s.count===2&&s.seats.length===2){$("#to-themes").click()}}
+function page(p){window.scrollTo(0,0);pages.forEach(x=>$("#"+x).classList.toggle("hidden",x!==p));document.body.classList.toggle("in-game",p==="game");window.scrollTo(0,0)}
+function enter(create){let code=create?Math.random().toString(36).slice(2,8).toUpperCase():$("#room").value.trim().toUpperCase().replace(/\s/g,"");if(code.length<5){$("#home-msg").textContent="Rumskoden måste vara minst 5 tecken.";return}s.room=code;s.name=$("#name").value.trim();try{localStorage.setItem("spel-namn",s.name)}catch(e){}$("#room").value=code;$("#roomline").textContent="Rum "+code+" · Ansluten";$("#home-msg").textContent="";page("players")}
+try{const n=localStorage.getItem("spel-namn");if(n)$("#name").value=n}catch(e){}
+$("#make").onclick=()=>{let c="";while(c.length<6)c+=Math.random().toString(36).slice(2);$("#room").value=c.slice(0,6).toUpperCase();$("#home-msg").textContent="Ny kod skapad. Tryck Anslut för att gå vidare."};$("#join").onclick=()=>enter(false);$("#back-home").onclick=()=>{Sync.close();s.linked=false;page("home")};$("#back-players").onclick=()=>page("players");
+all("[data-count]").forEach(b=>b.onclick=()=>{s.count=+b.dataset.count;s.seats=[];all("[data-count]").forEach(x=>x.classList.toggle("selected",x===b));$("#seat-section").classList.remove("hidden");$("#seat-help").textContent=s.count===1?"En spelare kan välja Nord, Syd eller styra båda händerna.":"Varje iPad väljer sin plats. Skriv samma rumskod på båda.";drawSeats()});
+function drawSeats(){let root=$("#seat-grid");root.innerHTML="";let opts=s.count===1?[["N","Nord","Datorn spelar Syd"],["S","Syd","Datorn spelar Nord"],["NS","Nord och Syd","Du styr båda händerna"]]:[["N","Nord","Den här iPaden"],["S","Syd","Den här iPaden"]];opts.forEach(([id,label,desc])=>{let b=document.createElement("button");b.className="choice"+(s.seats.includes(id)?" selected":"");b.innerHTML=label+"<small>"+desc+"</small>";b.onclick=()=>{if(s.count===1)s.seats=[id];else{s.seats=[id];s.mySeat=id;s.linked=false;s.peerSame=false;connectRoom()}drawSeats()};root.append(b)});$("#seat-status").textContent=s.count===1?(s.seats.length?"Valt: "+({N:"Nord",S:"Syd",NS:"Nord och Syd"}[s.seats[0]]):"Välj din plats."):s.seats.length===0?"Välj Nord eller Syd.":s.seats.length===1?"Väntar på att den andra iPaden ansluter …":"Båda iPads är anslutna.";$("#to-themes").disabled=s.count===1?!s.seats.length:s.seats.length!==2;if(s.count===1&&s.seats.length){$("#to-themes").click()}else if(s.count===2&&s.seats.length===1){$("#seat-status").textContent=s.peerSame?"Båda har valt samma plats – en av er väljer den andra.":(Sync.isConnected()?"Ansluten – väntar på att den andra iPaden väljer plats.":"Ansluter … öppna sidan på den andra iPaden och skriv samma rumskod.")}else if(s.count===2&&s.seats.length===2){$("#to-themes").click()}}
 $("#to-themes").onclick=()=>{drawBooks();$("#theme-line").textContent="Rum "+s.room+" · "+s.count+" spelare";page("themes")};
-function drawBooks(){let root=$("#book-grid");root.innerHTML="";books.forEach((book,i)=>{let box=document.createElement("section");box.className="book";let head=document.createElement("button");head.className="book-toggle";head.textContent=book.name;let keys=book.topics.map((_,j)=>i+"-"+j);head.classList.toggle("selected",keys.every(k=>s.topics.has(k)));head.onclick=()=>{let on=keys.every(k=>s.topics.has(k));keys.forEach(k=>on?s.topics.delete(k):s.topics.add(k));drawBooks()};box.append(head);book.topics.forEach((topic,j)=>{let key=i+"-"+j,b=document.createElement("button");b.className="topic"+(s.topics.has(key)?" selected":"");b.textContent=(j+1)+". "+topic;b.onclick=()=>{s.topics.has(key)?s.topics.delete(key):s.topics.add(key);drawBooks()};box.append(b)});root.append(box)})}
+function syncBooks(){all("#book-grid [data-key]").forEach(e=>e.classList.toggle("selected",s.topics.has(e.dataset.key)));all("#book-grid .book-toggle").forEach(e=>e.classList.toggle("selected",e.dataset.keys.split(",").every(k=>s.topics.has(k))))}
+function drawBooks(){let root=$("#book-grid");root.replaceChildren();books.forEach((book,i)=>{let box=document.createElement("section");box.className="book";let head=document.createElement("button");head.type="button";head.className="book-toggle";head.textContent=book.name;let keys=book.topics.map((_,j)=>i+"-"+j);head.dataset.keys=keys.join(",");head.onclick=()=>{let on=keys.every(k=>s.topics.has(k));keys.forEach(k=>on?s.topics.delete(k):s.topics.add(k));syncBooks()};box.append(head);book.topics.forEach((topic,j)=>{let key=i+"-"+j,b=document.createElement("button");b.type="button";b.className="topic";b.dataset.key=key;b.textContent=(j+1)+". "+topic;b.onclick=()=>{s.topics.has(key)?s.topics.delete(key):s.topics.add(key);syncBooks()};box.append(b)});root.append(box)});syncBooks()}
+
 const suits=["C","D","H","S","NT"],suitGlyph={C:"♣",D:"♦",H:"♥",S:"♠",NT:"NT"},seatName={N:"Nord",E:"Öst",S:"Syd",W:"Väst"},nextSeat={N:"E",E:"S",S:"W",W:"N"};
-function humanSeats(){return s.seats.includes("NS")?["N","S"]:s.seats}function playerName(seat){if(humanSeats().includes(seat)){if(s.count===2&&seat!==s.seats[0])return "Spelare 2";return s.name||"Du"}return "Buddie"}function seatLabel(seat){return playerName(seat)+" ("+seatName[seat]+")"}
+function humanSeats(){return s.seats.includes("NS")?["N","S"]:s.seats}function playerName(seat){if(humanSeats().includes(seat)){if(s.count===2)return seat===s.mySeat?(s.name||"Du"):(s.peer?.name||"Spelare 2");return s.name||"Du"}return "Buddie"}function seatLabel(seat){return playerName(seat)+" ("+seatName[seat]+")"}
 function isB4(){return s.topics.has("1-3")}
 async function startTraining(){if(!s.topics.size){$("#theme-line").textContent="Markera minst ett tema för att börja.";return}if(isB4()){let res;try{res=await fetch("./data/B4.json");if(!res.ok)throw Error("HTTP "+res.status+" vid laddning av data/B4.json");s.b4data=await res.json()}catch(e){$("#theme-line").textContent="Kunde inte läsa B4-givarna: "+(e?.message||String(e));return}s.dealIndex=0;try{beginB4()}catch(e){console.error("B4 startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}else{try{drawHand();drawBids();page("game")}catch(e){console.error("Startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}}
-$("#start").onclick=()=>{startTraining();try{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.()}catch(e){}};
-function beginB4(){$("#explanation-box").classList.add("hidden");let deals=s.b4data.deals;s.deal=deals[s.dealIndex%deals.length];s.dealIndex++;s.bids=[];s.checks=[];s.turnIndex=0;s.passes=0;s.ended=false;$("#answer").classList.add("hidden");$("#contract").innerHTML="B4 · Giv "+s.deal.board+"<small>"+s.deal.vulnerability+" · giv "+s.deal.dealer+"</small>";renderCurrentHand();renderAuctionState();page("game");advanceForcedEW()}
-function renderCards(root,hand){root.innerHTML="";let order=["S","H","D","C"];order.forEach(suit=>{[...(hand?.[suit]||[])].forEach(rank=>{let b=document.createElement("button"),glyph=suitGlyph[suit];b.className="card"+("HD".includes(suit)?" red":"")+(suit==="H"||suit==="C"?" gray-suit":"");b.innerHTML="<span>"+rank+"</span><span>"+glyph+"</span>";b.setAttribute("aria-label",rank+" "+glyph);root.append(b)})})}function renderCurrentHand(){let seats=humanSeats(),turn=auctionSeat();let seat=seats.includes(turn)?turn:(seats.includes("N")?"N":seats.includes("S")?"S":seats[0]);$("#north-hand").innerHTML="";$("#south-hand").innerHTML="";if(seat==="N")renderCards($("#north-hand"),s.deal.hands[seat]);else if(seat==="S")renderCards($("#south-hand"),s.deal.hands[seat]);document.querySelector(".dummy.north").classList.toggle("hand-active",seat==="N");document.querySelector(".dummy.south").classList.toggle("hand-active",seat==="S")}
+$("#start").onclick=()=>{if(s.count===2&&s.topics.size)Sync.send("start",{topics:[...s.topics]});s.startedAt=Date.now();startTraining();try{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.()}catch(e){}};
+function beginB4(){if(typeof stopPlay==="function")stopPlay();$("#explanation-box").classList.add("hidden");let deals=s.b4data.deals;s.deal=deals[s.dealIndex%deals.length];s.dealIndex++;s.bids=[];s.checks=[];s.turnIndex=0;s.passes=0;s.ended=false;$("#answer").classList.add("hidden");$("#contract").innerHTML="B4 · Giv "+s.deal.board+"<small>"+s.deal.vulnerability+" · giv "+s.deal.dealer+"</small>";s.showPts=false;$("#deal-chip").textContent="Giv "+s.deal.board;updateSyncChip();renderCurrentHand();renderAuctionState();page("game");advanceForcedEW()}
+function renderCards(root,hand){root.innerHTML="";["S","H","D","C"].forEach(suit=>{const ranks=[...(hand?.[suit]||[])];if(!ranks.length)return;const grp=document.createElement("div");grp.className="sgroup";ranks.forEach(rank=>{let b=document.createElement("button"),glyph=suitGlyph[suit],r=rank==="T"?"10":rank;b.type="button";b.className="card"+("HD".includes(suit)?" red":"")+("HC".includes(suit)?" gray-suit":"");b.innerHTML='<span class="r">'+r+'</span><span class="s">'+glyph+'</span><span class="pip">'+glyph+'</span>';b.setAttribute("aria-label",r+" "+glyph);grp.append(b)});root.append(grp)})}function handStats(hand){const pts={A:4,K:3,Q:2,J:1};let hp=0,shape=[];["S","H","D","C"].forEach(x=>{const c=[...(hand?.[x]||[])];shape.push(c.length);c.forEach(r=>hp+=pts[r]||0)});return{hp,shape:shape.join("-")}}
+function renderStats(seat,hand){["north","south"].forEach(x=>{const e=$("#"+x+"-stats");if(e)e.replaceChildren()});if(!hand||(seat!=="N"&&seat!=="S"))return;const el=$("#"+(seat==="N"?"north":"south")+"-stats"),b=document.createElement("button");b.type="button";b.className="stats-btn"+(s.showPts?" on":"");if(s.showPts){const st=handStats(hand);b.innerHTML="<b>"+st.hp+"</b> hp<i></i><b>"+st.shape+"</b>";b.setAttribute("aria-label","Dölj poäng och fördelning")}else b.textContent="Visa poäng";b.onclick=()=>{s.showPts=!s.showPts;renderStats(seat,hand)};el.append(b)}
+function renderCurrentHand(){let seats=humanSeats(),turn=auctionSeat();let seat=s.count===2?s.mySeat:seats.includes(turn)?turn:(seats.includes("N")?"N":seats.includes("S")?"S":seats[0]);$("#north-hand").innerHTML="";$("#south-hand").innerHTML="";if(seat==="N")renderCards($("#north-hand"),s.deal.hands[seat]);else if(seat==="S")renderCards($("#south-hand"),s.deal.hands[seat]);const hidden=seat==="N"?"#south-hand":seat==="S"?"#north-hand":null;if(hidden)$(hidden).innerHTML='<span class="backs" aria-label="13 kort"></span>';renderStats(seat,s.deal.hands[seat]);document.querySelector(".dummy.north").classList.toggle("hand-active",seat==="N");document.querySelector(".dummy.south").classList.toggle("hand-active",seat==="S")}
 function auctionSeat(){if(!s.deal)return humanSeats()[0]||"N";let seat=s.deal.dealer;for(let i=0;i<s.turnIndex;i++)seat=nextSeat[seat];return seat}
 function formatCall(call){
   if(call==="Pass")return "Pass";
@@ -97,42 +248,21 @@ function formatCallHtml(call){
   return match[1]+'<span class="suit-symbol '+color+'">'+symbols[suit]+'</span>';
 }
 function bidSuitClass(call){const m=String(call??"").trim().match(/^[1-7]\s*([CDHS])$/i);return m?({C:"suit-clubs",D:"suit-diamonds",H:"suit-hearts",S:"suit-spades"})[m[1].toUpperCase()]:""}
-function renderBidHistory(){
-  const history=$("#history");
-  if(!history)return;
-  history.replaceChildren();
-  history.style.gridTemplateColumns="repeat(4,minmax(0,1fr))";
-  history.style.gridAutoRows="minmax(34px,auto)";
-  history.style.gap="6px";
-  const seats=["N","E","S","W"];
-  const dealer=s.deal?.dealer||"N";
-  const start=seats.indexOf(dealer);
-  const names={N:"Norr",E:"Öst",S:"Syd",W:"Väst"};
-  seats.forEach(seat=>{const heading=document.createElement("h3");heading.className="auction-heading";heading.textContent=names[seat];history.append(heading)});
-  const callsPerRow=4;
-  const offset=start<0?0:start;
-  const cells=Math.max(4,Math.ceil((offset+s.bids.length)/callsPerRow)*callsPerRow);
+function fillHistory(root,bids,markLatest){
+  root.replaceChildren();
+  const seats=["N","E","S","W"],names={N:"Nord",E:"Öst",S:"Syd",W:"Väst"};
+  const offset=Math.max(0,seats.indexOf(s.deal?.dealer||"N"));
+  seats.forEach(seat=>{const hd=document.createElement("h3");hd.className="auction-heading";hd.textContent=names[seat][0];root.append(hd)});
+  const cells=Math.max(4,Math.ceil((offset+bids.length)/4)*4);
   for(let cell=0;cell<cells;cell++){
-    const slot=cell%4;
-    const bidIndex=cell-offset;
-    const seat=seats[slot];
-    const item=document.createElement("div");
-    item.className="auction-call";
-    item.style.minHeight="34px";
-    item.style.fontSize=".9rem";
-    item.style.padding="5px 1px";
-    item.setAttribute("aria-label",names[seat]);
-    if(bidIndex>=0&&bidIndex<s.bids.length){
-      const bid=s.bids[bidIndex];
-      item.className+=" "+(bidIndex===s.bids.length-1?"latest ":"")+bidSuitClass(bid.call);
-      item.innerHTML=formatCallHtml(bid.call);
-    }else{
-      item.style.visibility="hidden";
-      item.textContent="—";
-    }
-    history.append(item);
+    const seat=seats[cell%4],i=cell-offset,item=document.createElement("div");
+    item.className="auction-call";item.setAttribute("aria-label",names[seat]);
+    if(i>=0&&i<bids.length){item.className+=(markLatest&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call)}
+    else{item.style.visibility="hidden";item.textContent="—"}
+    root.append(item)
   }
 }
+function renderBidHistory(){const root=$("#history");if(root)fillHistory(root,s.bids,true)}
 function renderAuctionState(){
   const turn=auctionSeat();
   renderBidHistory();
@@ -153,7 +283,9 @@ function renderAuctionState(){
     else strong.append(name,badge,bid);
   });
   $("#contract").innerHTML=s.ended?(s.deal?.answer?.contract||"Budgivning klar"):"";
+  if(!s.ended){$("#history-box").classList.remove("ok","bad");$("#history-correct-box").classList.add("hidden")}
   renderCurrentHand();drawBids();
+  $(".bid-panel").classList.toggle("hidden",!!s.ended||!!s.playing);$("#play-wrap").classList.toggle("hidden",!s.ended||!!s.playing);if(!s.ended)$("#play-note").textContent="";
 }
 
 function bidOrder(call){
@@ -169,27 +301,27 @@ function currentContractOrder(){
   }
   return 0;
 }
+const side=x=>"NS".includes(x);
+function lastCall(){for(let i=s.bids.length-1;i>=0;i--)if(s.bids[i].call!=="Pass")return s.bids[i];return null}
+function canDouble(seat){const l=lastCall();return !!l&&bidOrder(l.call)!==null&&side(l.seat)!==side(seat)}
+function canRedouble(seat){const l=lastCall();return !!l&&l.call==="Double"&&side(l.seat)!==side(seat)}
 function drawBids(){
-  const root=$("#bid-controls");
-  if(!root)return;
-  root.replaceChildren();
-  if(s.ended){const done=document.createElement("div");done.className="hint";done.textContent="Budgivningen är avslutad.";root.append(done);return}
-  let level=s.selectedLevel;
-  const levels=document.createElement("div");levels.className="levels";
-  for(let n=1;n<=7;n++){const b=document.createElement("button");b.type="button";b.className="bid-level"+(level===n?" selected":"");b.textContent=String(n);b.setAttribute("aria-label","Välj nivå "+n);b.onclick=()=>{s.selectedLevel=n;drawBids()};levels.append(b)}
-  root.append(levels);
-  const denominations=document.createElement("div");denominations.className="suits";
-  [["C","♣"],["D","♦"],["H","♥"],["S","♠"],["NT","NT"]].forEach(([suit,label])=>{const b=document.createElement("button");b.type="button";b.className="suit-btn";b.textContent=label;b.setAttribute("aria-label",suit==="NT"?"Sang":suit);const order=bidOrder(String(level||1)+suit);b.disabled=level!==null&&order<=currentContractOrder();b.title=b.disabled?"Budet måste vara högre än föregående kontrakt":"";b.onclick=()=>{if(!level){const hint=root.querySelector(".hint");if(hint)hint.textContent="Välj först en budnivå.";return}submitHumanCall(level+suit)};denominations.append(b)});
-  root.append(denominations);
-  const extras=document.createElement("div");extras.className="extras";
-  [["Pass","Pass"],["Double","Dbl"],["Redouble","Rdbl"]].forEach(([call,label])=>{const b=document.createElement("button");b.type="button";b.className=call==="Pass"?"pass":"double";b.textContent=label;b.onclick=()=>submitHumanCall(call);extras.append(b)});
-  root.append(extras);
-
-}
-function submitHumanCall(call){
+  const root=$("#bid-controls");if(!root)return;root.replaceChildren();
   if(s.ended)return;
-  const proposed=bidOrder(call);
-  if(proposed!==null&&proposed<=currentContractOrder())return;
+  if(s.count===2&&auctionSeat()!==s.mySeat){const w=document.createElement("div");w.className="hint";w.textContent="Väntar på "+playerName(auctionSeat())+" …";root.append(w);return}
+  const cur=currentContractOrder(),seat=auctionSeat(),level=s.selectedLevel;
+  const levels=document.createElement("div");levels.className="levels";
+  for(let n=1;n<=7;n++){const b=document.createElement("button");b.type="button";b.className="bid-level"+(level===n?" selected":"");b.textContent=String(n);b.setAttribute("aria-label","Välj nivå "+n);b.disabled=bidOrder(n+"NT")<=cur;b.onclick=()=>{s.selectedLevel=level===n?null:n;drawBids()};levels.append(b)}
+  root.append(levels);
+  const den=document.createElement("div");den.className="suits";
+  [["C","♣"],["D","♦"],["H","♥"],["S","♠"],["NT","NT"]].forEach(([suit,label])=>{const b=document.createElement("button");b.type="button";b.className="suit-btn";b.textContent=label;b.setAttribute("aria-label",suit==="NT"?"Sang":suit);b.disabled=!level||bidOrder(level+suit)<=cur;b.onclick=()=>submitHumanCall(level+suit);den.append(b)});
+  root.append(den);
+  const ex=document.createElement("div");ex.className="extras";
+  [["Pass","Pass",true],["Double","X",canDouble(seat)],["Redouble","XX",canRedouble(seat)]].forEach(([call,label,ok])=>{const b=document.createElement("button");b.type="button";b.className=call==="Pass"?"pass":"double";b.textContent=label;b.disabled=!ok;b.onclick=()=>submitHumanCall(call);ex.append(b)});
+  root.append(ex)
+}
+function legalCall(call){const proposed=bidOrder(call);if(proposed!==null&&proposed<=currentContractOrder())return false;const sd=auctionSeat();if(call==="Double"&&!canDouble(sd))return false;if(call==="Redouble"&&!canRedouble(sd))return false;return true}
+function applyCall(call){
   const seat=auctionSeat();
   const expected=s.deal?.auction?.[s.turnIndex];
   if(s.deal&&expected&&expected.seat===seat)s.checks.push({seat,call,expected:expected.call,ok:call===expected.call});
@@ -197,13 +329,48 @@ function submitHumanCall(call){
   recordCall(seat,call);
   if(s.deal)advanceForcedEW();
 }
+function submitHumanCall(call){
+  if(s.ended)return;
+  if(s.count===2&&auctionSeat()!==s.mySeat)return;
+  if(!legalCall(call))return;
+  if(s.count===2)Sync.send("bid",{call});
+  applyCall(call);
+}
 function hasContractBid(){return s.bids.some(bid=>bidOrder(bid.call)!==null)}
 function recordCall(seat,call){s.bids.push({seat,call});s.turnIndex++;s.passes=call==="Pass"?s.passes+1:0;const requiredPasses=hasContractBid()?3:4;if(s.passes>=requiredPasses)s.ended=true;renderAuctionState()}
-function advanceForcedEW(){while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal?.auction?.[s.turnIndex];const call=expected&&expected.seat===seat?expected.call:"Pass";recordCall(seat,call)}renderAuctionState();if(s.ended&&s.deal)showB4Answer()}
-function showB4Answer(){let box=$("#answer");box.classList.remove("hidden");let correct=s.checks.length>0&&s.checks.every(x=>x.ok);let rows=s.checks.map(x=>"<li>"+seatName[x.seat]+": ditt bud "+formatCall(x.call)+" · facit "+formatCall(x.expected)+(x.ok?" ✓":" ✗")+"</li>").join("");box.innerHTML="<strong>"+(correct?"Rätt budgivning":"Fel budgivning")+"</strong><p>Facit: "+s.deal.answer.contract+" · Spelförare: "+seatName[s.deal.answer.declarer]+" · Utspel: "+formatCall(s.deal.openingLead)+"</p>"+(rows?"<ul>"+rows+"</ul>":"");$("#explanation-box").classList.remove("hidden");$("#explanation").textContent=s.deal.answer.explanation;let next=document.createElement("button");next.id="next-b4";next.textContent="Nästa B4-giv";next.style.marginTop="10px";next.onclick=beginB4;$("#explanation-box").append(next)}function drawHand(){let sample={S:["A","K","T","6"],H:["3","J","8","4","2"],D:["Q","9","4","2"],C:["K"]};renderCards($("#south-hand"),sample);$("#north-hand").innerHTML="";}
-$("#play").onclick=()=>{$("#answer").classList.add("hidden");$("#contract").innerHTML="Spel<small>Spelmotorn kopplas in senare</small>"};
-$("#correct").onclick=()=>{if(s.deal&&s.ended)showB4Answer();else $("#answer").classList.toggle("hidden")};
-$("#rebid").onclick=()=>{if(s.deal){s.turnIndex=0;s.passes=0;s.ended=false;s.bids=[];s.checks=[];$("#answer").classList.add("hidden");renderAuctionState();advanceForcedEW()}else{s.bids=[];$("#contract").innerHTML="—<small>Budgivning</small>"}};
-$("#new-deal").onclick=()=>{if(s.deal)beginB4();else{s.bids=[];drawHand();$("#contract").innerHTML="—<small>Ny giv</small>"}};
-$("#change-theme").onclick=()=>page("themes");$("#change-seat").onclick=()=>page("players");$("#change-room").onclick=()=>page("home");$("#fullscreen").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$("#fullscreen").textContent="Helskärm ej tillgänglig"}};
-</script></body></html>
+function advanceForcedEW(){while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal?.auction?.[s.turnIndex];let call=expected&&expected.seat===seat?expected.call:"Pass";const o=bidOrder(call);if(o!==null&&o<=currentContractOrder())call="Pass";if(call==="Double"&&!canDouble(seat))call="Pass";if(call==="Redouble"&&!canRedouble(seat))call="Pass";recordCall(seat,call)}renderAuctionState();if(s.ended&&s.deal)showB4Answer()}
+function showB4Answer(){let box=$("#answer");let correct=s.checks.length>0&&s.checks.every(x=>x.ok);let rows=s.checks.map(x=>"<li>"+seatName[x.seat]+": ditt bud "+formatCall(x.call)+" · facit "+formatCall(x.expected)+(x.ok?" ✓":" ✗")+"</li>").join("");const hb=$("#history-box"),cb=$("#history-correct-box");hb.classList.remove("ok","bad");hb.classList.add(correct?"ok":"bad");if(correct)cb.classList.add("hidden");else{cb.classList.remove("hidden");fillHistory($("#history-correct"),s.deal.auction,false)}box.innerHTML="<strong>"+(correct?"Rätt budgivning":"Fel budgivning")+"</strong><p>Facit: "+s.deal.answer.contract+" · Spelförare: "+seatName[s.deal.answer.declarer]+" · Utspel: "+formatCall(s.deal.openingLead)+"</p>"+(rows?"<ul>"+rows+"</ul>":"");$("#explanation-box").classList.remove("hidden");$("#explanation").textContent=s.deal.answer.explanation;}function drawHand(){let sample={S:["A","K","T","6"],H:["3","J","8","4","2"],D:["Q","9","4","2"],C:["K"]};renderCards($("#south-hand"),sample);$("#north-hand").innerHTML="";renderStats("S",sample);}
+
+
+function doRebid(){if(typeof stopPlay==="function")stopPlay();$("#explanation-box").classList.add("hidden");if(s.deal){s.turnIndex=0;s.passes=0;s.ended=false;s.bids=[];s.checks=[];$("#answer").classList.add("hidden");renderAuctionState();advanceForcedEW()}else{s.bids=[];$("#contract").innerHTML="—<small>Budgivning</small>"}}
+$("#rebid").onclick=()=>{if(s.count===2)Sync.send("rebid");doRebid()};
+$("#new-deal").onclick=()=>{if(s.count===2)Sync.send("next");if(s.deal)beginB4();else{s.bids=[];drawHand();$("#contract").innerHTML="—<small>Ny giv</small>"}};
+$("#change-theme").onclick=()=>page("themes");$("#change-seat").onclick=()=>page("players");$("#change-room").onclick=()=>{Sync.close();s.linked=false;page("home")};$("#fullscreen").onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){$("#fullscreen").textContent="Helskärm ej tillgänglig"}};
+
+/* ---- Synk mellan två iPads ---- */
+function updateSyncChip(){const c=$("#sync-chip");if(!c)return;if(s.count!==2){c.classList.add("hidden");return}c.classList.remove("hidden");const ok=Sync.isConnected()&&s.linked;c.classList.toggle("off",!ok);c.textContent=ok?"● "+(s.peer?.name||"Spelare 2")+" ansluten":(Sync.isConnected()?"● Väntar på andra iPaden":"● Ej ansluten")}
+function connectRoom(){
+  if(s.count!==2||!s.mySeat)return;
+  if(!Sync.isOpen())Sync.open(s.room,()=>{updateSyncChip();if(!s.linked&&!$("#players").classList.contains("hidden"))drawSeats()});
+  sendHello(false);
+  clearInterval(s.helloTimer);
+  s.helloTimer=setInterval(()=>{if(s.linked||s.count!==2||!Sync.isOpen()){clearInterval(s.helloTimer);return}sendHello(false)},1500);
+}
+function sendHello(reply){Sync.send("hello",{seat:s.mySeat,name:s.name,reply})}
+Sync.on("hello",m=>{
+  if(s.count!==2||!s.mySeat)return;
+  s.peer={seat:m.seat,name:m.name||"",id:m.from};
+  if(!m.reply)sendHello(true);
+  if(m.seat===s.mySeat){s.peerSame=true;s.linked=false;drawSeats();return}
+  s.peerSame=false;
+  const first=!s.linked;
+  s.linked=true;s.seats=[s.mySeat,m.seat];
+  updateSyncChip();
+  if(first&&!$("#players").classList.contains("hidden"))drawSeats();
+});
+Sync.on("start",m=>{if(s.count!==2||Date.now()-(s.startedAt||0)<3000)return;s.topics=new Set(m.topics);s.startedAt=Date.now();startTraining()});
+Sync.on("bid",m=>{if(s.count!==2||s.ended||!s.deal)return;if(auctionSeat()===s.mySeat)return;if(!legalCall(m.call))return;applyCall(m.call)});
+Sync.on("next",()=>{if(s.count===2&&s.deal)beginB4()});
+Sync.on("rebid",()=>{if(s.count===2&&s.deal)doRebid()});
+</script>
+<script src="./js/play-ui.js"></script></body></html>
