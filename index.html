@@ -41,6 +41,11 @@
 .player-last-bid.suit-clubs,.player-last-bid.suit-spades,.auction-call.suit-clubs,.auction-call.suit-spades{color:#111!important}
 .auction-call.latest.suit-clubs,.auction-call.latest.suit-spades{color:#111!important}
 .auction-call.latest.suit-hearts,.auction-call.latest.suit-diamonds{color:#e54855!important}
+
+/* Color only the suit glyph, not the level or surrounding bid text. */
+.player-last-bid.suit-hearts,.player-last-bid.suit-diamonds,.auction-call.suit-hearts,.auction-call.suit-diamonds,.player-last-bid.suit-clubs,.player-last-bid.suit-spades,.auction-call.suit-clubs,.auction-call.suit-spades{color:inherit!important}
+.suit-symbol.red{color:#e54855!important}
+.suit-symbol.black{color:#111!important}
 </style></head>
 <body>
 <section id="home" class="wrap">
@@ -82,6 +87,15 @@ function formatCall(call){
   }
   return value;
 }
+function formatCallHtml(call){
+  const value=String(call??"—").trim();
+  const match=value.match(/^([1-7])\s*(C|D|H|S)$/i);
+  if(!match)return formatCall(call);
+  const symbols={C:"♣",D:"♦",H:"♥",S:"♠"};
+  const suit=match[2].toUpperCase();
+  const color=(suit==="D"||suit==="H")?"red":"black";
+  return match[1]+'<span class="suit-symbol '+color+'">'+symbols[suit]+'</span>';
+}
 function bidSuitClass(call){const m=String(call??"").trim().match(/^[1-7]\s*([CDHS])$/i);return m?({C:"suit-clubs",D:"suit-diamonds",H:"suit-hearts",S:"suit-spades"})[m[1].toUpperCase()]:""}
 function renderBidHistory(){
   const history=$("#history");
@@ -93,7 +107,7 @@ function renderBidHistory(){
     const list=bySeat.get(bid.seat);if(!list)return;
     const item=document.createElement("div");
     item.className="auction-call"+(index===s.bids.length-1?" latest":"")+(bidSuitClass(bid.call)?" "+bidSuitClass(bid.call):"");
-    item.textContent=formatCall(bid.call);
+    item.innerHTML=formatCallHtml(bid.call);
     list.append(item);
   });
 }
@@ -111,7 +125,7 @@ function renderAuctionState(){
     name.className="player-name";name.textContent=playerName(seat);
     badge.className="seat-badge";badge.textContent=seatName[seat];
     const latest=[...s.bids].reverse().find(item=>item.seat===seat);
-    bid.className="player-last-bid"+(latest&&bidSuitClass(latest.call)?" "+bidSuitClass(latest.call):"");bid.textContent=latest?formatCall(latest.call):"";
+    bid.className="player-last-bid"+(latest&&bidSuitClass(latest.call)?" "+bidSuitClass(latest.call):"");bid.innerHTML=latest?formatCallHtml(latest.call):"";
     bid.setAttribute("aria-label",latest?"Senaste bud: "+formatCall(latest.call):"");
     if(seat==="E"||seat==="W")strong.append(badge,bid,name);
     else strong.append(name,badge,bid);
