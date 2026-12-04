@@ -194,22 +194,25 @@
     const decl = st.tricks[Engine.side(st.declarer)];
 
     let msg = "";
+    const ended = !!pl.ended && !st.done;
+    const endBtn = $("#end-deal"); if (endBtn) endBtn.classList.toggle("hidden", st.done || ended);
     if (st.done) {
       const over = decl - Engine.needed(st);
       msg = (over >= 0 ? "Kontraktet går hem" + (over ? " med " + over + " överstick" : "") : "Kontraktet går " + -over + " ner") + " (" + decl + " stick).";
-    } else if (st.pending) msg = seatName[Engine.SEATS[winner]] + " tar sticket. Tryck för att gå vidare.";
+    } else if (ended) msg = "Given avslutad i förtid.";
+    else if (st.pending) msg = seatName[Engine.SEATS[winner]] + " tar sticket. Tryck för att gå vidare.";
     else if (pl.thinking) msg = "Datorn tänker …";
     else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
     else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
     $("#play-msg").textContent = msg;
     const pr = $("#play-result");
-    if (st.done) {
+    if (st.done || ended) {
       pr.innerHTML = "<h2>Spelet</h2><p class=\"res\"></p><p class=\"book\"></p>";
-      pr.querySelector(".res").textContent = msg;
+      pr.querySelector(".res").textContent = ended ? "Given avslutad innan spelet var klart." : msg;
       const ans = (s.deal && s.deal.answer) || {};
       if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
       pr.classList.remove("hidden");
-      if (ENABLE_DDS) startDds(pl);
+      if (ENABLE_DDS && st.done) startDds(pl);
     }
     else pr.classList.add("hidden");
   }
@@ -296,7 +299,7 @@
     const pl = s.pl;
     if (!pl || pl.running) return;
     const st = pl.st;
-    if (st.pending || st.done || !controlled(st, st.turn)) return;
+    if (pl.ended || st.pending || st.done || !controlled(st, st.turn)) return;
     try { Engine.playCard(st, { suit, rank }); } catch (e) { return; }
     sendPlay(pl, { suit, rank });
     render();
@@ -323,6 +326,7 @@
     pl.running = true;
     try {
       while (alive(id)) {
+        if (pl.ended) { pl.thinking = false; render(); return; }
         if (st.done) { render(); return; }
         if (st.pending) {
           render();
@@ -383,12 +387,21 @@
     render();
     advance();
   }
+  function endDeal(fromRemote) {
+    const pl = s.pl;
+    if (!pl || pl.st.done || pl.ended) return;
+    pl.ended = true; pl.thinking = false;
+    if (pl.skip) pl.skip();
+    if (s.count === 2 && fromRemote !== true) Sync.send("endplay");
+    render();
+  }
   function stopPlay() {
     const wasPlaying = !!s.playing;
     s.playing = false;
     if (s.pl) s.pl.id++; // avbryter pågående drag
     s.pl = null;
     stopDds();
+    $("#end-deal").classList.add("hidden");
     $("#play-result").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
     $("#play-info").replaceChildren();
@@ -404,7 +417,9 @@
     if (s.pl && s.pl.st.pending && s.pl.skip && e.target.closest("#trick-area")) s.pl.skip();
   });
   $("#play").onclick = () => startPlay(false);
+  $("#end-deal").onclick = () => endDeal(false);
   if (typeof Sync !== "undefined") {
+    Sync.on("endplay", () => endDeal(true));
     Sync.on("playstart", () => { if (s.count === 2 && s.deal && s.ended && !s.pl) startPlay(true); });
     Sync.on("play", (m) => {
       const pl = s.pl;
