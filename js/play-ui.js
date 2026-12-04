@@ -194,6 +194,16 @@
     $(".bid-panel").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
     $("#play-msg").textContent = "";
+    // poäng och fördelning för alla fyra i namnskyltarna
+    ["N", "E", "S", "W"].forEach((seat, i) => {
+      const plate = document.querySelector(".dummy." + POS[i] + " strong");
+      if (!plate) return;
+      plate.querySelectorAll(".hp-chip").forEach((x) => x.remove());
+      const st = handStats(s.deal.hands[seat]), chip = document.createElement("span");
+      chip.className = "hp-chip";
+      chip.innerHTML = "<b>" + st.hp + "</b> hp<i></i>" + st.shape;
+      plate.append(chip);
+    });
   }
   // Resultattext mitt på bordet, t.ex. "4♥ Syd – går hem med 1 överstick"
   const playedOutcome = (over) => (over > 0 ? over + " övertrick" : over === 0 ? "jämn hemgång" : -over + " straff");
