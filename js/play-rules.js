@@ -202,7 +202,8 @@
   }
   function declarerLead(opt, st, seat) {
     const p = partnerOf(seat), t = st.trump;
-    const oppTrumps = t >= 0 && (st.hands[(seat + 1) & 3][t] | st.hands[(seat + 3) & 3][t]);
+    // Har motståndarna trumf kvar? Räknas ur det spelföraren ser (egna kort, träkarlen, spelade kort).
+    const oppTrumps = t >= 0 && count(st.hands[seat][t]) + count(st.hands[p][t]) + count(played(st, t)) < 13;
     let suit = -1, why = "";
     if (oppTrumps && opt.some((c) => c.suit === t)) { suit = t; why = "trumfar ut"; }
     else {

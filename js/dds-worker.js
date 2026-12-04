@@ -2,10 +2,13 @@
    annars den gamla JS-lösaren i js/dds.js.
    Meddelanden in:  {id, kind:"solve", hands, trump, trick, turn}
                     {id, kind:"tricks", hands, trump, leader}
+                    {id, kind:"single", st, opts}  – ärlig dator (js/single-dummy.js): ut {id, cards, samples, engine}.
+                      Med den långsamma JS-lösaren blir det i stället vanlig dubbeldummy (cards = de optimala korten).
    Meddelanden ut:  {id, value, optimal?, engine:"dds"|"js"} eller {id, error} */
 const V = (self.location.search.match(/[?&]v=([^&]*)/) || [])[1] || "";
 const q = V ? "?v=" + V : "";
 let solver = null, engine = "js";
+try { importScripts("./single-dummy.js" + q); } catch (e) { console.warn("js/single-dummy.js kunde inte laddas – bara dubbeldummy.", e && e.message); }
 
 const ready = (async () => {
   try {
@@ -30,6 +33,16 @@ self.onmessage = async (e) => {
   await ready;
   try {
     if (m.kind === "tricks") postMessage({ id: m.id, value: solver.tricksNS(m.hands, m.trump, m.leader), engine });
+    else if (m.kind === "single") {
+      const st = m.st;
+      if (engine === "dds" && typeof SingleDummy !== "undefined") {
+        const r = SingleDummy.decide(solver, st, m.opts);
+        postMessage({ id: m.id, cards: r ? r.cards : null, samples: r ? r.samples : 0, engine });
+      } else {
+        const r = solver.solve(st.hands, st.trump, st.trick || [], st.turn);
+        postMessage({ id: m.id, cards: r.optimal, samples: 0, engine });
+      }
+    }
     else {
       const r = solver.solve(m.hands, m.trump, m.trick || [], m.turn);
       postMessage({ id: m.id, value: r.value, optimal: r.optimal, engine });

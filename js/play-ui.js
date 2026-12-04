@@ -51,6 +51,37 @@
     return fallback.solve(msg.hands, msg.trump, msg.trick, msg.turn);
   }
 
+  /* ---------- Ärlig dator eller dator som ser alla kort ----------
+     Ärlig (standard): datorn ser bara sin hand, träkarlen och spelade kort, slumpar de dolda händerna och
+     väljer det kort som fungerar bäst i snitt (js/single-dummy.js). Kräver DDS – med den gamla JS-lösaren
+     blir det dubbeldummy. "Ser alla kort": lösarens optimala kort med full kännedom om given. */
+  const AI_KEY = "spel-ai";
+  let aiMode = "honest";
+  try { aiMode = localStorage.getItem(AI_KEY) || "honest"; } catch (e) {}
+  function drawAi() {
+    const b = $("#ai-mode");
+    if (!b) return;
+    b.textContent = aiMode === "honest" ? "Datorn: ser bara sina kort" : "Datorn: ser alla kort";
+    b.title = aiMode === "honest" ? "Datorn gissar de dolda händerna, som en människa. Tryck för att låta den se alla kort." : "Datorn ser alla fyra händer. Tryck för att låta den spela som en människa.";
+  }
+  const snapshot = (st) => ({ hands: st.hands, trump: st.trump, level: st.level, declarer: st.declarer, dummy: st.dummy, turn: st.turn, trick: st.trick, history: st.history, tricks: st.tricks });
+  function seedFor(st) {
+    let h = 2166136261;
+    for (const ch of String((s.deal && s.deal.id) || "") + ":" + st.history.length + ":" + st.trick.length + ":" + st.turn) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+    return h >>> 0;
+  }
+  // De kort datorn anser bäst i ställningen (bland dem väljer bokens regler)
+  async function bestCards(st) {
+    if (aiMode === "honest" && !playWorker.broken) {
+      try {
+        const r = await playWorker.ask({ kind: "single", st: snapshot(st), opts: { seed: seedFor(st), budget: 1200, min: 6, max: 32, bids: s.bids } });
+        if (r.cards && r.cards.length) return r.cards;
+      } catch (e) { console.warn("Ärlig dator misslyckades – använder dubbeldummy.", e && e.message); }
+    }
+    const r = await solve({ hands: st.hands, trump: st.trump, trick: st.trick, turn: st.turn });
+    return r.optimal;
+  }
+
   /* ---------- Vem styr vad ---------- */
   const humanIdx = () => humanSeats().map((x) => IDX[x]);
   // Sitter en människa i spelförarens par styr hen både spelföraren och träkarlen. Annars styr hen bara sin egen plats.
@@ -466,10 +497,10 @@
           pl.thinking = true; render();
           await delay(350);
           if (!alive(id)) return;
-          const r = await solve({ hands: st.hands, trump: st.trump, trick: st.trick, turn: st.turn });
+          const best = await bestCards(st);
           if (!alive(id)) return;
           // Bland korten som lösaren anser lika bra tar datorn det som boken föreskriver (js/play-rules.js)
-          card = (typeof PlayRules !== "undefined" && PlayRules.pickCard(r.optimal, st)) || choose(r.optimal, st);
+          card = (typeof PlayRules !== "undefined" && PlayRules.pickCard(best, st)) || choose(best, st);
         }
         pl.note = whyNote(st.turn, card);
         Engine.playCard(st, card);
@@ -537,6 +568,12 @@
   document.addEventListener("click", (e) => {
     if (s.pl && s.pl.st.pending && s.pl.skip && e.target.closest("#trick-area")) s.pl.skip();
   });
+  drawAi();
+  if ($("#ai-mode")) $("#ai-mode").onclick = () => {
+    aiMode = aiMode === "honest" ? "dd" : "honest";
+    try { localStorage.setItem(AI_KEY, aiMode); } catch (e) {}
+    drawAi();
+  };
   $("#play").onclick = () => startPlay(false);
   $("#end-deal").onclick = () => endDeal(false);
   $("#end-hand").onclick = () => endHand(false);
