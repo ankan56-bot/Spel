@@ -95,7 +95,7 @@ function drawBids(){
   const extras=document.createElement("div");extras.className="extras";
   [["Pass","Pass"],["Double","Dbl"],["Redouble","Rdbl"]].forEach(([call,label])=>{const b=document.createElement("button");b.type="button";b.className=call==="Pass"?"pass":"double";b.textContent=label;b.onclick=()=>submitHumanCall(call);extras.append(b)});
   root.append(extras);
-  const hint=document.createElement("div");hint.className="hint";hint.textContent=level?"Vald nivå "+level+" · välj färg eller Pass.":"Välj nivå och färg, eller Pass.";root.append(hint);
+
 }
 function submitHumanCall(call){
   if(s.ended)return;
