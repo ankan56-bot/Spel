@@ -8,12 +8,11 @@
 - [ ] Spara framsteg per spelare (vilka givar som varit rätt/fel).
 
 ## Senare
-- [ ] **Snabbare dubbeldummy**: tabellen med alla spelförare och trumffärger tar flera minuter att räkna med nuvarande lösare. Byt till Jonas egen DDS-modul (eller WebAssembly) bakom `createSolver`-gränssnittet.
+- [x] **Snabbare dubbeldummy**: DDS 3.1 som WebAssembly (`dds/`). Kontrollera på iPad att tabellen kommer fram på någon sekund.
 - [ ] Riktigt par-resultat (med poäng och zon) i stället för "högsta kontrakt som går hem".
 - [ ] **Generera givar själva** med facit (slumpa händer per tema, låt lösaren och budreglerna kontrollera).
 - [ ] Datorns utspelsregler och markeringar (högt–lågt m.m.) som val bland de kort lösaren anser lika bra – `js/defense.js`.
 - [ ] Poängräkning (kontrakt, överstick/straff, zon).
 - [ ] Mer struktur: flytta CSS till en egen fil och budmotorn till en egen modul.
 - [ ] Träna försvarsspel med en spelare (datorn spelar partnern).
-- [ ] Snabbare lösare (kvickare första draget) eller riktiga DDS som WebAssembly.
 - [ ] Utspelsövning: be spelaren välja utspel och jämför med facit.

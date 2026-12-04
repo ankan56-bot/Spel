@@ -10,26 +10,42 @@
   const delay = (ms) => new Promise((r) => setTimeout(r, ms));
   const alive = (id) => s.pl && s.pl.id === id;
 
-  /* ---------- Lösaren: Web Worker, med reserv på huvudtråden ---------- */
-  let worker = null, useFallback = false, fallback = null, nextId = 1;
-  const waiting = new Map();
-  function workerSolve(msg) {
-    return new Promise((resolve, reject) => {
-      try {
-        if (!worker) {
-          const src = "const createSolver=" + createSolver.toString() + ";const solver=createSolver();onmessage=function(e){const m=e.data;const r=solver.solve(m.hands,m.trump,m.trick,m.turn);postMessage({id:m.id,value:r.value,optimal:r.optimal})};";
-          worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
-          worker.onmessage = (e) => { const p = waiting.get(e.data.id); if (p) { waiting.delete(e.data.id); p.resolve(e.data); } };
-          worker.onerror = (err) => { useFallback = true; worker = null; for (const p of waiting.values()) p.reject(err); waiting.clear(); };
-        }
-        const id = nextId++;
-        waiting.set(id, { resolve, reject });
-        worker.postMessage(Object.assign({ id }, msg));
-      } catch (e) { reject(e); }
-    });
+  /* ---------- Lösaren: DDS (WebAssembly) i en Web Worker, se js/dds-worker.js ----------
+     Två workers: en för spelet och en för dubbeldummytabellen, så att tabellen inte fördröjer datorns kort.
+     Går ingen worker att starta räknar den gamla JS-lösaren på huvudtråden. */
+  const BUILD = ((document.getElementById("build") || {}).textContent || "").replace(/^v/, "");
+  function makeWorker() {
+    let w = null, nextId = 1, broken = false;
+    const waiting = new Map();
+    const fail = (err) => { broken = true; w = null; for (const p of waiting.values()) p.reject(err); waiting.clear(); };
+    return {
+      get broken() { return broken; },
+      ask(msg) {
+        return new Promise((resolve, reject) => {
+          try {
+            if (!w) {
+              w = new Worker("./js/dds-worker.js?v=" + encodeURIComponent(BUILD));
+              w.onmessage = (e) => {
+                const d = e.data, p = waiting.get(d.id);
+                if (!p) return;
+                waiting.delete(d.id);
+                if (d.error) p.reject(new Error(d.error)); else { if (d.engine) s.ddsEngine = d.engine; p.resolve(d); }
+              };
+              w.onerror = (err) => fail(err);
+            }
+            const id = nextId++;
+            waiting.set(id, { resolve, reject });
+            w.postMessage(Object.assign({}, msg, { id }));
+          } catch (e) { reject(e); }
+        });
+      },
+      stop() { if (w) { w.terminate(); w = null; } for (const p of waiting.values()) p.reject(new Error("avbruten")); waiting.clear(); },
+    };
   }
+  const playWorker = makeWorker();
+  let fallback = null;
   async function solve(msg) {
-    if (!useFallback) { try { return await workerSolve(msg); } catch (e) { useFallback = true; } }
+    if (!playWorker.broken) { try { return await playWorker.ask(Object.assign({ kind: "solve" }, msg)); } catch (e) { if (!playWorker.broken) throw e; } }
     await delay(30);
     if (!fallback) fallback = createSolver();
     return fallback.solve(msg.hands, msg.trump, msg.trick, msg.turn);
@@ -212,31 +228,23 @@
       const ans = (s.deal && s.deal.answer) || {};
       if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
       pr.classList.remove("hidden");
-      if (ENABLE_DDS && st.done) startDds(pl);
+      if (s.ddsEngine === "dds" && st.done) startDds(pl);
     }
     else pr.classList.add("hidden");
   }
 
   /* ---------- Dubbeldummy-tabell: alla spelförare och trumffärger, räknas i bakgrunden ---------- */
-  // Tabellen är avstängd tills den snabba lösaren sitter i (min egen tar flera minuter)
-  const ENABLE_DDS = false;
-  let ddsWorker = null;
+  // Tabellen visas bara när DDS (WebAssembly) är laddad – med den gamla JS-lösaren tar den flera minuter.
+  let ddsWorker = null; // worker för tabellen (stängs när given byts, så att en pågående uträkning avbryts)
   const DEN = ["NT", "S", "H", "D", "C"], DEN_GLYPH = { NT: "NT", S: "♠", H: "♥", D: "♦", C: "♣" };
   function stopDds() {
-    if (ddsWorker) { ddsWorker.terminate(); ddsWorker = null; }
+    if (ddsWorker) { ddsWorker.stop(); ddsWorker = null; }
     const b = $("#dds-box"); if (b) { b.classList.add("hidden"); b.replaceChildren(); }
   }
-  function ddsAsk(msg) {
-    return new Promise((resolve, reject) => {
-      if (!ddsWorker) {
-        const src = "const createSolver=" + createSolver.toString() + ";const solver=createSolver();onmessage=function(e){const m=e.data;const r=solver.solve(m.hands,m.trump,[],m.turn);postMessage({id:m.id,value:r.value})};";
-        ddsWorker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
-      }
-      const w = ddsWorker;
-      w.onmessage = (e) => resolve(e.data.value);
-      w.onerror = (e) => reject(e);
-      w.postMessage(msg);
-    });
+  async function ddsAsk(msg) {
+    if (!ddsWorker) ddsWorker = makeWorker();
+    const r = await ddsWorker.ask({ kind: "tricks", hands: msg.hands, trump: msg.trump, leader: msg.turn });
+    return r.value;
   }
   function bestContracts(cells) {
     const out = [];
@@ -286,7 +294,7 @@
           const st = Engine.newPlay({ hands: s.deal.hands, contract: "1" + d, declarer: Engine.SEATS[seat] });
           const ns = await ddsAsk({ id: done, hands: st.hands, trump: st.trump, turn: st.turn });
           v = (seat & 1) === 0 ? ns : 13 - ns;
-        } catch (e) { console.error("DDS-tabell:", e); return; }
+        } catch (e) { if (alive(id)) console.error("DDS-tabell:", e); return; }
         if (!alive(id)) return;
         pl.dds.cells[seat + d] = v; done++;
         drawDds(pl, done, total);
