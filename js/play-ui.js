@@ -203,11 +203,13 @@
     else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
     $("#play-msg").textContent = msg;
     const pr = $("#play-result");
-    if (st.done) { pr.innerHTML = "<h2>Spelet</h2><p></p>"; pr.querySelector("p").textContent = msg; pr.classList.remove("hidden"); startDds(pl); }
+    if (st.done) { pr.innerHTML = "<h2>Spelet</h2><p></p>"; pr.querySelector("p").textContent = msg; pr.classList.remove("hidden"); if (ENABLE_DDS) startDds(pl); }
     else pr.classList.add("hidden");
   }
 
   /* ---------- Dubbeldummy-tabell: alla spelförare och trumffärger, räknas i bakgrunden ---------- */
+  // Tabellen är avstängd tills den snabba lösaren sitter i (min egen tar flera minuter)
+  const ENABLE_DDS = false;
   let ddsWorker = null;
   const DEN = ["NT", "S", "H", "D", "C"], DEN_GLYPH = { NT: "NT", S: "♠", H: "♥", D: "♦", C: "♣" };
   function stopDds() {
