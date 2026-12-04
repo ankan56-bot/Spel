@@ -218,7 +218,7 @@ html{scroll-behavior:auto!important}.wrap{min-height:100svh}
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game"],s={room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
-const books=[{name:"Bok A (kommer senare)",topics:[]},{name:"Bok B",topics:["Uppvärmning – sangspel","Uppvärmning – färgspel","Staymans 2♣","Stenbergs 2NT","Öppning i färg – SH har inte trumfstöd","Öppning i färg – SHs andra bud","Inkliv","Upplysningsdubbling","Starka öppningar","Svaga 2-öppningar","Spärrbudgivning"]},{name:"Bok C",topics:["Öppningar","Svar på öppning","Fortsatt budgivning","Störd budgivning","Slutbud och utspel"]}];
+const books=[{name:"Bok A (kommer senare)",topics:[]},{name:"Bok B",topics:["Uppvärmning – sangspel","Uppvärmning – färgspel","Staymans 2♣","Stenbergs 2NT","Öppning i färg – SH har inte trumfstöd","Öppning i färg – SHs andra bud","Inkliv","Upplysningsdubbling","Starka öppningar","Svaga 2-öppningar","Spärrbudgivning"]},{name:"Bok C",topics:["Utspel mot sang","Intressemarkering","Utspel mot trumf","Påspel i tredje hand","Påspel i andra hand","Blockera i försvaret","Spela tillbaka rätt kort","Besvärliga utspel","Förbindelser","Introduktion till tävlingsbridge","Avslutningstävling"]}];
 function page(p){window.scrollTo(0,0);pages.forEach(x=>$("#"+x).classList.toggle("hidden",x!==p));document.body.classList.toggle("in-game",p==="game");window.scrollTo(0,0)}
 function enter(create){let code=create?Math.random().toString(36).slice(2,8).toUpperCase():$("#room").value.trim().toUpperCase().replace(/\s/g,"");if(code.length<5){$("#home-msg").textContent="Rumskoden måste vara minst 5 tecken.";return}s.room=code;s.name=$("#name").value.trim();try{localStorage.setItem("spel-namn",s.name)}catch(e){}$("#room").value=code;$("#roomline").textContent="Rum "+code+" · Ansluten";$("#home-msg").textContent="";page("players")}
 try{const n=localStorage.getItem("spel-namn");if(n)$("#name").value=n}catch(e){}
@@ -390,4 +390,4 @@ Sync.on("bid",m=>{if(s.count!==2||s.ended||!s.deal)return;if(auctionSeat()===s.m
 Sync.on("next",()=>{if(s.count===2&&s.deal)beginB4()});
 Sync.on("rebid",()=>{if(s.count===2&&s.deal)doRebid()});
 </script>
-<script src="./js/play-ui.js?v=2026-12-04d"></script><div class="build" id="build">v2026-12-04f</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-04d"></script><div class="build" id="build">v2026-12-04g</div></body></html>
