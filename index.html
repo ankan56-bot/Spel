@@ -18,6 +18,23 @@
  .seat-hand .card{height:clamp(60px,17vw,84px);font-size:clamp(.85rem,3.6vw,1.4rem);margin:0!important}
  .dummy.north,.dummy.south{min-height:0;height:auto;padding:8px 3px}
 }
+
+/* Latest call sits by its bidder; remove the central call and reclaim its height. */
+#contract{display:none!important}
+.dummy.north strong,.dummy.south strong{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;line-height:1.15}
+.dummy.east strong,.dummy.west strong{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.15}
+.player-last-bid{font:inherit;font-size:inherit;font-weight:800;line-height:1.1;color:#e6c45f;white-space:nowrap}
+.dummy.north .player-last-bid,.dummy.south .player-last-bid{min-width:1ch}
+.dummy.east .player-last-bid,.dummy.west .player-last-bid{min-height:1em}
+.table-area{min-height:0!important;height:auto}
+.center-board{flex:0 1 auto;min-height:0;grid-template-rows:auto auto auto}
+.center-stack{grid-row:2;align-self:center}
+.dummy.north,.dummy.south{min-height:0!important;padding:5px 3px!important}
+@media(max-width:800px){
+ .table-area{min-height:0!important;height:auto}
+ .center-board{min-height:0;grid-template-rows:auto auto auto}
+ .dummy.north,.dummy.south{padding:5px 2px!important}
+}
 </style></head>
 <body>
 <section id="home" class="wrap">
@@ -63,7 +80,7 @@ function renderBidHistory(){
   });
 }
 function renderAuctionState(){
-  const turn=auctionSeat(),last=s.bids[s.bids.length-1];
+  const turn=auctionSeat();
   renderBidHistory();
   ["N","E","S","W"].forEach(seat=>{
     const node=document.querySelector(".dummy."+({N:"north",E:"east",S:"south",W:"west"})[seat]);
@@ -72,14 +89,19 @@ function renderAuctionState(){
     const strong=node.querySelector("strong");
     if(!strong)return;
     strong.replaceChildren();
-    const name=document.createElement("span"),badge=document.createElement("span");
+    const name=document.createElement("span"),badge=document.createElement("span"),bid=document.createElement("span");
     name.className="player-name";name.textContent=playerName(seat);
     badge.className="seat-badge";badge.textContent=seatName[seat];
-    if(seat==="E"||seat==="W")strong.append(badge,name);else strong.append(name,badge);
+    const latest=[...s.bids].reverse().find(item=>item.seat===seat);
+    bid.className="player-last-bid";bid.textContent=latest?formatCall(latest.call):"";
+    bid.setAttribute("aria-label",latest?"Senaste bud: "+formatCall(latest.call):"");
+    if(seat==="E"||seat==="W")strong.append(badge,bid,name);
+    else strong.append(name,badge,bid);
   });
-  $("#contract").innerHTML=(last?'<span class="last-bid">'+formatCall(last.call)+"</span>":"—")+"<small>"+(s.ended?"Budgivning klar":playerName(turn)+" bjuder")+" · "+(s.deal?.answer?.contract||"")+"</small>";
+  $("#contract").innerHTML=s.ended?(s.deal?.answer?.contract||"Budgivning klar"):"";
   renderCurrentHand();drawBids();
 }
+
 function drawBids(){
   const root=$("#bid-controls");
   if(!root)return;
