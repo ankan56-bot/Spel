@@ -21,7 +21,7 @@ function convertDeal(x) {
     auction: t.auction.map((a) => Object.assign({ seat: a.seat, call: mapCall(a.bid) }, a.alert ? { alert: true } : {}, a.annotation ? { annotation: a.annotation } : {})),
     openingLead: t.opening_lead ? t.opening_lead.code : undefined,
     answer: { contract: fc.level + fc.strain, declarer: fc.declarer, doubled: fc.doubled || undefined, explanation: clean(t.texts.budgivning), play: clean(t.texts.spelet) },
-    notes: x.notes && x.notes.length ? x.notes : undefined,
+    notes: x.notes && x.notes.length ? x.notes.map(clean) : undefined,
     flags: { rotatedToNS: !!x.flags.rotated_to_NS, disturbedBidding: !!x.flags.DUAL_PERSPECTIVE_DISTURBED_BIDDING, misprintCorrected: !!x.flags.book_misprint_corrected, textQuality: x.flags.text_quality },
     source: x.source,
   };

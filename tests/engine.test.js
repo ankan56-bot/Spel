@@ -1,7 +1,7 @@
 // Kör: node tests/engine.test.js
 const assert = require("assert");
 const E = require("../js/engine.js");
-const deals = require("../data/B4.json").deals;
+const deals = require("./fixtures/gamla-B4.json").deals;
 
 // Stickvinnare
 const T = (arr) => arr.map(([seat, c]) => ({ seat, ...E.parseCard(c) }));
