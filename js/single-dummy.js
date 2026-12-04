@@ -40,7 +40,7 @@
     for (const cards of tricks) for (const c of cards) byPlayer[c.seat][c.suit] |= 1 << c.rank;
     // Slutsatser för de dolda händerna. "have" stryks för kort som syns eller redan spelats av någon annan.
     const cons = hidden.map((p) => {
-      const x = JSON.parse(JSON.stringify((bids && inferences(st, bids)[p]) || { min: 0, max: 40, len: [0, 0, 0, 0], maxLen: [13, 13, 13, 13], balanced: false, have: [0, 0, 0, 0] }));
+      const x = JSON.parse(JSON.stringify(inferences(st, bids || [])[p]));
       for (let s = 0; s < 4; s++) {
         let elsewhere = played[s] & ~byPlayer[p][s];
         for (const k of known) elsewhere |= st.hands[k][s];
@@ -59,8 +59,9 @@
      Gäller handen som den var från början (kort på hand + kort platsen redan spelat). */
   const HCP = (m) => (m >> 12 & 1) * 4 + (m >> 11 & 1) * 3 + (m >> 10 & 1) * 2 + (m >> 9 & 1);
   const SEATIDX = { N: 0, E: 1, S: 2, W: 3 };
+  const blank = () => ({ min: 0, max: 40, len: [0, 0, 0, 0], maxLen: [13, 13, 13, 13], balanced: false, have: [0, 0, 0, 0], follow: [null, null, null, null], discard: [null, null, null, null], trump: -1 });
   function inferences(st, bids) {
-    const c = [0, 1, 2, 3].map(() => ({ min: 0, max: 40, len: [0, 0, 0, 0], maxLen: [13, 13, 13, 13], balanced: false, have: [0, 0, 0, 0] }));
+    const c = [0, 1, 2, 3].map(blank);
     let opened = -1; // platsen som öppnade
     const acted = [false, false, false, false], bidSuits = [[], [], [], []];
     for (const b of bids || []) {
@@ -93,33 +94,70 @@
         bidSuits[p].push(suit);
       }
     }
+    // Markeringar (bokens: lågt = positivt, högt = negativt). Bara första kortet en spelare lägger i en färg räknas.
+    //  - Bekänner när partnern spelat ut och försöker inte vinna sticket: lågt → honnör (E/K/D) eller dubbelton i
+    //    trumfkontrakt, högt → ingen honnör.
+    //  - Sakar: lågt → ess eller kung i färgen, högt → inget ess.
+    const tricks = st.history.map((t) => t.cards).concat(st.trick.length ? [st.trick] : []);
+    const seen = [0, 1, 2, 3].map(() => [false, false, false, false]);
+    for (const cards of tricks) {
+      const led = cards[0].suit;
+      cards.forEach((card, i) => {
+        const p = card.seat, first = !seen[p][card.suit];
+        seen[p][card.suit] = true;
+        if (!first || i === 0 || ((p & 1) === (st.declarer & 1)) || card.rank >= 9) return; // bara försvararnas småkort
+        const kind = card.rank <= 3 ? "pos" : card.rank >= 5 ? "neg" : null; // 2–5 lågt, 7–10 högt, 6 neutralt
+        if (!kind) return;
+        if (card.suit !== led) { c[p].discard[card.suit] = kind; return; }
+        if (cards[0].seat !== ((p + 2) & 3)) return; // partnern måste ha spelat ut
+        let best = cards[0];
+        for (const x of cards.slice(1, i)) if (x.suit === best.suit ? x.rank > best.rank : x.suit === st.trump && best.suit !== st.trump) best = x;
+        const tries = card.suit === best.suit ? card.rank > best.rank : card.suit === st.trump && best.suit !== st.trump;
+        if (!tries) c[p].follow[card.suit] = kind;
+      });
+    }
     // Utspelet: en honnör (kung ner till tia) lovar kortet närmast under – om det inte syns någon annanstans
     if (st.history.length || st.trick.length) {
       const lead = st.history.length ? st.history[0].cards[0] : st.trick[0];
       if (lead.rank >= 8 && lead.rank <= 11) c[lead.seat].have[lead.suit] |= 1 << (lead.rank - 1);
     }
+    c.forEach((x) => { x.trump = st.trump; });
     return c;
   }
   // Uppfyller handen (som den var från början) slutsatserna?
-  function fits(h, cons) {
-    if (h.reduce((a, m) => a + HCP(m), 0) < cons.min || h.reduce((a, m) => a + HCP(m), 0) > cons.max) return false;
+  const HONORS = (1 << 12) | (1 << 11) | (1 << 10); // E K D
+  function fits(h, cons, level) {
+    if (level === undefined) level = 2;
+    if (level <= 0) return true;
+    const pts = h.reduce((a, m) => a + HCP(m), 0);
+    if (pts < cons.min || pts > cons.max) return false;
     for (let s = 0; s < 4; s++) {
       const n = pop(h[s]);
       if (n < cons.len[s] || n > cons.maxLen[s]) return false;
       if (cons.balanced && n < 2) return false;
       if ((h[s] & cons.have[s]) !== cons.have[s]) return false;
+      if (level < 2) continue;
+      const f = cons.follow[s], d = cons.discard[s];
+      if (f === "pos" && !(h[s] & HONORS) && !(cons.trump >= 0 && s !== cons.trump && n === 2)) return false;
+      if (f === "neg" && (h[s] & HONORS)) return false;
+      if (d === "pos" && !(h[s] & ((1 << 12) | (1 << 11)))) return false;
+      if (d === "neg" && (h[s] >> 12 & 1)) return false;
     }
     return true;
   }
 
   /* ---------- En slumpad giv som stämmer med det spelaren vet ---------- */
-  // Slumpar en giv som uppfyller slutsatserna; går det inte på många försök släpps de (en i taget, sist allt)
+  // Slumpar en giv som uppfyller slutsatserna. Går det inte släpps först markeringarna, sedan allt (då är v.relaxed satt).
   function sample(v, rnd) {
-    for (let k = 0; k < 300; k++) {
-      const h = sampleFree(v, rnd);
-      if (!h) return null;
-      if (!v.cons || v.hidden.every((p, i) => fits(h[p].map((m, s) => m | v.byPlayer[p][s]), v.cons[i]))) return h;
+    for (const [level, tries] of [[2, 200], [1, 200]]) {
+      if (v.level !== undefined && v.level < level) continue; // redan nedtrappad i tidigare slump
+      for (let k = 0; k < tries; k++) {
+        const h = sampleFree(v, rnd);
+        if (!h) return null;
+        if (v.hidden.every((p, i) => fits(h[p].map((m, s) => m | v.byPlayer[p][s]), v.cons[i], level))) { v.level = level; return h; }
+      }
     }
+    v.level = 0;
     v.relaxed = true;
     return sampleFree(v, rnd);
   }
