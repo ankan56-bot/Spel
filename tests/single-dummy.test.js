@@ -75,4 +75,42 @@ const imposs = [{ seat: "S", call: "1NT" }, { seat: "N", call: "2S" }, { seat: "
 const v6 = SD.view(st4, imposs.map((b) => (b.seat === "S" ? b : Object.assign({}, b, { seat: "S" }))));
 assert.ok(SD.sample(v6, r5), "släpper omöjliga slutsatser");
 
+// 6. Markeringar (lektion 2): väst tar ♦A mot 4♠, bordet ♦853. Väst (datorn) läser östs kort när den slumpar.
+//    Öst ♦2 (från ♦Q92) = positivt → öst har ♦Q (eller dubbelton). Öst ♦9 (från ♦962) = negativt → ingen ♦Q.
+const sig = (east, west, south, eastCard) => {
+  const h = hands("KQ5 AQ2 853 K532", east, south, west);
+  const st = E.newPlay({ hands: h, contract: "4S", declarer: "S" });
+  for (const c of ["DA", "D3", eastCard]) E.playCard(st, E.parseCard(c));
+  E.playCard(st, E.legalCards(st, 2)[E.legalCards(st, 2).length - 1]); // syd lägger lågt
+  E.finishTrick(st); // väst vann och ska spela ut igen
+  return st;
+};
+const posSt = sig("762 8765 Q92 J97", "43 KJ3 AK74 QT84", "AJT98 T94 JT6 A6", "D2");
+const negSt = sig("762 8765 962 J97", "43 KJ3 AK74 QT84", "AJT98 T94 QJT A6", "D9");
+assert.strictEqual(posSt.turn, 3); assert.strictEqual(negSt.turn, 3);
+assert.strictEqual(SD.inferences(posSt, [])[1].follow[2], "pos");
+assert.strictEqual(SD.inferences(negSt, [])[1].follow[2], "neg");
+const vp = SD.view(posSt, []), vn = SD.view(negSt, []);
+let withQ = 0;
+for (let k = 0; k < 100; k++) {
+  const hp = SD.sample(vp, r5), hn = SD.sample(vn, r5);
+  const eastD = hp[1][2] | (1 << 0); // + det spelade ♦2
+  if (eastD >> 10 & 1) withQ++; else assert.strictEqual(count(eastD), 2, "positivt utan dam kräver dubbelton");
+  assert.ok(!(hn[1][2] >> 10 & 1), "negativt: öst har inte ♦Q");
+}
+assert.ok(withQ > 50, "positiv markering ger oftast damen hos öst: " + withQ);
+assert.ok(!vp.relaxed && !vn.relaxed);
+
+// 7. Utspelet följer bokens regel: väst startar med ♦8 mot 4♠ → i slumpen är ♦8 det kort regeln ger (singel eller dubbelton)
+const R = require("../js/play-rules.js");
+const b11 = hands("AQ3 KQ62 A952 64", "84 975 KT764 A82", "KJT962 A83 QJ3 9", "75 JT4 8 KQJT753");
+const st7 = E.newPlay({ hands: b11, contract: "4S", declarer: "S" });
+E.playCard(st7, E.parseCard("D8"));
+const v7 = SD.view(st7, []);
+for (let k = 0; k < 100; k++) {
+  const h = SD.sample(v7, r5), d = h[3][2] | (1 << 6), rs = [];
+  for (let r = 12; r >= 0; r--) if (d >> r & 1) rs.push(r);
+  assert.strictEqual(R.leadCard(rs, false).rank, 6, "väst spelar ut ♦8 enligt regeln");
+}
+
 console.log("single-dummy: alla tester gick igenom");

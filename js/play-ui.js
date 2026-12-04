@@ -337,7 +337,7 @@
     else if (pl.thinking) msg = "Datorn tänker …";
     else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
     else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
-    $("#play-msg").textContent = st.done || ended ? "" : (pl.note ? pl.note + " · " : "") + msg;
+    $("#play-msg").textContent = st.done || ended ? "" : msg;
     if (st.done) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), playedOutcome(decl - Engine.needed(st)));
     else if (ended) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), "given avslutad i förtid");
     const pr = $("#play-result");
@@ -455,12 +455,6 @@
       return Engine.legalCards(st, st.turn).some((c) => c.suit === lead.suit && c.rank === lead.rank) ? lead : null;
     } catch (e) { return null; }
   }
-  // Kort förklaring till datorns kort, t.ex. "Öst ♥9: markering". Rutinkort (lågt, billigaste vinnaren) förklaras inte.
-  const ROUTINE = /^(lägger lågt|partnern vinner|lösarens val|vinner så billigt|stjäl så billigt|lågt i andra hand|sakar$)/;
-  function whyNote(seat, card) {
-    if (!card || !card.why || ROUTINE.test(card.why)) return "";
-    return seatName[Engine.SEATS[seat]] + " " + glyph(card.suit) + rankLabel(card.rank) + ": " + card.why;
-  }
   async function advance() {
     const pl = s.pl;
     if (!pl || pl.running) return;
@@ -475,7 +469,6 @@
           await waitTrick(pl);
           if (!alive(id)) return;
           Engine.finishTrick(st);
-          pl.note = "";
           render();
           continue;
         }
@@ -502,7 +495,6 @@
           // Bland korten som lösaren anser lika bra tar datorn det som boken föreskriver (js/play-rules.js)
           card = (typeof PlayRules !== "undefined" && PlayRules.pickCard(best, st)) || choose(best, st);
         }
-        pl.note = whyNote(st.turn, card);
         Engine.playCard(st, card);
         sendPlay(pl, card);
         pl.thinking = false; render();
