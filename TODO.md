@@ -1,8 +1,9 @@
 # Att göra
 
 ## Nästa
-- [ ] Handbibliotek: Jonas levererar givar som JSON (se *Givformat* i README). Kontrollera med `node tools/validate-deals.js <fil>` innan de läggs in.
-- [ ] B4-4: händer och facit stämmer inte (Väst har en spader men är spelförare i 6♠). Rätta efter foto.
+- [ ] Handbibliotek: fler böcker/teman. Bok A (88 givar, B1–B11) är inne. Kontrollera nya filer med `node tools/validate-deals.js <fil>`.
+- [ ] Rätta OCR-fel i givtexterna (se `flags.textQuality` i datafilerna; sämst: B8-4, B9-2, B9-5, B9-6, B11-7, B11-8).
+- [ ] Störd budgivning: modulen ska spela som Ö/V (originalorienteringen finns i exportfilen men är inte importerad än).
 - [ ] Synk mellan två iPads: testa den riktiga anslutningen (PeerJS) på GitHub Pages.
 - [ ] Spara framsteg per spelare (vilka givar som varit rätt/fel).
 

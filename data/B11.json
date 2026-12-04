@@ -1,0 +1,648 @@
+{
+ "section": "B11",
+ "source": "B-boken.pdf",
+ "deals": [
+  {
+   "id": "B11-1",
+   "section": "B:11",
+   "board": 1,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AQ3",
+     "H": "KQ62",
+     "D": "A952",
+     "C": "64"
+    },
+    "E": {
+     "S": "84",
+     "H": "975",
+     "D": "KT764",
+     "C": "A82"
+    },
+    "S": {
+     "S": "KJT962",
+     "H": "A83",
+     "D": "QJ3",
+     "C": "9"
+    },
+    "W": {
+     "S": "75",
+     "H": "JT4",
+     "D": "8",
+     "C": "KQJT753"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "3C"
+    },
+    {
+     "seat": "N",
+     "call": "Double"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "D8",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Med en stark sjukortsfärg och inte mycket mera har väst en perfekt\nspärröppning i 3♣. Nord har bra kort men ingen färg som är tillräckligt lång för att kliva in med. Som tur är finns en UD att ta till (13+ hfp, få klöver, längd i alla andra färger). Öst passar och syd, med 13 hfp, vet att man har utgångsstyrka och en bra trumffärg i spader. Det visar han genom att direkt bjuda 4♠.",
+    "play": "Väst väljer att spela ut sin singel. Om syd faller för frestelsen att få ett billigt stick på handen genom att lägga lågt så blir det bet. Öst får för ♦K och ger väst en stöld. Han kommer in igen på ♣A och ger väst en andra stöld.\nTar syd ♦A och trumfar ut direkt får han minst elva stick och 450."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": true,
+    "misprintCorrected": false,
+    "textQuality": "god"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 21
+   }
+  },
+  {
+   "id": "B11-2",
+   "section": "B:11",
+   "board": 2,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "KQJT963",
+     "H": "8",
+     "D": "43",
+     "C": "964"
+    },
+    "E": {
+     "S": "4",
+     "H": "J952",
+     "D": "T982",
+     "C": "KQT3"
+    },
+    "S": {
+     "S": "5",
+     "H": "AK43",
+     "D": "KQJ5",
+     "C": "A852"
+    },
+    "W": {
+     "S": "A872",
+     "H": "QT76",
+     "D": "A76",
+     "C": "J7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CK",
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord har en stralande\nspärröppning med en tät sjukorts spader. Syds styrka motiverar ett utgångsbud. Har gäller det att inte falla för frestelsen att bjuda 3NT. Spelföraren får då inte ett enda stick på nords hand och kontraktet slutar med 3-4 straff.\nEn klok syd höjer till 4♠, där nord får nytta av sin fina färg.",
+    "play": "Öst startar med ♣K och det är ett besvärande utspel! Nord riskerar att förlora ett stick i spader, ett i ruter och två i klöver. Han måste genast göra sig av med en av dessa förlorare. Träkarlen får ta ♣A och sedan spela ♥A och ♥K varvid nord sakar en klöver.\nNär det är ordnat spelar nord trumf. Försvaret kan sedan ta tre stick men nord får tio och 420."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "medel"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 21
+   }
+  },
+  {
+   "id": "B11-3",
+   "section": "B:11",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "Q73",
+     "H": "K8",
+     "D": "A3",
+     "C": "AKQJT4"
+    },
+    "E": {
+     "S": "KJ98",
+     "H": "Q2",
+     "D": "K652",
+     "C": "976"
+    },
+    "S": {
+     "S": "A542",
+     "H": "74",
+     "D": "J987",
+     "C": "532"
+    },
+    "W": {
+     "S": "T6",
+     "H": "AJT9653",
+     "D": "QT4",
+     "C": "8"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "3H"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HQ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "När väst öppnar med 3♥ är första reaktionen från nord att bjuda klöver. Nu är det ju långt till 5♣. Därför bör man i vänlig ordning överväga om inte 3NT kan vara ett alternativ. N ord har ju sju säkra stick och lär få ett &ttonde när motståndarna startar med hjärter. Det nionde då? Ja, något skall väl syd bidra med!",
+    "play": "Öst startar mycket riktigt med ♥Q och när syd lägger upp träkarlen kan du konstatera att han levt upp till förväntningarna. Han bidrar ju med ♠A vilket är just det nionde spel man tyckte att\n| han var skyldig att ha. Precis nio stick oc\nh 400 till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "medel"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 21
+   }
+  },
+  {
+   "id": "B11-4",
+   "section": "B:11",
+   "board": 4,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "KQ2",
+     "H": "AT4",
+     "D": "K852",
+     "C": "AJ3"
+    },
+    "E": {
+     "S": "A987",
+     "H": "Q73",
+     "D": "QT3",
+     "C": "874"
+    },
+    "S": {
+     "S": "654",
+     "H": "KJ9652",
+     "D": "A4",
+     "C": "96"
+    },
+    "W": {
+     "S": "JT3",
+     "H": "8",
+     "D": "J976",
+     "C": "KQT52"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CK",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Med 17 hp och jämn hand öppnar nord med 1NT. Syd vet att nord har minst två hjärter (jämn hand!). Därför är hjärter en bra trumf (minst 8). Då får syd räkna hfp och han har 10, vilket räcker till utgång när nord har minst 16. Inget att ödsla tid på - ett direkt 4♥ blir budet.",
+    "play": "Väst startar med ♣K, vilket syd noterar med intresse. Det lovar ju också damen. Nord får ta A och sedan ♥A och en liten hjärter till kungen. Tyvärr satt inte trumfen 2-2 och öst skall ha för ♥Q. Det kan emellertid vänta för nu spelar syd en liten klöver. Han odlar därmed bordets J. På den kan spelföraren saka en spaderhacka.\nOm inte syd spelat så fint hade han varit tvungen att hoppas på att väst skulle ha 4♥ för att odla två stick där. Det hade gått dåligt! Nu blev det tio stick och 620 till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "god"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 21
+   }
+  },
+  {
+   "id": "B11-5",
+   "section": "B:11",
+   "board": 5,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "94",
+     "H": "T6",
+     "D": "AQJT732",
+     "C": "Q4"
+    },
+    "E": {
+     "S": "K875",
+     "H": "Q84",
+     "D": "85",
+     "C": "KT86"
+    },
+    "S": {
+     "S": "QJ32",
+     "H": "A73",
+     "D": "K94",
+     "C": "A52"
+    },
+    "W": {
+     "S": "AT6",
+     "H": "KJ952",
+     "D": "6",
+     "C": "J973"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord har en fin-fin\nspärröppning i ruter. Den har gången är det mest partnern han spärrar! Lyckligtvis litar syd på att nord har sju ruter av god kvalitet. I så fall borde det finnas nio stick med hjälp av syds båda ess och ruterkungen. 3♦ går alltså säkert hem. Men i så fall ordnar sig 3NT lika bra, och det ger ju avsevart mycket bättre betalt! Syd bjuder alltså utgången.",
+    "play": "Väst startar med 92 från sin femkortsfärg och öst spelar på damen (högt i tredje hand). Det är en bra start för försvaret men syds berdakningar håller streck. Han har nio säkra stick och dem tar han direkt!\nJämn hemgång i 3NT och 600 till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "medel"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 22
+   }
+  },
+  {
+   "id": "B11-6",
+   "section": "B:11",
+   "board": 6,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "86",
+     "H": "AKJT9754",
+     "D": "Q3",
+     "C": "5"
+    },
+    "E": {
+     "S": "A742",
+     "H": "3",
+     "D": "KJ86",
+     "C": "Q763"
+    },
+    "S": {
+     "S": "Q9",
+     "H": "Q6",
+     "D": "A9742",
+     "C": "J984"
+    },
+    "W": {
+     "S": "KJT53",
+     "H": "82",
+     "D": "T5",
+     "C": "AKT2"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "C6",
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Med en stabil åttakortsfärg får nord inte hålla igen. Handen passar bra för en spärröppning med 4♥. Ingen har något att tillagga även om både öst och väst kanske är sugna på att bjuda. Öst lägger närmast till hands för en UD, men handen är för svag,",
+    "play": "Nord har nio säkra stick så det héinger på utspelet om han skall få ett tionde eller ej. Öst spelar inte ut från sitt ess och väljer heller inte sin singeltrumf. Valet står alltså mellan ruter och klöver,\nVäljer han ruter får bordet lägga lågt och nord får sitt tionde stick på ♦Q. Väljer öst klöver lär kontraktet gå en straff,\n620 till NS eller 100 till ÖV.\nOBS! Blir det en straff får nord trosta sig med att 4♥ nog gått hem för ÖV - men hur skall de komma ini budgivningen?"
+   },
+   "notes": [
+    "Utspel: C6 (D8)"
+   ],
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "god"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 22
+   }
+  },
+  {
+   "id": "B11-7",
+   "section": "B:11",
+   "board": 7,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "A87",
+     "H": "Q543",
+     "D": "6",
+     "C": "AKQJ6"
+    },
+    "E": {
+     "S": "KQJT942",
+     "H": "7",
+     "D": "JT9",
+     "C": "43"
+    },
+    "S": {
+     "S": "3",
+     "H": "AKJT98",
+     "D": "AK87",
+     "C": "52"
+    },
+    "W": {
+     "S": "65",
+     "H": "62",
+     "D": "Q5432",
+     "C": "T987"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "3S"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT",
+     "alert": true
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5S",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "7H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H6",
+   "answer": {
+    "contract": "7H",
+    "declarer": "S",
+    "explanation": "Öst har en utmärkt spärröppning och 3♠ är en spärr som brukar ställa till trassel för motståndarna. Så icke denna gång! Syd har fina kort och får absolut inte passa. Handen har fel mönster för en UD så han kliver in med 4♥.\nNord, som kan bidra med massor av stick, inser att man har ett högt spel. Han frågar efter ess med 4NT (KCB) och får svaret 5♠ = 3 ess. Det innebär att syd har två riktiga’ ess och trumfkungen. Då borde det finnas tretton stick så nord oper linan ut!",
+    "play": "Det vedertagna utspelet mot storslam är en trumf. Efter östs spärr kan\nväl väst tänkas spela ut AG istallet. Syd ser till att dra ut trumfen direkt och har\nsedan tretton säkra stick. 1 2210 till NS och en rejäl stiarkning av\nbankkontot!"
+   },
+   "notes": [
+    "Utspel: H6 (S6)"
+   ],
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": true,
+    "misprintCorrected": false,
+    "textQuality": "låg"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 22
+   }
+  },
+  {
+   "id": "B11-8",
+   "section": "B:11",
+   "board": 8,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "3",
+     "H": "K632",
+     "D": "QT752",
+     "C": "942"
+    },
+    "E": {
+     "S": "7",
+     "H": "AQ84",
+     "D": "AJ94",
+     "C": "K876"
+    },
+    "S": {
+     "S": "AQT8642",
+     "H": "75",
+     "D": "8",
+     "C": "QT3"
+    },
+    "W": {
+     "S": "KJ95",
+     "H": "JT9",
+     "D": "K63",
+     "C": "AJ5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Double"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass",
+     "annotation": "!!"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HJ",
+   "answer": {
+    "contract": "3S",
+    "declarer": "S",
+    "doubled": "X",
+    "explanation": "Du har blivit varnad för att det kan bli ett dyrbart nöje att spärröppna. Hur kan man då råka illa ut? Jo, se bara!\nSyd öppnar med spärrbudet 3♠. Västs hand passar varken för ett inkliv eller en UD, så han passar. När det blir östs tur så har han en perfekt hand får en UD. Då väst skall bjuda så tänker han väl att 3NT borde ordna sig.\nEtt annat sätt att resonera är att det nog går förfärligt dåligt för syd att spela 3♠. Varför inte låta honom göra det. Därmed passar väst och förvandlar upplysnings-dubblingen till en straffdubbling!",
+    "play": "Väst startar med ♥J och syd lär i bästa fall få fem stick. Det innebär 4 straff. Taxan &terfinns på baksidan av dubblingskortet. 4 straff blir 800 till ÖV.\nOm väst bjuder 3NT så går det säkert hem, kanske med någon övertrick. Det blir sämre betalt - 'bara’ 430 till ÖV."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": true,
+    "misprintCorrected": false,
+    "textQuality": "låg"
+   },
+   "source": {
+    "file": "B-boken.pdf",
+    "pdf_page": 22
+   }
+  }
+ ]
+}

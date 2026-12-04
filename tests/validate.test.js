@@ -1,7 +1,7 @@
 // Kör: node tests/validate.test.js
 const assert = require("assert");
 const { checkDeal } = require("../tools/validate-deals.js");
-const deals = require("../data/B4.json").deals;
+const deals = require("./fixtures/gamla-B4.json").deals;
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
 assert.deepStrictEqual(checkDeal(deals[0]).errors, [], "B4-3 ska vara felfri");
