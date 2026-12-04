@@ -64,7 +64,18 @@ $("#start").onclick=()=>{startTraining();try{if(!document.fullscreenElement)docu
 function beginB4(){$("#explanation-box").classList.add("hidden");let deals=s.b4data.deals;s.deal=deals[s.dealIndex%deals.length];s.dealIndex++;s.bids=[];s.checks=[];s.turnIndex=0;s.passes=0;s.ended=false;$("#answer").classList.add("hidden");$("#contract").innerHTML="B4 · Giv "+s.deal.board+"<small>"+s.deal.vulnerability+" · giv "+s.deal.dealer+"</small>";renderCurrentHand();renderAuctionState();page("game");advanceForcedEW()}
 function renderCards(root,hand){root.innerHTML="";let order=["S","H","D","C"];order.forEach(suit=>{[...(hand?.[suit]||[])].forEach(rank=>{let b=document.createElement("button"),glyph=suitGlyph[suit];b.className="card"+("HD".includes(suit)?" red":"")+(suit==="H"||suit==="C"?" gray-suit":"");b.innerHTML="<span>"+rank+"</span><span>"+glyph+"</span>";b.setAttribute("aria-label",rank+" "+glyph);root.append(b)})})}function renderCurrentHand(){let seats=humanSeats(),turn=auctionSeat();let seat=seats.includes(turn)?turn:(seats.includes("N")?"N":seats.includes("S")?"S":seats[0]);$("#north-hand").innerHTML="";$("#south-hand").innerHTML="";if(seat==="N")renderCards($("#north-hand"),s.deal.hands[seat]);else if(seat==="S")renderCards($("#south-hand"),s.deal.hands[seat]);document.querySelector(".dummy.north").classList.toggle("hand-active",seat==="N");document.querySelector(".dummy.south").classList.toggle("hand-active",seat==="S")}
 function auctionSeat(){if(!s.deal)return humanSeats()[0]||"N";let seat=s.deal.dealer;for(let i=0;i<s.turnIndex;i++)seat=nextSeat[seat];return seat}
-function formatCall(call){if(call==="Pass")return "Pass";if(call==="Double")return "Dbl";if(call==="Redouble")return "Rdbl";return String(call??"—")}
+function formatCall(call){
+  if(call==="Pass")return "Pass";
+  if(call==="Double")return "Dbl";
+  if(call==="Redouble")return "Rdbl";
+  const value=String(call??"—").trim();
+  const match=value.match(/^([1-7])\s*(C|D|H|S|NT)$/i);
+  if(match){
+    const symbols={C:"♣",D:"♦",H:"♥",S:"♠",NT:"NT"};
+    return match[1]+symbols[match[2].toUpperCase()];
+  }
+  return value;
+}
 function renderBidHistory(){
   const history=$("#history");
   if(!history)return;
