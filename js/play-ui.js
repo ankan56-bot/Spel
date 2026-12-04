@@ -196,6 +196,7 @@
     $("#play-msg").textContent = "";
   }
   // Resultattext mitt på bordet, t.ex. "4♥ Syd – går hem med 1 överstick"
+  const playedOutcome = (over) => (over > 0 ? over + " övertrick" : over === 0 ? "jämn hemgång" : -over + " straff");
   const outcome = (over) => (over > 0 ? "går hem med " + over + " överstick" : over === 0 ? "går hem" : "går " + -over + " ner");
   function setCenter(head, rest, note) {
     const c = $("#center-result");
@@ -212,20 +213,26 @@
     if (!s.deal || !s.ended || s.pl || s.revealed) return;
     if (s.count === 2 && fromRemote !== true) Sync.send("endhand");
     revealHands();
+    const deal = s.deal, live = () => s.deal === deal && s.revealed && !s.pl;
     const fc = Engine.finalContract(s.bids);
-    if (!fc) { setCenter("Alla passade", ""); return; }
-    let st;
-    try { st = Engine.newPlay({ hands: s.deal.hands, contract: fc.call, declarer: fc.declarer }); } catch (e) { return; }
-    const head = headHtml(st.level, st.trump, fc.dbl, st.declarer), deal = s.deal;
-    setCenter(head, "", "Räknar …");
-    try {
-      const ns = await ddsAsk({ hands: st.hands, trump: st.trump, turn: st.turn });
-      if (s.deal !== deal || !s.revealed || s.pl) return;
-      const tricks = Engine.side(st.declarer) === 0 ? ns : 13 - ns;
-      setCenter(head, outcome(tricks - Engine.needed(st)), "med bästa spel");
-    } catch (e) {
-      if (s.deal === deal && s.revealed && !s.pl) setCenter(head, "");
+    let st = null;
+    if (fc) { try { st = Engine.newPlay({ hands: s.deal.hands, contract: fc.call, declarer: fc.declarer }); } catch (e) { st = null; } }
+    if (!st) setCenter("Alla passade", "");
+    else {
+      const head = headHtml(st.level, st.trump, fc.dbl, st.declarer);
+      setCenter(head, "", "Räknar …");
+      try {
+        const ns = await ddsAsk({ hands: st.hands, trump: st.trump, turn: st.turn });
+        if (!live()) return;
+        const tricks = Engine.side(st.declarer) === 0 ? ns : 13 - ns;
+        setCenter(head, outcome(tricks - Engine.needed(st)), "med bästa spel");
+      } catch (e) {
+        if (live()) setCenter(head, "");
+      }
     }
+    // tabellen "Bästa möjliga kontrakt" (bara med DDS – den gamla lösaren tar minuter)
+    if (!live()) return;
+    if (live() && await ddsReady()) startDds({ st: st || { declarer: -1, trump: null } }, live);
   }
 
   const suitHtml = (suit) => '<span class="' + (isRed(suit) ? "rd" : "") + '">' + glyph(suit) + "</span>";
@@ -290,7 +297,7 @@
     else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
     else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
     $("#play-msg").textContent = st.done || ended ? "" : msg;
-    if (st.done) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), outcome(decl - Engine.needed(st)));
+    if (st.done) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), playedOutcome(decl - Engine.needed(st)));
     else if (ended) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), "given avslutad i förtid");
     const pr = $("#play-result");
     if (st.done || ended) {
@@ -299,7 +306,7 @@
       const ans = (s.deal && s.deal.answer) || {};
       if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
       pr.classList.remove("hidden");
-      if (s.ddsEngine === "dds" && st.done) startDds(pl);
+      ddsReady().then((ok) => { if (ok) startDds(pl); });
     }
     else pr.classList.add("hidden");
   }
@@ -349,24 +356,33 @@
     box.innerHTML = html;
     box.classList.remove("hidden");
   }
-  async function startDds(pl) {
+  // pl: spelet (eller {st:{declarer,trump}} när handen avslutats efter budgivningen); live(): gäller tabellen fortfarande?
+  // Är DDS (WebAssembly) laddad? Frågar workern en gång om det inte är känt än.
+  async function ddsReady() {
+    if (!s.ddsEngine && s.deal) {
+      try { await ddsAsk({ hands: Engine.newPlay({ hands: s.deal.hands, contract: "7NT", declarer: "S" }).hands, trump: -1, turn: 0 }); } catch (e) { return false; }
+    }
+    return s.ddsEngine === "dds";
+  }
+  async function startDds(pl, live) {
     if (pl.dds || !s.deal) return;
     pl.dds = { cells: {} };
     const id = pl.id, total = 20;
+    if (!live) live = () => alive(id);
     let done = 0;
     // trumffärgen för det spelade kontraktet först; samma trumffärg i följd så att lösarens minne återanvänds
     const order = DEN.slice().sort((a, b) => (b === (pl.st.trump < 0 ? "NT" : "SHDC"[pl.st.trump])) - (a === (pl.st.trump < 0 ? "NT" : "SHDC"[pl.st.trump])));
     drawDds(pl, 0, total);
     for (const d of order) {
       for (const seat of [0, 1, 2, 3]) {
-        if (!alive(id)) return;
+        if (!live()) return;
         let v;
         try {
           const st = Engine.newPlay({ hands: s.deal.hands, contract: "1" + d, declarer: Engine.SEATS[seat] });
           const ns = await ddsAsk({ id: done, hands: st.hands, trump: st.trump, turn: st.turn });
           v = (seat & 1) === 0 ? ns : 13 - ns;
-        } catch (e) { if (alive(id)) console.error("DDS-tabell:", e); return; }
-        if (!alive(id)) return;
+        } catch (e) { if (live()) console.error("DDS-tabell:", e); return; }
+        if (!live()) return;
         pl.dds.cells[seat + d] = v; done++;
         drawDds(pl, done, total);
       }
