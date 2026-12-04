@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06251e">
+<title>Spel · Bridgebudgivning</title>
+<style>
+:root{--bg:#06251e;--panel:#10372d;--panel2:#0b3027;--line:#205444;--cream:#f4efdc;--muted:#a1b9ad;--green:#17624d;--gold:#a18a3d;--red:#ed7776}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 16px;font-weight:650}button:focus-visible,input:focus-visible{outline:3px solid #d5bd62;outline-offset:2px}.hidden{display:none!important}.wrap{max-width:1220px;margin:auto;padding:20px}.eyebrow{font-size:.76rem;letter-spacing:.14em;color:var(--muted);font-weight:750}.brand-space{height:clamp(150px,24vw,270px);display:grid;place-items:center;margin:-8px auto 16px;max-width:900px}.brand-space img{display:block;width:100%;height:100%;object-fit:contain}.brand-placeholder{border:1px dashed #326451;border-radius:20px;padding:12px 26px;color:#c7c29f;letter-spacing:.08em;font-weight:800;text-align:center}.hero h1{font:700 clamp(2.7rem,6vw,4.4rem)/1.08 Georgia,serif;margin:0 0 16px}.hero p{color:var(--muted);font-weight:600}.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;margin:18px 0}.panel h2,.panel h3{font-family:Georgia,serif;margin:0 0 12px}.field{display:grid;gap:8px;margin:14px 0}.field label{font:700 1.3rem Georgia,serif}.field input{width:100%;background:#06251e;color:var(--cream);border:2px solid var(--line);border-radius:16px;padding:17px;font-size:1.05rem}.actions{display:flex;gap:10px;align-items:center}.primary{background:#17624d;border-color:#17624d;flex:1}.subtle{background:transparent}.note{font-size:.9rem;color:var(--muted);line-height:1.5;margin:12px 0 0}.page-title{font:700 clamp(2.4rem,5vw,3.8rem) Georgia,serif;margin:0 0 8px}.roomline{color:var(--muted);font-weight:650;margin:14px 0 18px}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.choice{min-height:84px;text-align:left;background:transparent;border:2px solid var(--line);font:700 1.45rem Georgia,serif}.choice.selected{background:#17624d;border-color:#a18a3d;box-shadow:inset 0 0 0 1px #a18a3d}.choice:disabled{opacity:.28;cursor:not-allowed}.section-label{font:700 1.35rem Georgia,serif;margin:24px 0 10px}.seat-grid .choice{font-size:1.3rem}.choice small{display:block;font:600 .92rem system-ui;color:var(--muted);margin-top:5px}.ready{color:var(--muted);font-weight:650;margin:18px 0}.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}.book{border:1px solid var(--line);border-radius:18px;background:#0b3027;padding:12px}.book-toggle{width:100%;text-align:left;background:#10372d;font:700 1.45rem Georgia,serif;margin-bottom:10px}.book-toggle.selected{background:#17624d;border-color:#a18a3d}.topic{display:block;width:100%;text-align:left;background:#0d3329;border:1px solid var(--line);border-radius:12px;margin:7px 0;padding:12px;font-size:.95rem;line-height:1.3}.topic.selected{background:#17624d;border-color:#a18a3d}.footer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.footer-actions .primary{flex:0 1 auto}.game-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);background:#0b3027}.game-toolbar button{padding:9px 13px;font-size:.9rem;background:transparent}.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:14px;padding:14px;max-width:1500px;margin:auto}.table-area{background:#104b39;border:2px solid var(--gold);border-radius:28px;padding:clamp(12px,2vw,24px);min-height:calc(100dvh - 90px);display:flex;flex-direction:column;justify-content:space-between}.hand-label{font-weight:750;margin-bottom:8px}.cards{display:flex;gap:0;overflow-x:auto;padding:2px 0 12px}.card{flex:0 0 clamp(42px,5.1vw,68px);height:clamp(94px,11vw,142px);border:1px solid #d5d0c3;border-radius:12px;background:#fffdf6;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px;margin-right:-5px;font:700 clamp(1.2rem,2.4vw,2rem) Georgia,serif;box-shadow:0 2px 4px #001a1270}.card.red{color:#c62832}.card:active{transform:translateY(-5px)}.card span{font-size:1.05em}.center-board{flex:1;display:grid;grid-template-columns:1fr minmax(160px, .75fr) 1fr;grid-template-rows:auto 1fr auto;align-items:center;gap:10px;min-height:270px}.dummy{border-radius:16px;background:#082f25;border:1px solid #28604c;padding:12px;text-align:center;min-width:0}.dummy strong{display:block}.dummy .backs{color:#f5e8ce;letter-spacing:-.3em;font-size:1.1rem;white-space:nowrap;overflow:hidden}.contract{text-align:center;font:700 clamp(2.5rem,5vw,4rem) Georgia,serif}.contract small{display:block;font:600 .9rem system-ui;color:var(--muted);margin-top:8px}.dummy.north{grid-column:2}.dummy.west{grid-column:1;grid-row:2}.dummy.east{grid-column:3;grid-row:2}.dummy.south{grid-column:2;grid-row:3}.bid-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;align-self:start}.bid-box h2{font:700 1.4rem Georgia,serif;margin:0 0 12px}.history{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.history span{background:#0b3027;border-radius:8px;padding:8px 3px;text-align:center;font-weight:700;font-size:.88rem}.bid-controls{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}.bid-controls button{padding:10px 2px;background:#0b3027}.bid-controls .pass{grid-column:span 5;background:#17624d}.side-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.side-actions button{font-size:.9rem;padding:10px 6px}.answer{background:#0b3027;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}.mobile-title{display:none}
+@media(min-width:1100px){.game-layout{grid-template-columns:minmax(0,1fr) 270px}.table-area{min-height:calc(100dvh - 72px)}}
+@media(max-width:760px){.wrap{padding:14px}.brand-space{height:160px}.choice-grid{grid-template-columns:1fr}.book-grid{grid-template-columns:1fr}.game-layout{grid-template-columns:1fr;padding:8px}.table-area{min-height:auto;padding:12px;border-radius:20px}.game-toolbar{gap:5px;padding:8px}.game-toolbar button{font-size:.78rem;padding:8px}.center-board{min-height:210px;grid-template-columns:1fr 1.2fr 1fr;gap:6px}.dummy{padding:8px 4px;font-size:.82rem}.contract{font-size:2.2rem}.card{flex-basis:clamp(38px,9vw,54px);height:100px}.bid-box{padding:12px}.bid-controls button{padding:8px 2px}.side-actions{grid-template-columns:repeat(4,minmax(0,1fr))}.side-actions button{font-size:.78rem}.desktop-only{display:none}}
+</style>
+</head>
+<body>
+<section id="page-home" class="wrap">
+  <div class="brand-space" aria-label="Logotyp">
+    <div class="brand-placeholder">JONAS BRIDGE BUDGIVNING<br><small>NORDISK STANDARD</small></div>
+  </div>
+  <header class="hero"><h1>Budträning</h1><p>Nordisk standard. Skriv samma rumskod på båda enheterna för att spela tillsammans.</p></header>
+  <section class="panel">
+    <div class="field"><label for="room-code">Rumskod</label><input id="room-code" placeholder="T.EX. K7M2QX" maxlength="12" autocomplete="off"></div>
+    <div class="field"><label for="player-name">Namn (valfritt)</label><input id="player-name" placeholder="Ditt namn" maxlength="24"></div>
+    <div class="actions"><button id="create-room" class="subtle">Skapa ny kod</button><button id="join-room" class="primary">Anslut</button></div>
+    <p class="note">Båda måste skriva exakt samma kod. Koden fungerar som ett privat rum och kan vara vad som helst, minst 5 tecken.</p>
+    <p id="home-error" class="note" role="status"></p>
+  </section>
+</section>
+<section id="page-players" class="wrap hidden">
+  <h1 class="page-title">Spelarrum</h1><p class="roomline" id="room-status">Rum · Ansluten</p>
+  <section class="panel"><h2>Hur många spelare?</h2><div class="choice-grid" id="player-count">
+    <button class="choice" data-count="1">1 spelare</button><button class="choice" data-count="2">2 spelare</button>
+  </div>
+  <div id="seat-section" class="hidden"><h2 class="section-label">Var vill du sitta?</h2><p class="note" id="seat-help">Välj Nord, Syd eller båda.</p>
+    <div class="choice-grid seat-grid" id="seat-grid">
+      <button class="choice" data-seat="N">Nord<small>Välj plats</small></button><button class="choice" data-seat="S">Syd<small>Välj plats</small></button><button class="choice" data-seat="NS">Nord och Syd<small>Styr båda händerna</small></button>
+    </div><p class="ready" id="seat-status"></p>
+  </div>
+  <div class="footer-actions"><button id="back-home" class="subtle">Byt rum</button><button id="to-themes" class="primary" disabled>Fortsätt</button></div></section>
+</section>
+<section id="page-themes" class="wrap hidden">
+  <h1 class="page-title">Välj speltema</h1><p class="roomline" id="theme-status"></p>
+  <div class="book-grid" id="book-grid"></div>
+  <div class="footer-actions"><button id="back-players">Tillbaka</button><button id="start-game" class="primary">Starta träning</button></div>
+</section>
+<section id="page-game" class="hidden">
+  <nav class="game-toolbar"><button id="change-theme">Byt tema</button><button id="change-seat">Byt plats</button><button id="change-room">Byt rum</button><button id="fullscreen">Helskärm av/på</button></nav>
+  <main class="game-layout">
+    <section class="table-area">
+      <div><div class="hand-label" id="hand-label">Padda (Syd) · Du</div><div class="cards" id="hand-cards"></div></div>
+      <div class="center-board">
+        <div class="dummy north"><strong>Nord</strong><span class="backs">▧ ▧ ▧ ▧ ▧</span></div>
+        <div class="dummy west"><strong>Väst</strong><span class="backs">▧ ▧ ▧ ▧</span></div>
+        <div class="dummy east"><strong>Öst</strong><span class="backs">▧ ▧ ▧ ▧</span></div>
+        <div class="contract" id="contract">—<small>Budgivning</small></div>
+        <div class="dummy south"><strong>Syd · Du</strong><span class="backs">▧ ▧ ▧ ▧</span></div>
+      </div>
+      <div><div class="hand-label">Budgivning</div><div class="bid-controls" id="bid-controls"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>♣</button><button class="red">♦</button><button class="red">♥</button><button class="red">♠</button><button>NT</button><button class="pass">Pass</button></div></div>
+    </section>
+    <aside><section class="bid-box"><h2>Budhistorik</h2><div class="history" id="history"><span>Nord</span><span>Öst</span><span>Syd</span><span>Väst</span></div></section>
+      <section class="bid-box side-actions"><button id="play">Spela</button><button id="correct">Rätta</button><button id="rebid">Bjud om</button><button id="new-deal">Ny giv</button><div id="answer" class="answer hidden">Facit visas här när rättningen kopplas in.</div></section>
+    </aside>
+  </main>
+</section>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const pages=["home","players","themes","game"];
+const state={room:"",name:"",count:0,seats:[],topics:new Set(),bid:[],selectedBidLevel:null,selectedSuit:null};
+const bookData=[
+ {name:"Bok A",topics:["Uppvärmning – sangspel","Uppvärmning – färgspel","Staymans 2♣","Stenbergs 2NT","Öppning i färg – SH har inte trumfstöd","Öppning i färg – SHs andra bud","Inkliv","Upplysningsdubbling","Starka öppningar","Svaga 2-öppningar","Spärrbudgivning"]},
+ {name:"Bok B",topics:["Alla slags givar","1NT, Stayman och överföringar","Stenberg 2NT (stöd i hög- och lågfärg)","2♣-öppning (starka givar)","Essfråga (RKC) – alla färger","Slambudgivning i färg (kontrollbud och RKC)","Slambudgivning i sang","Trumfstöd (stödbud i färg)","Sanghänder (1NT/2NT och svar)","Inviter (invit eller utgång)","Tvåfärgshänder (andra bud)","Svaga öppningar och spärrbud","Upplysningsdubbling (dubbla och svara, alltid störd)","Inkliv och dubbling (alla bjuder)"]},
+ {name:"Bok C",topics:["Öppningar","Svar på öppning","Fortsatt budgivning","Störd budgivning","Slutbud och utspel"]}
+];
+function showPage(name){pages.forEach(p=>$("#page-"+p).classList.toggle("hidden",p!==name));window.scrollTo(0,0)}
+function normalizeRoom(v){return v.trim().toUpperCase().replace(/\s+/g,"")}
+function enterRoom(create){const code=create?Math.random().toString(36).slice(2,8).toUpperCase():normalizeRoom($("#room-code").value);if(code.length<5){$("#home-error").textContent="Rumskoden måste vara minst 5 tecken.";return}state.room=code;state.name=$("#player-name").value.trim();$("#room-code").value=code;$("#home-error").textContent="";$("#room-status").textContent="Rum "+code+" · Ansluten";showPage("players")}
+$("#create-room").onclick=()=>enterRoom(true);$("#join-room").onclick=()=>enterRoom(false);
+$$("[data-count]").forEach(b=>b.onclick=()=>{state.count=+b.dataset.count;state.seats=[];$$("[data-count]").forEach(x=>x.classList.toggle("selected",x===b));$("#seat-section").classList.remove("hidden");$("#seat-help").textContent=state.count===1?"Välj Nord, Syd eller Nord och Syd. Du styr själv de valda händerna.":"Två spelare väljer varsin plats. En upptagen plats blir otillgänglig.";renderSeats()});
+function renderSeats(){const grid=$("#seat-grid");grid.innerHTML="";const seats=state.count===1?[["N","Nord","Spela med datorn som Syd"],["S","Syd","Spela med datorn som Nord"],["NS","Nord och Syd","Du styr båda händerna"]]:[["N","Nord","Välj plats"],["S","Syd","Välj plats"]];seats.forEach(([id,label,desc])=>{const b=document.createElement("button");b.className="choice"+(state.seats.includes(id)?" selected":"");b.dataset.seat=id;b.innerHTML=label+"<small>"+desc+"</small>";b.onclick=()=>{if(state.count===1){state.seats=[id]}else if(state.seats.includes(id)){state.seats=state.seats.filter(s=>s!==id)}else if(state.seats.length<2){state.seats.push(id)}renderSeats()};if(state.count===2&&state.seats.length===2&&!state.seats.includes(id))b.disabled=true;grid.append(b)});$("#seat-status").textContent=state.count===1?(state.seats.length?"Du spelar "+({N:"Nord",S:"Syd",NS:"Nord och Syd"}[state.seats[0]])+".":"Välj plats."):state.seats.length===0?"Välj Nord eller Syd.":state.seats.length===1?"Välj den andra platsen på den andra enheten.":"Nord och Syd är valda.";$("#to-themes").disabled=state.count===1?!state.seats.length:state.seats.length!==2}
+$("#to-themes").onclick=()=>{renderBooks();$("#theme-status").textContent="Rum "+state.room+" · "+(state.count===1?"1 spelare":"2 spelare")+" · "+state.seats.join(" / ");showPage("themes")};$("#back-home").onclick=()=>showPage("home");$("#back-players").onclick=()=>showPage("players");
+function renderBooks(){const root=$("#book-grid");root.innerHTML="";bookData.forEach((book,bi)=>{const box=document.createElement("section");box.className="book";const head=document.createElement("button");head.className="book-toggle";head.textContent=book.name;head.onclick=()=>{const keys=book.topics.map((_,ti)=>bi+"-"+ti);const all=keys.every(k=>state.topics.has(k));keys.forEach(k=>all?state.topics.delete(k):state.topics.add(k));renderBooks()};head.classList.toggle("selected",book.topics.every((_,ti)=>state.topics.has(bi+"-"+ti)));box.append(head);book.topics.forEach((topic,ti)=>{const k=bi+"-"+ti;const b=document.createElement("button");b.className="topic"+(state.topics.has(k)?" selected":"");b.textContent=topic;b.onclick=()=>{state.topics.has(k)?state.topics.delete(k):state.topics.add(k);renderBooks()};box.append(b)});root.append(box)})}
+$("#start-game").onclick=()=>{if(!state.topics.size){state.topics.add("1-0");renderBooks()}renderHand();showPage("game")};
+const sample=["A♠","K♠","T♠","6♠","3♥","J♥","8♥","4♥","2♥","Q♦","9♦","4♦","2♦","K♣"];
+function renderHand(){const root=$("#hand-cards");root.innerHTML="";sample.forEach((v,i)=>{const suit=v.slice(-1),rank=v.slice(0,-1),b=document.createElement("button");b.className="card"+("♥♦".includes(suit)?" red":"");b.innerHTML="<span>"+rank+"</span><span>"+suit+"</span>";b.setAttribute("aria-label",rank+" "+suit);b.onclick=()=>{b.classList.toggle("selected");b.style.transform=b.classList.contains("selected")?"translateY(-10px)":""};root.append(b)});$("#hand-label").textContent=(state.name||"Du")+" ("+(state.seats.includes("N")?"Nord":state.seats.includes("S")?"Syd":"Nord och Syd")+") · Du"}
+$("#bid-controls").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.bid.push(b.textContent.trim());$("#history").innerHTML=state.bid.map((v,i)=>"<span>"+["N","Ö","S","V"][i%4]+"<br>"+v+"</span>").join("");$("#contract").innerHTML=b.textContent.trim()+"<small>Senaste bud</small>"});
+$("#play").onclick=()=>{$("#answer").classList.add("hidden");$("#contract").innerHTML="Spel<small>Spelmodul kopplas in här</small>"};
+$("#correct").onclick=()=>$("#answer").classList.toggle("hidden");
+$("#rebid").onclick=()=>{state.bid=[];$("#history").innerHTML="<span>Nord</span><span>Öst</span><span>Syd</span><span>Väst</span>";$("#contract").innerHTML="—<small>Budgivning</small>"};
+$("#new-deal").onclick=()=>{state.bid=[];renderHand();$("#history").innerHTML="<span>Nord</span><span>Öst</span><span>Syd</span><span>Väst</span>";$("#contract").innerHTML="—<small>Ny giv</small>"};
+$("#change-theme").onclick=()=>showPage("themes");$("#change-seat").onclick=()=>showPage("players");$("#change-room").onclick=()=>showPage("home");
+$("#fullscreen").onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){$("#fullscreen").textContent="Helskärm stöds inte här"}};
+</script>
+</body></html>
