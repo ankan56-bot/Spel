@@ -4,6 +4,8 @@
    och det kort som fungerar bäst i snitt vinner. Kort som är exakt lika bra lämnas till bokens regler (js/play-rules.js).
    Ren logik utan DOM – körs i lösarens Web Worker och i Node. Konventioner som js/engine.js. */
 (function (root) {
+  // Bokens regel för vilket kort som spelas ut i en färg (js/play-rules.js) – används för att tolka utspelet
+  const Rules = root.PlayRules || (typeof require !== "undefined" ? (() => { try { return require("./play-rules.js"); } catch (e) { return null; } })() : null);
   const pop = (m) => { let n = 0; while (m) { m &= m - 1; n++; } return n; };
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   function rng(seed) {
@@ -59,7 +61,7 @@
      Gäller handen som den var från början (kort på hand + kort platsen redan spelat). */
   const HCP = (m) => (m >> 12 & 1) * 4 + (m >> 11 & 1) * 3 + (m >> 10 & 1) * 2 + (m >> 9 & 1);
   const SEATIDX = { N: 0, E: 1, S: 2, W: 3 };
-  const blank = () => ({ min: 0, max: 40, len: [0, 0, 0, 0], maxLen: [13, 13, 13, 13], balanced: false, have: [0, 0, 0, 0], follow: [null, null, null, null], discard: [null, null, null, null], trump: -1 });
+  const blank = () => ({ min: 0, max: 40, len: [0, 0, 0, 0], maxLen: [13, 13, 13, 13], balanced: false, have: [0, 0, 0, 0], follow: [null, null, null, null], discard: [null, null, null, null], trump: -1, lead: null });
   function inferences(st, bids) {
     const c = [0, 1, 2, 3].map(blank);
     let opened = -1; // platsen som öppnade
@@ -120,6 +122,8 @@
     if (st.history.length || st.trick.length) {
       const lead = st.history.length ? st.history[0].cards[0] : st.trick[0];
       if (lead.rank >= 8 && lead.rank <= 11) c[lead.seat].have[lead.suit] |= 1 << (lead.rank - 1);
+      // Utspelaren följde bokens regel för vilket kort i färgen (mjuk slutsats, släpps som markeringarna)
+      c[lead.seat].lead = { suit: lead.suit, rank: lead.rank };
     }
     c.forEach((x) => { x.trump = st.trump; });
     return c;
@@ -142,6 +146,12 @@
       if (f === "neg" && (h[s] & HONORS)) return false;
       if (d === "pos" && !(h[s] & ((1 << 12) | (1 << 11)))) return false;
       if (d === "neg" && (h[s] >> 12 & 1)) return false;
+    }
+    if (level >= 2 && cons.lead && Rules) {
+      const rs = [];
+      for (let r = 12; r >= 0; r--) if (h[cons.lead.suit] >> r & 1) rs.push(r);
+      const lc = Rules.leadCard(rs, cons.trump < 0);
+      if (!lc || lc.rank !== cons.lead.rank) return false;
     }
     return true;
   }

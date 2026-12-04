@@ -8,7 +8,7 @@
 const V = (self.location.search.match(/[?&]v=([^&]*)/) || [])[1] || "";
 const q = V ? "?v=" + V : "";
 let solver = null, engine = "js";
-try { importScripts("./single-dummy.js" + q); } catch (e) { console.warn("js/single-dummy.js kunde inte laddas – bara dubbeldummy.", e && e.message); }
+try { importScripts("./play-rules.js" + q, "./single-dummy.js" + q); } catch (e) { console.warn("js/single-dummy.js kunde inte laddas – bara dubbeldummy.", e && e.message); }
 
 const ready = (async () => {
   try {

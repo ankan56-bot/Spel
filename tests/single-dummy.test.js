@@ -101,4 +101,16 @@ for (let k = 0; k < 100; k++) {
 assert.ok(withQ > 50, "positiv markering ger oftast damen hos öst: " + withQ);
 assert.ok(!vp.relaxed && !vn.relaxed);
 
+// 7. Utspelet följer bokens regel: väst startar med ♦8 mot 4♠ → i slumpen är ♦8 det kort regeln ger (singel eller dubbelton)
+const R = require("../js/play-rules.js");
+const b11 = hands("AQ3 KQ62 A952 64", "84 975 KT764 A82", "KJT962 A83 QJ3 9", "75 JT4 8 KQJT753");
+const st7 = E.newPlay({ hands: b11, contract: "4S", declarer: "S" });
+E.playCard(st7, E.parseCard("D8"));
+const v7 = SD.view(st7, []);
+for (let k = 0; k < 100; k++) {
+  const h = SD.sample(v7, r5), d = h[3][2] | (1 << 6), rs = [];
+  for (let r = 12; r >= 0; r--) if (d >> r & 1) rs.push(r);
+  assert.strictEqual(R.leadCard(rs, false).rank, 6, "väst spelar ut ♦8 enligt regeln");
+}
+
 console.log("single-dummy: alla tester gick igenom");
