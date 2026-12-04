@@ -35,6 +35,12 @@
  .center-board{min-height:0;grid-template-rows:auto auto auto}
  .dummy.north,.dummy.south{padding:5px 2px!important}
 }
+
+/* Suit colors for latest bids and auction history. */
+.player-last-bid.suit-hearts,.player-last-bid.suit-diamonds,.auction-call.suit-hearts,.auction-call.suit-diamonds{color:#e54855!important}
+.player-last-bid.suit-clubs,.player-last-bid.suit-spades,.auction-call.suit-clubs,.auction-call.suit-spades{color:#111!important}
+.auction-call.latest.suit-clubs,.auction-call.latest.suit-spades{color:#111!important}
+.auction-call.latest.suit-hearts,.auction-call.latest.suit-diamonds{color:#e54855!important}
 </style></head>
 <body>
 <section id="home" class="wrap">
@@ -66,8 +72,8 @@ function renderCards(root,hand){root.innerHTML="";let order=["S","H","D","C"];or
 function auctionSeat(){if(!s.deal)return humanSeats()[0]||"N";let seat=s.deal.dealer;for(let i=0;i<s.turnIndex;i++)seat=nextSeat[seat];return seat}
 function formatCall(call){
   if(call==="Pass")return "Pass";
-  if(call==="Double")return "Dbl";
-  if(call==="Redouble")return "Rdbl";
+  if(call==="Double")return "X";
+  if(call==="Redouble")return "XX";
   const value=String(call??"—").trim();
   const match=value.match(/^([1-7])\s*(C|D|H|S|NT)$/i);
   if(match){
@@ -76,6 +82,7 @@ function formatCall(call){
   }
   return value;
 }
+function bidSuitClass(call){const m=String(call??"").trim().match(/^[1-7]\s*([CDHS])$/i);return m?({C:"suit-clubs",D:"suit-diamonds",H:"suit-hearts",S:"suit-spades"})[m[1].toUpperCase()]:""}
 function renderBidHistory(){
   const history=$("#history");
   if(!history)return;
@@ -85,7 +92,7 @@ function renderBidHistory(){
   s.bids.forEach((bid,index)=>{
     const list=bySeat.get(bid.seat);if(!list)return;
     const item=document.createElement("div");
-    item.className="auction-call"+(index===s.bids.length-1?" latest":"");
+    item.className="auction-call"+(index===s.bids.length-1?" latest":"")+(bidSuitClass(bid.call)?" "+bidSuitClass(bid.call):"");
     item.textContent=formatCall(bid.call);
     list.append(item);
   });
@@ -104,7 +111,7 @@ function renderAuctionState(){
     name.className="player-name";name.textContent=playerName(seat);
     badge.className="seat-badge";badge.textContent=seatName[seat];
     const latest=[...s.bids].reverse().find(item=>item.seat===seat);
-    bid.className="player-last-bid";bid.textContent=latest?formatCall(latest.call):"";
+    bid.className="player-last-bid"+(latest&&bidSuitClass(latest.call)?" "+bidSuitClass(latest.call):"");bid.textContent=latest?formatCall(latest.call):"";
     bid.setAttribute("aria-label",latest?"Senaste bud: "+formatCall(latest.call):"");
     if(seat==="E"||seat==="W")strong.append(badge,bid,name);
     else strong.append(name,badge,bid);
