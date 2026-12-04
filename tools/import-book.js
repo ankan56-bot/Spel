@@ -33,6 +33,8 @@ function applyFixes(id, field, text) {
   return text;
 }
 
+const ZONE_FIXES = (() => { try { const z = JSON.parse(fs.readFileSync(path.join(__dirname, "zone-fixes.json"), "utf8")); delete z._info; return z; } catch (e) { return {}; } })();
+
 function convertDeal(x) {
   const t = x.training, hands = {};
   for (const seat of "NESW") {
@@ -42,7 +44,7 @@ function convertDeal(x) {
   const fc = t.final_contract;
   return {
     id: x.id, section: x.book_section, board: x.deal_number,
-    dealer: t.dealer, vulnerability: t.vulnerability_sv,
+    dealer: t.dealer, vulnerability: ZONE_FIXES[x.id] || t.vulnerability_sv,
     hands,
     auction: t.auction.map((a) => Object.assign({ seat: a.seat, call: mapCall(a.bid) }, a.alert ? { alert: true } : {}, a.annotation ? { annotation: a.annotation } : {})),
     openingLead: t.opening_lead ? t.opening_lead.code : undefined,
