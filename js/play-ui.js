@@ -193,11 +193,39 @@
     $("#play-wrap").classList.add("hidden");
     $(".bid-panel").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
+    $("#play-msg").textContent = "";
   }
-  function endHand(fromRemote) {
+  // Resultattext mitt på bordet, t.ex. "4♥ Syd – går hem med 1 överstick"
+  const outcome = (over) => (over > 0 ? "går hem med " + over + " överstick" : over === 0 ? "går hem" : "går " + -over + " ner");
+  function setCenter(head, rest, note) {
+    const c = $("#center-result");
+    c.innerHTML = '<span class="cr-head"></span> <span class="cr-rest"></span>' + (note ? "<small></small>" : "");
+    c.querySelector(".cr-head").innerHTML = head;
+    c.querySelector(".cr-rest").textContent = rest ? "– " + rest : "";
+    if (note) c.querySelector("small").textContent = note;
+    c.classList.remove("hidden");
+  }
+  const headHtml = (level, trump, dbl, declarer) =>
+    level + (trump < 0 ? "NT" : suitHtml(trump)) + (dbl || "") + " " + seatName[Engine.SEATS[declarer]];
+  // Avsluta handen utan att spela: visa vad kontraktet ger med bästa spel (DDS)
+  async function endHand(fromRemote) {
     if (!s.deal || !s.ended || s.pl || s.revealed) return;
     if (s.count === 2 && fromRemote !== true) Sync.send("endhand");
     revealHands();
+    const fc = Engine.finalContract(s.bids);
+    if (!fc) { setCenter("Alla passade", ""); return; }
+    let st;
+    try { st = Engine.newPlay({ hands: s.deal.hands, contract: fc.call, declarer: fc.declarer }); } catch (e) { return; }
+    const head = headHtml(st.level, st.trump, fc.dbl, st.declarer), deal = s.deal;
+    setCenter(head, "", "Räknar …");
+    try {
+      const ns = await ddsAsk({ hands: st.hands, trump: st.trump, turn: st.turn });
+      if (s.deal !== deal || !s.revealed || s.pl) return;
+      const tricks = Engine.side(st.declarer) === 0 ? ns : 13 - ns;
+      setCenter(head, outcome(tricks - Engine.needed(st)), "med bästa spel");
+    } catch (e) {
+      if (s.deal === deal && s.revealed && !s.pl) setCenter(head, "");
+    }
   }
 
   const suitHtml = (suit) => '<span class="' + (isRed(suit) ? "rd" : "") + '">' + glyph(suit) + "</span>";
@@ -261,7 +289,9 @@
     else if (pl.thinking) msg = "Datorn tänker …";
     else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
     else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
-    $("#play-msg").textContent = msg;
+    $("#play-msg").textContent = st.done || ended ? "" : msg;
+    if (st.done) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), outcome(decl - Engine.needed(st)));
+    else if (ended) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), "given avslutad i förtid");
     const pr = $("#play-result");
     if (st.done || ended) {
       pr.innerHTML = "<h2>Spelet</h2><p class=\"res\"></p><p class=\"book\"></p>";
@@ -458,6 +488,7 @@
     $("#play-msg").textContent = "";
     const g = $("#game"); if (g) g.classList.remove("play-mode");
     const wasRevealed = !!s.revealed;
+    $("#center-result").classList.add("hidden");
     s.revealed = false;
     $(".center-board").classList.remove("wide-sides", "reveal");
     ["east", "west"].forEach((p) => { $("#" + p + "-hand").replaceChildren(); $("#" + p + "-hand").classList.remove("mini-hand"); const d = document.querySelector(".dummy." + p); d.classList.remove("show-hand"); });
