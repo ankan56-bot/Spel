@@ -202,6 +202,84 @@
     else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
     else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
     $("#play-msg").textContent = msg;
+    const pr = $("#play-result");
+    if (st.done) { pr.innerHTML = "<h2>Spelet</h2><p></p>"; pr.querySelector("p").textContent = msg; pr.classList.remove("hidden"); startDds(pl); }
+    else pr.classList.add("hidden");
+  }
+
+  /* ---------- Dubbeldummy-tabell: alla spelförare och trumffärger, räknas i bakgrunden ---------- */
+  let ddsWorker = null;
+  const DEN = ["NT", "S", "H", "D", "C"], DEN_GLYPH = { NT: "NT", S: "♠", H: "♥", D: "♦", C: "♣" };
+  function stopDds() {
+    if (ddsWorker) { ddsWorker.terminate(); ddsWorker = null; }
+    const b = $("#dds-box"); if (b) { b.classList.add("hidden"); b.replaceChildren(); }
+  }
+  function ddsAsk(msg) {
+    return new Promise((resolve, reject) => {
+      if (!ddsWorker) {
+        const src = "const createSolver=" + createSolver.toString() + ";const solver=createSolver();onmessage=function(e){const m=e.data;const r=solver.solve(m.hands,m.trump,[],m.turn);postMessage({id:m.id,value:r.value})};";
+        ddsWorker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+      }
+      const w = ddsWorker;
+      w.onmessage = (e) => resolve(e.data.value);
+      w.onerror = (e) => reject(e);
+      w.postMessage(msg);
+    });
+  }
+  function bestContracts(cells) {
+    const out = [];
+    for (const [label, seats] of [["N/S", [0, 2]], ["Ö/V", [1, 3]]]) {
+      let found = null;
+      for (let lvl = 7; lvl >= 1 && !found; lvl--) {
+        for (const d of DEN) {
+          const best = seats.map((x) => [x, cells[x + d]]).filter((c) => c[1] !== undefined).sort((a, b) => b[1] - a[1])[0];
+          if (best && best[1] >= lvl + 6) { found = lvl + (d === "NT" ? "NT" : glyphHtml(d)) + " (" + seatName[Engine.SEATS[best[0]]] + ", " + best[1] + " stick)"; break; }
+        }
+      }
+      out.push("<div><b>" + label + ":</b> " + (found || "inget kontrakt går hem") + "</div>");
+    }
+    return out.join("");
+  }
+  const glyphHtml = (d) => '<span class="' + (d === "H" || d === "D" ? "red" : "") + '">' + DEN_GLYPH[d] + "</span>";
+  function drawDds(pl, done, total) {
+    const box = $("#dds-box"), played = pl.st;
+    let html = "<h2>Dubbeldummy</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
+    for (const seat of [0, 1, 2, 3]) {
+      html += "<tr><th>" + Engine.SEATS[seat].replace("E", "Ö").replace("W", "V") + "</th>";
+      for (const d of DEN) {
+        const v = pl.dds.cells[seat + d];
+        const isPlayed = seat === played.declarer && (played.trump < 0 ? d === "NT" : d === "SHDC"[played.trump]);
+        html += "<td" + (isPlayed ? ' class="played"' : v !== undefined && v >= 7 ? ' class="ok"' : "") + ">" + (v === undefined ? "·" : v) + "</td>";
+      }
+      html += "</tr>";
+    }
+    html += "</table>";
+    html += done >= total ? '<div class="dds-best"><b>Högsta kontrakt som går hem</b>' + bestContracts(pl.dds.cells) + "</div>" : '<div class="dds-prog">Räknar … ' + done + " av " + total + "</div>";
+    box.innerHTML = html;
+    box.classList.remove("hidden");
+  }
+  async function startDds(pl) {
+    if (pl.dds || !s.deal) return;
+    pl.dds = { cells: {} };
+    const id = pl.id, total = 20;
+    let done = 0;
+    // trumffärgen för det spelade kontraktet först; samma trumffärg i följd så att lösarens minne återanvänds
+    const order = DEN.slice().sort((a, b) => (b === (pl.st.trump < 0 ? "NT" : "SHDC"[pl.st.trump])) - (a === (pl.st.trump < 0 ? "NT" : "SHDC"[pl.st.trump])));
+    drawDds(pl, 0, total);
+    for (const d of order) {
+      for (const seat of [0, 1, 2, 3]) {
+        if (!alive(id)) return;
+        let v;
+        try {
+          const st = Engine.newPlay({ hands: s.deal.hands, contract: "1" + d, declarer: Engine.SEATS[seat] });
+          const ns = await ddsAsk({ id: done, hands: st.hands, trump: st.trump, turn: st.turn });
+          v = (seat & 1) === 0 ? ns : 13 - ns;
+        } catch (e) { console.error("DDS-tabell:", e); return; }
+        if (!alive(id)) return;
+        pl.dds.cells[seat + d] = v; done++;
+        drawDds(pl, done, total);
+      }
+    }
   }
 
   /* ---------- Spelflöde ---------- */
@@ -299,6 +377,8 @@
     s.playing = false;
     if (s.pl) s.pl.id++; // avbryter pågående drag
     s.pl = null;
+    stopDds();
+    $("#play-result").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
     $("#play-info").replaceChildren();
     $("#play-score").replaceChildren();
