@@ -163,6 +163,43 @@
     }
   }
 
+  /* ---------- Alla fyra händer (efter "Avsluta handen", spelat klart eller "Avsluta given") ----------
+     Visar hela given som den delades. N/S som vanligt, Ö/V med små kort och en rad per färg (♠ överst, ♣ nederst). */
+  function fillMini(root, hand) {
+    root.replaceChildren();
+    root.classList.add("mini-hand");
+    for (let su = 0; su < 4; su++) {
+      const row = document.createElement("div");
+      row.className = "mini-row";
+      if (!hand[su]) {
+        const v = document.createElement("span");
+        v.className = "mini-void" + (isRed(su) ? " red" : "");
+        v.textContent = glyph(su) + " –";
+        row.append(v);
+      }
+      for (let r = 12; r >= 0; r--) if (hand[su] >> r & 1) row.append(cardEl(su, r, "div"));
+      root.append(row);
+    }
+  }
+  function revealHands() {
+    if (!s.deal || !s.deal.hands) return;
+    s.revealed = true;
+    renderCards($("#north-hand"), s.deal.hands.N);
+    renderCards($("#south-hand"), s.deal.hands.S);
+    fillMini($("#east-hand"), Engine.parseHand(s.deal.hands.E));
+    fillMini($("#west-hand"), Engine.parseHand(s.deal.hands.W));
+    ["east", "west"].forEach((p) => document.querySelector(".dummy." + p).classList.add("show-hand"));
+    $(".center-board").classList.add("wide-sides", "reveal");
+    $("#play-wrap").classList.add("hidden");
+    $(".bid-panel").classList.add("hidden");
+    $("#trick-area").classList.add("hidden");
+  }
+  function endHand(fromRemote) {
+    if (!s.deal || !s.ended || s.pl || s.revealed) return;
+    if (s.count === 2 && fromRemote !== true) Sync.send("endhand");
+    revealHands();
+  }
+
   const suitHtml = (suit) => '<span class="' + (isRed(suit) ? "rd" : "") + '">' + glyph(suit) + "</span>";
   function contractHtml(st) {
     return st.level + (st.trump < 0 ? "NT" : suitHtml(st.trump)) + (st.dbl || "");
@@ -185,11 +222,15 @@
       role.textContent = seat === st.declarer ? "Spelförare" : seat === st.dummy ? "Träkarl" : "";
       if (seat & 1) strong.append(badge, role, name); else strong.append(name, badge, role);
     }
-    fillFan($("#north-hand"), st, 0);
-    fillFan($("#south-hand"), st, 2);
-    fillSide($("#east-hand"), st, 1);
-    fillSide($("#west-hand"), st, 3);
-    $(".center-board").classList.toggle("wide-sides", visible(st, 1) || visible(st, 3));
+    if (st.done || pl.ended) revealHands();
+    else {
+      ["#east-hand", "#west-hand"].forEach((q) => $(q).classList.remove("mini-hand"));
+      fillFan($("#north-hand"), st, 0);
+      fillFan($("#south-hand"), st, 2);
+      fillSide($("#east-hand"), st, 1);
+      fillSide($("#west-hand"), st, 3);
+      $(".center-board").classList.toggle("wide-sides", visible(st, 1) || visible(st, 3));
+    }
 
     // stickyta
     const cells = { 0: ".tc.n", 1: ".tc.e", 2: ".tc.s", 3: ".tc.w" };
@@ -263,7 +304,7 @@
   const glyphHtml = (d) => '<span class="' + (d === "H" || d === "D" ? "red" : "") + '">' + DEN_GLYPH[d] + "</span>";
   function drawDds(pl, done, total) {
     const box = $("#dds-box"), played = pl.st;
-    let html = "<h2>Dubbeldummy</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
+    let html = "<h2>Bästa möjliga kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
     for (const seat of [0, 1, 2, 3]) {
       html += "<tr><th>" + Engine.SEATS[seat].replace("E", "Ö").replace("W", "V") + "</th>";
       for (const d of DEN) {
@@ -416,9 +457,11 @@
     $("#play-score").replaceChildren();
     $("#play-msg").textContent = "";
     const g = $("#game"); if (g) g.classList.remove("play-mode");
-    $(".center-board").classList.remove("wide-sides");
-    ["east", "west"].forEach((p) => { $("#" + p + "-hand").replaceChildren(); const d = document.querySelector(".dummy." + p); d.classList.remove("show-hand"); });
-    if (wasPlaying) ["north", "south"].forEach((p) => $("#" + p + "-hand").replaceChildren());
+    const wasRevealed = !!s.revealed;
+    s.revealed = false;
+    $(".center-board").classList.remove("wide-sides", "reveal");
+    ["east", "west"].forEach((p) => { $("#" + p + "-hand").replaceChildren(); $("#" + p + "-hand").classList.remove("mini-hand"); const d = document.querySelector(".dummy." + p); d.classList.remove("show-hand"); });
+    if (wasPlaying || wasRevealed) ["north", "south"].forEach((p) => $("#" + p + "-hand").replaceChildren());
   }
 
   document.addEventListener("click", (e) => {
@@ -426,8 +469,10 @@
   });
   $("#play").onclick = () => startPlay(false);
   $("#end-deal").onclick = () => endDeal(false);
+  $("#end-hand").onclick = () => endHand(false);
   if (typeof Sync !== "undefined") {
     Sync.on("endplay", () => endDeal(true));
+    Sync.on("endhand", () => { if (s.count === 2) endHand(true); });
     Sync.on("playstart", () => { if (s.count === 2 && s.deal && s.ended && !s.pl) startPlay(true); });
     Sync.on("play", (m) => {
       const pl = s.pl;
@@ -439,4 +484,5 @@
   }
   window.startPlay = startPlay;
   window.stopPlay = stopPlay;
+  window.revealHands = revealHands;
 })();
