@@ -31,7 +31,7 @@ Bygga en robust, testbar grund för själva kortspelet: kortgivor, spelregler, s
 
 ## Givformat
 
-Varje fil i `data/` är `{ "section": "B4", "deals": [ ... ] }`, en per sektion i boken (`B1.json` … `B11.json` hör till Bok A, tema 1–11). Importera fler givar från en bokexport med `node tools/import-book.js <export.json>`. En giv:
+Varje fil i `data/` är `{ "section": "B4", "deals": [ ... ] }`, en per sektion i boken (`B1.json` … `B11.json` hör till Bok B, tema 1–11, och `C1.json` … `C10.json` till Bok C, kapitel 1–10; kapitel 11 har inga givar). Importera fler givar från en bokexport med `node tools/import-book.js <export.json>`. En giv:
 
 ```json
 {
@@ -48,3 +48,8 @@ Korten skrivs i fallande ordning, tian som `T`. Utspelet skrivs färg först (`D
 ## Status
 
 Budgivning och stickspel fungerar för B4-givarna (kontrakt och spelförare tas från facit). Poängräkning, försvarsträning med flera spelare och fler givar återstår.
+
+## Lägga till en ny bok
+
+1. `node tools/import-book.js <export.json>` skapar `data/<Bokstav><n>.json`, en fil per kapitel.
+2. I `index.html`, lägg bokens rad i `books` med `prefix` (bokstaven) och kapitelrubrikerna i ordning. Givfilerna kopplas då automatiskt till kapitlen (kapitel n = `<prefix>n.json`).

@@ -62,15 +62,15 @@ function main() {
   if (!/^bridge_book_/.test(src.format || "")) { console.error("Okänt format: " + src.format); process.exit(1); }
   const bySection = new Map();
   for (const d of src.deals) {
-    const n = +String(d.book_section).split(":")[1];
+    const [letter, num] = String(d.book_section).split(":"), n = letter + num.trim();
     if (!bySection.has(n)) bySection.set(n, []);
     bySection.get(n).push(convertDeal(d));
   }
   fs.mkdirSync(out, { recursive: true });
-  for (const [n, deals] of [...bySection].sort((a, b) => a[0] - b[0])) {
+  for (const [n, deals] of [...bySection].sort((a, b) => a[0].localeCompare(b[0]) || parseInt(a[0].slice(1)) - parseInt(b[0].slice(1)))) {
     deals.sort((a, b) => a.board - b.board);
-    fs.writeFileSync(path.join(out, "B" + n + ".json"), JSON.stringify({ section: "B" + n, source: src.source_file, deals }, null, 1) + "\n");
-    console.log("B" + n + ".json: " + deals.length + " givar");
+    fs.writeFileSync(path.join(out, n + ".json"), JSON.stringify({ section: n, source: src.source_file, deals }, null, 1) + "\n");
+    console.log(n + ".json: " + deals.length + " givar");
   }
 }
 main();
