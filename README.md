@@ -48,3 +48,8 @@ Korten skrivs i fallande ordning, tian som `T`. Utspelet skrivs färg först (`D
 ## Status
 
 Budgivning och stickspel fungerar för B4-givarna (kontrakt och spelförare tas från facit). Poängräkning, försvarsträning med flera spelare och fler givar återstår.
+
+## Lägga till en ny bok
+
+1. `node tools/import-book.js <export.json>` skapar `data/<Bokstav><n>.json`, en fil per kapitel.
+2. I `index.html`, lägg bokens rad i `books` med `prefix` (bokstaven) och kapitelrubrikerna i ordning. Givfilerna kopplas då automatiskt till kapitlen (kapitel n = `<prefix>n.json`).
