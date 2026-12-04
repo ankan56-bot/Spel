@@ -25,7 +25,9 @@ Bygga en robust, testbar grund för själva kortspelet: kortgivor, spelregler, s
 
 - `index.html` – gränssnitt (rum, teman, bord, budgivning).
 - `js/engine.js` – spelregler: färgtvång, stickvinnare, räkna stick. Ingen DOM.
-- `js/dds.js` – dubbeldummy-lösare (optimalt spel när alla händer är kända). Körs i en Web Worker.
+- `dds/` – DDS 3.1 (C++) som byggs till WebAssembly; se `dds/README.md`.
+- `js/dds-worker.js`, `js/dds-wasm.js` – workern som kör DDS i bakgrunden.
+- `js/dds.js` – den gamla JS-lösaren, reserv om WebAssembly inte går att ladda.
 - `js/play-ui.js` – spelvyn: utspel, klickbara kort, stickyta, datorn som spelar Öst/Väst.
 - `tests/` – `node tests/engine.test.js` och `node tests/solver.test.js` (lösaren jämförs mot enkel minimax).
 

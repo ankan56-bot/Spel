@@ -1,0 +1,24 @@
+name: DDS – bygg och testa
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installera Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 5.0.7
+      - name: Bygg DDS till WebAssembly
+        run: dds/build-wasm.sh
+      - name: Tester
+        run: for t in tests/*.test.js; do node "$t" || exit 1; done
