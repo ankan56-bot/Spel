@@ -29,7 +29,9 @@ Bygga en robust, testbar grund för själva kortspelet: kortgivor, spelregler, s
 - `js/dds-worker.js`, `js/dds-wasm.js` – workern som kör DDS i bakgrunden.
 - `js/dds.js` – den gamla JS-lösaren, reserv om WebAssembly inte går att ladda.
 - `js/play-ui.js` – spelvyn: utspel, klickbara kort, stickyta, datorn som spelar Öst/Väst.
-- `tests/` – `node tests/engine.test.js` och `node tests/solver.test.js` (lösaren jämförs mot enkel minimax).
+- `js/play-rules.js` – datorns kortspelsregler ur boken *Spelföring*: utspelet väljs med bokens regler (lösaren används inte, den ser alla händer); under spelet väljer datorn bland lösarens lika bra kort det som boken föreskriver (lågt i andra hand men täck ensam honnör, högt i tredje hand men inte högre än nödvändigt, markering låg = positiv/hög = negativ, vänd med rätt kort, korta handens honnörer först, trumfa ut). Varför datorn spelade ett kort visas under sticket.
+- `tests/` – `node tests/engine.test.js`, `node tests/solver.test.js` (lösaren jämförs mot enkel minimax) och `node tests/play-rules.test.js` (bokens exempel).
+- `tools/check-leads.js` – jämför datorns utspel med bokens utspel i alla givfiler (just nu samma kort i 195 av 208 givar).
 
 ## Givformat
 
