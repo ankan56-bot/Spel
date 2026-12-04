@@ -7,6 +7,8 @@
 - [ ] Spara framsteg per spelare (vilka givar som varit rätt/fel).
 
 ## Senare
+- [ ] **Snabbare dubbeldummy**: tabellen med alla spelförare och trumffärger tar flera minuter att räkna med nuvarande lösare. Byt till Jonas egen DDS-modul (eller WebAssembly) bakom `createSolver`-gränssnittet.
+- [ ] Riktigt par-resultat (med poäng och zon) i stället för "högsta kontrakt som går hem".
 - [ ] **Generera givar själva** med facit (slumpa händer per tema, låt lösaren och budreglerna kontrollera).
 - [ ] Datorns utspelsregler och markeringar (högt–lågt m.m.) som val bland de kort lösaren anser lika bra – `js/defense.js`.
 - [ ] Poängräkning (kontrakt, överstick/straff, zon).
