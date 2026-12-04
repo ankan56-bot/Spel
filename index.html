@@ -69,6 +69,32 @@ function renderAuctionState(){
   $("#contract").innerHTML=(last?'<span class="last-bid">'+formatCall(last.call)+"</span>":"—")+"<small>"+(s.ended?"Budgivning klar":playerName(turn)+" bjuder")+" · "+(s.deal?.answer?.contract||"")+"</small>";
   renderCurrentHand();drawBids();
 }
+function drawBids(){
+  const root=$("#bid-controls");
+  if(!root)return;
+  root.replaceChildren();
+  if(s.ended){const done=document.createElement("div");done.className="hint";done.textContent="Budgivningen är avslutad.";root.append(done);return}
+  let level=s.selectedLevel;
+  const levels=document.createElement("div");levels.className="levels";
+  for(let n=1;n<=7;n++){const b=document.createElement("button");b.type="button";b.className="bid-level"+(level===n?" selected":"");b.textContent=String(n);b.setAttribute("aria-label","Välj nivå "+n);b.onclick=()=>{s.selectedLevel=n;drawBids()};levels.append(b)}
+  root.append(levels);
+  const denominations=document.createElement("div");denominations.className="suits";
+  [["C","♣"],["D","♦"],["H","♥"],["S","♠"],["NT","NT"]].forEach(([suit,label])=>{const b=document.createElement("button");b.type="button";b.className="suit-btn";b.textContent=label;b.setAttribute("aria-label",suit==="NT"?"Sang":suit);b.onclick=()=>{if(!level){const hint=root.querySelector(".hint");if(hint)hint.textContent="Välj först en budnivå.";return}submitHumanCall(level+suit)};denominations.append(b)});
+  root.append(denominations);
+  const extras=document.createElement("div");extras.className="extras";
+  [["Pass","Pass"],["Double","Dbl"],["Redouble","Rdbl"]].forEach(([call,label])=>{const b=document.createElement("button");b.type="button";b.className=call==="Pass"?"pass":"double";b.textContent=label;b.onclick=()=>submitHumanCall(call);extras.append(b)});
+  root.append(extras);
+  const hint=document.createElement("div");hint.className="hint";hint.textContent=level?"Vald nivå "+level+" · välj färg eller Pass.":"Välj nivå och färg, eller Pass.";root.append(hint);
+}
+function submitHumanCall(call){
+  if(s.ended)return;
+  const seat=auctionSeat();
+  const expected=s.deal?.auction?.[s.turnIndex];
+  if(s.deal&&expected&&expected.seat===seat)s.checks.push({seat,call,expected:expected.call,ok:call===expected.call});
+  s.selectedLevel=null;
+  recordCall(seat,call);
+  if(s.deal)advanceForcedEW();
+}
 function recordCall(seat,call){s.bids.push({seat,call});s.turnIndex++;s.passes=call==="Pass"?s.passes+1:0;if(s.passes>=3)s.ended=true;renderAuctionState()}
 function advanceForcedEW(){while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal.auction[s.turnIndex];if(!expected||expected.seat!==seat){s.ended=true;break}recordCall(seat,expected.call);if(s.ended)break}renderAuctionState();if(s.ended)showB4Answer()}
 function showB4Answer(){let box=$("#answer");box.classList.remove("hidden");let correct=s.checks.length>0&&s.checks.every(x=>x.ok);let rows=s.checks.map(x=>"<li>"+seatName[x.seat]+": ditt bud "+formatCall(x.call)+" · facit "+formatCall(x.expected)+(x.ok?" ✓":" ✗")+"</li>").join("");box.innerHTML="<strong>"+(correct?"Rätt budgivning":"Fel budgivning")+"</strong><p>Facit: "+s.deal.answer.contract+" · Spelförare: "+seatName[s.deal.answer.declarer]+" · Utspel: "+formatCall(s.deal.openingLead)+"</p>"+(rows?"<ul>"+rows+"</ul>":"");$("#explanation-box").classList.remove("hidden");$("#explanation").textContent=s.deal.answer.explanation;let next=document.createElement("button");next.id="next-b4";next.textContent="Nästa B4-giv";next.style.marginTop="10px";next.onclick=beginB4;$("#explanation-box").append(next)}function drawHand(){let sample={S:["A","K","T","6"],H:["3","J","8","4","2"],D:["Q","9","4","2"],C:["K"]};renderCards($("#south-hand"),sample);$("#north-hand").innerHTML="";}
