@@ -108,6 +108,7 @@ function renderBidHistory(){
   const dealer=s.deal?.dealer||"N";
   const start=seats.indexOf(dealer);
   const names={N:"Norr",E:"Öst",S:"Syd",W:"Väst"};
+  seats.forEach(seat=>{const heading=document.createElement("h3");heading.className="auction-heading";heading.textContent=names[seat];history.append(heading)});
   const callsPerRow=4;
   const offset=start<0?0:start;
   const cells=Math.max(4,Math.ceil((offset+s.bids.length)/callsPerRow)*callsPerRow);
