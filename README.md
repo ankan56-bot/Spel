@@ -31,7 +31,7 @@ Bygga en robust, testbar grund för själva kortspelet: kortgivor, spelregler, s
 
 ## Givformat
 
-Varje fil i `data/` är `{ "section": "B4", "deals": [ ... ] }`, en per sektion i boken (`B1.json` … `B11.json` hör till Bok A, tema 1–11). Importera fler givar från en bokexport med `node tools/import-book.js <export.json>`. En giv:
+Varje fil i `data/` är `{ "section": "B4", "deals": [ ... ] }`, en per sektion i boken (`B1.json` … `B11.json` hör till Bok B, tema 1–11, och `C1.json` … `C10.json` till Bok C, kapitel 1–10; kapitel 11 har inga givar). Importera fler givar från en bokexport med `node tools/import-book.js <export.json>`. En giv:
 
 ```json
 {

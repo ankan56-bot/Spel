@@ -1,0 +1,1058 @@
+{
+ "section": "C3",
+ "source": "Bok C början.pdf + Bok C slutet. .pdf",
+ "deals": [
+  {
+   "id": "C3-1",
+   "section": "C:3",
+   "board": 1,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AQJ5",
+     "H": "KQT94",
+     "D": "63",
+     "C": "A5"
+    },
+    "E": {
+     "S": "T7632",
+     "H": "2",
+     "D": "J98",
+     "C": "KQJ7"
+    },
+    "S": {
+     "S": "K4",
+     "H": "AJ73",
+     "D": "Q52",
+     "C": "8642"
+    },
+    "W": {
+     "S": "98",
+     "H": "865",
+     "D": "AKT74",
+     "C": "T93"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CK",
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Nord har hela 18 hfp och öppnar med 1♥. Syd får ihop 11 hfp och dubbelhöjer till 3♥. Nords 4♥ avslutar.",
+    "play": "Öst startar med ♣K från sin sekvens. Nord kan räkna ihop tio bergsäkra stick (fyra i spader, fem i hjärter och ett i klöver) så länge inte försvararna får stjäla. Det garderar nord genom att ta utspelet med ♣A och sedan spela trumf. Nord förfogar över nio hjärter vilket betyder att ÖV har fyra. Dessa fyra håller nord koll på! Det visar sig att han måste spela tre ronder trumf för att dra ut västs tre hjärter. Sedan är det dags att sätta fart på spadern med ♠K (korta handens honnör). På två höga spader sakas sedan två av bordets ruter och det blir faktiskt en övertrick. 450 till NS om nord drog ut trumfen!"
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 7,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-2",
+   "section": "C:3",
+   "board": 2,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "K864",
+     "H": "K74",
+     "D": "42",
+     "C": "QT73"
+    },
+    "E": {
+     "S": "3",
+     "H": "AQT32",
+     "D": "9873",
+     "C": "J96"
+    },
+    "S": {
+     "S": "AQT52",
+     "H": "J965",
+     "D": "KQJ",
+     "C": "K"
+    },
+    "W": {
+     "S": "J97",
+     "H": "8",
+     "D": "AT65",
+     "C": "A8542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H8",
+   "answer": {
+    "contract": "2S",
+    "declarer": "S",
+    "explanation": "Syd har en hygglig öppningshand, men att räkna 3 hp + 2 fp för en singelkung duger inte. Man får dra av ett par poäng för en ogarderad honnör. Därmed bör syd skrinlägga alla utgångsplaner när nord visar 6-9 hfp.",
+    "play": "Väst har ett favoritutspel mot trumfkontrakt - en singel. Det innebär att öst får för ♥Q och ♥A. Sedan följer en tredje hjärter och väst stjäl.\nFörsvaret skall sedan ha för sina två lågfärgsess men kontraktet går hem precis. 110 till NS.\nTur att syd inte bjöd högre!\nOBS! Vad syd skall ha i tanke vid uttrumfningen är att väst stulit en gång. Det betyder att försvaret bara har tre trumf kvar sedan."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 7,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-3",
+   "section": "C:3",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQ2",
+     "H": "AQ65",
+     "D": "Q92",
+     "C": "J83"
+    },
+    "E": {
+     "S": "7",
+     "H": "92",
+     "D": "AT53",
+     "C": "AQ7654"
+    },
+    "S": {
+     "S": "KT43",
+     "H": "KJT3",
+     "D": "K7",
+     "C": "KT2"
+    },
+    "W": {
+     "S": "J9865",
+     "H": "874",
+     "D": "J864",
+     "C": "9"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT",
+     "alert": true
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "C9",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Med 4-4 i högfärgerna öppnar syd med 1♥. Nord visar trumfstöd och kräver till utgång med Stenbergs 2NT. Syd visar att han har en minimiöppning (13-15 hfp) med ett hopp till utgång. Nord ser att man aldrig när 33 hp (lillslam) och passar.",
+    "play": "Väst har inte mycket till hand men kan hoppas på att få stjäla, så han startar med sin singelklöver. Öst kan nog ana vad som står på. Han tar esset och spelar tillbaka klöver. Bäst lägger syd ♣T och väst stjäl. Hittar han sedan att spela ruter till östs ♦A så får han en klöverstöld till och kontraktet går en straff!\nDet var mer än vad väst vågat hoppas på.\n50 till ÖV med detta fina försvar."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 7,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-4",
+   "section": "C:3",
+   "board": 4,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "QT3",
+     "H": "A6",
+     "D": "Q5",
+     "C": "AQJT65"
+    },
+    "E": {
+     "S": "AJ962",
+     "H": "QT4",
+     "D": "987",
+     "C": "72"
+    },
+    "S": {
+     "S": "K4",
+     "H": "K52",
+     "D": "JT62",
+     "C": "K943"
+    },
+    "W": {
+     "S": "875",
+     "H": "J9873",
+     "D": "AK43",
+     "C": "8"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord har en riktigt bra öppningshand med 17 hfp. När syd visar 10-12 hfp och klöverstöd kanske tanken snuddar vid utgång i 5♣. Glöm det! Med en så jämn hand är säkert 3NT att föredra, och det blir vad nord bjuder.",
+    "play": "Öst drar förstås i sin längsta färg med ♠2 men det är inget som stör! Nord kan räkna in två stick i hjärter och sex i klöver. Han lägger lågt från bordet i första stick och får för ♠T. Därmed är nio stick klara och han kan riskfritt odla ännu ett spaderstick.\n3NT med en övertrick ger 630 till NS.\nLägg märke till att 5♣ går en straff eftersom försvaret har två ruter- och ett spaderstick att ta."
+   },
+   "notes": [
+    "Poäng rättad i texten: boken anger 430; i zon (Alla) ger 3NT+1 630."
+   ],
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 7,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-5",
+   "section": "C:3",
+   "board": 5,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "QT8642",
+     "H": "J52",
+     "D": "9",
+     "C": "J73"
+    },
+    "E": {
+     "S": "A3",
+     "H": "A74",
+     "D": "QJT53",
+     "C": "985"
+    },
+    "S": {
+     "S": "K5",
+     "H": "KQ63",
+     "D": "K74",
+     "C": "AQ62"
+    },
+    "W": {
+     "S": "J97",
+     "H": "T98",
+     "D": "A862",
+     "C": "KT4"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DQ",
+   "answer": {
+    "contract": "2S",
+    "declarer": "N",
+    "explanation": "Med 17 hp och en jämn hand öppnar syd med 1NT. Nord vet att han kan rädda syd från att spela sang genom att bjuda 2♠ som är slutbud.",
+    "play": "Öst startar med ♦Q och då ser det ut som om ♦K sitter illa till. Spelföraren provar väl ändå kungen men väst tar ♦A och spelar mera ruter. Nord stjäl och det är dags för trumfen med en liten spader. Öst lägger lågt i andra hand och kungen vinner. ♠5 spelas och nord maskar med ♠T. Goda nyheter, den drar esset. Öst envisas med ruter och nord stjäl och drar ut den sista trumfen med ♠Q. Dags att odla hjärtern. Försvaret får för ♥A och ♣K men det blir bara ett stick i varje färg. Tre trick ger NS 140. 1NT hade nog inte gått hem!"
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 8,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-6",
+   "section": "C:3",
+   "board": 6,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "KT6",
+     "H": "KQ5",
+     "D": "KJT43",
+     "C": "A6"
+    },
+    "E": {
+     "S": "J93",
+     "H": "AJ942",
+     "D": "6",
+     "C": "JT84"
+    },
+    "S": {
+     "S": "A42",
+     "H": "63",
+     "D": "A952",
+     "C": "K932"
+    },
+    "W": {
+     "S": "Q875",
+     "H": "T87",
+     "D": "Q87",
+     "C": "Q75"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "När nord öppnar med 1NT ser syd att styrkan med råge räcker för att prova 3NT.",
+    "play": "Öst spelar ut ♥2. Det antyder femkortsfärg, vilket både väst och nord noterar. När väst inte förmår mer än ♥T inser nord att öst har ♥A.\nNord har två stick i spader, ett i hjärter (efter utspelet), två i ruter och två i klöver = 7. De som fattas odlas enkelt i ruter.\nNord är väldigt rädd för att släppa in väst, för en hjärter från denne sätter nords ♥K på mellanhand. Detta skall styra ruterbehandlingen.\nEfter ♥Q spelar nord ruter till ♦A och ruter till mask med ♦J. Han är nämligen beredd att förlora sticket till öst, men väst får ju absolut inte komma in. Denna gång går rutermasken bra och det slutar med en övertrick och 630 till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 8,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-7",
+   "section": "C:3",
+   "board": 7,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "K4",
+     "H": "T9732",
+     "D": "K963",
+     "C": "86"
+    },
+    "E": {
+     "S": "AJ9",
+     "H": "Q6",
+     "D": "874",
+     "C": "Q7532"
+    },
+    "S": {
+     "S": "Q832",
+     "H": "AK854",
+     "D": "A2",
+     "C": "KT"
+    },
+    "W": {
+     "S": "T765",
+     "H": "J",
+     "D": "QJT5",
+     "C": "AJ94"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DQ",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd har visserligen 16 hp men handen är inte balanserad när han har två dubbeltons. Han öppnar därför med 1♥. Med 8 hfp höjer nord till 2♥ som visar 6-9 hfp. Syds 18 hfp motiverar en invit med 3♥. Nu får nord inte blixtpassa för att han har så svaga kort. Det vet ju syd redan men inviterar ändå! Alltså är 6-7 hfp dåligt men 8-9 hfp är riktigt bra! Dessutom vet nord att man har många trumf vilket manar till optimism.",
+    "play": "Väst startar från toppen av sin rutersekvens. Spelet blir odramatiskt. Syd tar in sig och drar ut trumfen i två ronder. Han provar sedan att odla ett klöverstick genom att spela klöver från nords hand upp mot kungen. Det lyckas inte denna gång när väst har ♣A men kontraktet går hem i alla fall.\n620 till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 8,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-8",
+   "section": "C:3",
+   "board": 8,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "QJ92",
+     "H": "AJ2",
+     "D": "AJ6",
+     "C": "J98"
+    },
+    "E": {
+     "S": "5",
+     "H": "Q976",
+     "D": "Q9732",
+     "C": "754"
+    },
+    "S": {
+     "S": "AKT73",
+     "H": "K4",
+     "D": "K4",
+     "C": "KQ62"
+    },
+    "W": {
+     "S": "864",
+     "H": "T853",
+     "D": "T85",
+     "C": "AT3"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT",
+     "alert": true
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5H",
+     "alert": true
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S4",
+   "answer": {
+    "contract": "6S",
+    "declarer": "S",
+    "explanation": "Det tar sin tid för syd att räkna poängen. Det stannar vid 20 hfp så 1♠ räcker. Nord visar spaderstöd och kräver till utgång med Stenbergs 2NT. Syd vet då att den sammanlagda styrkan uppgår till minst 33 hfp. Han kontrollerar antalet ess med Blackwoods 4NT och nord visar två med 5♥. Ett fattas så 6♠ får räcka.",
+    "play": "Väst har inget självklart utspel. Han skall absolut inte ta för sitt ess direkt för det brukar bara hjälpa spelföraren. I brist på bättre startar han med en trumfhacka. Själva spelet innebär inga större problem. Syd drar ut trumfen (han noterar att ÖV från början har fyra). När öst inte kan bekänna andra gången går det åt tre ronder spader för att trumfa ut. Därefter odlas klövern och tolv stick är klara.\n980 till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 8,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-9",
+   "section": "C:3",
+   "board": 9,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQ3",
+     "H": "KQ4",
+     "D": "KJ63",
+     "C": "AT6"
+    },
+    "E": {
+     "S": "JT2",
+     "H": "AJ852",
+     "D": "8",
+     "C": "K875"
+    },
+    "S": {
+     "S": "K6",
+     "H": "T3",
+     "D": "QT542",
+     "C": "J932"
+    },
+    "W": {
+     "S": "98754",
+     "H": "976",
+     "D": "A97",
+     "C": "Q4"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Med 19 hp är nord för stark för att öppna med 1NT. Han inleder därför med 1♦. När syd kan höja till 2♦ (6-9 hfp) är nord beredd att prova utgång. 3NT blir det han väljer.",
+    "play": "Öst startar från sin fina femkortsfärg med lägsta kortet. Kontraktets öde avgörs (som så ofta) i första stick! Nord måste hoppas att öst har ♥J. Han skall därför spela på ♥T från träkarlen!\nNär det går bra kan nord pusta ut. Han har tre stick i spader, ett i hjärter (han fick ju för tian) och ett i klöver = 5. Fyra stick går fint att odla i ruter - och det skall göras bums!\nNord får också ännu ett stick i hjärter.\nTio stick ger NS 430."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 9,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-10",
+   "section": "C:3",
+   "board": 10,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AQT864",
+     "H": "6",
+     "D": "AKQ3",
+     "C": "Q9"
+    },
+    "E": {
+     "S": "K72",
+     "H": "T984",
+     "D": "9",
+     "C": "T8642"
+    },
+    "S": {
+     "S": "J953",
+     "H": "KJ72",
+     "D": "J62",
+     "C": "KJ"
+    },
+    "W": {
+     "S": "",
+     "H": "AQ53",
+     "D": "T8754",
+     "C": "A753"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "D9",
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Med sin starka hand öppnar nord med 1♠ och syd visar 10-12 hfp med 3♠. Nu är det nästan så att nord överväger slam, men den sammanlagda styrkan kommer inte upp till 33 hfp så utgång får vara nog.",
+    "play": "Öst har inte så bra kort men man får aldrig ge upp. Kanske kan han få någon ruterstöld. Han startar därför med ♦9. Syd får ta för knekten och spela spader. När väst inte kan bekänna markerar han positivt med ♥3. Nord tar ♠A och spelar en spader till. Öst tar för ♠K och fortsätter med ♥T till knekt och dam. Väst skall nu spela en ruter och öst får stjäla. Det var försvarets tredje stick och ♣A blir straffen!\n100 till ÖV om man hittar att spela så fint försvar."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 9,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-11",
+   "section": "C:3",
+   "board": 11,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A43",
+     "H": "KJ",
+     "D": "KJ72",
+     "C": "A654"
+    },
+    "E": {
+     "S": "KQT62",
+     "H": "95",
+     "D": "A86",
+     "C": "J73"
+    },
+    "S": {
+     "S": "7",
+     "H": "QT8432",
+     "D": "Q43",
+     "C": "T92"
+    },
+    "W": {
+     "S": "J985",
+     "H": "A76",
+     "D": "T95",
+     "C": "KQ8"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CK",
+   "answer": {
+    "contract": "2H",
+    "declarer": "S",
+    "explanation": "Med så svaga kort är syd glad att han kan bjuda 2♥ som slutbud när nord öppnar med 1NT.",
+    "play": "Väst har inget självklart utspel och kan tänkas välja litet av varje. Offensivt (och litet riskabelt) är att starta med ♣K från en ”kort” sekvens.\nNord får ta ♣A och öst markerar positivt med sin lägsta hacka, ♣3.\nDet finns ingen anledning att uppskjuta trumfandet så bordet får genast spela ♥K. Försvaret tar esset och två klöverstick. Syd trumfar ut så fort han kan (han vet ju att ÖV hade fem hjärter ihop, och dem försöker han hålla reda på). Det visar sig räcka med tre ronder trumf för att avvapna försvaret. Sedan odlas rutern.\nFörsvaret får ett stick i vardera hjärter och ruter och två i klöver.\nTre trick ger 140 till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 9,
+    "note": null
+   }
+  },
+  {
+   "id": "C3-12",
+   "section": "C:3",
+   "board": 12,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "Q92",
+     "H": "A62",
+     "D": "J83",
+     "C": "QT52"
+    },
+    "E": {
+     "S": "JT764",
+     "H": "85",
+     "D": "A5",
+     "C": "9643"
+    },
+    "S": {
+     "S": "AK3",
+     "H": "KQ4",
+     "D": "QT976",
+     "C": "A8"
+    },
+    "W": {
+     "S": "85",
+     "H": "JT973",
+     "D": "K42",
+     "C": "KJ7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HJ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd har en utmärkt sangöppning (på gränsen till att vara för stark med 18 hp och en hygglig femkortsfärg). Nord inviterar med 2NT (8-9 hp) och syd accepterar förstås.",
+    "play": "Väst startar med ♥J. Syd ser att han har tre stick i spader, tre i hjärter och ett i klöver = 7. De som fattas kan säkert odlas i ruter, men det krävs litet jobb!\nUtspelet vinns med ♥A och så följer ♦Q (korta handens honnör). Öst tar kanske ♦A och spelar hjärter. Syd vinner och spelar en hög ruter, som väst tar och odlar färdigt sin hjärter.\nDet stör inte syd, som nu kan skörda tre ruterstick. Det räcker till en övertrick och 430 till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "korrekturläst"
+   },
+   "source": {
+    "file": "Bok C början.pdf",
+    "pdf_page": 9,
+    "note": null
+   }
+  }
+ ]
+}
