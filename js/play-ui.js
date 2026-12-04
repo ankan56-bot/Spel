@@ -1,0 +1,328 @@
+/* Spelvyn: kopplar ihop reglerna (Engine) och lösaren med bordet.
+   Använder globalerna $, all, s, seatName, playerName, humanSeats, suitGlyph, renderStats från index.html. */
+(function () {
+  const IDX = { N: 0, E: 1, S: 2, W: 3 };
+  const POS = ["north", "east", "south", "west"];
+  const SUITCH = "SHDC";
+  const rankLabel = (r) => (Engine.RANKS[r] === "T" ? "10" : Engine.RANKS[r]);
+  const glyph = (suit) => suitGlyph[SUITCH[suit]];
+  const isRed = (suit) => suit === 1 || suit === 2;
+  const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+  const alive = (id) => s.pl && s.pl.id === id;
+
+  /* ---------- Lösaren: Web Worker, med reserv på huvudtråden ---------- */
+  let worker = null, useFallback = false, fallback = null, nextId = 1;
+  const waiting = new Map();
+  function workerSolve(msg) {
+    return new Promise((resolve, reject) => {
+      try {
+        if (!worker) {
+          const src = "const createSolver=" + createSolver.toString() + ";const solver=createSolver();onmessage=function(e){const m=e.data;const r=solver.solve(m.hands,m.trump,m.trick,m.turn);postMessage({id:m.id,value:r.value,optimal:r.optimal})};";
+          worker = new Worker(URL.createObjectURL(new Blob([src], { type: "text/javascript" })));
+          worker.onmessage = (e) => { const p = waiting.get(e.data.id); if (p) { waiting.delete(e.data.id); p.resolve(e.data); } };
+          worker.onerror = (err) => { useFallback = true; worker = null; for (const p of waiting.values()) p.reject(err); waiting.clear(); };
+        }
+        const id = nextId++;
+        waiting.set(id, { resolve, reject });
+        worker.postMessage(Object.assign({ id }, msg));
+      } catch (e) { reject(e); }
+    });
+  }
+  async function solve(msg) {
+    if (!useFallback) { try { return await workerSolve(msg); } catch (e) { useFallback = true; } }
+    await delay(30);
+    if (!fallback) fallback = createSolver();
+    return fallback.solve(msg.hands, msg.trump, msg.trick, msg.turn);
+  }
+
+  /* ---------- Vem styr vad ---------- */
+  const humanIdx = () => humanSeats().map((x) => IDX[x]);
+  // Sitter en människa i spelförarens par styr hen både spelföraren och träkarlen. Annars styr hen bara sin egen plats.
+  function controlled(st, seat) {
+    if (s.count === 2) { // två enheter: varje iPad styr sin egen plats; spelförarens iPad styr även träkarlen
+      const me = IDX[s.mySeat], ds = Engine.side(st.declarer);
+      if (Engine.side(me) === ds) return st.declarer === me && Engine.side(seat) === ds;
+      return seat === me;
+    }
+    const hs = humanIdx();
+    if (!hs.length) return false;
+    const ds = Engine.side(st.declarer);
+    if (hs.some((h) => Engine.side(h) === ds)) return Engine.side(seat) === ds;
+    return hs.includes(seat);
+  }
+  const remoteHuman = (st, seat) => s.count === 2 && (seat & 1) === 0 && !controlled(st, seat); // N/S som styrs från andra iPaden
+  const waitsForRemote = (st, seat) => s.count === 2 && (remoteHuman(st, seat) || ((seat & 1) === 1 && !Sync.isHost()));
+  const sendPlay = (pl, c) => { if (s.count === 2) Sync.send("play", { suit: c.suit, rank: c.rank, n: pl.sent++ }); };
+  const dummyShown = (st) => st.history.length > 0 || st.trick.length > 0;
+  const visible = (st, seat) => controlled(st, seat) || (seat === st.dummy && dummyShown(st));
+
+  /* ---------- Datorns val bland optimala kort ---------- */
+  function choose(opt, st) {
+    const t = st.trump;
+    if (!st.trick.length) return opt.slice().sort((a, b) => b.rank - a.rank)[0];
+    let best = st.trick[0];
+    for (const c of st.trick.slice(1)) if (c.suit === best.suit ? c.rank > best.rank : c.suit === t && best.suit !== t) best = c;
+    const wins = (c) => (c.suit === best.suit ? c.rank > best.rank : c.suit === t && best.suit !== t);
+    const partnerWins = ((best.seat + 2) & 3) === st.turn;
+    const w = opt.filter(wins);
+    const pool = !partnerWins && w.length ? w : opt;
+    return pool.slice().sort((a, b) => (a.suit === t) - (b.suit === t) || a.rank - b.rank)[0];
+  }
+
+  /* ---------- Ritning ---------- */
+  function cardEl(suit, rank, tag) {
+    const b = document.createElement(tag || "button");
+    if (tag !== "div") b.type = "button";
+    b.className = "card" + (isRed(suit) ? " red" : "") + (suit === 1 || suit === 3 ? " gray-suit" : "");
+    const g = glyph(suit);
+    b.innerHTML = '<span class="r">' + rankLabel(rank) + '</span><span class="s">' + g + '</span><span class="pip">' + g + "</span>";
+    b.setAttribute("aria-label", rankLabel(rank) + " " + g);
+    return b;
+  }
+  const count = (hand) => hand.reduce((n, m) => n + Engine.popcount(m), 0);
+  const backs = () => '<span class="backs" aria-label="kort"></span>';
+
+  // Den färg som ska följas (bara när man har den och måste följa) får gul ram; övriga kort går inte att trycka på.
+  function followSuit(st, seat) {
+    if (!st.trick.length || st.turn !== seat) return -1;
+    return st.hands[seat][st.trick[0].suit] ? st.trick[0].suit : -1;
+  }
+  function fillFan(root, st, seat) {
+    root.replaceChildren();
+    const hand = st.hands[seat];
+    if (!visible(st, seat)) { if (count(hand)) root.innerHTML = backs(); return; }
+    const legal = controlled(st, seat) && st.turn === seat ? Engine.legalCards(st, seat) : null;
+    const led = legal ? followSuit(st, seat) : -1;
+    for (let su = 0; su < 4; su++) {
+      if (!hand[su]) continue;
+      const grp = document.createElement("div");
+      grp.className = "sgroup" + (su === led ? " active" : "");
+      for (let r = 12; r >= 0; r--) {
+        if (!(hand[su] >> r & 1)) continue;
+        const b = cardEl(su, r);
+        if (legal) {
+          const ok = legal.some((c) => c.suit === su && c.rank === r);
+          b.classList.add(ok ? "playable" : "illegal");
+          b.disabled = !ok;
+          if (ok) b.onclick = () => onPlay(su, r);
+        }
+        grp.append(b);
+      }
+      root.append(grp);
+    }
+  }
+  function fillSide(root, st, seat) {
+    root.replaceChildren();
+    const hand = st.hands[seat];
+    const dom = root.closest(".dummy");
+    const show = visible(st, seat);
+    dom.classList.toggle("show-hand", show || !count(hand));
+    if (!show) return; // dold hand: det finns redan en bunt kortbaksidor i plattan
+    const legal = controlled(st, seat) && st.turn === seat ? Engine.legalCards(st, seat) : null;
+    const led = legal ? followSuit(st, seat) : -1;
+    for (let su = 0; su < 4; su++) {
+      if (!hand[su]) continue;
+      const row = document.createElement("div");
+      row.className = "suitrow" + (su === led ? " active" : "");
+      const gl = document.createElement("span");
+      gl.className = "sgl" + (isRed(su) ? " red" : "");
+      gl.textContent = glyph(su);
+      row.append(gl);
+      for (let r = 12; r >= 0; r--) {
+        if (!(hand[su] >> r & 1)) continue;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "rchip" + (isRed(su) ? " red" : "") + (su === 1 || su === 3 ? " gray-suit" : "");
+        b.textContent = rankLabel(r);
+        b.setAttribute("aria-label", rankLabel(r) + " " + glyph(su));
+        if (legal) {
+          const ok = legal.some((c) => c.suit === su && c.rank === r);
+          b.classList.add(ok ? "playable" : "illegal");
+          b.disabled = !ok;
+          if (ok) b.onclick = () => onPlay(su, r);
+        }
+        row.append(b);
+      }
+      root.append(row);
+    }
+  }
+
+  const suitHtml = (suit) => '<span class="' + (isRed(suit) ? "rd" : "") + '">' + glyph(suit) + "</span>";
+  function contractHtml(st) {
+    return st.level + (st.trump < 0 ? "NT" : suitHtml(st.trump)) + (st.dbl || "");
+  }
+
+  function render() {
+    const pl = s.pl, st = pl.st;
+    const g = $("#game");
+    g.classList.add("play-mode");
+    // namnplattor
+    for (let seat = 0; seat < 4; seat++) {
+      const node = document.querySelector(".dummy." + POS[seat]);
+      node.classList.toggle("active", st.turn === seat);
+      const strong = node.querySelector("strong");
+      strong.replaceChildren();
+      const name = document.createElement("span"), badge = document.createElement("span"), role = document.createElement("span");
+      name.className = "player-name"; name.textContent = playerName(Engine.SEATS[seat]);
+      badge.className = "seat-badge"; badge.textContent = seatName[Engine.SEATS[seat]];
+      role.className = "player-last-bid";
+      role.textContent = seat === st.declarer ? "Spelförare" : seat === st.dummy ? "Träkarl" : "";
+      if (seat & 1) strong.append(badge, role, name); else strong.append(name, badge, role);
+    }
+    fillFan($("#north-hand"), st, 0);
+    fillFan($("#south-hand"), st, 2);
+    fillSide($("#east-hand"), st, 1);
+    fillSide($("#west-hand"), st, 3);
+    $(".center-board").classList.toggle("wide-sides", visible(st, 1) || visible(st, 3));
+
+    // stickyta
+    const cells = { 0: ".tc.n", 1: ".tc.e", 2: ".tc.s", 3: ".tc.w" };
+    Object.values(cells).forEach((q) => $("#trick-grid " + q).replaceChildren());
+    const winner = st.pending ? Engine.trickWinner(st.trick, st.trump) : -1;
+    st.trick.forEach((c, i) => {
+      const el = cardEl(c.suit, c.rank, "div");
+      el.classList.add("trick-card");
+      el.style.zIndex = String(i + 1);
+      if (c.seat === winner) { el.classList.add("winner"); el.style.zIndex = "9"; }
+      $("#trick-grid " + cells[c.seat]).append(el);
+    });
+    const declNS = Engine.side(st.declarer) === 0, need = Engine.needed(st);
+    $("#play-info").innerHTML = '<span class="pchip"><b>' + contractHtml(st) + "</b> " + seatName[Engine.SEATS[st.declarer]] + "</span>";
+    $("#play-score").innerHTML =
+      '<span class="pchip">N/S <b>' + st.tricks[0] + "</b>" + (declNS ? " av " + need : "") + "</span>" +
+      '<span class="pchip">Ö/V <b>' + st.tricks[1] + "</b>" + (declNS ? "" : " av " + need) + "</span>";
+    const decl = st.tricks[Engine.side(st.declarer)];
+
+    let msg = "";
+    if (st.done) {
+      const over = decl - Engine.needed(st);
+      msg = (over >= 0 ? "Kontraktet går hem" + (over ? " med " + over + " överstick" : "") : "Kontraktet går " + -over + " ner") + " (" + decl + " stick).";
+    } else if (st.pending) msg = seatName[Engine.SEATS[winner]] + " tar sticket. Tryck för att gå vidare.";
+    else if (pl.thinking) msg = "Datorn tänker …";
+    else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
+    else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
+    $("#play-msg").textContent = msg;
+  }
+
+  /* ---------- Spelflöde ---------- */
+  function onPlay(suit, rank) {
+    const pl = s.pl;
+    if (!pl || pl.running) return;
+    const st = pl.st;
+    if (st.pending || st.done || !controlled(st, st.turn)) return;
+    try { Engine.playCard(st, { suit, rank }); } catch (e) { return; }
+    sendPlay(pl, { suit, rank });
+    render();
+    advance();
+  }
+  function waitTrick(pl) {
+    return new Promise((resolve) => {
+      const t = setTimeout(resolve, 1500);
+      pl.skip = () => { clearTimeout(t); resolve(); };
+    });
+  }
+  async function advance() {
+    const pl = s.pl;
+    if (!pl || pl.running) return;
+    const id = pl.id, st = pl.st;
+    pl.running = true;
+    try {
+      while (alive(id)) {
+        if (st.done) { render(); return; }
+        if (st.pending) {
+          render();
+          await waitTrick(pl);
+          if (!alive(id)) return;
+          Engine.finishTrick(st);
+          render();
+          continue;
+        }
+        if (controlled(st, st.turn)) { pl.thinking = false; render(); return; }
+        if (waitsForRemote(st, st.turn)) { // kortet kommer från andra iPaden (människa, eller datorn som värden räknar ut)
+          const c = pl.queue.shift();
+          if (!c) { pl.thinking = !remoteHuman(st, st.turn); render(); return; }
+          try { Engine.playCard(st, c); } catch (e) { console.error("Ogiltigt kort från andra iPaden", e); return; }
+          pl.sent++; pl.thinking = false; render();
+          await delay(250);
+          continue;
+        }
+        pl.thinking = true; render();
+        await delay(350);
+        if (!alive(id)) return;
+        let card = null;
+        if (pl.facit && !st.history.length && !st.trick.length && s.deal.openingLead) {
+          try {
+            const lead = Engine.parseCard(s.deal.openingLead);
+            if (Engine.legalCards(st, st.turn).some((c) => c.suit === lead.suit && c.rank === lead.rank)) card = lead;
+          } catch (e) { /* använd lösaren */ }
+        }
+        if (!card) {
+          const r = await solve({ hands: st.hands, trump: st.trump, trick: st.trick, turn: st.turn });
+          if (!alive(id)) return;
+          card = choose(r.optimal, st);
+        }
+        Engine.playCard(st, card);
+        sendPlay(pl, card);
+        pl.thinking = false; render();
+        await delay(250);
+      }
+    } finally {
+      if (s.pl === pl) { pl.running = false; pl.thinking = false; }
+    }
+  }
+
+  function startPlay(fromRemote) {
+    if (!s.deal || !s.ended) { $("#play-note").textContent = "Välj temat B4 – Exempelgivar för att spela korten."; return; }
+    const fc = Engine.finalContract(s.bids);
+    if (!fc) { $("#play-note").textContent = "Alla passade, så ingen giv spelas. Tryck på Nästa giv."; return; }
+    let st;
+    try { st = Engine.newPlay({ hands: s.deal.hands, contract: fc.call, declarer: fc.declarer }); }
+    catch (e) { $("#play-note").textContent = "Kan inte starta spelet: " + e.message; return; }
+    st.dbl = fc.dbl;
+    const ans = s.deal.answer || {};
+    s.playing = true;
+    // Facits utspel används bara om man spelar samma kontrakt som i facit
+    if (s.count === 2 && fromRemote !== true) Sync.send("playstart");
+    s.pl = { queue: [], sent: 0, st, id: ((s.pl && s.pl.id) || 0) + 1, running: false, thinking: false, skip: null, facit: fc.call === String(ans.contract).toUpperCase() && fc.declarer === ans.declarer };
+    $(".bid-panel").classList.add("hidden");
+    $("#play-wrap").classList.add("hidden");
+    $("#trick-area").classList.remove("hidden");
+    // Höger sida: bara budhistoriken, med neutral bakgrund
+    $("#history-box").classList.remove("ok", "bad");
+    ["#history-correct-box", "#explanation-box", "#answer"].forEach((q) => $(q).classList.add("hidden"));
+    renderStats("N", null);
+    render();
+    advance();
+  }
+  function stopPlay() {
+    const wasPlaying = !!s.playing;
+    s.playing = false;
+    if (s.pl) s.pl.id++; // avbryter pågående drag
+    s.pl = null;
+    $("#trick-area").classList.add("hidden");
+    $("#play-info").replaceChildren();
+    $("#play-score").replaceChildren();
+    $("#play-msg").textContent = "";
+    const g = $("#game"); if (g) g.classList.remove("play-mode");
+    $(".center-board").classList.remove("wide-sides");
+    ["east", "west"].forEach((p) => { $("#" + p + "-hand").replaceChildren(); const d = document.querySelector(".dummy." + p); d.classList.remove("show-hand"); });
+    if (wasPlaying) ["north", "south"].forEach((p) => $("#" + p + "-hand").replaceChildren());
+  }
+
+  document.addEventListener("click", (e) => {
+    if (s.pl && s.pl.st.pending && s.pl.skip && e.target.closest("#trick-area")) s.pl.skip();
+  });
+  $("#play").onclick = () => startPlay(false);
+  if (typeof Sync !== "undefined") {
+    Sync.on("playstart", () => { if (s.count === 2 && s.deal && s.ended && !s.pl) startPlay(true); });
+    Sync.on("play", (m) => {
+      const pl = s.pl;
+      if (s.count !== 2 || !pl) return;
+      if (m.n !== pl.sent + pl.queue.length) return; // redan spelat eller dubblett
+      pl.queue.push({ suit: m.suit, rank: m.rank });
+      advance();
+    });
+  }
+  window.startPlay = startPlay;
+  window.stopPlay = stopPlay;
+})();
