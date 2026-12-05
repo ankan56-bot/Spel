@@ -350,6 +350,30 @@
       ddsReady().then((ok) => { if (ok) startDds(pl); });
     }
     else pr.classList.add("hidden");
+    drawLead(pl);
+  }
+
+  /* ---------- Utspelsrättning: utspelet jämfört med bokens rekommendation ---------- */
+  const GEN = { N: "Nords", E: "Östs", S: "Syds", W: "Västs" };
+  const cardHtml = (c) => suitHtml(c.suit) + rankLabel(c.rank);
+  function drawLead(pl) {
+    const box = $("#lead-box"), st = pl.st;
+    if (!box) return;
+    const first = st.history.length ? st.history[0].cards[0] : st.trick[0];
+    if (!(st.done || pl.ended) || !first || typeof PlayRules === "undefined") { box.classList.add("hidden"); return; }
+    let advice = [];
+    try {
+      const hand = s.deal.hands[Engine.SEATS[first.seat]];
+      const book = pl.facit && s.deal.openingLead ? Engine.parseCard(s.deal.openingLead) : null;
+      advice = PlayRules.leadAdvice(Engine.parseHand(hand), st.trump, s.bids, first.seat, book);
+    } catch (e) { advice = []; }
+    if (!advice.length) { box.classList.add("hidden"); return; }
+    const grade = PlayRules.leadGrade(first, advice);
+    box.classList.remove("ok", "warn", "bad");
+    box.classList.add(grade);
+    box.innerHTML = "<h2>Utspel</h2><p>" + GEN[Engine.SEATS[first.seat]] + " utspel: <b>" + cardHtml(first) + "</b></p>" +
+      "<p>Rekommenderat utspel: " + advice.map((a) => "<b>" + cardHtml(a) + "</b> (" + a.why + ")").join(" eller ") + "</p>";
+    box.classList.remove("hidden");
   }
 
   /* ---------- Dubbeldummy-tabell: alla spelförare och trumffärger, räknas i bakgrunden ---------- */
@@ -544,6 +568,7 @@
     stopDds();
     $("#end-deal").classList.add("hidden");
     $("#play-result").classList.add("hidden");
+    $("#lead-box").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
     $("#play-info").replaceChildren();
     $("#play-score").replaceChildren();
