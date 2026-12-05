@@ -336,7 +336,7 @@
     else if (ended) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), "given avslutad i förtid");
     const pr = $("#play-result");
     if (st.done || ended) {
-      pr.innerHTML = "<h2>Spelet</h2><p class=\"res\"></p><p class=\"book\"></p>";
+      pr.innerHTML = "<h2>Kommentar till spelet</h2><p class=\"book\"></p><p class=\"res\"></p>";
       pr.querySelector(".res").textContent = ended ? "Given avslutad innan spelet var klart." : msg;
       const ans = (s.deal && s.deal.answer) || {};
       if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
@@ -364,8 +364,8 @@
     const grade = PlayRules.leadGrade(first, advice);
     box.classList.remove("ok", "warn", "bad");
     box.classList.add(grade);
-    box.innerHTML = "<h2>Utspel</h2><p>" + seatName[Engine.SEATS[first.seat]] + "s utspel: <b>" + cardHtml(first) + "</b></p>" +
-      "<p>Rekommenderat utspel: " + advice.map((a) => "<b>" + cardHtml(a) + "</b> (" + a.why + ")").join(" eller ") + "</p>";
+    box.innerHTML = "<p><b>" + seatName[Engine.SEATS[first.seat]] + "s utspel:</b> " + cardHtml(first) + "</p>" +
+      "<p><b>Bästa utspel:</b> " + advice.map((a) => cardHtml(a) + " (" + a.why + ")").join(" eller ") + "</p>";
     box.classList.remove("hidden");
   }
 
@@ -411,7 +411,7 @@
       html += "</tr>";
     }
     html += "</table>";
-    html += done >= total ? '<div class="dds-best"><b>Högsta kontrakt som går hem</b>' + bestContracts(pl.dds.cells) + "</div>" : '<div class="dds-prog">Räknar … ' + done + " av " + total + "</div>";
+    html += done >= total ? '<div class="dds-best">' + bestContracts(pl.dds.cells) + "</div>" : '<div class="dds-prog">Räknar … ' + done + " av " + total + "</div>";
     box.innerHTML = html;
     box.classList.remove("hidden");
   }
