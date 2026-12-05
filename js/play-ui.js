@@ -362,12 +362,11 @@
     } catch (e) { advice = []; }
     if (!advice.length) { box.classList.add("hidden"); return; }
     const grade = PlayRules.leadGrade(first, advice);
-    const head = { ok: "✓ Rätt utspel", warn: "~ Rätt färg, fel kort", bad: "✗ Fel utspel" }[grade];
-    const mark = { ok: "✓", warn: "~", bad: "✗" }[grade];
+    const verdict = { ok: "Rätt", warn: "Rätt färg, fel kort", bad: "Fel" }[grade];
     box.classList.remove("ok", "warn", "bad");
-    box.innerHTML = '<div class="res-card"><div class="res-top ' + grade + '">' + head + "</div>" +
-      '<div class="res-row"><span>' + seatName[Engine.SEATS[first.seat]] + '</span><span class="res-y">' + cardHtml(first) + '</span><span class="res-f"></span><span class="res-m ' + grade + '">' + mark + "</span></div>" +
-      advice.map((a, i) => '<div class="res-row"><span>' + (i ? "eller" : "Bästa") + '</span><span class="res-y">' + cardHtml(a) + '</span><span class="res-f">' + a.why + "</span><span></span></div>").join("") + "</div>";
+    box.innerHTML = '<div class="c-head"><span>Utspel</span><span>' + verdict + "</span></div>" +
+      '<div class="lead-row"><span class="lbl">' + seatName[Engine.SEATS[first.seat]] + '</span><span class="lead-chip ' + grade + '">' + cardHtml(first) + "</span></div>" +
+      advice.map((a, i) => '<div class="lead-row"><span class="lbl">' + (i ? "eller" : "Bästa") + '</span><span class="lead-chip">' + cardHtml(a) + '</span><span class="why">' + a.why + "</span></div>").join("");
     box.classList.remove("hidden");
   }
 
@@ -535,6 +534,7 @@
     st.dbl = fc.dbl;
     const ans = s.deal.answer || {};
     s.playing = true;
+    if (typeof renderBidHistory === "function") renderBidHistory(); // budlapparnas rätt/fel-färger visas bara efter budgivningen
     // Facits utspel används bara om man spelar samma kontrakt som i facit
     if (s.count >= 2 && fromRemote !== true) Sync.send("playstart");
     s.pl = { queue: [], sent: 0, st, id: ((s.pl && s.pl.id) || 0) + 1, running: false, thinking: false, skip: null, facit: fc.call === String(ans.contract).toUpperCase() && fc.declarer === ans.declarer };
