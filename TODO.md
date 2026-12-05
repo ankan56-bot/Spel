@@ -1,7 +1,7 @@
 # Att göra
 
 ## Nästa
-- [ ] Handbibliotek: fler böcker/teman. Bok A (88 givar, B1–B11) är inne. Kontrollera nya filer med `node tools/validate-deals.js <fil>`.
+- [ ] Handbibliotek: fler böcker/teman. Bok A (88 givar, A1–A11), Bok B (88 givar, B1–B11) och Bok C (120 givar, C1–C10) är inne. Kontrollera nya filer med `node tools/validate-deals.js <fil>`.
 - [ ] Rätta OCR-fel i givtexterna (se `flags.textQuality` i datafilerna; sämst: B8-4, B9-2, B9-5, B9-6, B11-7, B11-8).
 - [ ] Störd budgivning: modulen ska spela som Ö/V (originalorienteringen finns i exportfilen men är inte importerad än).
 - [ ] Synk mellan två iPads: testa den riktiga anslutningen (PeerJS) på GitHub Pages.
@@ -23,3 +23,4 @@
 - [x] Spela försvar: givarna vrids så att datorn spelar kontraktet (`js/deal-rotate.js`).
 
 - [x] B-boken granskad klart (2026-12-05): tryckfel, budtabeller och texter kontrollerade och godkända. Varje rättad giv har en anteckning i `notes`. Ska inte tas upp igen.
+- [x] Bok A inläst (88 givar, 11 kapitel) från bokens sidor, 2026-12-05. Tryckfel i A5-8, A8-3, A11-5 och vridet diagram i A11-8 väntar på godkännande (se `notes`).

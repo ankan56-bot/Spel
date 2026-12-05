@@ -1,0 +1,718 @@
+{
+ "section": "A7",
+ "source": "Bok_A.pdf",
+ "deals": [
+  {
+   "id": "A7-1",
+   "section": "A:7",
+   "board": 1,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KQJ742",
+     "H": "J2",
+     "D": "83",
+     "C": "KQ9"
+    },
+    "E": {
+     "S": "98",
+     "H": "AQ43",
+     "D": "QJT9",
+     "C": "JT6"
+    },
+    "S": {
+     "S": "AT3",
+     "H": "9875",
+     "D": "K54",
+     "C": "754"
+    },
+    "W": {
+     "S": "65",
+     "H": "KT6",
+     "D": "A762",
+     "C": "A832"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DQ",
+   "answer": {
+    "contract": "2S",
+    "declarer": "N",
+    "explanation": "Nord har 14 hfp (kanske 13 eftersom ♥J inte är värd mer än 1p), och öppnar med 1♠. Syd har ingen färg att bjuda på 1-läget och bara 7 hp. Han får därför ta till \"avböjande\" 1NT. Nord ser att styrkan inte räcker till utgång men föredrar att spela delkontraktet i 2♠.",
+    "play": "Östs utspel, ♦Q tyder på att bordets kung är värdelös men man måste pröva. Mycket riktigt sticker väst kungen med esset och fortsätter i färgen. Nord stjäl den tredje.\nNord har sex stick i spader. När det gick dåligt i ruter måste de två som fattas odlas i klöver. Hoppet är att väst har ♣A.\nSyd tar ♠K och spelar en spader till tian. Han måste nu spela klöver från de svaga korten upp mot de starka. På ♣4 lägger väst lågt och nord tar för damen. Syd får komma in på ♠A och ♣5 följer.\nPå så sätt får nord sin hemgång i 2♠ och 110 till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 40
+   }
+  },
+  {
+   "id": "A7-2",
+   "section": "A:7",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "E": {
+     "S": "KT98",
+     "H": "53",
+     "D": "QJT",
+     "C": "9543"
+    },
+    "S": {
+     "S": "J75",
+     "H": "A7",
+     "D": "A986",
+     "C": "KJT2"
+    },
+    "W": {
+     "S": "AQ43",
+     "H": "864",
+     "D": "K43",
+     "C": "876"
+    },
+    "N": {
+     "S": "62",
+     "H": "KQJT92",
+     "D": "752",
+     "C": "AQ"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DQ",
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Syd öppnar med 1♣ för färgen är aningen starkare än rutern. Nord bjuder sin hjärter och syd visar att han hade en jämn hand med 13-15. Då vet nord att man har minst åtta hjärter. Med 14 hfp bjuder nord direkt 4♥.",
+    "play": "Öst väljer det säkra sekvensutspelet, ♦Q.\nNord kan räkna in sex stick i hjärter, ett i ruter och fyra i klöver = 11. Då är det bara att dra ut trumfen direkt. För att göra detta bekvämt inleder spelföraren med korta handens honnör, ♥A. Det visar sig ta tre ronder trumf för att dra ut ÖV:s fem hjärter.\nNu måste nord ta sina klöver. Korta handens honnörer först i ordning ♣A och ♣Q, som måste stickas med ♣K! Sedan är det enkelt att ta ♣J och ♣T.\nI bästa fall en övertrick i 4♥ och 450 till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 40
+   }
+  },
+  {
+   "id": "A7-3",
+   "section": "A:7",
+   "board": 3,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "E": {
+     "S": "Q42",
+     "H": "A2",
+     "D": "T832",
+     "C": "T985"
+    },
+    "S": {
+     "S": "A653",
+     "H": "QJT5",
+     "D": "K9",
+     "C": "K62"
+    },
+    "W": {
+     "S": "KJ98",
+     "H": "K976",
+     "D": "7",
+     "C": "Q743"
+    },
+    "N": {
+     "S": "T7",
+     "H": "843",
+     "D": "AQJ654",
+     "C": "AJ"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S9",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord har 14 hfp och öppnar med sin långfärg. Syd provar om hjärtern kan passa men nord visar sin 6-korts ruter och 13-15 hfp genom att bjuda om färgen. Syd har själv 13 hp och med en jämn hand väljer han sangutgången 3NT.",
+    "play": "Väst väljer kanske att dra i sin starkaste färg. Det får bli tredje kortet uppifrån i spader.\nSyd kan räkna in ett stick i spader, förhoppningsvis sex i ruter och två i klöver. Det blir ju nio så det är bara att skörda! Efter ♠A är det viktigt att spelföraren inleder ruterspelet med korta handens honnör, ♦K. När alla bekänner är saken klar. Han tar rutersticken uppifrån och avslutar med två klöverstick.\nOm ingen sakar bort sig (vilket händer ibland när man skall saka hela fem gånger) så blir det nio stick till NS och 600."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 41
+   }
+  },
+  {
+   "id": "A7-4",
+   "section": "A:7",
+   "board": 4,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "KQJ5",
+     "H": "6",
+     "D": "KT986",
+     "C": "K42"
+    },
+    "E": {
+     "S": "T86",
+     "H": "A9832",
+     "D": "J2",
+     "C": "A76"
+    },
+    "S": {
+     "S": "A9743",
+     "H": "J4",
+     "D": "A7",
+     "C": "QJ95"
+    },
+    "W": {
+     "S": "2",
+     "H": "KQT75",
+     "D": "Q543",
+     "C": "T83"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Med 14 hfp öppnar nord i andra hand med sin längsta sin färg, ruter. Syd svarar 1♠ och det passar nord utmärkt så han höjer till 2♠ (13-15 hfp). Syd kan räkna ut att man har minst 26 hfp och bjuder utgång, 4♠.",
+    "play": "Väst startar med ♥K från sin falska sekvens (knekten fattas).\nSyd kan räkna in fem spader och två ruter, summa 7. En hjärterstöld på korta trumfhanden samt ett antal klöverstick när den färgen odlats gör framtiden ljus!\nMed gott om trumf drar syd ut motståndarnas fyra spader så fort han kan. Det tar tre ronder. Därefter odlas klövern.\nI bästa fall elva stick till NS och 650."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 41
+   }
+  },
+  {
+   "id": "A7-5",
+   "section": "A:7",
+   "board": 5,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "KT875",
+     "H": "432",
+     "D": "AQJ",
+     "C": "K6"
+    },
+    "E": {
+     "S": "96",
+     "H": "KT75",
+     "D": "865",
+     "C": "A983"
+    },
+    "S": {
+     "S": "A3",
+     "H": "J986",
+     "D": "T43",
+     "C": "QJT2"
+    },
+    "W": {
+     "S": "QJ42",
+     "H": "AQ",
+     "D": "K972",
+     "C": "754"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "D7",
+   "answer": {
+    "contract": "1NT",
+    "declarer": "S",
+    "explanation": "Nord öppnar med 1♠ på sina 14 hfp. Syd som bara har 8 hp skall bjuda. Han har dock inte de 10 hp som krävs för ett bud på 2-läget. Lösningen blir \"avböjande\" 1NT. Nord ser att styrka till utgång (26 p) inte finns. Han passar därför på sin jämna hand.",
+    "play": "Eftersom spadern är bjuden väljer väst att dra i ruter med tredje kortet uppifrån.\nSpelföraren har två stick i spader och ett i ruter. Ytterligare två kan det bli ruter om väst har kungen. Klövern går dessutom att odla för tre stick.\nSyd prövar masken med ♦J och det går bra. Dags att odla klövern omedelbart. Korta handens honnör först innebär att nord får inleda med ♣K.\nSenare i spelet slår syd ännu en mask i ruter.\nI bästa fall åtta stick och en övertrick i 1NT vilket ger 120."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 42
+   }
+  },
+  {
+   "id": "A7-6",
+   "section": "A:7",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "E": {
+     "S": "AQ8",
+     "H": "873",
+     "D": "J732",
+     "C": "953"
+    },
+    "S": {
+     "S": "K7",
+     "H": "AQJ65",
+     "D": "K865",
+     "C": "64"
+    },
+    "W": {
+     "S": "JT963",
+     "H": "92",
+     "D": "QT4",
+     "C": "KQ8"
+    },
+    "N": {
+     "S": "542",
+     "H": "KT4",
+     "D": "A9",
+     "C": "AJT72"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SJ",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Med 15 hfp öppnar syd med sin längsta färg. Nord har gott och väl de 10 hp som krävs för att visa sin färg på 2-läget. När syd återkommer med 2♦ lovar han 5 hjärter och 4 ruter. Detta noterar nord som ser att man då har åtta hjärter ihop. Med 13 hfp bjuder nord därför 4♥.",
+    "play": "Väst startar med toppen av sin sekvens, ♠J.\nSyd ser ett stick i spader (efter utspelet), fem i hjärter, två i ruter och ett i klöver = 9. Fler kan åstadkommas genom att stjäla ruter på den korta trumfhanden. Öst tar utspelet med ♠A och fortsätter i färgen till syds kung. Eftersom planen var att stjäla ruter så får inte syd dra ut trumfen först utan spelar genast ruter till ess, ruter till kung och stjäl en ruter. Han stjäl senare ännu en ruter.\nMinst tio stick till NS och 620 (och det kan i bästa fall bli en övertrick)."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 42
+   }
+  },
+  {
+   "id": "A7-7",
+   "section": "A:7",
+   "board": 7,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q9",
+     "H": "AJ843",
+     "D": "KQT3",
+     "C": "J5"
+    },
+    "E": {
+     "S": "86",
+     "H": "KT97",
+     "D": "AJ764",
+     "C": "83"
+    },
+    "S": {
+     "S": "K542",
+     "H": "Q",
+     "D": "85",
+     "C": "AKQT64"
+    },
+    "W": {
+     "S": "AJT73",
+     "H": "652",
+     "D": "92",
+     "C": "972"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "D4",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd öppnar förstås med sin längsta färg. Nord visar hjärtern och syd skall absolut bjuda 1♠ (det budet säger ju att syd har 5+ klöver och 4+ spader; nio kort redovisade!). Nord, som har 13 hp och utmärkt håll i den objudna färgen, ruter, väljer 3NT.",
+    "play": "Öst drar intet ont anande i ruter och nord får ett billigt stick på tian. Därutöver har han ett i hjärter och sex i klöver = 8. Ett nionde odlas enkelt i spader.\nEfter ♦T spelar nord ♣J (korta handens honnör) och fortsätter med alla klöver. Sedan spelar han spader.\nResultatet blir minst nio stick till NS i 3NT och 600 – ofta mer."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 43
+   }
+  },
+  {
+   "id": "A7-8",
+   "section": "A:7",
+   "board": 8,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "53",
+     "H": "A84",
+     "D": "Q542",
+     "C": "QT63"
+    },
+    "S": {
+     "S": "J",
+     "H": "KT73",
+     "D": "KT8",
+     "C": "AK542"
+    },
+    "W": {
+     "S": "T8764",
+     "H": "92",
+     "D": "A76",
+     "C": "J97"
+    },
+    "N": {
+     "S": "AKQ92",
+     "H": "QJ65",
+     "D": "J93",
+     "C": "8"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "D4",
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Nord öppnar med sin längsta färg och syd föreslår sin längsta färg. Han har ju gott och väl de 10 hp som krävs för två-över-en. Nu visar nord sin andra färg (och därmed 5-4 i sp och hj). Hjärtern faller i god jord och eftersom syd vet att man med råge har 26 hfp så bjuder han 4♥ direkt.",
+    "play": "Öst spelar ut objuden färg. Nord känner till att man absolut inte drar för ess mot färgspel, så bordet får spela på ♦8. Väst tar ♦A vilket var bra för spelföraren.\nOavsett vad väst spelar tillbaka skall nord så fort han kommer in spela trumf. När han drivit ut ♥A (och senare kommer in i spelet) drar han ut trumfen (det är litet svårare att hålla reda på dem när det går i etapper).\nMinst tio stick (kanske elva) till NS och 420."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 43
+   }
+  }
+ ]
+}

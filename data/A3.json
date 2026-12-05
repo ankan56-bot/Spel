@@ -1,0 +1,406 @@
+{
+ "section": "A3",
+ "source": "Bok_A.pdf",
+ "deals": [
+  {
+   "id": "A3-1",
+   "section": "A:3",
+   "board": 1,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AKJ74",
+     "H": "95",
+     "D": "T5",
+     "C": "KJ85"
+    },
+    "E": {
+     "S": "932",
+     "H": "AKQJ8",
+     "D": "J86",
+     "C": "94"
+    },
+    "S": {
+     "S": "QT65",
+     "H": "T7",
+     "D": "A32",
+     "C": "AQ72"
+    },
+    "W": {
+     "S": "8",
+     "H": "6432",
+     "D": "KQ974",
+     "C": "T63"
+    }
+   },
+   "auction": [],
+   "openingLead": "HA",
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord är spelförare i 4♠ och skall alltså försöka ta 4+6 = 10 stick med spader som trumf.",
+    "play": "Öst startar med ♥A och lovar då också kungen.\nNord har fem säkra stick i spader, ett i ruter och fyra i klöver dvs. tio stick. Hans plan blir därmed att trumfa ut så fort han kommer in.\nÖst tar också ♥K och spelar kanske sedan en ruter. Träkarlen får ta med ♦A och så är det dags för trumfen. Nord förfogar över 5+4 = 9 trumf. Det innebär att ÖV har 4 tillsammans. Båda bekänner på första ronden spader men på den andra sakar väst ett kort. Nord måste alltså spela en tredje rond spader. Sedan är det uttrumfat. Man spelar inte fler ronder trumf än nödvändigt.\nTio stick till NS och jämn hemgång i 4♠."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 16
+   }
+  },
+  {
+   "id": "A3-2",
+   "section": "A:3",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "76",
+     "H": "AT97",
+     "D": "A97",
+     "C": "Q862"
+    },
+    "S": {
+     "S": "KQJ84",
+     "H": "4",
+     "D": "QJT5",
+     "C": "AK3"
+    },
+    "W": {
+     "S": "952",
+     "H": "KQJ52",
+     "D": "84",
+     "C": "J75"
+    },
+    "N": {
+     "S": "AT3",
+     "H": "863",
+     "D": "K632",
+     "C": "T94"
+    }
+   },
+   "auction": [],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Syd är spelförare i 4♠ och skall försöka ta 4+6 = 10 stick med spader som trumf.",
+    "play": "Väst har en sekvens i hjärter och startar med högsta kortet, ♥K. Öst har ingen anledning att då spela esset. Väst fortsätter med ♥Q och eftersom syds hjärter är slut lägger han en trumf, han stjäl!\nSyd har fem stick i spader och två i klöver. De tre som fattas kan han odla i ruter. Då skall trumfen dras ut. Syd har sammanlagt 8 trumf. Då har motståndarna 5. När syd spelar höga spader håller han reda på dessa 5. Det visar sig att syd behöver spela tre ronder spader för att trumfa ut.\nSedan odlar han rutern. Den som spelar för många ronder trumf får straff!\nI bästa fall tio stick till NS och jämn hemgång i 4♠."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 16
+   }
+  },
+  {
+   "id": "A3-3",
+   "section": "A:3",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "J",
+     "H": "K943",
+     "D": "AK8",
+     "C": "JT853"
+    },
+    "E": {
+     "S": "AT763",
+     "H": "8",
+     "D": "J93",
+     "C": "A976"
+    },
+    "S": {
+     "S": "Q54",
+     "H": "AQT72",
+     "D": "Q6",
+     "C": "KQ2"
+    },
+    "W": {
+     "S": "K982",
+     "H": "J65",
+     "D": "T7542",
+     "C": "4"
+    }
+   },
+   "auction": [],
+   "openingLead": "C4",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd är spelförare i 4♥ och skall försöka ta 4+6 = 10 stick med hjärter som trumf.",
+    "play": "Väst har ett favoritutspel mot trumfkontrakt, en singel. Han spelar ut ♣4 och hoppas att han skall få stjäla.\nSyd har fem säkra stick i hjärter och tre i ruter. Det går att odla flera stick i klöver, så allt verkar lugnt.\nÖst vinner första stick med ♣A. Han ser träkarlens fem klöver och sina egna fyra så han kan hoppas att utspelet är just en singel. Därmed spelar han tillbaka en klöverhacka och väst stjäl med ♥5.\nSpelar nu väst en liten spader så tar öst ♠A. Ännu en klöver ger väst en andra stöld för ♥6.\nMed det förnämliga försvaret blir resultatet en straff i 4♥, annars tio eller elva stick till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 17
+   }
+  },
+  {
+   "id": "A3-4",
+   "section": "A:3",
+   "board": 4,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "K84",
+     "H": "QJT3",
+     "D": "3",
+     "C": "QT543"
+    },
+    "S": {
+     "S": "T652",
+     "H": "7",
+     "D": "KT6",
+     "C": "J9862"
+    },
+    "W": {
+     "S": "AJ97",
+     "H": "K9542",
+     "D": "42",
+     "C": "K7"
+    },
+    "N": {
+     "S": "Q3",
+     "H": "A86",
+     "D": "AQJ9875",
+     "C": "A"
+    }
+   },
+   "auction": [],
+   "openingLead": "HQ",
+   "answer": {
+    "contract": "5D",
+    "declarer": "N",
+    "explanation": "Nord är spelförare i 5♦ och skall alltså försöka ta 5+6 = 11 stick med ruter som trumf.",
+    "play": "Öst startar med ♥Q från sin sekvens. När nord räknar sina säkra kommer han fram till att han har ett i hjärter, sju i ruter och ett i klöver. Det blir bara nio. Det finns ingen färg där han kan odla något stick. Var får han då de två som fattas? Jo, genom att stjäla två kort på den korta trumfhanden (syd har färre trumf än nord och är därför den korta trumfhanden).\nNord tar utspelet med ♥A och spelar ♥6 och stjäl med ♦6. Han har fortfarande kvar sina sju ruterstick så det här blir ett extra! Han spelar sedan klöver till ♣A och därpå ♥8 som han stjäl med ♦T.\nSedan är det dags att dra ut trumfen.\nHär måste han alltså stjäla innan han trumfar ut!\nI allra bästa fall elva stick till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 17
+   }
+  },
+  {
+   "id": "A3-5",
+   "section": "A:3",
+   "board": 5,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "T",
+     "H": "AT32",
+     "D": "A873",
+     "C": "J864"
+    },
+    "E": {
+     "S": "AKQ73",
+     "H": "8",
+     "D": "T52",
+     "C": "T732"
+    },
+    "S": {
+     "S": "942",
+     "H": "KQJ74",
+     "D": "KQ94",
+     "C": "9"
+    },
+    "W": {
+     "S": "J865",
+     "H": "965",
+     "D": "J6",
+     "C": "AKQ5"
+    }
+   },
+   "auction": [],
+   "openingLead": "SA",
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Nord är spelförare i 4♥ och skall alltså försöka ta minst 4+6 = 10 stick med hjärter som trumf.",
+    "play": "Öst startar förstås med ♠A, som också lovar kungen.\nNord har fem säkra stick i hjärter och tre (kanske fyra) i ruter. Var skall han få de som fattas? Jo, genom att stjäla spader på den korta trumfhanden! I detta fall är det nord som har färre trumf än syd så det är på nords hand man skall stjäla för att få extrastick.\nÖst lär fortsätta med ♠K och då får nord en stöld på den korta trumfhanden. Om han trumfar ut nu så har nord inga fler trumf att stjäla med. Han fortsätter därför med ruter till ♦K och spelar syds sista spader och stjäl den också. Nu dras trumfen ut! Motståndarna hade 4 trumf från början. Det visar sig att det går åt tre ronder hjärter för att trumfa ut. Dags sedan för ruterna.\nI bästa fall 11 stick till NS - en övertrick."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 18
+   }
+  },
+  {
+   "id": "A3-6",
+   "section": "A:3",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "T962",
+     "H": "K843",
+     "D": "92",
+     "C": "J76"
+    },
+    "S": {
+     "S": "854",
+     "H": "A7",
+     "D": "QJT873",
+     "C": "K5"
+    },
+    "W": {
+     "S": "73",
+     "H": "QJT2",
+     "D": "654",
+     "C": "QT98"
+    },
+    "N": {
+     "S": "AKQJ",
+     "H": "965",
+     "D": "AK",
+     "C": "A432"
+    }
+   },
+   "auction": [],
+   "openingLead": "HQ",
+   "answer": {
+    "contract": "6D",
+    "declarer": "S",
+    "explanation": "Syd är spelförare i 6♦ och skall försöka ta minst 6+6 = 12 stick med ruter som trumf.",
+    "play": "Väst har en sekvens i hjärter och startar med högsta kortet, ♥Q.\nSyd kan räkna in fyra säkra stick i spader, ett i hjärter, sex i ruter och två i klöver. Det verkar klara sig med råge.\nSyd vinner första stick med ♥A. Inget skall stjälas på den korta trumfhanden (här nord) så trumfen skall dras ut fortast möjligt. Spelföraren förfogar över 6+2 = 8 ruter. Motståndarna har alltså 5. Båda bekänner på ess och kung i ruter. En finns kvar. Syd spelar in sig på ♣K och trumfar ut med ♦Q.\nSedan tar han träkarlens höga spader och sakar en hjärter från handen.\nI bästa fall 13 stick till NS, dvs. hemgång med en övertrick i 6♦. En hemspelad lillslam ger klirr i kassan!"
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 18
+   }
+  },
+  {
+   "id": "A3-7",
+   "section": "A:3",
+   "board": 7,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "QJ43",
+     "H": "T98",
+     "D": "Q6",
+     "C": "KQT2"
+    },
+    "E": {
+     "S": "98",
+     "H": "A743",
+     "D": "AJ953",
+     "C": "94"
+    },
+    "S": {
+     "S": "K62",
+     "H": "6",
+     "D": "KT7",
+     "C": "AJ8763"
+    },
+    "W": {
+     "S": "AT75",
+     "H": "KQJ52",
+     "D": "842",
+     "C": "5"
+    }
+   },
+   "auction": [],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "3C",
+    "declarer": "S",
+    "explanation": "Syd är spelförare i 3♣, vilket innebär att han skall ta 3+6 = 9 stick med klöver som trumf.",
+    "play": "Väst spelar ut ♥K, som lovar damen och troligen också knekten. När kungen vinner fortsätter han med ♥Q men nu stjäl syd för ♣3. Syd förfogar över hela tio trumf. Han skall genast dra ut trumfen. Motståndarna har sammanlagt bara tre trumf och det räcker med två ronder klöver för att trumfa ut.\nSedan måste syd ge bort för såväl ♠A som ♦A, men mer får inte försvaret.\nI bästa fall tio stick till NS, dvs. hemgång med en övertrick i 3♣."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 19
+   }
+  },
+  {
+   "id": "A3-8",
+   "section": "A:3",
+   "board": 8,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "QT52",
+     "H": "873",
+     "D": "KQJ8",
+     "C": "43"
+    },
+    "S": {
+     "S": "A973",
+     "H": "T42",
+     "D": "T3",
+     "C": "AK52"
+    },
+    "W": {
+     "S": "KJ8",
+     "H": "65",
+     "D": "9754",
+     "C": "QJ97"
+    },
+    "N": {
+     "S": "64",
+     "H": "AKQJ9",
+     "D": "A62",
+     "C": "T86"
+    }
+   },
+   "auction": [],
+   "openingLead": "DK",
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Nord är spelförare i 4♥ och skall alltså försöka ta tio stick med hjärter som trumf.",
+    "play": "Öst startar från sin sekvens med ♦K, som lovar dam och troligen också knekt.\nSpelföraren nord kan räkna in ett stick i spader, fem i hjärter, ett i ruter och två i klöver = 9. Varifrån kommer det tionde?\nVid stickbrist ser man alltid efter om det går att stjäla på den korta trumfhanden, i detta fall syd.\nDet finns faktiskt en möjlighet i ruter! Nord tar därför ♦A och spelar genast en ruter till innan han drar ut trumfen (annars försvinner ju syds trumf).\nSäg att öst tar ♦J och spelar spader. Syd får ta för ♠A och spela hjärter till nord. Sedan stjäl nord sin sista ruter och det blir hans tionde stick.\nI bästa fall tio stick till NS och jämn hemgång i 4♥."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 19
+   }
+  }
+ ]
+}
