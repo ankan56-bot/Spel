@@ -252,6 +252,9 @@ html{scroll-behavior:auto!important}.wrap{min-height:100svh}
 .lead-box .c-head{margin-bottom:6px}.lead-row{display:flex;align-items:center;gap:10px;margin:4px 0;font-size:.95rem}.lead-row .lbl{min-width:84px;color:var(--muted)}.lead-row .why{color:var(--muted);font-size:.85rem}
 .lead-chip{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:32px;padding:0 8px;border-radius:8px;font-weight:800;background:linear-gradient(180deg,#eaf1ed,#d3dfd8);color:#16201b;border:1px solid rgba(255,255,255,.55)}.lead-chip .rd{color:#c4303a}
 .lead-chip.ok{background:linear-gradient(180deg,#c9f0d6,#a6e2bb);border-color:#4fbf7f}.lead-chip.warn{background:linear-gradient(180deg,#ffe7a3,#f5d06a);border-color:#e8b93a}.lead-chip.bad{background:linear-gradient(180deg,#e0505c,#c43744);border-color:#ff8b95;color:#fff}.lead-chip.bad .rd{color:#fff}
+
+/* Tydligare bud */
+@keyframes bidIn{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.18);box-shadow:0 0 0 3px #e8cf7a,0 0 22px rgba(232,207,122,.8)}100%{opacity:1;transform:scale(1)}}.incoming{animation:bidIn .55s ease-out both;animation-delay:var(--d,0ms)}#game:not(.play-mode) .player-last-bid{font-size:1.35rem;padding:2px 10px;border-radius:9px;line-height:1.25;min-width:2.6ch}#game:not(.play-mode) .dummy.west strong,#game:not(.play-mode) .dummy.east strong{min-width:84px}.auction-call{font-size:1.12rem;min-height:42px}.auction-heading{font-size:.9rem}body.bids-incoming #bid-controls{pointer-events:none;opacity:.55;transition:opacity .2s}#game:not(.play-mode) .player-last-bid .suit-symbol,#history .auction-call .suit-symbol{font-size:1.2em;line-height:1}#history .auction-call{font-size:1.15rem;min-height:42px}
 </style></head>
 <body>
 <section id="home" class="wrap">
@@ -295,12 +298,12 @@ const Full=(function(){
 })();
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
-<script src="./js/engine.js?v=2026-12-05p"></script>
-<script src="./js/dds.js?v=2026-12-05p"></script>
-<script src="./js/sync.js?v=2026-12-05p"></script>
-<script src="./js/qr.js?v=2026-12-05p"></script>
-<script src="./js/deal-rotate.js?v=2026-12-05p"></script>
-<script src="./js/play-rules.js?v=2026-12-05p"></script>
+<script src="./js/engine.js?v=2026-12-05q"></script>
+<script src="./js/dds.js?v=2026-12-05q"></script>
+<script src="./js/sync.js?v=2026-12-05q"></script>
+<script src="./js/qr.js?v=2026-12-05q"></script>
+<script src="./js/deal-rotate.js?v=2026-12-05q"></script>
+<script src="./js/play-rules.js?v=2026-12-05q"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -401,7 +404,7 @@ function fillHistory(root,bids,markLatest){
   for(let cell=0;cell<cells;cell++){
     const seat=seats[cell%4],i=cell-offset,item=document.createElement("div");
     item.className="auction-call";item.setAttribute("aria-label",names[seat]);
-    if(i>=0&&i<bids.length){item.className+=(markLatest&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call);const ck=markLatest&&s.ended&&!s.playing&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
+    if(i>=0&&i<bids.length){item.className+=(markLatest&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call);if(markLatest){const w=bidWait(i);if(w>0){item.classList.add("incoming");item.style.setProperty("--d",w+"ms")}}const ck=markLatest&&s.ended&&!s.playing&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
     else{item.style.visibility="hidden";item.textContent="—"}
     root.append(item)
   }
@@ -422,7 +425,7 @@ function renderAuctionState(){
     badge.className="seat-badge";badge.textContent=seatName[seat];
     const latest=[...s.bids].reverse().find(item=>item.seat===seat);
     bid.className="player-last-bid"+(latest&&bidSuitClass(latest.call)?" "+bidSuitClass(latest.call):"");bid.innerHTML=latest?formatCallHtml(latest.call):"";
-    bid.setAttribute("aria-label",latest?"Senaste bud: "+formatCall(latest.call):"");
+    bid.setAttribute("aria-label",latest?"Senaste bud: "+formatCall(latest.call):"");if(latest){const w=bidWait(s.bids.lastIndexOf(latest));if(w>0){bid.classList.add("incoming");bid.style.setProperty("--d",w+"ms")}}
     if(seat==="E"||seat==="W")strong.append(badge,bid,name);
     else strong.append(name,badge,bid);
   });
@@ -482,7 +485,11 @@ function submitHumanCall(call){
 }
 function hasContractBid(){return s.bids.some(bid=>bidOrder(bid.call)!==null)}
 function recordCall(seat,call){s.bids.push({seat,call});s.turnIndex++;s.passes=call==="Pass"?s.passes+1:0;const requiredPasses=hasContractBid()?3:4;if(s.passes>=requiredPasses)s.ended=true;renderAuctionState()}
-function advanceForcedEW(){while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal?.auction?.[s.turnIndex];let call=expected&&expected.seat===seat?expected.call:"Pass";const o=bidOrder(call);if(o!==null&&o<=currentContractOrder())call="Pass";if(call==="Double"&&!canDouble(seat))call="Pass";if(call==="Redouble"&&!canRedouble(seat))call="Pass";recordCall(seat,call)}renderAuctionState();if(s.ended&&s.deal)showB4Answer()}
+/* Datorns bud visas ett i taget (BID_STEP ms mellan buden) så att man hinner se vem som bjöd vad. Själva budgivningen är klar direkt; bara visningen dröjer. */
+const BID_STEP=900;
+function bidWait(i){const at=s.revealAt&&s.revealAt[i];return at?Math.max(0,Math.round(at-Date.now())):0}
+function lockBidding(until){s.bidLock=until;const ms=until-Date.now();document.body.classList.toggle("bids-incoming",ms>0);clearTimeout(s.bidLockT);if(ms>0)s.bidLockT=setTimeout(()=>{document.body.classList.remove("bids-incoming");if(s.ended&&s.deal&&s.pendingAnswer){s.pendingAnswer=false;showB4Answer()}},ms)}
+function advanceForcedEW(){if(!s.revealAt||!s.bids.length)s.revealAt=[];const t0=Math.max(Date.now()+250,(s.bidLock||0)+BID_STEP-450);let k=0;while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal?.auction?.[s.turnIndex];let call=expected&&expected.seat===seat?expected.call:"Pass";const o=bidOrder(call);if(o!==null&&o<=currentContractOrder())call="Pass";if(call==="Double"&&!canDouble(seat))call="Pass";if(call==="Redouble"&&!canRedouble(seat))call="Pass";s.revealAt[s.bids.length]=t0+k*BID_STEP;k++;recordCall(seat,call)}if(k)lockBidding(t0+(k-1)*BID_STEP+450);renderAuctionState();if(s.ended&&s.deal){if(k){s.pendingAnswer=true}else showB4Answer()}}
 function bidResultHtml(){const n=s.checks.length,okc=s.checks.filter(x=>x.ok).length;return "<span>Budgivning</span><span>"+(okc===n?"Allt rätt":okc+" av "+n+" rätt")+"</span>"}
 function showB4Answer(){let box=$("#answer");let correct=s.checks.length>0&&s.checks.every(x=>x.ok);const hb=$("#history-box"),cb=$("#history-correct-box"),rc=$("#bid-result");hb.classList.remove("ok","bad");if(s.checks.length){rc.innerHTML=bidResultHtml();rc.classList.remove("hidden")}else rc.classList.add("hidden");renderBidHistory();if(correct||!s.checks.length)cb.classList.add("hidden");else{cb.classList.remove("hidden");fillHistory($("#history-correct"),s.deal.auction,false)}box.innerHTML="<p>Facit: "+formatCallHtml(s.deal.answer.contract)+" · Spelförare: "+seatName[s.deal.answer.declarer]+" · Utspel: "+formatLead(s.deal.openingLead)+"</p>";$("#explanation-box").classList.remove("hidden");$("#explanation-box h2").textContent="Budgivning";$("#explanation").textContent=s.deal.answer.explanation;}
 /* Spelövningar utan budgivning (Bok A kapitel 1–4, flags.noAuction): kontraktet läggs in direkt och bokens uppgift visas. */
@@ -524,4 +531,4 @@ Sync.on("bid",m=>{if(s.count<2||s.ended||!s.deal)return;if(seatOwner(auctionSeat
 Sync.on("next",()=>{if(s.count>=2&&s.deal)beginB4()});
 Sync.on("rebid",()=>{if(s.count>=2&&s.deal)doRebid()});
 </script>
-<script src="./js/play-ui.js?v=2026-12-05p"></script><div class="build" id="build">v2026-12-05p</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-05q"></script><div class="build" id="build">v2026-12-05q</div></body></html>
