@@ -362,10 +362,11 @@
     } catch (e) { advice = []; }
     if (!advice.length) { box.classList.add("hidden"); return; }
     const grade = PlayRules.leadGrade(first, advice);
+    const verdict = { ok: "Rätt", warn: "Rätt färg, fel kort", bad: "Fel" }[grade];
     box.classList.remove("ok", "warn", "bad");
-    box.classList.add(grade);
-    box.innerHTML = "<p><b>" + seatName[Engine.SEATS[first.seat]] + "s utspel:</b> " + cardHtml(first) + "</p>" +
-      "<p><b>Bästa utspel:</b> " + advice.map((a) => cardHtml(a) + " (" + a.why + ")").join(" eller ") + "</p>";
+    box.innerHTML = '<div class="c-head"><span>Utspel</span><span>' + verdict + "</span></div>" +
+      '<div class="lead-row"><span class="lbl">' + seatName[Engine.SEATS[first.seat]] + '</span><span class="lead-chip ' + grade + '">' + cardHtml(first) + "</span></div>" +
+      advice.map((a, i) => '<div class="lead-row"><span class="lbl">' + (i ? "eller" : "Bästa") + '</span><span class="lead-chip">' + cardHtml(a) + '</span><span class="why">' + a.why + "</span></div>").join("");
     box.classList.remove("hidden");
   }
 
@@ -533,6 +534,7 @@
     st.dbl = fc.dbl;
     const ans = s.deal.answer || {};
     s.playing = true;
+    if (typeof renderBidHistory === "function") renderBidHistory(); // budlapparnas rätt/fel-färger visas bara efter budgivningen
     // Facits utspel används bara om man spelar samma kontrakt som i facit
     if (s.count >= 2 && fromRemote !== true) Sync.send("playstart");
     s.pl = { queue: [], sent: 0, st, id: ((s.pl && s.pl.id) || 0) + 1, running: false, thinking: false, skip: null, facit: fc.call === String(ans.contract).toUpperCase() && fc.declarer === ans.declarer };
@@ -541,7 +543,7 @@
     $("#trick-area").classList.remove("hidden");
     // Höger sida: bara budhistoriken, med neutral bakgrund
     $("#history-box").classList.remove("ok", "bad");
-    ["#history-correct-box", "#explanation-box", "#answer"].forEach((q) => $(q).classList.add("hidden"));
+    ["#history-correct-box", "#explanation-box", "#answer", "#bid-result"].forEach((q) => $(q).classList.add("hidden"));
     renderStats("N", null);
     render();
     advance();
