@@ -271,7 +271,7 @@
         if (live()) setCenter(head, "");
       }
     }
-    // tabellen "Bästa möjliga kontrakt" (bara med DDS – den gamla lösaren tar minuter)
+    // tabellen "Bästa möjliga teoretiska kontrakt" (bara med DDS – den gamla lösaren tar minuter)
     if (!live()) return;
     if (live() && await ddsReady()) startDds({ st: st || { declarer: -1, trump: null } }, live);
   }
@@ -350,6 +350,30 @@
       ddsReady().then((ok) => { if (ok) startDds(pl); });
     }
     else pr.classList.add("hidden");
+    drawLead(pl);
+  }
+
+  /* ---------- Utspelsrättning: utspelet jämfört med bokens rekommendation ---------- */
+  const GEN = { N: "Nords", E: "Östs", S: "Syds", W: "Västs" };
+  const cardHtml = (c) => suitHtml(c.suit) + rankLabel(c.rank);
+  function drawLead(pl) {
+    const box = $("#lead-box"), st = pl.st;
+    if (!box) return;
+    const first = st.history.length ? st.history[0].cards[0] : st.trick[0];
+    if (!(st.done || pl.ended) || !first || typeof PlayRules === "undefined") { box.classList.add("hidden"); return; }
+    let advice = [];
+    try {
+      const hand = s.deal.hands[Engine.SEATS[first.seat]];
+      const book = pl.facit && s.deal.openingLead ? Engine.parseCard(s.deal.openingLead) : null;
+      advice = PlayRules.leadAdvice(Engine.parseHand(hand), st.trump, s.bids, first.seat, book);
+    } catch (e) { advice = []; }
+    if (!advice.length) { box.classList.add("hidden"); return; }
+    const grade = PlayRules.leadGrade(first, advice);
+    box.classList.remove("ok", "warn", "bad");
+    box.classList.add(grade);
+    box.innerHTML = "<h2>Utspel</h2><p>" + GEN[Engine.SEATS[first.seat]] + " utspel: <b>" + cardHtml(first) + "</b></p>" +
+      "<p>Rekommenderat utspel: " + advice.map((a) => "<b>" + cardHtml(a) + "</b> (" + a.why + ")").join(" eller ") + "</p>";
+    box.classList.remove("hidden");
   }
 
   /* ---------- Dubbeldummy-tabell: alla spelförare och trumffärger, räknas i bakgrunden ---------- */
@@ -382,7 +406,7 @@
   const glyphHtml = (d) => '<span class="' + (d === "H" || d === "D" ? "red" : "") + '">' + DEN_GLYPH[d] + "</span>";
   function drawDds(pl, done, total) {
     const box = $("#dds-box"), played = pl.st;
-    let html = "<h2>Bästa möjliga kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
+    let html = "<h2>Bästa möjliga teoretiska kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
     for (const seat of [0, 1, 2, 3]) {
       html += "<tr><th>" + Engine.SEATS[seat].replace("E", "Ö").replace("W", "V") + "</th>";
       for (const d of DEN) {
@@ -544,6 +568,7 @@
     stopDds();
     $("#end-deal").classList.add("hidden");
     $("#play-result").classList.add("hidden");
+    $("#lead-box").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
     $("#play-info").replaceChildren();
     $("#play-score").replaceChildren();

@@ -256,6 +256,44 @@
     return winners.length ? res(low(winners), "vinner så billigt som möjligt") : res(low(mine), "lägger lågt");
   }
 
-  const api = { leadCard, openingLead, pickCard, auctionInfo };
+  /* ---------- Utspelsrättning: bokens namn på varför just det kortet spelas ut ---------- */
+  const CARD_NAMES = {
+    "enda kortet i färgen": "singel", "ess från ess-kung": "ess från ess-kung",
+    "spelar inte ut under esset mot trumf": "esset – spela inte ut under esset mot trumf",
+    "sekvens – högsta": "högst från sekvens", "mellansekvens – tredje högsta": "högst i mellansekvensen",
+    "kort sekvens – högsta": "högst från kort sekvens", "dubbelton – högsta": "högst från dubbelton",
+    "drag – 5:e högsta": "5:e högsta (drag)", "drag – 3:e högsta": "3:e högsta (drag)",
+  };
+  // Namnet på ett utspelat kort: bokens kategori om kortet följer regeln, annars kortets plats i färgen
+  function cardReason(rs, rank, nt) {
+    const c = leadCard(rs, nt);
+    if (c && c.rank === rank) return CARD_NAMES[c.why] || c.why;
+    const i = rs.indexOf(rank), n = rs.length;
+    if (i < 0) return "";
+    if (n === 1) return "singel";
+    if (n === 2) return i === 0 ? "högst från dubbelton" : "lägst från dubbelton";
+    if (i === 0) return isSequence(rs) ? "högst från sekvens" : isShortSequence(rs) ? "högst från kort sekvens" : rank === A && rs[1] === K ? "ess från ess-kung" : "högsta kortet";
+    return (i + 1) + ":e högsta";
+  }
+  // Rekommenderade utspel: bokens (om given spelas i bokens kontrakt) och reglernas, om de skiljer sig
+  function leadAdvice(hand, trump, bids, leader, book) {
+    const nt = trump < 0, out = [];
+    const add = (suit, rank) => {
+      if (suit == null || out.some((x) => x.suit === suit && x.rank === rank)) return;
+      const why = cardReason(ranksOf(hand[suit]), rank, nt);
+      out.push({ suit, rank, why: suit === trump ? "trumfutspel, " + why.replace(" (drag)", "") : why });
+    };
+    if (book && hand[book.suit] >> book.rank & 1) add(book.suit, book.rank);
+    const r = openingLead(hand, trump, bids, leader);
+    add(r.suit, r.rank);
+    return out;
+  }
+  // grön = samma kort som något rekommenderat, gul = rätt färg men fel kort, röd = annan färg
+  function leadGrade(card, advice) {
+    if (advice.some((a) => a.suit === card.suit && a.rank === card.rank)) return "ok";
+    return advice.some((a) => a.suit === card.suit) ? "warn" : "bad";
+  }
+
+  const api = { leadCard, openingLead, pickCard, auctionInfo, cardReason, leadAdvice, leadGrade };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.PlayRules = api;
 })(typeof self !== "undefined" ? self : this);
