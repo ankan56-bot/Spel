@@ -19,3 +19,5 @@
 - [ ] Mer struktur: flytta CSS till en egen fil och budmotorn till en egen modul.
 - [ ] Träna försvarsspel med en spelare (datorn spelar partnern).
 - [ ] Utspelsövning: be spelaren välja utspel och jämför med facit.
+
+- [x] Spela försvar: givarna vrids så att datorn spelar kontraktet (`js/deal-rotate.js`).
