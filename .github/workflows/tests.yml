@@ -1,0 +1,21 @@
+name: Tester
+# Körs vid varje ändring: kontrollerar alla givfiler och kör testerna (utan att bygga DDS).
+# DDS-bygget och wasm-testet sköts av dds.yml.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tester:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kontrollera givfilerna
+        run: for f in data/*.json; do node tools/validate-deals.js "$f" > /tmp/out.txt || { cat /tmp/out.txt; exit 1; }; tail -1 /tmp/out.txt; done
+      - name: Tester
+        run: for t in tests/*.test.js; do echo "== $t"; node "$t" || exit 1; done
