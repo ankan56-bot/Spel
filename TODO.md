@@ -21,3 +21,5 @@
 - [ ] Utspelsövning: be spelaren välja utspel och jämför med facit.
 
 - [x] Spela försvar: givarna vrids så att datorn spelar kontraktet (`js/deal-rotate.js`).
+
+- [x] B-boken granskad klart (2026-12-05): tryckfel, budtabeller och texter kontrollerade och godkända. Varje rättad giv har en anteckning i `notes`. Ska inte tas upp igen.
