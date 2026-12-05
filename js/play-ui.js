@@ -362,10 +362,12 @@
     } catch (e) { advice = []; }
     if (!advice.length) { box.classList.add("hidden"); return; }
     const grade = PlayRules.leadGrade(first, advice);
+    const head = { ok: "✓ Rätt utspel", warn: "~ Rätt färg, fel kort", bad: "✗ Fel utspel" }[grade];
+    const mark = { ok: "✓", warn: "~", bad: "✗" }[grade];
     box.classList.remove("ok", "warn", "bad");
-    box.classList.add(grade);
-    box.innerHTML = "<p><b>" + seatName[Engine.SEATS[first.seat]] + "s utspel:</b> " + cardHtml(first) + "</p>" +
-      "<p><b>Bästa utspel:</b> " + advice.map((a) => cardHtml(a) + " (" + a.why + ")").join(" eller ") + "</p>";
+    box.innerHTML = '<div class="res-card"><div class="res-top ' + grade + '">' + head + "</div>" +
+      '<div class="res-row"><span>' + seatName[Engine.SEATS[first.seat]] + '</span><span class="res-y">' + cardHtml(first) + '</span><span class="res-f"></span><span class="res-m ' + grade + '">' + mark + "</span></div>" +
+      advice.map((a, i) => '<div class="res-row"><span>' + (i ? "eller" : "Bästa") + '</span><span class="res-y">' + cardHtml(a) + '</span><span class="res-f">' + a.why + "</span><span></span></div>").join("") + "</div>";
     box.classList.remove("hidden");
   }
 
@@ -541,7 +543,7 @@
     $("#trick-area").classList.remove("hidden");
     // Höger sida: bara budhistoriken, med neutral bakgrund
     $("#history-box").classList.remove("ok", "bad");
-    ["#history-correct-box", "#explanation-box", "#answer"].forEach((q) => $(q).classList.add("hidden"));
+    ["#history-correct-box", "#explanation-box", "#answer", "#bid-result"].forEach((q) => $(q).classList.add("hidden"));
     renderStats("N", null);
     render();
     advance();
