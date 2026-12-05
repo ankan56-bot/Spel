@@ -83,25 +83,19 @@
   }
 
   /* ---------- Vem styr vad ---------- */
-  const humanIdx = () => humanSeats().map((x) => IDX[x]);
-  // Sitter en människa i spelförarens par styr hen både spelföraren och träkarlen. Annars styr hen bara sin egen plats.
-  function controlled(st, seat) {
-    if (s.count === 2) { // två enheter: varje iPad styr sin egen plats; spelförarens iPad styr även träkarlen
-      const me = IDX[s.mySeat], ds = Engine.side(st.declarer);
-      if (Engine.side(me) === ds) return st.declarer === me && Engine.side(seat) === ds;
-      return seat === me;
-    }
-    const hs = humanIdx();
-    if (!hs.length) return false;
-    const ds = Engine.side(st.declarer);
-    if (hs.some((h) => Engine.side(h) === ds)) return Engine.side(seat) === ds;
-    return hs.includes(seat);
+  // Vem styr en plats? "me" (den här iPaden), "peer" (en annan människa) eller null (datorn).
+  // Spelförarsidan styrs av spelföraren – eller av träkarlen om spelföraren är datorn: en människa spelar alltid hellre än datorn.
+  const ownerIdx = (i) => seatOwner(Engine.SEATS[i]);
+  function controllerOf(st, seat) {
+    if (Engine.side(seat) === Engine.side(st.declarer)) return ownerIdx(st.declarer) || ownerIdx(st.dummy) || null;
+    return ownerIdx(seat) || null;
   }
-  const remoteHuman = (st, seat) => s.count === 2 && (seat & 1) === 0 && !controlled(st, seat); // N/S som styrs från andra iPaden
-  const waitsForRemote = (st, seat) => s.count === 2 && (remoteHuman(st, seat) || ((seat & 1) === 1 && !Sync.isHost()));
-  const sendPlay = (pl, c) => { if (s.count === 2) Sync.send("play", { suit: c.suit, rank: c.rank, n: pl.sent++ }); };
+  const controlled = (st, seat) => controllerOf(st, seat) === "me";
+  const remoteHuman = (st, seat) => controllerOf(st, seat) === "peer"; // styrs från en annan iPad
+  const waitsForRemote = (st, seat) => s.count >= 2 && (remoteHuman(st, seat) || (controllerOf(st, seat) === null && !Sync.isHost()));
+  const sendPlay = (pl, c) => { if (s.count >= 2) Sync.send("play", { suit: c.suit, rank: c.rank, n: pl.sent++ }); };
   const dummyShown = (st) => st.history.length > 0 || st.trick.length > 0;
-  const visible = (st, seat) => controlled(st, seat) || (seat === st.dummy && dummyShown(st));
+  const visible = (st, seat) => controlled(st, seat) || ownerIdx(seat) === "me" || (seat === st.dummy && dummyShown(st));
 
   /* ---------- Datorns val bland optimala kort ---------- */
   function choose(opt, st) {
@@ -252,7 +246,7 @@
   // Avsluta handen utan att spela: visa vad kontraktet ger med bästa spel (DDS)
   async function endHand(fromRemote) {
     if (!s.deal || !s.ended || s.pl || s.revealed) return;
-    if (s.count === 2 && fromRemote !== true) Sync.send("endhand");
+    if (s.count >= 2 && fromRemote !== true) Sync.send("endhand");
     revealHands();
     const deal = s.deal, live = () => s.deal === deal && s.revealed && !s.pl;
     const fc = Engine.finalContract(s.bids);
@@ -321,9 +315,9 @@
     });
     const declNS = Engine.side(st.declarer) === 0, need = Engine.needed(st);
     $("#play-info").innerHTML = '<span class="pchip"><b>' + contractHtml(st) + "</b> " + seatName[Engine.SEATS[st.declarer]] + "</span>";
-    $("#play-score").innerHTML =
-      '<span class="pchip">N/S <b>' + st.tricks[0] + "</b>" + (declNS ? " av " + need : "") + "</span>" +
-      '<span class="pchip">Ö/V <b>' + st.tricks[1] + "</b>" + (declNS ? "" : " av " + need) + "</span>";
+    // Lokal sida 0 är de riktiga N/S – utom vid vänt bord (Öst/Väst), där den är Ö/V
+    const chip = (label, side) => '<span class="pchip">' + label + " <b>" + st.tricks[side] + "</b>" + ((side === 0) === declNS ? " av " + need : "") + "</span>";
+    $("#play-score").innerHTML = s.view ? chip("N/S", 1) + chip("Ö/V", 0) : chip("N/S", 0) + chip("Ö/V", 1);
     const decl = st.tricks[Engine.side(st.declarer)];
 
     let msg = "";
@@ -354,7 +348,6 @@
   }
 
   /* ---------- Utspelsrättning: utspelet jämfört med bokens rekommendation ---------- */
-  const GEN = { N: "Nords", E: "Östs", S: "Syds", W: "Västs" };
   const cardHtml = (c) => suitHtml(c.suit) + rankLabel(c.rank);
   function drawLead(pl) {
     const box = $("#lead-box"), st = pl.st;
@@ -371,7 +364,7 @@
     const grade = PlayRules.leadGrade(first, advice);
     box.classList.remove("ok", "warn", "bad");
     box.classList.add(grade);
-    box.innerHTML = "<h2>Utspel</h2><p>" + GEN[Engine.SEATS[first.seat]] + " utspel: <b>" + cardHtml(first) + "</b></p>" +
+    box.innerHTML = "<h2>Utspel</h2><p>" + seatName[Engine.SEATS[first.seat]] + "s utspel: <b>" + cardHtml(first) + "</b></p>" +
       "<p>Rekommenderat utspel: " + advice.map((a) => "<b>" + cardHtml(a) + "</b> (" + a.why + ")").join(" eller ") + "</p>";
     box.classList.remove("hidden");
   }
@@ -391,7 +384,8 @@
   }
   function bestContracts(cells) {
     const out = [];
-    for (const [label, seats] of [["N/S", [0, 2]], ["Ö/V", [1, 3]]]) {
+    const ns = IDX[localSeat("N")] & 1; // vid vänt bord är de riktiga N/S de lokala platserna 1 och 3
+    for (const [label, seats] of [["N/S", ns ? [1, 3] : [0, 2]], ["Ö/V", ns ? [0, 2] : [1, 3]]]) {
       let found = null;
       for (let lvl = 7; lvl >= 1 && !found; lvl--) {
         for (const d of DEN) {
@@ -407,8 +401,8 @@
   function drawDds(pl, done, total) {
     const box = $("#dds-box"), played = pl.st;
     let html = "<h2>Bästa möjliga teoretiska kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
-    for (const seat of [0, 1, 2, 3]) {
-      html += "<tr><th>" + Engine.SEATS[seat].replace("E", "Ö").replace("W", "V") + "</th>";
+    for (const seat of ["N", "E", "S", "W"].map((r) => IDX[localSeat(r)])) {
+      html += "<tr><th>" + seatName[Engine.SEATS[seat]][0] + "</th>";
       for (const d of DEN) {
         const v = pl.dds.cells[seat + d];
         const isPlayed = seat === played.declarer && (played.trump < 0 ? d === "NT" : d === "SHDC"[played.trump]);
@@ -540,7 +534,7 @@
     const ans = s.deal.answer || {};
     s.playing = true;
     // Facits utspel används bara om man spelar samma kontrakt som i facit
-    if (s.count === 2 && fromRemote !== true) Sync.send("playstart");
+    if (s.count >= 2 && fromRemote !== true) Sync.send("playstart");
     s.pl = { queue: [], sent: 0, st, id: ((s.pl && s.pl.id) || 0) + 1, running: false, thinking: false, skip: null, facit: fc.call === String(ans.contract).toUpperCase() && fc.declarer === ans.declarer };
     $(".bid-panel").classList.add("hidden");
     $("#play-wrap").classList.add("hidden");
@@ -557,7 +551,7 @@
     if (!pl || pl.st.done || pl.ended) return;
     pl.ended = true; pl.thinking = false;
     if (pl.skip) pl.skip();
-    if (s.count === 2 && fromRemote !== true) Sync.send("endplay");
+    if (s.count >= 2 && fromRemote !== true) Sync.send("endplay");
     render();
   }
   function stopPlay() {
@@ -596,16 +590,17 @@
   $("#end-hand").onclick = () => endHand(false);
   if (typeof Sync !== "undefined") {
     Sync.on("endplay", () => endDeal(true));
-    Sync.on("endhand", () => { if (s.count === 2) endHand(true); });
-    Sync.on("playstart", () => { if (s.count === 2 && s.deal && s.ended && !s.pl) startPlay(true); });
+    Sync.on("endhand", () => { if (s.count >= 2) endHand(true); });
+    Sync.on("playstart", () => { if (s.count >= 2 && s.deal && s.ended && !s.pl) startPlay(true); });
     Sync.on("play", (m) => {
       const pl = s.pl;
-      if (s.count !== 2 || !pl) return;
+      if (s.count < 2 || !pl) return;
       if (m.n !== pl.sent + pl.queue.length) return; // redan spelat eller dubblett
       pl.queue.push({ suit: m.suit, rank: m.rank });
       advance();
     });
   }
+  window.replay = () => { if (s.pl && !s.pl.ended && !s.pl.st.done) { render(); advance(); } };
   window.startPlay = startPlay;
   window.stopPlay = stopPlay;
   window.revealHands = revealHands;

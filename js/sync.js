@@ -1,16 +1,18 @@
-/* Synk mellan två enheter i samma rum (t.ex. två iPads).
+/* Synk mellan två till fyra enheter i samma rum (t.ex. iPads).
    Ingen egen server: PeerJS (WebRTC) använder rumskoden som nyckel. Efter anslutningen går trafiken direkt mellan enheterna.
    Med ?sync=local används BroadcastChannel i stället – för tester och för två flikar på samma enhet. */
 const Sync = (function () {
   const id = Math.random().toString(36).slice(2, 10);
   const PEERJS = "https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js";
-  let transport = null, handlers = {}, statusFn = () => {}, counter = 0, peerId = null, connected = false;
+  let transport = null, handlers = {}, statusFn = () => {}, counter = 0, connected = false;
+  const peers = new Set(); // id på de andra enheterna i rummet
   const seen = new Set();
 
   function dispatch(msg) {
     if (!msg || typeof msg !== "object" || msg.from === id) return;
     if (msg.mid) { if (seen.has(msg.mid)) return; seen.add(msg.mid); }
-    if (msg.t === "hello") peerId = msg.from;
+    if (msg.t === "hello") peers.add(msg.from);
+    if (msg.t === "bye") peers.delete(msg.from);
     const fn = handlers[msg.t];
     if (fn) { try { fn(msg); } catch (e) { console.error("Synk:", msg.t, e); } }
   }
@@ -31,51 +33,77 @@ const Sync = (function () {
       document.head.append(sc);
     });
   }
+  /* Nät: varje enhet tar första lediga plats (-1 … -4) och kopplar direkt till alla andra.
+     Ingen enhet är mittpunkt – alla skickar sina egna bud och kort till alla. */
+  const SLOTS = 4;
   function peerTransport(room) {
     const base = "spel-bridge-" + room.toLowerCase();
-    let conn = null, peer = null, closed = false, retry = null;
-    const t = { send: (m) => { if (conn && conn.open) conn.send(m); }, close: () => { closed = true; clearTimeout(retry); try { peer && peer.destroy(); } catch (e) {} } };
+    const conns = new Map(); // peer-id → anslutning
+    let peer = null, closed = false, retry = null, slot = 0;
+    const update = () => { const open = [...conns.values()].some((c) => c.open); setStatus(open ? "ansluten" : peer && peer.open ? "väntar" : "ansluter"); };
+    const t = {
+      send: (m) => { for (const c of conns.values()) if (c.open) { try { c.send(m); } catch (e) {} } },
+      close: () => { closed = true; clearInterval(retry); try { peer && peer.destroy(); } catch (e) {} conns.clear(); },
+    };
     function attach(c) {
-      conn = c;
-      c.on("open", () => setStatus("ansluten"));
-      c.on("data", dispatch);
-      c.on("close", () => { if (!closed) { setStatus("bruten"); } });
-      c.on("error", () => setStatus("bruten"));
+      const old = conns.get(c.peer);
+      if (old && old.open && old !== c) { // dubbelkoppling: behåll den som enheten med lägst plats startade
+        if (c.peer < base + "-" + slot) { try { old.close(); } catch (e) {} } else { try { c.close(); } catch (e) {} return; }
+      }
+      conns.set(c.peer, c);
+      c.on("open", update);
+      c.on("data", (m) => { if (m && m.from) owners.set(m.from, c.peer); dispatch(m); });
+      c.on("close", () => { if (conns.get(c.peer) === c) conns.delete(c.peer); lost(c.peer); update(); });
+      c.on("error", () => { if (conns.get(c.peer) === c) conns.delete(c.peer); update(); });
     }
-    function start() {
+    function linkAll() {
+      if (closed || !peer || !peer.open) return;
+      for (let k = 1; k <= SLOTS; k++) {
+        const other = base + "-" + k;
+        if (k === slot || (conns.get(other) && conns.get(other).open)) continue;
+        if (k > slot) continue; // högre platser kopplar till oss
+        attach(peer.connect(other, { reliable: true }));
+      }
+    }
+    function take(k) {
       if (closed) return;
+      if (k > SLOTS) { setStatus("fullt"); return; }
       setStatus("ansluter");
-      peer = new Peer(base + "-1");
-      peer.on("open", () => peer.on("connection", attach)); // första enheten väntar på den andra
+      peer = new Peer(base + "-" + k);
+      peer.on("open", () => { slot = k; update(); linkAll(); clearInterval(retry); retry = setInterval(linkAll, 4000); });
+      peer.on("connection", attach);
       peer.on("error", (e) => {
-        if (e.type === "unavailable-id") { // någon annan är redan -1: bli -2 och anslut
-          try { peer.destroy(); } catch (x) {}
-          peer = new Peer(base + "-2");
-          peer.on("open", () => attach(peer.connect(base + "-1", { reliable: true })));
-          peer.on("error", (e2) => { if (e2.type === "peer-unavailable") retry = setTimeout(start, 3000); else setStatus("bruten"); });
-        } else setStatus("bruten");
+        if (e.type === "unavailable-id") { try { peer.destroy(); } catch (x) {} take(k + 1); }
+        else if (e.type === "peer-unavailable") { /* platsen är tom – försöker igen senare */ }
+        else update();
       });
+      peer.on("disconnected", () => { if (!closed) { try { peer.reconnect(); } catch (x) {} } });
     }
-    loadPeerJs().then(start).catch(() => setStatus("bruten"));
+    loadPeerJs().then(() => take(1)).catch(() => setStatus("bruten"));
     return t;
+  }
+  // Vilken anslutning en avsändare kom från – så att vi vet vem som försvann när en anslutning stängs
+  const owners = new Map();
+  function lost(connPeer) {
+    for (const [from, cp] of owners) if (cp === connPeer) { owners.delete(from); peers.delete(from); const fn = handlers.bye; if (fn) { try { fn({ t: "bye", from }); } catch (e) {} } }
   }
 
   return {
     id,
-    /** Öppnar rummet. onStatus får "ansluter" | "ansluten" | "bruten". */
+    /** Öppnar rummet. onStatus får "ansluter" | "väntar" | "ansluten" | "bruten" | "fullt". */
     open(room, onStatus) {
       this.close();
       statusFn = onStatus || (() => {});
       const local = /(?:^|[?&])sync=local(?:&|$)/.test(location.search);
       transport = local ? broadcastTransport(room) : peerTransport(room);
     },
-    close() { if (transport) transport.close(); transport = null; connected = false; peerId = null; },
+    close() { if (transport) transport.close(); transport = null; connected = false; peers.clear(); },
     on(type, fn) { handlers[type] = fn; },
     send(type, data) { if (!transport) return false; transport.send(Object.assign({ t: type, from: id, mid: id + ":" + (counter++) }, data || {})); return true; },
     isOpen: () => !!transport,
     isConnected: () => connected,
-    /** Värd = den enhet med lägst id. Värden räknar ut datorns kort. */
-    isHost: () => peerId === null || id < peerId,
+    /** Värd = den enhet med lägst id. Värden räknar ut datorns kort och skickar dem till de andra. */
+    isHost: () => [...peers].every((p) => id < p),
   };
 })();
 if (typeof module !== "undefined" && module.exports) module.exports = { Sync };
