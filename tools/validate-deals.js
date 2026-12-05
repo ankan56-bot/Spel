@@ -35,7 +35,11 @@ function checkDeal(d) {
   }
   if (seen.size !== 52) err(`bara ${seen.size} unika kort, ska vara 52` + (seen.size < 52 ? " (saknas: " + SUITS.split("").flatMap((su) => RANKS.split("").map((r) => su + r)).filter((k) => !seen.has(k)).join(" ") + ")" : ""));
 
+  // Givar utan budgivning (flags.noAuction, t.ex. Bok A kapitel 1–3): facit är bokens uppgift
+  const noAuction = !!(d.flags && d.flags.noAuction);
+  if (noAuction && d.auction.length) err("givar utan budgivning ska ha en tom auction");
   // Budgivning: rätt ordning, lagliga bud, rätt avslut
+  if (!noAuction) {
   let seat = SEATS.indexOf(d.dealer), high = 0, passes = 0, lastBidSeat = null, dbl = "";
   d.auction.forEach((a, i) => {
     if (SEATS.indexOf(a.seat) !== seat) err(`bud ${i + 1}: ${a.seat} bjuder men det är ${SEATS[seat]}s tur`);
@@ -60,12 +64,13 @@ function checkDeal(d) {
     if (d.auction.length > need && order(tail[0]?.call) === null && d.auction.slice(-need).every((a) => a.call === "Pass") === false) err("budgivningen fortsätter efter sista passen");
   }
 
+  }
   // Facit mot budgivningen
-  const fc = E.finalContract(d.auction);
+  const fc = noAuction ? { call: String(d.answer.contract).toUpperCase(), declarer: d.answer.declarer } : E.finalContract(d.auction);
   if (!fc) err("budgivningen har inget kontrakt");
   else {
-    if (fc.call !== String(d.answer.contract).toUpperCase()) err(`facit säger ${d.answer.contract} men budgivningen slutar i ${fc.call}`);
-    if (fc.declarer !== d.answer.declarer) err(`facit säger att ${d.answer.declarer} spelar men budgivningen ger ${fc.declarer}`);
+    if (!noAuction && fc.call !== String(d.answer.contract).toUpperCase()) err(`facit säger ${d.answer.contract} men budgivningen slutar i ${fc.call}`);
+    if (!noAuction && fc.declarer !== d.answer.declarer) err(`facit säger att ${d.answer.declarer} spelar men budgivningen ger ${fc.declarer}`);
     // Rimlighet: i färgkontrakt bör paret ha minst 7 kort i trumffärgen (annars är handen troligen fel inskriven)
     if (!errors.some((e) => e.includes("kort") || e.includes("hand"))) {
       const c = E.parseContract(fc.call);

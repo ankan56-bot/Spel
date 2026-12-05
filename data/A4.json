@@ -1,0 +1,406 @@
+{
+ "section": "A4",
+ "source": "Bok_A.pdf",
+ "deals": [
+  {
+   "id": "A4-1",
+   "section": "A:4",
+   "board": 1,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "K72",
+     "H": "A3",
+     "D": "KQ76",
+     "C": "KT43"
+    },
+    "E": {
+     "S": "J4",
+     "H": "KQJ86",
+     "D": "9853",
+     "C": "J9"
+    },
+    "S": {
+     "S": "AQ3",
+     "H": "T9",
+     "D": "JT2",
+     "C": "A8765"
+    },
+    "W": {
+     "S": "T9865",
+     "H": "7542",
+     "D": "A4",
+     "C": "Q2"
+    }
+   },
+   "auction": [],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord är spelförare i 3NT.",
+    "play": "Öst startar med ♥K från sin fina sekvens. Spelförare nord har tre säkra stick i spader, ett i hjärter och två i klöver = 6. De 3 som fattas kan odlas i ruter men då är risken stor att försvaret tar straffen i hjärter.\nKlövern erbjuder möjligheter. Spelföraren har sammanlagt nio klöver, motståndarna alltså fyra. Om de har två var så kommer klövern att ge hela tre extrastick.\nNord tar alltså ♥A och fortsätter med ♣A och ♣K. När damen och knekten faller fortsätter nord med ♣T och ytterligare två klöverstick.\nI bästa fall nio stick till NS och jämn hemgång i 3NT."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 22
+   }
+  },
+  {
+   "id": "A4-2",
+   "section": "A:4",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "KQ",
+     "H": "Q765",
+     "D": "A94",
+     "C": "J975"
+    },
+    "S": {
+     "S": "98653",
+     "H": "A9",
+     "D": "KT32",
+     "C": "A6"
+    },
+    "W": {
+     "S": "AJ",
+     "H": "JT82",
+     "D": "876",
+     "C": "QT43"
+    },
+    "N": {
+     "S": "T742",
+     "H": "K43",
+     "D": "QJ5",
+     "C": "K82"
+    }
+   },
+   "auction": [],
+   "openingLead": "HJ",
+   "answer": {
+    "contract": "2S",
+    "declarer": "S",
+    "explanation": "Syd är spelförare i 2♠.",
+    "play": "Väst startar med ♥J från sin falska sekvens (nian fattas).\nSyd ser att spadern är lång men svag! Det får inte hindra honom från att försöka dra ut trumfen. Han tar ♥A och spelar genast spader. Två av motståndarnas fyra trumf går. Träkarlen, nord, får ta nästa hjärter med ♥K och spelar trumf igen – och minsann!\nDe två sista trumfen går och ÖV har bara fått två stick fast de hade alla honnörer!\nSyd stjäl nästa hjärter och odlar ruterfärgen genom att spela färgen tills öst tar sitt ess. Det blir försvarets sista stick.\nI bästa fall hela tio stick till NS och två övertrick i 2♠."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 22
+   }
+  },
+  {
+   "id": "A4-3",
+   "section": "A:4",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KJT3",
+     "H": "A7",
+     "D": "QT975",
+     "C": "42"
+    },
+    "E": {
+     "S": "A87",
+     "H": "654",
+     "D": "KJ2",
+     "C": "T987"
+    },
+    "S": {
+     "S": "Q2",
+     "H": "K32",
+     "D": "8643",
+     "C": "AK65"
+    },
+    "W": {
+     "S": "9654",
+     "H": "QJT98",
+     "D": "A",
+     "C": "QJ3"
+    }
+   },
+   "auction": [],
+   "openingLead": "HQ",
+   "answer": {
+    "contract": "1NT",
+    "declarer": "S",
+    "explanation": "Syd är spelförare i 1NT.",
+    "play": "Väst startar förstås med ♥Q från sin långa sekvens. Syd har två säkra stick i hjärter och två i klöver = 4. Tre fattas och måste odlas. Trots att syd förfogar över nio ruter är det inte bästa färgen att angripa. Spadern är inte lika lång men betydligt starkare.\nSpadern är alltså den färg som skall odlas. För att framgångsrikt kunna skörda är syd tvungen att vara försiktig. ♥A måste sparas! Syd vinner alltså första stick med ♥K.\nSpaderbehandlingen inleds med ♠Q (korta handens honnör) och syd envisas med spader tills öst tar sitt ess. Nästa hjärter tas med ♥A och de höga spaderna hämtas hem.\nKlarar syd alla blindskär tar han sju stick till NS för jämn hemgång i 1NT och får välförtjänt beröm av partnern!"
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 23
+   }
+  },
+  {
+   "id": "A4-4",
+   "section": "A:4",
+   "board": 4,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "95",
+     "H": "Q87",
+     "D": "KQT8",
+     "C": "K963"
+    },
+    "S": {
+     "S": "AJT6",
+     "H": "K2",
+     "D": "A762",
+     "C": "Q87"
+    },
+    "W": {
+     "S": "87",
+     "H": "J93",
+     "D": "J943",
+     "C": "AJT2"
+    },
+    "N": {
+     "S": "KQ432",
+     "H": "AT654",
+     "D": "5",
+     "C": "54"
+    }
+   },
+   "auction": [],
+   "openingLead": "DK",
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord är spelförare i 4♠.",
+    "play": "Öst startar med ♦K från sin falska sekvens (knekten saknas).\nNord tar utspelet med bordets ♦A. Han har fem stick i spader, två i hjärter och ett i ruter = 8. De två som fattas fås genom att stjäla ett par hjärter på korta trumfhanden.\nNord har gott om trumf så han börjar trumfa ut med ♠A och ♠K. Det visar sig räcka när NS hade två var.\nDags för hjärter till kung och hjärter till ess. Nord stjäl sedan en hjärter. När både öst och väst bekänner alla tre gångerna är nords två sista hjärterhackor höga.\nNord stjäl nu en ruter och spelar de två höga hjärterhackorna och sakar två av bordets klöver. Försvaret får ett klöverstick men nords sista klöver kan sedan stjälas!\nSpelar du så fint blir det 12 stick till NS och du är välkommen att spela i vårt lag!"
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 23
+   }
+  },
+  {
+   "id": "A4-5",
+   "section": "A:4",
+   "board": 5,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KQ6",
+     "H": "A87632",
+     "D": "A",
+     "C": "QT5"
+    },
+    "E": {
+     "S": "JT9752",
+     "H": "JT5",
+     "D": "Q72",
+     "C": "4"
+    },
+    "S": {
+     "S": "A83",
+     "H": "94",
+     "D": "T985",
+     "C": "AK63"
+    },
+    "W": {
+     "S": "4",
+     "H": "KQ",
+     "D": "KJ643",
+     "C": "J9872"
+    }
+   },
+   "auction": [],
+   "openingLead": "C4",
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Nord är spelförare i 4♥.",
+    "play": "Öst har ett favoritutspel mot trumfkontrakt – en singel. Den startar han med i hopp om att få stjäla.\nNord lägger lågt från träkarlen på utspelet och tar västs knekt med sin dam.\nInget kan stjälas på den korta trumfhanden, så det gäller att trumfa ut. Nord förfogar över 8 trumf vilket innebär att ÖV har 5.\nNord inleder uttrumfningen med ♥A och spelar sedan en liten hjärter. Båda motståndarna bekänner så nu har fyra av deras fem trumf försvunnit. Den femte, knekten, är hög och den måste öst få för men mer har inte försvaret att hämta.\n11 stick och en övertrick i 4♥ i bästa fall. Den spelförare som inte bryr sig om trumfen kan faktiskt få straff!"
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 24
+   }
+  },
+  {
+   "id": "A4-6",
+   "section": "A:4",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "6",
+     "H": "Q7543",
+     "D": "J94",
+     "C": "KJ97"
+    },
+    "S": {
+     "S": "AK942",
+     "H": "96",
+     "D": "A765",
+     "C": "A8"
+    },
+    "W": {
+     "S": "875",
+     "H": "AKT",
+     "D": "QT82",
+     "C": "Q65"
+    },
+    "N": {
+     "S": "QJT3",
+     "H": "J82",
+     "D": "K3",
+     "C": "T432"
+    }
+   },
+   "auction": [],
+   "openingLead": "HA",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Syd är spelförare i 4♠.",
+    "play": "Väst startar med ♥A och lovar då också kungen.\nSyd har fem säkra stick i spader, två i ruter och ett i klöver = 8. Han har ingen färg att odla men däremot har han möjlighet att stjäla två ruter på den korta trumfhanden.\nEfter ♥A fortsätter väst med ♥K och ♥T. Syd stjäl östs ♥Q. Eftersom han tänker stjäla ruter på nords hand får trumfen vänta. Fortsättningen blir: ruter till ♦K, ruter till ♦A och en liten ruter som nord för säkerhets skull får stjäla med ♠T! Så spelar syd klöver till ♣A och stjäl sedan sin sista ruter med ♠J. Nu är det dags att trumfa ut.\n10 stick till NS och jämn hemgång i 4♠ med den fina spelföringen."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 24
+   }
+  },
+  {
+   "id": "A4-7",
+   "section": "A:4",
+   "board": 7,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "2",
+     "H": "AJ95",
+     "D": "T6543",
+     "C": "T43"
+    },
+    "E": {
+     "S": "K8643",
+     "H": "6",
+     "D": "QJ9",
+     "C": "AQ52"
+    },
+    "S": {
+     "S": "A75",
+     "H": "KQT32",
+     "D": "A7",
+     "C": "876"
+    },
+    "W": {
+     "S": "QJT9",
+     "H": "874",
+     "D": "K82",
+     "C": "KJ9"
+    }
+   },
+   "auction": [],
+   "openingLead": "SQ",
+   "answer": {
+    "contract": "3H",
+    "declarer": "S",
+    "explanation": "Syd är spelförare i 3♥.",
+    "play": "Väst spelar ut ♠Q från sin fina sekvens. Syd har ett stick i spader, fem i hjärter och ett i ruter = 7. De två som fattas får han genom att stjäla två spader på den korta trumfhanden (nord).\nDärför får trumfen vänta. Syd tar utspelet med ♠A och spelar genast en spader till, och stjäl på nords hand. Han spelar sedan ruter till ♦A och stjäl sin sista spaderhacka.\nSedan är det dags att trumfa ut.\nNio stick till NS och jämn hemgång i 3♥ med den välplanerade spelföringen."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 25
+   }
+  },
+  {
+   "id": "A4-8",
+   "section": "A:4",
+   "board": 8,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "JT943",
+     "H": "J865",
+     "D": "K3",
+     "C": "72"
+    },
+    "S": {
+     "S": "KQ6",
+     "H": "93",
+     "D": "QJT9",
+     "C": "AT64"
+    },
+    "W": {
+     "S": "87",
+     "H": "QT7",
+     "D": "A762",
+     "C": "QJ93"
+    },
+    "N": {
+     "S": "A52",
+     "H": "AK42",
+     "D": "854",
+     "C": "K85"
+    }
+   },
+   "auction": [],
+   "openingLead": "SJ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord är spelförare i 3NT.",
+    "play": "Öst startar i sin längsta färg och eftersom han har en sekvens i spader spelar han ut ♠J.\nNord kan räkna in tre stick i spader, två i hjärter och två i klöver = 7. De två som fattas kan han odla i ruter.\nUtspelet vinns med ♠A och nord börjar genast odla ruterfärgen. Väst tar esset och spelar tillbaka partnerns färg, spader. Syd vinner med ♠Q och fortsätter med ruter. Öst tar kungen och spelar mera spader, men nu är syds återstående två ruter höga och klara att skörda.\nNio stick till NS och jämn hemgång i 3NT."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 25
+   }
+  }
+ ]
+}

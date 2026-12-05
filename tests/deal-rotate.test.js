@@ -23,7 +23,7 @@ for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
     assert.deepStrictEqual(r.hands.E, d.hands.N); assert.deepStrictEqual(r.hands.S, d.hands.E);
     assert.deepStrictEqual(r.hands.W, d.hands.S); assert.deepStrictEqual(r.hands.N, d.hands.W);
     assert.strictEqual(r.auction.length, d.auction.length);
-    assert.strictEqual(r.auction[0].seat, r.dealer, d.id + ": första budet av den som ger");
+    if (r.auction.length) assert.strictEqual(r.auction[0].seat, r.dealer, d.id + ": första budet av den som ger");
     // utspelaren vrids också
     const st0 = E.newPlay({ hands: d.hands, contract: d.answer.contract, declarer: d.answer.declarer });
     const st1 = E.newPlay({ hands: r.hands, contract: r.answer.contract, declarer: r.answer.declarer });

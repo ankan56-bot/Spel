@@ -1,0 +1,406 @@
+{
+ "section": "A1",
+ "source": "Bok_A.pdf",
+ "deals": [
+  {
+   "id": "A1-1",
+   "section": "A:1",
+   "board": 1,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A8",
+     "H": "A843",
+     "D": "KJ97",
+     "C": "KJ2"
+    },
+    "E": {
+     "S": "QJT2",
+     "H": "K76",
+     "D": "432",
+     "C": "986"
+    },
+    "S": {
+     "S": "9763",
+     "H": "92",
+     "D": "AQ8",
+     "C": "AQ54"
+    },
+    "W": {
+     "S": "K54",
+     "H": "QJT5",
+     "D": "T65",
+     "C": "T73"
+    }
+   },
+   "auction": [],
+   "openingLead": "SQ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord är spelförare och skall försöka ta minst nio stick.",
+    "play": "Öst spelar ut sin längsta färg. Eftersom han har en sekvens i toppen (tre kort i följd) så startar han med sitt högsta kort, damen. Då lovar han att han också har knekten och tian.\nNord ser att det finns möjlighet att ta ett stick i spader, ett i hjärter samt fyra i såväl ruter som klöver.\nFör att bekvämt få sticken i ruter och klöver skall nord inleda med korta handens honnörer! Det innebär att han först tar ut honnörerna på den hand där han har minst antal kort (den korta handen).\nI ruter inleder han alltså med syds ♦A och ♦Q. Sedan är det fritt fram att ta hem nords ♦K och ♦J.\nI klöver tar man först nords ♣K och ♣J och avslutar med syds ♣A och ♣Q.\nI bästa fall tio stick till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 4
+   }
+  },
+  {
+   "id": "A1-2",
+   "section": "A:1",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "9643",
+     "H": "QT743",
+     "D": "T7",
+     "C": "63"
+    },
+    "S": {
+     "S": "QJ8",
+     "H": "A9",
+     "D": "8643",
+     "C": "A985"
+    },
+    "W": {
+     "S": "T5",
+     "H": "K2",
+     "D": "J52",
+     "C": "KQJT72"
+    },
+    "N": {
+     "S": "AK72",
+     "H": "J865",
+     "D": "AKQ9",
+     "C": "4"
+    }
+   },
+   "auction": [],
+   "openingLead": "CK",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd är spelförare och skall försöka ta minst nio stick.",
+    "play": "Väst har en lång klöverfärg med en sekvens (tre kort i följd) i toppen. Han visar detta genom att spela ut ♣K, som alltså lovar att han har damen och knekten i färgen.\nSyd ser att han nog kan få fyra stick i spader, ett i hjärter, tre i ruter (kanske fyra!) och ett i klöver.\nFör att problemfritt få fyra spaderstick inleder han med korta handens honnörer, ♠Q och ♠J. Sedan är det inga problem att ta esset och kungen.\nOm spelföraren sedan håller ordning på ruterna så vet han att ♦9 är hög när han tagit för ess, kung och dam.\nI bästa fall tio stick till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 4
+   }
+  },
+  {
+   "id": "A1-3",
+   "section": "A:1",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "765",
+     "H": "AK5",
+     "D": "KJ5",
+     "C": "J762"
+    },
+    "E": {
+     "S": "Q94",
+     "H": "962",
+     "D": "T832",
+     "C": "A54"
+    },
+    "S": {
+     "S": "AT",
+     "H": "QT743",
+     "D": "AQ7",
+     "C": "KQ9"
+    },
+    "W": {
+     "S": "KJ832",
+     "H": "J8",
+     "D": "964",
+     "C": "T83"
+    }
+   },
+   "auction": [],
+   "openingLead": "S2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd är spelförare och skall försöka ta minst nio stick.",
+    "play": "Väst väljer att spela ut sin längsta färg, spader. Eftersom han inte har en sekvens i toppen drar han (spelar ut en hacka) i färgen, ♠2. Öst spelar uppoffrande högt i tredje hand, ♠Q, för att hjälpa väst att få dennes kort höga.\nSyd kan räkna in ett stick i spader, tre i hjärter (med chans till ytterligare två) och tre i ruter. Det blir sju säkra.\nDe som fattas verkar gå att odla i klöver. Tyvärr är risken stor att motståndarna tar straffen i spader när de kommer in på ♣A.\nDärför måste syd förlita sig på hjärterfärgen. Det visar sig att när han tagit ♥A, ♥K och ♥Q så har motståndarnas hjärter tagit slut. Därmed kan syd ta för sina återstående två hjärterhackor.\nI bästa fall nio stick till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 5
+   }
+  },
+  {
+   "id": "A1-4",
+   "section": "A:1",
+   "board": 4,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "T854",
+     "H": "74",
+     "D": "KT764",
+     "C": "32"
+    },
+    "S": {
+     "S": "QJ9",
+     "H": "AK653",
+     "D": "J9",
+     "C": "KQJ"
+    },
+    "W": {
+     "S": "AK3",
+     "H": "QJT",
+     "D": "Q532",
+     "C": "976"
+    },
+    "N": {
+     "S": "762",
+     "H": "982",
+     "D": "A8",
+     "C": "AT854"
+    }
+   },
+   "auction": [],
+   "openingLead": "D4",
+   "answer": {
+    "contract": "1NT",
+    "declarer": "N",
+    "explanation": "Nord är spelförare och skall ta minst sju stick.",
+    "play": "Öst spelar ut sin längsta färg, ruter. Eftersom han inte har en sekvens i toppen drar han för kungen.\nNord har två säkra stick i hjärter, ett i ruter och – ja, hur många har han i klöver? Minst tre, kanske fyra eller fem!\nVäst spelar på ♦Q i första stick (högt i tredje hand) och nord tar ♦A. Klövern ser bäst ut och nord inleder med syds ♣K och ♣Q (korta handens honnörer). Så följer ♣J och nu måste nord spela bra för han är tvungen att ta över ♣J med ♣A för att få full utdelning. Spelar nord så fint kan han sedan ta ♣T och den sista klöverhackan, som nu blivit stor!\nÅtta stick till NS i bästa fall."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 5
+   }
+  },
+  {
+   "id": "A1-5",
+   "section": "A:1",
+   "board": 5,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A54",
+     "H": "AQJ9",
+     "D": "AK",
+     "C": "K732"
+    },
+    "E": {
+     "S": "Q732",
+     "H": "T4",
+     "D": "QJT64",
+     "C": "85"
+    },
+    "S": {
+     "S": "J986",
+     "H": "K8",
+     "D": "87",
+     "C": "AQJT6"
+    },
+    "W": {
+     "S": "KT",
+     "H": "76532",
+     "D": "9532",
+     "C": "94"
+    }
+   },
+   "auction": [],
+   "openingLead": "DQ",
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord är spelförare och skall försöka ta tolv stick.",
+    "play": "Tolv stick innebär att nord bara får släppa ett enda! Han skall försöka klara lillslam.\nSpelföraren kan få ett stick i spader, fyra i hjärter, två i ruter och fem i klöver. Det blir minsann tolv!\nHan tar utspelet med ♦K och ser till att ta ut ♣K (korta handens honnör) och fortsätter med alla klöversticken. När han sakar ett kort från handen så gör han sig av med en 'värdelös' hacka i spader. Sedan tar han för syds ♥K (korta handens honnör) och sina egna höga hjärter samt sina ess.\nDags att torka svetten ur pannan och notera livets första hemspelade lillslam!\nI bästa fall tolv stick till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 6
+   }
+  },
+  {
+   "id": "A1-6",
+   "section": "A:1",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "A76",
+     "H": "KJ43",
+     "D": "A97",
+     "C": "752"
+    },
+    "S": {
+     "S": "Q42",
+     "H": "T9",
+     "D": "T84",
+     "C": "QJT43"
+    },
+    "W": {
+     "S": "K9853",
+     "H": "Q82",
+     "D": "K32",
+     "C": "96"
+    },
+    "N": {
+     "S": "JT",
+     "H": "A765",
+     "D": "QJ65",
+     "C": "AK8"
+    }
+   },
+   "auction": [],
+   "openingLead": "S3",
+   "answer": {
+    "contract": "1NT",
+    "declarer": "S",
+    "explanation": "Syd är spelförare och skall försöka ta sju stick.",
+    "play": "Sju stick låter inte så mycket men det kan vara svårt nog. Väst drar för sin spaderkung med ♠3. Öst tar för ♠A och spelar tillbaka partnerns färg. Syd lägger lågt igen och väst tar ♠K och spelar en spader till. Syd kommer in på ♠Q.\nHan har nu fått ett stick och har ett till i hjärter samt ytterligare fem i klöver. Klövern måste spelas med omsorg! Korta handens honnörer först. Nord har bara tre klöver och är alltså korta handen. Spelföraren tar därför för ♣A och ♣K. Sedan är det fritt fram att spela ♣8 och ta handens återstående klöver. ♥A blir det sjunde sticket.\nI bästa fall sju stick till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 6
+   }
+  },
+  {
+   "id": "A1-7",
+   "section": "A:1",
+   "board": 7,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "JT",
+     "H": "T83",
+     "D": "AQJ43",
+     "C": "AQ2"
+    },
+    "E": {
+     "S": "984",
+     "H": "J974",
+     "D": "9",
+     "C": "KJ843"
+    },
+    "S": {
+     "S": "765",
+     "H": "AK2",
+     "D": "K765",
+     "C": "765"
+    },
+    "W": {
+     "S": "AKQ32",
+     "H": "Q65",
+     "D": "T82",
+     "C": "T9"
+    }
+   },
+   "auction": [],
+   "openingLead": "SA",
+   "answer": {
+    "contract": "1NT",
+    "declarer": "S",
+    "explanation": "Syd är spelförare och skall försöka ta minst sju stick.",
+    "play": "Väst har ett lätt utspel från sin fina sekvens i spader. Han startar med ♠A för att berätta för sin partner att han också har ♠K och ♠Q. Han fortsätter med kungen och damen. Sedan har ingen av de andra spelarna några spader kvar så väst kan också ta för sina två hackor.\nSpelföraren måste saka flera kort och det gäller att inte kasta bort några stick. Han bör inse att träkarlens ruter måste sparas. Klarar han den uppgiften så får han två stick i hjärter, fem i ruter och ett i klöver.\nI bästa fall åtta stick till NS."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 7
+   }
+  },
+  {
+   "id": "A1-8",
+   "section": "A:1",
+   "board": 8,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "T97",
+     "H": "JT93",
+     "D": "J632",
+     "C": "95"
+    },
+    "S": {
+     "S": "KJ643",
+     "H": "A",
+     "D": "A98",
+     "C": "8643"
+    },
+    "W": {
+     "S": "852",
+     "H": "KQ87",
+     "D": "754",
+     "C": "QJT"
+    },
+    "N": {
+     "S": "AQ",
+     "H": "6542",
+     "D": "KQT",
+     "C": "AK72"
+    }
+   },
+   "auction": [],
+   "openingLead": "HJ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord är spelförare och skall försöka ta minst nio stick.",
+    "play": "Öst har inte mycket att komma till stan med men startar från toppen av sin sekvens i hjärter.\nSpelföraren ser att han har ett stick i hjärter, tre i ruter och två i klöver. Spaderfärgen borde kunna ge fyra stick – kanske fem. Här måste nord vara vaken. Det gäller att ta ut korta handens honnörer så snart som möjligt så de inte sitter i vägen när resten av färgen skall inkasseras.\nEfter ♥A är det alltså lämpligt att direkt ta för ♠A och ♠Q. Sedan är det fritt fram att komma åt alla höga stick. Har spelföraren kontroll på spaderna vet han att den sista hackan blivit hög.\nI bästa fall elva stick till NS."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": true,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Bok_A.pdf",
+    "page": 7
+   }
+  }
+ ]
+}
