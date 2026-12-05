@@ -313,6 +313,7 @@
       if (c.seat === winner) { el.classList.add("winner"); el.style.zIndex = "9"; }
       $("#trick-grid " + cells[c.seat]).append(el);
     });
+    drawLastTrickBtn();
     const declNS = Engine.side(st.declarer) === 0, need = Engine.needed(st);
     $("#play-info").innerHTML = '<span class="pchip"><b>' + contractHtml(st) + "</b> " + seatName[Engine.SEATS[st.declarer]] + "</span>";
     // Lokal sida 0 är de riktiga N/S – utom vid vänt bord (Öst/Väst), där den är Ö/V
@@ -570,6 +571,7 @@
     $("#play-score").replaceChildren();
     $("#play-msg").textContent = "";
     const g = $("#game"); if (g) g.classList.remove("play-mode");
+    hideLastTrick(); drawLastTrickBtn();
     const wasRevealed = !!s.revealed;
     $("#center-result").classList.add("hidden");
     s.revealed = false;
@@ -602,6 +604,43 @@
       advance();
     });
   }
+  /* ---------- Förra sticket: håll inne knappen nere till höger på bordet ---------- */
+  function drawLastTrickBtn() {
+    const b = $("#last-trick-btn"); if (!b) return;
+    const st = s.pl && s.pl.st;
+    const show = !!(st && st.history.length && !st.done && !s.pl.ended);
+    b.classList.toggle("hidden", !show);
+    if (!show) hideLastTrick();
+  }
+  function showLastTrick() {
+    const st = s.pl && s.pl.st; if (!st || !st.history.length) return;
+    const last = st.history[st.history.length - 1];
+    const cells = { 0: ".tc.n", 1: ".tc.e", 2: ".tc.s", 3: ".tc.w" };
+    Object.values(cells).forEach((q) => $("#last-trick-box " + q).replaceChildren());
+    last.cards.forEach((c, i) => {
+      const el = cardEl(c.suit, c.rank, "div");
+      el.classList.add("trick-card");
+      el.style.zIndex = String(i + 1);
+      if (c.seat === last.winner) { el.classList.add("winner"); el.style.zIndex = "9"; }
+      $("#last-trick-box " + cells[c.seat]).append(el);
+    });
+    $("#last-trick-head").innerHTML = "Stick " + st.history.length + " · <b>" + seatName[Engine.SEATS[last.winner]] + "</b> tog det";
+    $("#last-trick-box").classList.remove("hidden");
+    $("#last-trick-btn").classList.add("held");
+  }
+  function hideLastTrick() {
+    const box = $("#last-trick-box"), b = $("#last-trick-btn");
+    if (box) box.classList.add("hidden");
+    if (b) b.classList.remove("held");
+  }
+  (function () {
+    const b = $("#last-trick-btn"); if (!b) return;
+    b.addEventListener("pointerdown", (e) => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (err) {} showLastTrick(); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach((ev) => b.addEventListener(ev, hideLastTrick));
+    b.addEventListener("contextmenu", (e) => e.preventDefault());
+    b.addEventListener("click", (e) => e.preventDefault());
+  })();
+
   window.replay = () => { if (s.pl && !s.pl.ended && !s.pl.st.done) { render(); advance(); } };
   window.startPlay = startPlay;
   window.stopPlay = stopPlay;
