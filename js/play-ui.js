@@ -271,7 +271,7 @@
         if (live()) setCenter(head, "");
       }
     }
-    // tabellen "Bästa möjliga kontrakt" (bara med DDS – den gamla lösaren tar minuter)
+    // tabellen "Bästa möjliga teoretiska kontrakt" (bara med DDS – den gamla lösaren tar minuter)
     if (!live()) return;
     if (live() && await ddsReady()) startDds({ st: st || { declarer: -1, trump: null } }, live);
   }
@@ -382,7 +382,7 @@
   const glyphHtml = (d) => '<span class="' + (d === "H" || d === "D" ? "red" : "") + '">' + DEN_GLYPH[d] + "</span>";
   function drawDds(pl, done, total) {
     const box = $("#dds-box"), played = pl.st;
-    let html = "<h2>Bästa möjliga kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
+    let html = "<h2>Bästa möjliga teoretiska kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
     for (const seat of [0, 1, 2, 3]) {
       html += "<tr><th>" + Engine.SEATS[seat].replace("E", "Ö").replace("W", "V") + "</th>";
       for (const d of DEN) {
