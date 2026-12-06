@@ -137,8 +137,9 @@
      eftersom stödpoäng ingår i vissa intervall), minsta längder och förnekade längder (högst 4 kort), för alla fyra.
      Konstgjorda bud (Stayman, överföring, Herbert …) räknas inte som längd i den bjudna färgen. */
   const bidCache = new Map();
+  let useBid = true; // kan stängas av för mätningar (tools/measure-bud.js)
   function bidMeanings(bids) {
-    if (!Bid || !bids || !bids.length) return null;
+    if (!useBid || !Bid || !bids || !bids.length) return null;
     const norm = (x) => { const u = String(x || "").trim().toUpperCase(); return u === "PASS" ? "Pass" : u === "DOUBLE" || u === "X" ? "Double" : u === "REDOUBLE" || u === "XX" ? "Redouble" : u.replace(/^([1-7])N$/, "$1NT"); };
     const calls = bids.map((b) => norm(b.call)), key = bids[0].seat + calls.join(",");
     let shown = bidCache.get(key);
@@ -292,6 +293,6 @@
     return { cards: cards.filter((c, i) => val(tot[i]) === best), samples: n, stats, relaxed: !!v.relaxed };
   }
 
-  const api = { view, sample, decide, legal, rng, inferences, fits };
+  const api = { view, sample, decide, legal, rng, inferences, fits, setBidEngine: (on) => { useBid = !!on; } };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.SingleDummy = api;
 })(typeof self !== "undefined" ? self : this);
