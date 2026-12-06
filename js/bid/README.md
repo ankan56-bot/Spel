@@ -45,3 +45,12 @@ Grund: Jonas regelbok OSTÖRD v14 / STÖRD v1. MOTHAND byggs på Nordisk Standar
 - MOTHAND (första version, Nordisk Standard): inkliv 12–17 (1 i högfärg 10+ med bra femkortsfärg), 1NT-inkliv 15–17,
   hoppinkliv 6–10, upplysningsdubbling 12+/17+, försvar mot spärr, svar på inkliv och på upplysningsdubbling.
 - Förenklat: kungfrågan och färgreläer efter essfrågan, splinter (av), artificiella inkliv (behandlas som naturliga).
+
+## Godkända kompletteringar i STÖRD (Jonas, 2026-12-06)
+
+- Negativ dubbling: 6+ hp efter inkliv på ettnivån, 8+ på tvånivån, 11+ på trenivån.
+- Femkortshögfärg för svag för naturligt bud: negativ dubbling (visar då 4+ kort).
+- 13+ hp, balanserad, håll i inklivsfärgen utan fit: 3NT direkt.
+- Störd 2♣: positivt från 6+ hp; dubbelt = positivt utan femkortsfärg eller håll.
+- Konkurrens om delkontrakt: 8 trumf på tvånivån, 9 på trenivån; ingen invit över motståndarnas bud.
+- Öppnaren får passa med minimum när motståndarna kliver in efter vårt svar.
