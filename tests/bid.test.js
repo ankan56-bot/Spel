@@ -106,3 +106,7 @@ expect("KQ9 QJT76 7 K865", ["1H", "2D"], "2NT", "Stenberg efter inkliv kräver i
 expect("A764 AK85 42 JT2", ["1H", "2D", "3C", "Pass"], "3S", "Ingen 3NT utan håll i motståndarnas färg");
 expect("K96543 9742 K3 Q", ["Pass", "Pass", "1C", "Pass", "1S", "Pass", "4S", "Pass"], "Pass", "Ingen essfråga med 8 hp mittemot 19–21");
 console.log("bid.test.js: expertfallen gick igenom");
+expect("AKQ4 J AK8763 92", ["1H", "Pass"], "2D", "Granskning 2: längsta färgen först med två-över-en-styrka");
+expect("AQ74 J8 KJ8763 2", ["1H", "Pass"], "2D", "11 hp och sex ruter: 2♦ före 1♠");
+expect("AQ74 J8 KJ873 92", ["1H", "Pass"], "2D", "Femkorts ruter och fyra spader med 11+: 2♦");
+console.log("bid.test.js: granskning 2 gick igenom");

@@ -61,3 +61,7 @@ Grund: Jonas regelbok OSTÖRD v14 / STÖRD v1. MOTHAND byggs på Nordisk Standar
 - Stenbergs 2NT efter inkliv kräver inget håll (det är konventionellt).
 - Ingen essfråga med 8 hp mittemot 1♣–1♠–4♠ (slamspärren hp + partnerns minimum ≥ 28 räcker).
 - ÖPPEN FRÅGA: experten svarade 5♦ med tre nyckelkort (1430-skala). Systemdokumentet säger 5♣ = 0/3, 5♦ = 1/4. Motorn följer dokumentet tills Jonas bestämt.
+
+## Expertgranskning 2 (2026-12-06)
+- Svar på 1 i färg: med 11+ hp och en längre färg som måste bjudas på tvånivån bjuds den först (två-över-en), före en kortare fyrkortsfärg på ettnivån. Exempel 1♥–2♦ med ♠AKQ4 ♥J ♦AK8763 ♣92.
+- Kompletterad logik: när partnern har bjudit naturlig sang i ostörd budgivning räknas håll i de objudna färgerna som visat (3NT före lågfärgsutgång).

@@ -822,22 +822,6 @@
     },
     {
      "seat": "S",
-     "call": "3C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5C"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
      "call": "Pass"
     },
     {
@@ -846,16 +830,16 @@
     }
    ],
    "answer": {
-    "contract": "5C",
-    "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nSyd: 2♣: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 2NT: 12–14 hp och balanserad hand.\nSyd: 3♣: tillsammans 25–27 stp – billigaste bud i fitfärgen.\nNord: 5♣: tillsammans 29–30 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♣ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♣ en straff om alla spelar perfekt (10 stick)."
+    "contract": "2NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nSyd: 2♣: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 2NT: 12–14 hp och balanserad hand.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Två-över-en",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1064214,
     "engine": "budmotor-1",
-    "ddTricks": 10,
+    "ddTricks": 9,
     "rules": [
      "O-PASS",
      "O-PASS",
@@ -866,21 +850,17 @@
      "MH-PASS-TYST-PARTNER",
      "OH4-2O1-2NT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Klöverfit och utgång – men en straff",
-     "text": "Nord öppnar 1♠ och Syd svarar 2♣. Nord bjuder 2NT. Syd visar lång klöver med 3♣, och Nord tar 5♣. Tio stick blev det – en straff med den här sitsen.",
-     "tip": "Lågfärgsutgång kräver elva stick – det är mycket.",
-     "forAuction": "Pass Pass Pass 1S Pass 2C Pass 2NT Pass 3C Pass 5C Pass Pass Pass"
+     "title": "Två-över-en – och stopp i 2NT",
+     "text": "Nord öppnar 1♠ och Syd svarar 2♣ med sexkortsfärg och 11 hp. Nord visar jämn minimumhand med 2NT. Syd har bara 11 hp – 23–25 tillsammans – och passar. Nio stick precis.",
+     "tip": "Två-över-en är rondkrav, inte utgångskrav: minimum mittemot minimum får stanna.",
+     "forAuction": "Pass Pass Pass 1S Pass 2C Pass 2NT Pass Pass Pass"
     }
    },
-   "openingLead": "D8"
+   "openingLead": "H4"
   },
   {
    "id": "G9-9",

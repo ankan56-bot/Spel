@@ -107,6 +107,13 @@
       K("R1-ENKELHOJ", bid(2, X), (h) => major && sup(h) && stpX(h) >= 6 && stpX(h) <= 9, { pts: [6, 9], len: len(X, 4) },
         `2${S_(X)}: enkelhöjning, 4+ stöd och 6–9 stödpoäng.`),
       K("R1-PASS", "Pass", (h) => h.hp <= 5 && !(major && sup(h) && stpX(h) >= 6), { pts: [0, 5] }, "Pass: 0–5 hp räcker inte för att svara."),
+      // Expertgranskning 2: med två-över-en-styrka bjuds den längsta färgen först, även om en kortare färg går på ettnivån
+      K("R1-2OVER1-LANGST", (h) => {
+        const one = Math.max(0, ...oneLevel.filter((s) => h.len[s] >= 4).map((s) => h.len[s]));
+        const c = twoLevel.filter((s) => can2o1(h, s) && h.hp >= 11 && h.len[s] >= 5 && h.len[s] > one);
+        const s = c.length ? pickSuit(h, c) : null; return s == null || one === 0 ? null : bid(2, s);
+      }, () => true, (c) => ({ pts: [10, 37], len: len(str(c), X === 3 && str(c) === 2 ? 5 : 4), force: "R", twoOverOne: true }),
+        (h, S, c) => `${pretty(c)}: två-över-en – längsta färgen först med 11+ hp, rondkrav.`, () => false),
       K("R1-1OVER1", (h) => { const s = pickSuit(h, oneLevel.filter((s) => h.len[s] >= 4)); return s == null ? null : bid(1, s); },
         (h) => h.hp >= 6, (c) => ({ pts: [6, 37], len: len(str(c), 4), force: "R" }),
         (h, S, c) => `${pretty(c)}: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.`, (c) => /^1[DHS]$/.test(c)),
@@ -377,7 +384,9 @@
     if (maj.length) return maj[0];
     const own6 = [3, 2].filter((s) => h.len[s] >= 6 && his.len[s][1] >= 2 && !S.hisSuits().some((t) => t !== s && t >= 2 && his.len[t][0] >= 5 && h.len[t] >= 3));
     if (own6.length) return own6[0];
-    const ntOK = [0, 1, 2, 3].every((s) => h.len[s] >= 4 || his.len[s][0] >= 4 || h.stopper(s)) && h.len.every((l, s) => l >= 2 || his.len[s][0] >= 4)
+    // Partnern har bjudit naturlig sang i ostörd budgivning: räkna med håll i de objudna färgerna
+    const paNT = !S.oppSuits.length && S.tl.some((x) => x.we && x.seat !== S.me && /^[1-3]NT$/.test(x.call)) && !(S.his.art);
+    const ntOK = [0, 1, 2, 3].every((s) => h.len[s] >= 4 || his.len[s][0] >= 4 || h.stopper(s) || paNT) && h.len.every((l, s) => l >= 2 || his.len[s][0] >= 4)
       && (!S.blockNT || S.blockNT(h));
     if (ntOK) return 4;
     const mi = fits.filter((s) => s < 2).sort((a, b) => tot(b) - tot(a) || b - a);
