@@ -146,6 +146,7 @@
           b.classList.add(ok ? "playable" : "illegal");
           b.disabled = !ok;
           if (ok) b.onclick = () => onPlay(su, r);
+          if (ok && isAuto(su, r)) b.classList.add("auto-pick");
         }
         grp.append(b);
       }
@@ -181,6 +182,7 @@
           b.classList.add(ok ? "playable" : "illegal");
           b.disabled = !ok;
           if (ok) b.onclick = () => onPlay(su, r);
+          if (ok && isAuto(su, r)) b.classList.add("auto-pick");
         }
         row.append(b);
       }
@@ -450,6 +452,82 @@
     }
   }
 
+  /* ---------- Tvingade kort och säkra stick ---------- */
+  const AUTO_MS = 650;
+  const isAuto = (su, r) => { const a = s.pl && s.pl.autoCard; return !!a && a.suit === su && a.rank === r; };
+  const left = (st) => Math.max(...st.hands.map(count));
+  const topBit = (m) => 31 - Math.clz32(m);
+  const lowBit = (m) => 31 - Math.clz32(m & -m);
+  // Snabb regel: alla sidans kort är högst i sin färg, motståndarna har ingen trumf,
+  // och leder motståndarna har sidan minst ett kort i varje färg de kan spela ut.
+  function ruleAll(st, sd) {
+    const mine = [sd, sd + 2], opp = [1 - sd, 3 - sd];
+    for (let su = 0; su < 4; su++) {
+      const m = st.hands[mine[0]][su] | st.hands[mine[1]][su], o = st.hands[opp[0]][su] | st.hands[opp[1]][su];
+      if (m && o && lowBit(m) < topBit(o)) return false;
+      if (o && su === st.trump) return false;
+    }
+    if (Engine.side(st.turn) !== sd) {
+      for (let su = 0; su < 4; su++) if (st.hands[st.turn][su] && !(st.hands[mine[0]][su] | st.hands[mine[1]][su])) return false;
+    }
+    return true;
+  }
+  // Exakt kontroll mot slutet: sidan vinner varje stick oavsett hur alla fyra spelar.
+  function exactAll(st, sd) {
+    const h = st.hands.map((x) => x.slice()), trump = st.trump;
+    function rec(trick, turn) {
+      if (trick.length === 4) {
+        if (Engine.side(Engine.trickWinner(trick, trump)) !== sd) return false;
+        if (h[0].every((m) => !m)) return true;
+        return rec([], Engine.trickWinner(trick, trump));
+      }
+      const hand = h[turn], led = trick.length ? trick[0].suit : -1, follow = led >= 0 && hand[led] !== 0;
+      for (let su = 0; su < 4; su++) {
+        if (follow && su !== led) continue;
+        for (let r = 0; r < 13; r++) {
+          if (!(hand[su] >> r & 1)) continue;
+          hand[su] &= ~(1 << r);
+          const ok = rec(trick.concat([{ seat: turn, suit: su, rank: r }]), (turn + 1) & 3);
+          hand[su] |= 1 << r;
+          if (!ok) return false;
+        }
+      }
+      return true;
+    }
+    return rec([], st.turn);
+  }
+  function findClaim(st) {
+    if (st.done || st.pending || st.trick.length) return null;
+    const n = left(st);
+    if (n < 2) return null;
+    const decl = Engine.side(st.declarer);
+    for (const sd of [decl, 1 - decl]) if (ruleAll(st, sd) || (n <= 4 && exactAll(st, sd))) return { side: sd, n };
+    return null;
+  }
+  const mySide = (sd) => [sd, sd + 2].some((seat) => controlled(s.pl.st, seat) || ownerIdx(seat) === "me");
+  function showClaim(pl) {
+    const cl = pl.claim, st = pl.st, box = $("#claim-box");
+    const who = mySide(cl.side) ? "Ni tar" : Engine.side(st.declarer) === cl.side ? "Spelföraren tar" : "Försvararna tar";
+    $("#claim-text").innerHTML = who + " resten av sticken: <b>" + cl.n + " stick</b>";
+    box.classList.remove("hidden");
+  }
+  function hideClaim() { const b = $("#claim-box"); if (b) b.classList.add("hidden"); }
+  function acceptClaim(fromRemote) {
+    const pl = s.pl; if (!pl || !pl.claim || pl.st.done) return;
+    const st = pl.st, cl = pl.claim;
+    if (s.count >= 2 && fromRemote !== true) Sync.send("claim", { h: st.history.length });
+    st.tricks[cl.side] += cl.n;
+    st.hands.forEach((h) => h.fill(0));
+    st.done = true; st.turn = -1; pl.claim = null;
+    hideClaim(); render();
+  }
+  function declineClaim(fromRemote) {
+    const pl = s.pl; if (!pl || !pl.claim) return;
+    if (s.count >= 2 && fromRemote !== true) Sync.send("claimskip", { h: pl.st.history.length });
+    pl.claimSkip = pl.st.history.length; pl.claim = null;
+    hideClaim(); render(); advance();
+  }
+
   /* ---------- Spelflöde ---------- */
   function onPlay(suit, rank) {
     const pl = s.pl;
@@ -492,7 +570,31 @@
           render();
           continue;
         }
-        if (controlled(st, st.turn)) { pl.thinking = false; render(); return; }
+        // Alla återstående stick säkra för ena sidan? Erbjud att godta (en gång per stick).
+        if (!st.trick.length && pl.claimSkip !== st.history.length && !pl.claim) {
+          const cl = findClaim(st);
+          if (cl) { pl.claim = cl; pl.thinking = false; render(); showClaim(pl); return; }
+        }
+        if (pl.claim) return;
+        if (controlled(st, st.turn)) {
+          // Bara ett tillåtet kort: det spelas automatiskt efter en kort stund
+          const lg = Engine.legalCards(st, st.turn);
+          if (lg.length === 1) {
+            const seat = st.turn, n = st.history.length * 4 + st.trick.length;
+            pl.autoCard = lg[0]; pl.thinking = false; render();
+            await delay(AUTO_MS);
+            pl.autoCard = null;
+            if (!alive(id) || pl.ended) return;
+            if (st.turn === seat && st.history.length * 4 + st.trick.length === n) {
+              Engine.playCard(st, lg[0]);
+              sendPlay(pl, lg[0]);
+              render();
+              await delay(250);
+            }
+            continue;
+          }
+          pl.thinking = false; render(); return;
+        }
         if (waitsForRemote(st, st.turn)) { // kortet kommer från andra iPaden (människa, eller datorn som värden räknar ut)
           const c = pl.queue.shift();
           if (!c) { pl.thinking = !remoteHuman(st, st.turn) && !bookLead(pl, st); render(); return; }
@@ -571,7 +673,7 @@
     $("#play-score").replaceChildren();
     $("#play-msg").textContent = "";
     const g = $("#game"); if (g) g.classList.remove("play-mode");
-    hideLastTrick(); drawLastTrickBtn();
+    hideLastTrick(); drawLastTrickBtn(); hideClaim();
     const wasRevealed = !!s.revealed;
     $("#center-result").classList.add("hidden");
     s.revealed = false;
@@ -590,10 +692,14 @@
     drawAi();
   };
   $("#play").onclick = () => startPlay(false);
+  $("#claim-ok").onclick = () => acceptClaim(false);
+  $("#claim-no").onclick = () => declineClaim(false);
   $("#end-deal").onclick = () => endDeal(false);
   $("#end-hand").onclick = () => endHand(false);
   if (typeof Sync !== "undefined") {
     Sync.on("endplay", () => endDeal(true));
+    Sync.on("claim", (m) => { const pl = s.pl; if (pl && m.h === pl.st.history.length) { if (!pl.claim) { const cl = findClaim(pl.st); if (cl) pl.claim = cl; } acceptClaim(true); } });
+    Sync.on("claimskip", (m) => { const pl = s.pl; if (pl && pl.claim && m.h === pl.st.history.length) declineClaim(true); });
     Sync.on("endhand", () => { if (s.count >= 2) endHand(true); });
     Sync.on("playstart", () => { if (s.count >= 2 && s.deal && s.ended && !s.pl) startPlay(true); });
     Sync.on("play", (m) => {
