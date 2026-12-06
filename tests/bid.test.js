@@ -98,3 +98,11 @@ const mh = O.decide(H("AQ852 K63 72 A42"), ["1C"], "N");
 assert.strictEqual(mh.call, "1S", "MOTHAND: inkliv 1♠"); assert.strictEqual(mh.module, "MOTHAND");
 assert.strictEqual(O.decide(H("A852 KJ63 Q72 A2"), ["1C"], "N").call, "Double", "MOTHAND: upplysningsdubbling");
 console.log("bid.test.js: STÖRD-tester gick igenom");
+
+// Expertgranskning 2026-12-06
+expect("AKT3 Q84 AKQ8 84", [], "1S", "Flera fyrkortsfärger utan hjärter: spader före ruter");
+expect("AJ73 KQ85 42 Q52", [], "1H", "Fyra hjärter och fyra spader: hjärter först");
+expect("KQ9 QJT76 7 K865", ["1H", "2D"], "2NT", "Stenberg efter inkliv kräver inget håll");
+expect("A764 AK85 42 JT2", ["1H", "2D", "3C", "Pass"], "3S", "Ingen 3NT utan håll i motståndarnas färg");
+expect("K96543 9742 K3 Q", ["Pass", "Pass", "1C", "Pass", "1S", "Pass", "4S", "Pass"], "Pass", "Ingen essfråga med 8 hp mittemot 19–21");
+console.log("bid.test.js: expertfallen gick igenom");

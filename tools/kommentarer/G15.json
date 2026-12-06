@@ -1,22 +1,102 @@
 {
-"G15-1": {"title": "1NT över upplysningsdubbling", "text": "Nord öppnar 1♥ och Öst dubblar för upplysning. Syd bjuder 1NT – 6–9 hp och jämn hand. Nord visar femkortsfärg med 2♥, och Syd passar. Åtta stick precis.", "tip": "1NT efter dubbling = svag jämn hand."},
-"G15-2": {"title": "Samma mönster – 2♥", "text": "Nord öppnar 1♥ och Öst dubblar. Syd bjuder 1NT, Nord återbjuder hjärter och Syd passar. Nio stick.", "tip": "Femkortsfärg och minimum: återbjud färgen."},
-"G15-3": {"title": "Sexkortsfärg och extra – en straff", "text": "Syd öppnar 1♣ och Väst dubblar. Nord visar ruter med 6–9 hp. Syd hoppar till 3♣ med sexkortsfärg och extra. Åtta stick – en straff.", "tip": "Hopp i egen färg = sexkortsfärg och 15–17 hp."},
-"G15-4": {"title": "Redubbling – och de sitter fast", "text": "Nord öppnar 1♣ och Öst dubblar. Syd redubblar med 10+ hp. Ingen bjuder, och Nord spelar 1♣ redubblat – nio stick. Ett mycket bra resultat!", "tip": "Redubbelt = 10+ hp och straffintresse."},
-"G15-5": {"title": "Enkelhöjning efter dubbling", "text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦ med fyrkortsstöd. Nord passar. Åtta stick precis.", "tip": "Höjning efter dubbling = 6–9 stödpoäng."},
-"G15-6": {"title": "Höjning i klöver", "text": "Syd öppnar 1♣ och Väst dubblar. Nord höjer till 2♣. Syd passar. Åtta stick precis.", "tip": "Höj direkt – det tar utrymme från motståndarna."},
-"G15-7": {"title": "1NT och sedan ruter", "text": "Syd öppnar 1♦ och Väst dubblar. Nord bjuder 1NT, och Syd visar femkortsfärg med 2♦. Nio stick.", "tip": "1NT-svaret lovar ingen fit."},
-"G15-8": {"title": "Redubbelt i 1♥", "text": "Nord öppnar 1♥ och Öst dubblar. Syd redubblar, och ingen flyr. Tio stick i 1♥ redubblat – fantastiskt!", "tip": "När motståndarna inte hittar en flyktväg kan redubbelt löna sig stort."},
-"G15-9": {"title": "Svag ruter och spader igen", "text": "Syd öppnar 1♠ och Väst dubblar. Nord visar sexkorts ruter, svagt. Syd har sexkorts spader och 15+ och hoppar till 3♠. Nord passar. Nio stick precis.", "tip": "Ny färg efter dubbling = svag och inte krav."},
-"G15-10": {"title": "Höjning i klöver", "text": "Syd öppnar 1♣ och Väst dubblar. Nord höjer till 2♣, och Syd passar. Nio stick.", "tip": "Fyrkortsstöd: höj direkt."},
-"G15-11": {"title": "Höjning i ruter", "text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦. Nord passar. Nio stick.", "tip": "Enkel höjning = 6–9 stödpoäng."},
-"G15-12": {"title": "Tvåfärgshand och sang", "text": "Syd öppnar 1♥ och Väst dubblar. Nord visar spader, Syd visar klöver, Nord ger preferens till hjärter och Syd bjuder 2NT. Nio stick.", "tip": "Hitta bästa delkontraktet steg för steg."},
-"G15-13": {"title": "Tävling på trenivån", "text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦. Öst–Väst letar kontrakt, och Syd tävlar till 3♦. Åtta stick – en straff, men billigt.", "tip": "Nio trumf: tävla på trenivån."},
-"G15-14": {"title": "Klöver igen", "text": "Nord öppnar 1♣ och Öst dubblar. Syd visar spader, svagt. Nord återbjuder klöver, och Syd passar. Nio stick.", "tip": "Ny färg efter dubbling är inte krav."},
-"G15-15": {"title": "Höjning, invit och utgång", "text": "Syd öppnar 1♠ och Väst dubblar. Nord höjer till 2♠. Syd inviterar med 3♠ och Nord accepterar. Tio stick precis.", "tip": "Öppnaren kan invitera efter enkelhöjning."},
-"G15-16": {"title": "Redubbelt – tolv stick", "text": "Nord öppnar 1♠ och Öst dubblar. Syd redubblar, och ingen flyr. Tolv stick i 1♠ redubblat!", "tip": "Redubbelt sätter motståndarna i en svår sits."},
-"G15-17": {"title": "Redubbelt och straffdubbling", "text": "Nord öppnar 1♣, Öst dubblar och Syd redubblar. Väst flyr till 1♥ och Öst höjer till 2♥. Syd har fyra hjärter och dubblar för straff. Sju stick – en straff, dubblat.", "tip": "Efter redubbelt är dubblingar straff."},
-"G15-18": {"title": "Invit och lågfärgsutgång", "text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦. Nord inviterar med 3♦, och Syd accepterar med 5♦. Tolv stick.", "tip": "Maximum för höjningen = acceptera."},
-"G15-19": {"title": "Redubbelt i 1♥", "text": "Nord öppnar 1♥, Öst dubblar och Syd redubblar. Ingen flyr. Åtta stick – hemgånget redubblat.", "tip": "Redubbelt = vi har mest poäng."},
-"G15-20": {"title": "Redubbelt och elva stick", "text": "Nord öppnar 1♠, Öst dubblar och Syd redubblar. Ingen flyr. Elva stick i 1♠ redubblat!", "tip": "Ett redubblat delkontrakt kan ge mer än en utgång."}
+"G15-1": {
+"title": "1NT över upplysningsdubbling",
+"text": "Nord öppnar 1♥ och Öst dubblar för upplysning. Syd bjuder 1NT – 6–9 hp och jämn hand. Nord visar femkortsfärg med 2♥, och Syd passar. Åtta stick precis.",
+"tip": "1NT efter dubbling = svag jämn hand."
+},
+"G15-2": {
+"title": "Samma mönster – 2♥",
+"text": "Nord öppnar 1♥ och Öst dubblar. Syd bjuder 1NT, Nord återbjuder hjärter och Syd passar. Nio stick.",
+"tip": "Femkortsfärg och minimum: återbjud färgen."
+},
+"G15-3": {
+"title": "Sexkortsfärg och extra – en straff",
+"text": "Syd öppnar 1♣ och Väst dubblar. Nord visar ruter med 6–9 hp. Syd hoppar till 3♣ med sexkortsfärg och extra. Åtta stick – en straff.",
+"tip": "Hopp i egen färg = sexkortsfärg och 15–17 hp."
+},
+"G15-4": {
+"title": "Redubbling – och de sitter fast",
+"text": "Nord öppnar 1♣ och Öst dubblar. Syd redubblar med 10+ hp. Ingen bjuder, och Nord spelar 1♣ redubblat – nio stick. Ett mycket bra resultat!",
+"tip": "Redubbelt = 10+ hp och straffintresse."
+},
+"G15-5": {
+"title": "Enkelhöjning efter dubbling",
+"text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦ med fyrkortsstöd. Nord passar. Åtta stick precis.",
+"tip": "Höjning efter dubbling = 6–9 stödpoäng."
+},
+"G15-6": {
+"title": "Höjning i klöver",
+"text": "Syd öppnar 1♣ och Väst dubblar. Nord höjer till 2♣. Syd passar. Åtta stick precis.",
+"tip": "Höj direkt – det tar utrymme från motståndarna."
+},
+"G15-7": {
+"title": "1NT och sedan ruter",
+"text": "Syd öppnar 1♦ och Väst dubblar. Nord bjuder 1NT, och Syd visar femkortsfärg med 2♦. Nio stick.",
+"tip": "1NT-svaret lovar ingen fit."
+},
+"G15-8": {
+"title": "Redubbelt i 1♥",
+"text": "Nord öppnar 1♥ och Öst dubblar. Syd redubblar, och ingen flyr. Tio stick i 1♥ redubblat – fantastiskt!",
+"tip": "När motståndarna inte hittar en flyktväg kan redubbelt löna sig stort."
+},
+"G15-9": {
+"title": "Svag ruter och spader igen",
+"text": "Syd öppnar 1♠ och Väst dubblar. Nord visar sexkorts ruter, svagt. Syd har sexkorts spader och 15+ och hoppar till 3♠. Nord passar. Nio stick precis.",
+"tip": "Ny färg efter dubbling = svag och inte krav."
+},
+"G15-10": {
+"title": "Höjning i klöver",
+"text": "Syd öppnar 1♣ och Väst dubblar. Nord höjer till 2♣, och Syd passar. Nio stick.",
+"tip": "Fyrkortsstöd: höj direkt."
+},
+"G15-11": {
+"title": "Höjning i ruter",
+"text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦. Nord passar. Nio stick.",
+"tip": "Enkel höjning = 6–9 stödpoäng."
+},
+"G15-12": {
+"title": "Tvåfärgshand och sang",
+"text": "Syd öppnar 1♥ och Väst dubblar. Nord visar spader, Syd visar klöver, Nord ger preferens till hjärter och Syd bjuder 2NT. Nio stick.",
+"tip": "Hitta bästa delkontraktet steg för steg."
+},
+"G15-13": {
+"title": "Svag lång färg – och sedan fit",
+"text": "Nord öppnar 1♥ och Öst dubblar för upplysning. Syd visar sexkorts klöver, svagt. Nord visar spader. Syd har tre hjärter och inviterar med 3♥, och Nord accepterar. Tio stick precis.",
+"tip": "Ny färg efter upplysningsdubbling är svag – men fit kan komma senare."
+},
+"G15-14": {
+"title": "Klöver igen",
+"text": "Nord öppnar 1♣ och Öst dubblar. Syd visar spader, svagt. Nord återbjuder klöver, och Syd passar. Nio stick.",
+"tip": "Ny färg efter dubbling är inte krav."
+},
+"G15-15": {
+"title": "Höjning, invit och utgång",
+"text": "Syd öppnar 1♠ och Väst dubblar. Nord höjer till 2♠. Syd inviterar med 3♠ och Nord accepterar. Tio stick precis.",
+"tip": "Öppnaren kan invitera efter enkelhöjning."
+},
+"G15-16": {
+"title": "Redubbelt – tolv stick",
+"text": "Nord öppnar 1♠ och Öst dubblar. Syd redubblar, och ingen flyr. Tolv stick i 1♠ redubblat!",
+"tip": "Redubbelt sätter motståndarna i en svår sits."
+},
+"G15-17": {
+"title": "Redubbelt och straffdubbling",
+"text": "Nord öppnar 1♣, Öst dubblar och Syd redubblar. Väst flyr till 1♥ och Öst höjer till 2♥. Syd har fyra hjärter och dubblar för straff. Sju stick – en straff, dubblat.",
+"tip": "Efter redubbelt är dubblingar straff."
+},
+"G15-18": {
+"title": "Invit och lågfärgsutgång",
+"text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦. Nord inviterar med 3♦, och Syd accepterar med 5♦. Tolv stick.",
+"tip": "Maximum för höjningen = acceptera."
+},
+"G15-19": {
+"title": "Redubbelt i 1♥",
+"text": "Nord öppnar 1♥, Öst dubblar och Syd redubblar. Ingen flyr. Åtta stick – hemgånget redubblat.",
+"tip": "Redubbelt = vi har mest poäng."
+},
+"G15-20": {
+"title": "Redubbelt och elva stick",
+"text": "Nord öppnar 1♠, Öst dubblar och Syd redubblar. Ingen flyr. Elva stick i 1♠ redubblat!",
+"tip": "Ett redubblat delkontrakt kan ge mer än en utgång."
+}
 }

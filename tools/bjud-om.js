@@ -10,7 +10,8 @@ const { THEMES, NS } = require("./teman.js");
 const G = require("./generera.js");
 const { createNativeSolver } = require("./native-dds.js");
 
-const dry = process.argv.includes("--prov");
+const dry = process.argv.includes("--prov"), replace = process.argv.includes("--ersatt");
+const replaced = [];
 const dir = path.join(__dirname, "../data");
 const solver = createNativeSolver();
 let total = 0, changed = 0;
@@ -29,6 +30,11 @@ for (const f of fs.readdirSync(dir).filter((f) => /^G\d+\.json$/.test(f)).sort((
     if (!ct) { notTheme.push(`${d.id}: alla passar`); return d; }
     const tricks = G.ddTricks(solver, d, ct);
     if (ct.level + 6 - tricks >= 2) notTheme.push(`${d.id}: ${C.pretty(ct.call)} går ${ct.level + 6 - tricks} bet – inte en lärorik giv längre`);
+    if (replace && notTheme.length && notTheme[notTheme.length - 1].startsWith(d.id + ":")) {
+      const seen = new Map(); for (const x of file.deals) { const k = x.auction.map((a) => a.call).filter((c) => c !== "Pass").join(" "); seen.set(k, (seen.get(k) || 0) + 1); }
+      const nd = G.findReplacement(solver, ti, seen, 900000007 + ti * 104729 + d.board * 7777, { id: d.id, section: d.section, board: d.board });
+      if (nd) { replaced.push(d.id); if (d.meta && d.meta.comment) review.push(d.id + " (ny giv – skriv ny kommentar)"); return nd; }
+    }
     const nd = G.buildDeal({ ...d, auction: log }, log, calls, tricks, theme, { id: d.id, section: d.section, board: d.board, seed: d.meta && d.meta.seed });
     if (d.meta && d.meta.comment) { nd.meta.comment = d.meta.comment; if (before !== after) { nd.meta.commentNeedsReview = true; review.push(d.id); } }
     if (before !== after) { changed++; diffs.push(`${d.id} (${theme.name})\n  före:  ${before.split(" ").map(C.pretty).join(" ")}\n  efter: ${after.split(" ").map(C.pretty).join(" ")}`); }
@@ -41,4 +47,5 @@ solver.close();
 console.log(`${total} givar, ${changed} med ändrad budgivning${dry ? " (provkörning – inget sparat)" : ""}.`);
 if (diffs.length) console.log("\nÄndrade givar:\n" + diffs.join("\n"));
 if (notTheme.length) console.log("\nPassar inte längre sitt tema (bör bytas ut):\n" + notTheme.map((x) => "  " + x).join("\n"));
+if (replaced.length) console.log("\nErsatta med nya givar: " + replaced.join(", "));
 if (review.length) console.log("\nHandskrivna kommentarer att granska: " + review.join(", "));

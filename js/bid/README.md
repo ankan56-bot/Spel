@@ -54,3 +54,10 @@ Grund: Jonas regelbok OSTÖRD v14 / STÖRD v1. MOTHAND byggs på Nordisk Standar
 - Störd 2♣: positivt från 6+ hp; dubbelt = positivt utan femkortsfärg eller håll.
 - Konkurrens om delkontrakt: 8 trumf på tvånivån, 9 på trenivån; ingen invit över motståndarnas bud.
 - Öppnaren får passa med minimum när motståndarna kliver in efter vårt svar.
+
+## Expertgranskning 2026-12-06 (första svaren, 48 rätt / 5 fel)
+- Öppning med flera fyrkortsfärger: ♥, sedan ♠, sedan den lågfärg som har flest hp (OSTÖRD-tabellen). 4–4–4–1: lägsta. (Motorn öppnade tidigare lägsta fyrkortsfärgen.)
+- Sang utan håll i motståndarnas färg bjuds inte i MÅLVAL: visa en fyrkortsfärg till (även utan 5–4), stöd partnern eller bjud deras färg för att fråga efter håll.
+- Stenbergs 2NT efter inkliv kräver inget håll (det är konventionellt).
+- Ingen essfråga med 8 hp mittemot 1♣–1♠–4♠ (slamspärren hp + partnerns minimum ≥ 28 räcker).
+- ÖPPEN FRÅGA: experten svarade 5♦ med tre nyckelkort (1430-skala). Systemdokumentet säger 5♣ = 0/3, 5♦ = 1/4. Motorn följer dokumentet tills Jonas bestämt.

@@ -1204,28 +1204,28 @@
    "vulnerability": "Alla",
    "hands": {
     "N": {
-     "S": "T984",
-     "H": "A98",
-     "D": "AQ93",
-     "C": "A4"
+     "S": "AQ76",
+     "H": "AKJ642",
+     "D": "T9",
+     "C": "Q"
     },
     "E": {
-     "S": "AKQ32",
-     "H": "KQ3",
-     "D": "K2",
-     "C": "K83"
+     "S": "T98",
+     "H": "T8",
+     "D": "KQJ6",
+     "C": "AKT2"
     },
     "S": {
-     "S": "J5",
-     "H": "6",
-     "D": "T7654",
-     "C": "QJ952"
+     "S": "3",
+     "H": "Q97",
+     "D": "A32",
+     "C": "J98765"
     },
     "W": {
-     "S": "76",
-     "H": "JT7542",
-     "D": "J8",
-     "C": "T76"
+     "S": "KJ542",
+     "H": "53",
+     "D": "8754",
+     "C": "43"
     }
    },
    "auction": [
@@ -1235,7 +1235,7 @@
     },
     {
      "seat": "N",
-     "call": "1D"
+     "call": "1H"
     },
     {
      "seat": "E",
@@ -1243,23 +1243,23 @@
     },
     {
      "seat": "S",
-     "call": "2D"
+     "call": "2C"
     },
     {
      "seat": "W",
-     "call": "2H"
-    },
-    {
-     "seat": "N",
      "call": "Pass"
     },
     {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
      "seat": "E",
-     "call": "2NT"
+     "call": "Pass"
     },
     {
      "seat": "S",
-     "call": "3D"
+     "call": "3H"
     },
     {
      "seat": "W",
@@ -1267,45 +1267,55 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4H"
     },
     {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3D",
+    "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: 2♦: fyrkortsstöd, 6–9 stödpoäng.\nVäst: 2♥: tillsammans 16–24 stp – konkurrerar med 6 gemensamma trumf.\nNord: pass: tillsammans 20–23 hp – inget mer att bjuda.\nÖst: 2NT: tillsammans 20–28 hp – utgång möjlig men inte säker, invit.\nSyd: 3♦: tillsammans 20–27 stp – konkurrerar med 9 gemensamma trumf.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♦ en straff om alla spelar perfekt (8 stick)."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: 2♣: sexkortsfärg, svag hand (inte krav).\nNord: 2♠: ny färg, minst 5–4 – krav.\nSyd: 3♥: tillsammans 21–28 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 27–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Upplysningsdubbling av vår öppning",
-    "difficulty": "medel",
-    "seed": 1111623,
+    "difficulty": "svår",
+    "seed": 901567322,
     "engine": "budmotor-1",
-    "ddTricks": 8,
+    "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-1F",
      "MH-UD",
-     "STORD-B-HOJ",
-     "STORD-KONKURRENS",
+     "STORD-B-NY2",
      "STORD-PASS",
+     "OH4-2O1-NYFARG",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
-     "STORD-KONKURRENS",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
     ],
     "comment": {
-     "title": "Tävling på trenivån",
-     "text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦. Öst–Väst letar kontrakt, och Syd tävlar till 3♦. Åtta stick – en straff, men billigt.",
-     "tip": "Nio trumf: tävla på trenivån.",
-     "forAuction": "Pass 1D Double 2D 2H Pass 2NT 3D Pass Pass Pass"
+     "title": "Svag lång färg – och sedan fit",
+     "text": "Nord öppnar 1♥ och Öst dubblar för upplysning. Syd visar sexkorts klöver, svagt. Nord visar spader. Syd har tre hjärter och inviterar med 3♥, och Nord accepterar. Tio stick precis.",
+     "tip": "Ny färg efter upplysningsdubbling är svag – men fit kan komma senare.",
+     "forAuction": "Pass 1H Double 2C Pass 2S Pass 3H Pass 4H Pass Pass Pass"
     }
    },
-   "openingLead": "SA"
+   "openingLead": "CA"
   },
   {
    "id": "G15-14",

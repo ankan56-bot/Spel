@@ -138,4 +138,26 @@ if (require.main === module) {
   solver.close();
   console.log(`\nKlart på ${((Date.now() - t0) / 1000).toFixed(0)} s. Storlekar: [${files.map((f) => f.n).join(",")}]`);
 }
-module.exports = { dealFromSeed, bid, buildDeal, ddTricks, ENGINE };
+/** Hittar EN ny giv för temat (ersätter en giv som inte längre passar). seen = budsekvenser som redan finns i temat. */
+function findReplacement(solver, ti, seen, startSeed, meta) {
+  const theme = THEMES[ti];
+  for (let seed = startSeed, t = 0; t < 3e6; seed++, t++) {
+    const d = dealFromSeed(seed);
+    const h = {}; for (const p of SEATS) h[p] = C.hand(d.hands[p]);
+    if (!theme.pre(h)) continue;
+    const { calls, log } = bid(d);
+    const first = log.find((x) => x.call !== "Pass");
+    if (!first || !NS(first) || !theme.ok(log)) continue;
+    const ct = C.contract(calls, d.dealer);
+    if (!ct) continue;
+    const key = calls.filter((c) => c !== "Pass").join(" ");
+    if ((seen.get(key) || 0) >= 2) continue;
+    if (ct.strain < 4) { const dh = C.hand(d.hands[ct.declarer]), ph = C.hand(d.hands[C.partnerOf(ct.declarer)]); if (dh.len[ct.strain] + ph.len[ct.strain] < 7) continue; }
+    const tricks = ddTricks(solver, d, ct);
+    if (ct.level + 6 - tricks >= 1) continue; // ersättare ska gå hem
+    seen.set(key, (seen.get(key) || 0) + 1);
+    return buildDeal({ ...d, auction: log }, log, calls, tricks, theme, { ...meta, seed });
+  }
+  return null;
+}
+module.exports = { dealFromSeed, bid, buildDeal, ddTricks, findReplacement, ENGINE };

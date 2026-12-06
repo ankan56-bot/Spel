@@ -27,7 +27,7 @@
       if (!k.when(h, S)) continue;
       const c = typeof k.call === "function" ? k.call(h, S) : k.call;
       if (!c || !S.ok(c)) continue;
-      if (S.blockNT && /^[1-3]NT$/.test(c) && !S.blockNT(h)) continue;
+      if (S.blockNT && /^[1-3]NT$/.test(c) && !/STENBERG|ESSFRAGA|STAYMAN|OVERFOR/.test(k.id) && !S.blockNT(h)) continue;
       return { call: c, id: k.id, text: typeof k.text === "function" ? k.text(h, S, c) : k.text, shows: typeof k.shows === "function" ? k.shows(c, S) : k.shows };
     }
     return null;
@@ -54,6 +54,18 @@
   /* =====================================================================
      Nod: öppningsbud (OSTÖRD Nod 1)
      ===================================================================== */
+  /** Öppningsfärg enligt OSTÖRD: längsta färg; två 5/6-kortsfärger → högsta; flera fyrkortsfärger → ♥, ♠, sedan ♣/♦ med flest hp
+   *  (lika: högsta honnör stegvis, sedan ♣). 4–4–4–1 → lägsta fyrkortsfärgen. */
+  function openSuit(h) {
+    const max = Math.max(...h.len), c = [0, 1, 2, 3].filter((s) => h.len[s] === max);
+    if (max >= 5 || c.length === 1) return c[c.length - 1];
+    if (h.shape === "4441") return c[0];
+    if (c.includes(2)) return 2;
+    if (c.includes(3)) return 3;
+    if (h.hpS[0] !== h.hpS[1]) return h.hpS[0] > h.hpS[1] ? 0 : 1;
+    for (const r of "AKQJ") { const a = h.has(0, r), b = h.has(1, r); if (a !== b) return a ? 0 : 1; }
+    return 0;
+  }
   const OPEN = [
     K("O-1NT", "1NT", (h) => h.balanced && h.hp >= 15 && h.hp <= 17, { pts: [15, 17], bal: true }, "1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg)."),
     K("O-2NT", "2NT", (h) => h.balanced && h.hp >= 20 && h.hp <= 21, { pts: [20, 21], bal: true }, "2NT: 20–21 hp och balanserad hand."),
@@ -70,9 +82,9 @@
       return s == null ? null : bid(2, s);
     }, (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6, 6) }),
       (h, S, c) => `${pretty(c)}: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.`, (c) => /^2[DHS]$/.test(c)),
-    K("O-1F", (h) => bid(1, pickSuit(h, [0, 1, 2, 3].filter((s) => h.len[s] >= 4))), (h) => h.hp >= 12 && h.hp <= 19,
+    K("O-1F", (h) => bid(1, openSuit(h)), (h) => h.hp >= 12 && h.hp <= 19,
       (c) => ({ pts: [12, 19], len: len(str(c), 4) }),
-      (h, S, c) => `${pretty(c)}: 12–19 hp och minst fyrkortsfärg. ${h.len[str(c)] >= 5 ? "Längsta färgen (vid två lika långa femkortsfärger den högsta)." : "Med flera fyrkortsfärger öppnas den lägsta."}`,
+      (h, S, c) => `${pretty(c)}: 12–19 hp och minst fyrkortsfärg. ${h.len[str(c)] >= 5 ? "Längsta färgen (vid två lika långa femkortsfärger den högsta)." : (h.shape === "4441" ? "Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen." : "Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.")}`,
       (c) => /^1[CDHS]$/.test(c)),
     K("O-PASS", "Pass", () => true, { pts: [0, 19] }, "Pass: ingen öppning passar handen."),
   ];
@@ -442,7 +454,18 @@
         const after1NT = S.our[1] === "1NT" && S.our.length % 2 === 1; // ny färg efter eget 1NT-svar är inte krav (NS s.4)
         if (pick && !after1NT && !(cur && cur.level >= 3)) return R(bid(pick.l, pick.s), ours.length === 3 ? "MALVAL-FJARDE-FARG" : "MALVAL-KRAV-NY-FARG",
           ours.length === 3 ? "fjärde färg – utgångskrav, söker håll." : `ny färg, krav – ${sum}, söker rätt utgång.`);
-        if (S.ok("3NT")) return R("3NT", "MALVAL-3NT", `${sum} – utgång i sang.`);
+        const stopOK = !S.blockNT || S.blockNT(h);
+        if (S.ok("3NT") && stopOK) return R("3NT", "MALVAL-3NT", `${sum} – utgång i sang.`);
+        if (!stopOK) {
+          // Sang utan håll i motståndarnas färg är förbjudet (expertgranskning): visa en fyrkortsfärg till, stöd partnern eller fråga efter håll
+          const nf4 = nf.find((x) => h.len[x.s] >= 4 && !S.oppSuits.includes(x.s));
+          if (nf4) return R(bid(nf4.l, nf4.s), "MALVAL-UTAN-HALL-FARG", `${sum}, men inget håll i ${NAME[S.oppSuits.find((t) => !h.stopper(t))]} – visar en fyrkortsfärg i stället för sang.`);
+          const ps = S.hisSuits().filter((t) => t < 4 && h.len[t] >= 3 && S.cheapestLevel(t) && S.cheapestLevel(t) <= GAMELVL(t)).sort((a, b) => b - a)[0];
+          if (ps != null) return R(S.cheapest(ps), "MALVAL-UTAN-HALL-STOD", `${sum}, men inget håll – stöder ${NAME[ps]} i stället för sang.`);
+          const q = S.oppSuits.find((t) => !h.stopper(t));
+          if (q != null && S.cheapestLevel(q) && S.cheapestLevel(q) <= 3) return R(S.cheapest(q), "MALVAL-FRAGA-HALL", `överbud – inget håll i ${NAME[q]}, frågar om partnern har håll.`);
+          if (S.ok("3NT")) return R("3NT", "MALVAL-3NT", `${sum} – utgång i sang (inget bättre alternativ).`);
+        }
       }
     }
     if (goal === "invite" && strain != null) {

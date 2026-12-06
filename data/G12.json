@@ -770,7 +770,7 @@
    "auction": [
     {
      "seat": "S",
-     "call": "1D"
+     "call": "1H"
     },
     {
      "seat": "W",
@@ -794,7 +794,23 @@
     },
     {
      "seat": "N",
-     "call": "6D"
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
     },
     {
      "seat": "E",
@@ -810,9 +826,9 @@
     }
    ],
    "answer": {
-    "contract": "6D",
+    "contract": "6NT",
     "declarer": "S",
-    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1NT: 12–14 hp och balanserad hand utan stöd.\nNord: 6♦: tillsammans 33–35 stp – lillslam.\n\nSlutkontrakt: 6♦ av Syd (Nord–Syd). 6♦ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1NT: 12–14 hp och balanserad hand utan stöd.\nNord: 2♦: ny färg, krav – tillsammans 32–34 hp, söker rätt utgång.\nSyd: 2NT: tillsammans minst 18 hp – utgång möjlig men inte säker, invit.\nNord: 6NT: tillsammans 32–34 hp – lillslam.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -827,16 +843,20 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-1NT",
      "MH-PASS-TYST-PARTNER",
+     "MALVAL-KRAV-NY-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-LILLSLAM",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Direkt till slam i ruter",
-     "text": "Syd öppnar 1♦ och visar minimum med 1NT efter Nords 1♠. Nord har stort ruterstöd och räknar fram slam. 6♦ – tolv stick precis.",
-     "tip": "Räkna stödpoäng – slam kan finnas även efter minimum.",
-     "forAuction": "1D Pass 1S Pass 1NT Pass 6D Pass Pass Pass"
+     "title": "20 hp mittemot minimum – 6NT",
+     "text": "Syd öppnar 1♥ och visar minimum med 1NT efter Nords 1♠. Nord har 20 hp och vet att det finns minst 32 tillsammans. Nord bjuder först 2♦ för att höra mer, och när Syd bjuder 2NT går Nord direkt till 6NT. Tolv stick precis.",
+     "tip": "12–14 mittemot 20: räkna – det är lillslam i sang.",
+     "forAuction": "1H Pass 1S Pass 1NT Pass 2D Pass 2NT Pass 6NT Pass Pass Pass"
     }
    },
    "openingLead": "CJ"
