@@ -300,12 +300,12 @@ const Full=(function(){
 })();
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
-<script src="./js/engine.js?v=2026-12-06b"></script>
-<script src="./js/dds.js?v=2026-12-06b"></script>
-<script src="./js/sync.js?v=2026-12-06b"></script>
-<script src="./js/qr.js?v=2026-12-06b"></script>
-<script src="./js/deal-rotate.js?v=2026-12-06b"></script>
-<script src="./js/play-rules.js?v=2026-12-06b"></script>
+<script src="./js/engine.js?v=2026-12-06c"></script>
+<script src="./js/dds.js?v=2026-12-06c"></script>
+<script src="./js/sync.js?v=2026-12-06c"></script>
+<script src="./js/qr.js?v=2026-12-06c"></script>
+<script src="./js/deal-rotate.js?v=2026-12-06c"></script>
+<script src="./js/play-rules.js?v=2026-12-06c"></script>
 <script src="./js/bid/core.js?v=2026-12-06c"></script>
 <script src="./js/bid/ostord.js?v=2026-12-06c"></script>
 <script>
@@ -541,4 +541,4 @@ Sync.on("bid",m=>{if(s.count<2||s.ended||!s.deal)return;if(seatOwner(auctionSeat
 Sync.on("next",()=>{if(s.count>=2&&s.deal)beginB4()});
 Sync.on("rebid",()=>{if(s.count>=2&&s.deal)doRebid()});
 </script>
-<script src="./js/play-ui.js?v=2026-12-06b"></script><div class="build" id="build">v2026-12-06b</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-06c"></script><div class="build" id="build">v2026-12-06c</div></body></html>

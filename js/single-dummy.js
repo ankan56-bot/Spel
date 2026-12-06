@@ -6,6 +6,8 @@
 (function (root) {
   // Bokens regel för vilket kort som spelas ut i en färg (js/play-rules.js) – används för att tolka utspelet
   const Rules = root.PlayRules || (typeof require !== "undefined" ? (() => { try { return require("./play-rules.js"); } catch (e) { return null; } })() : null);
+  // Budmotorn (js/bid) – vad varje bud visar enligt vårt system. Saknas den används bara de försiktiga reglerna nedan.
+  const Bid = root.BidOstord || (typeof require !== "undefined" ? (() => { try { return require("./bid/ostord.js"); } catch (e) { return null; } })() : null);
   const pop = (m) => { let n = 0; while (m) { m &= m - 1; n++; } return n; };
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   function rng(seed) {
@@ -64,21 +66,23 @@
   const blank = () => ({ min: 0, max: 40, len: [0, 0, 0, 0], maxLen: [13, 13, 13, 13], balanced: false, have: [0, 0, 0, 0], follow: [null, null, null, null], discard: [null, null, null, null], trump: -1, lead: null });
   function inferences(st, bids) {
     const c = [0, 1, 2, 3].map(blank);
+    const shown = bidMeanings(bids);
+    const artIdx = new Set(shown ? shown.art : []);
     let opened = -1; // platsen som öppnade
     const acted = [false, false, false, false], bidSuits = [[], [], [], []];
-    for (const b of bids || []) {
+    (bids || []).forEach((b, bi) => {
       const p = SEATIDX[b.seat];
-      if (p === undefined) continue;
+      if (p === undefined) return;
       const call = String(b.call || "").trim().toUpperCase();
       const m = call.match(/^([1-7])(C|D|H|S|NT|N)$/);
       const first = !acted[p];
       acted[p] = true;
       if (!m) {
         if (call === "PASS" && first && opened < 0) c[p].max = Math.min(c[p].max, 12); // passade i första varvet utan öppning
-        continue;
+        return;
       }
       const level = +m[1], nt = m[2] === "NT" || m[2] === "N", suit = nt ? -1 : "SHDC".indexOf(m[2]);
-      const conv = !!b.convention;
+      const conv = !!b.convention || artIdx.has(bi);
       if (opened < 0) { // öppningsbud
         opened = p;
         if (nt && level === 1) { c[p].min = Math.max(c[p].min, 14); c[p].max = Math.min(c[p].max, 18); c[p].balanced = true; }
@@ -95,7 +99,7 @@
         c[p].len[suit] = Math.max(c[p].len[suit], n);
         bidSuits[p].push(suit);
       }
-    }
+    });
     // Markeringar (bokens: lågt = positivt, högt = negativt). Bara första kortet en spelare lägger i en färg räknas.
     //  - Bekänner när partnern spelat ut och försöker inte vinna sticket: lågt → honnör (E/K/D) eller dubbelton i
     //    trumfkontrakt, högt → ingen honnör.
@@ -125,8 +129,41 @@
       // Utspelaren följde bokens regel för vilket kort i färgen (mjuk slutsats, släpps som markeringarna)
       c[lead.seat].lead = { suit: lead.suit, rank: lead.rank };
     }
+    applyBidMeanings(c, shown);
     c.forEach((x) => { x.trump = st.trump; });
     return c;
+  }
+  /* Budmotorns tolkning av hela budgivningen (js/bid) ersätter de försiktiga gränserna: hp-intervall (±1 i marginal,
+     eftersom stödpoäng ingår i vissa intervall), minsta längder och förnekade längder (högst 4 kort), för alla fyra.
+     Konstgjorda bud (Stayman, överföring, Herbert …) räknas inte som längd i den bjudna färgen. */
+  const bidCache = new Map();
+  function bidMeanings(bids) {
+    if (!Bid || !bids || !bids.length) return null;
+    const norm = (x) => { const u = String(x || "").trim().toUpperCase(); return u === "PASS" ? "Pass" : u === "DOUBLE" || u === "X" ? "Double" : u === "REDOUBLE" || u === "XX" ? "Redouble" : u.replace(/^([1-7])N$/, "$1NT"); };
+    const calls = bids.map((b) => norm(b.call)), key = bids[0].seat + calls.join(",");
+    let shown = bidCache.get(key);
+    if (shown === undefined) {
+      try { shown = Bid.shownAll(calls, bids[0].seat); } catch (e) { shown = null; }
+      if (bidCache.size > 50) bidCache.clear();
+      bidCache.set(key, shown);
+    }
+    return shown;
+  }
+  function applyBidMeanings(c, shown) {
+    if (!shown) return;
+    for (const seat of "NESW") {
+      const r = shown[seat], x = c[SEATIDX[seat]];
+      if (!r) continue;
+      // Budmotorn är auktoritet där den vet något; de försiktiga reglerna gäller annars
+      if (r.pts[0] > 0 || r.pts[1] < 37) { x.min = Math.max(0, r.pts[0] - 1); x.max = Math.min(40, r.pts[1] + 1); }
+      for (let b = 0; b < 4; b++) {
+        const s = 3 - b; // budmotorn: 0=♣..3=♠, här: 0=♠..3=♣
+        const [mn, mx] = r.len[b];
+        x.len[s] = mn;
+        if (mx <= 4) x.maxLen[s] = Math.max(mn, mx);
+      }
+      if (r.bal) x.balanced = true;
+    }
   }
   // Uppfyller handen (som den var från början) slutsatserna?
   const HONORS = (1 << 12) | (1 << 11) | (1 << 10); // E K D

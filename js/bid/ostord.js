@@ -992,9 +992,9 @@
   /* =====================================================================
      Sekvensminne: spela upp vår sidas bud och bygg det båda vet
      ===================================================================== */
-  function buildState(calls, dealer) {
+  function buildState(calls, dealer, viewer) {
     const a = auctionInfo(calls, dealer);
-    const me = a.turn, pa = partnerOf(me), mySide = sideOf(me);
+    const me = viewer || a.turn, pa = partnerOf(me), mySide = sideOf(me);
     const opp = [], seq = [];
     let opened = -1;
     calls.forEach((c, i) => {
@@ -1066,7 +1066,7 @@
       if (sh.slamEnd) side.slamEnd = true;
     });
     const S = view(me, seq.length, calls.length);
-    return { S, R, me, pa, opp, seq, side, a };
+    return { S, R, me, pa, opp, seq, side, a, art: [...artFlags.keys()] };
   }
 
   /* =====================================================================
@@ -1093,14 +1093,18 @@
     return wrap(malval(h, S), mod, "MÅLVAL");
   }
 
-  /** Vad vår sida har visat hittills (för kortspelet och kommentarer): intervall per spelare. */
-  function shown(calls, dealer, seat) {
-    const before = calls.slice();
-    // Bygg upp så att "seat" är den som har tur – annars används närmaste läge
-    const st = buildState(before, dealer);
-    return st.R[seat] || null;
+  /** Vad varje spelare har visat med sina bud, enligt budmotorns tolkning: {N,E,S,W: {pts:[min,max], len:[[min,max]×4], bal}}.
+      Används av den ärliga datorn i kortspelet (js/single-dummy.js). Färgindex 0=♣ 1=♦ 2=♥ 3=♠. art = index i budlistan för konstgjorda bud (Stayman, överföring, Herbert …). */
+  function shownAll(calls, dealer) {
+    const out = { art: [] };
+    for (const seat of ["N", "E"]) {
+      const st = buildState(calls, dealer, seat);
+      out[seat] = st.R[seat]; out[partnerOf(seat)] = st.R[partnerOf(seat)];
+      out.art.push(...st.art);
+    }
+    return out;
   }
 
-  const api = { decide, buildState, shown, nodeFor, malval, interpMalval };
+  const api = { decide, buildState, shownAll, nodeFor, malval, interpMalval };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.BidOstord = api;
 })(typeof self !== "undefined" ? self : this);
