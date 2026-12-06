@@ -363,7 +363,7 @@
     const tot = (s) => h.len[s] + his.len[s][0];
     const maj = fits.filter((s) => s >= 2).sort((a, b) => tot(b) - tot(a) || b - a);
     if (maj.length) return maj[0];
-    const own6 = [3, 2].filter((s) => h.len[s] >= 6 && his.len[s][1] >= 2 && !S.hisSuits().some((t) => t !== s && his.len[t][0] >= 5 && h.len[t] >= 3));
+    const own6 = [3, 2].filter((s) => h.len[s] >= 6 && his.len[s][1] >= 2 && !S.hisSuits().some((t) => t !== s && t >= 2 && his.len[t][0] >= 5 && h.len[t] >= 3));
     if (own6.length) return own6[0];
     const ntOK = [0, 1, 2, 3].every((s) => h.len[s] >= 4 || his.len[s][0] >= 4 || h.stopper(s)) && h.len.every((l, s) => l >= 2 || his.len[s][0] >= 4)
       && (!S.blockNT || S.blockNT(h));
@@ -395,7 +395,8 @@
     const atGame = S.theirs ? S.last.level >= 5 : cur && cur.level >= GAMELVL(cur.strain);
     const must = (S.forced && !S.lastWasPass) || (S.gf && !atGame && !S.theirs);
     const R = (call, id, why) => ({ call, id, text: `${pretty(call)}: ${why}`, shows: interpMalval(call, S).shows, status: "MÅLVAL" });
-    const sum = `tillsammans ${Tmin}–${Tmax} ${strain != null && strain < 4 ? "stp" : "hp"}`;
+    const unit = strain != null && strain < 4 ? "stp" : "hp";
+    const sum = Tmax - Tmin > 15 ? `tillsammans minst ${Tmin} ${unit}` : `tillsammans ${Tmin}–${Tmax} ${unit}`;
 
     // Partnern har avslutat – respektera slutbudet
     if (S.paSignoff && cur && !must) return R("Pass", "MALVAL-RESPEKT-SLUTBUD", "partnern har gjort ett slutbud.");
@@ -952,7 +953,7 @@
     return [
       K("TRF-R-SLAM", "4NT", (h) => h.len[M] >= 6 && h.stp(M, 2) + lo >= 29, { ask: true, trump: M }, "4NT: essfråga – sexkortsfärg och slamvärden."),
       K("TRF-R-4M", bid(4, M), (h) => h.len[M] >= 6 && h.hp + lo >= 25, { signoff: true, len: len(M, 6) }, `4${S_(M)}: sexkortsfärg och utgångsstyrka – slutbud.`),
-      K("TRF-R-NYFARG", (h, S) => { const s = side(h); return s.length ? S.cheapest(pickSuit(h, s)) : null; }, (h) => h.hp + lo >= 25 && !h.balanced,
+      K("TRF-R-NYFARG", (h, S) => { const s = side(h); const c = s.length ? S.cheapest(pickSuit(h, s)) : null; return c && lvl(c) <= 3 ? c : null; }, (h) => h.hp + lo >= 25 && !h.balanced,
         (c) => ({ gf: true, len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: ny färg – utgångskrav med minst 5–4.`, (c) => isBid(c) && str(c) < 4 && str(c) !== M && lvl(c) <= 3),
       K("TRF-R-3NT", "3NT", (h) => h.hp + lo >= 25, { pts: [25 - lo, 31 - lo], len: len(M, 5, 5) }, `3NT: exakt fem ${NAME[M]} och utgångsstyrka – öppnaren väljer.`),
       K("TRF-R-3M", bid(3, M), (h) => b === 1 && h.len[M] >= 6 && h.hp + hi >= 25, { pts: [25 - hi, 24 - lo], invite: true, len: len(M, 6) }, `3${S_(M)}: invit med sexkortsfärg.`),
