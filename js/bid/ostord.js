@@ -198,8 +198,9 @@
   /* ---------- Nod: öppnaren efter två-över-en (1X–2Y) ---------- */
   function OH_2o1(X, Y) {
     return [
-      K("OH4-2O1-HOJ", bid(3, Y), (h) => h.len[Y] >= 4 && h.stp(Y, 4) <= 18, { pts: [12, 18], len: len(Y, 4), gf: true }, `3${S_(Y)}: fyrkortsstöd, 12–18 stödpoäng – fit är fastställd, utgångskrav.`),
-      K("OH4-2O1-HOPP", bid(4, Y), (h) => h.len[Y] >= 4, { pts: [19, 21], len: len(Y, 4), gf: true }, `4${S_(Y)}: fyrkortsstöd, 19–21 stödpoäng.`),
+      K("OH4-2O1-HOJ", bid(3, Y), (h) => h.len[Y] >= 4 && h.stp(Y, 4) <= 18 && !(X >= 2 && Y < 2 && h.len[X] < 5 && h.balanced), { pts: [12, 18], len: X >= 2 && Y < 2 ? { ...len(Y, 4), ...len(X, 5) } : len(Y, 4), gf: true },
+        X >= 2 && Y < 2 ? `3${S_(Y)}: fyrkortsstöd, 12–18 stödpoäng – utgångskrav. Visar också femkorts ${NAME[X]} (med 4–4 hade öppnaren bjudit sang eller öppnat i lågfärgen).` : `3${S_(Y)}: fyrkortsstöd, 12–18 stödpoäng – fit är fastställd, utgångskrav.`),
+      K("OH4-2O1-HOPP", bid(4, Y), (h) => h.len[Y] >= 4 && !(X >= 2 && Y < 2 && h.len[X] < 5 && h.balanced), { pts: [19, 21], len: len(Y, 4), gf: true }, `4${S_(Y)}: fyrkortsstöd, 19–21 stödpoäng.`),
       K("OH4-2O1-NYFARG", (h, S) => {
         const s = [0, 1, 2, 3].filter((s) => s !== X && s !== Y && h.len[s] >= 4);
         if (!s.length) return null;

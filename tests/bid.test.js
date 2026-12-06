@@ -110,3 +110,6 @@ expect("AKQ4 J AK8763 92", ["1H", "Pass"], "2D", "Granskning 2: längsta färgen
 expect("AQ74 J8 KJ8763 2", ["1H", "Pass"], "2D", "11 hp och sex ruter: 2♦ före 1♠");
 expect("AQ74 J8 KJ873 92", ["1H", "Pass"], "2D", "Femkorts ruter och fyra spader med 11+: 2♦");
 console.log("bid.test.js: granskning 2 gick igenom");
+expect("J64 J2 AQ93 K832", ["1S", "Pass", "2C", "Pass", "3C", "Pass"], "4S", "Granskning 2 giv 4: öppnarens klöverhöjning visar femkorts spader – 4♠ med trekortsstöd");
+expect("AKQ3 72 864 KQ75", ["1S", "Pass", "2C", "Pass"], "2NT", "Jämn hand med fyra spader höjer inte klövern (höjningen lovar fem spader)");
+console.log("bid.test.js: granskning 2 giv 4 gick igenom");

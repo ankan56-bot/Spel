@@ -65,3 +65,4 @@ Grund: Jonas regelbok OSTÖRD v14 / STÖRD v1. MOTHAND byggs på Nordisk Standar
 ## Expertgranskning 2 (2026-12-06)
 - Svar på 1 i färg: med 11+ hp och en längre färg som måste bjudas på tvånivån bjuds den först (två-över-en), före en kortare fyrkortsfärg på ettnivån. Exempel 1♥–2♦ med ♠AKQ4 ♥J ♦AK8763 ♣92.
 - Kompletterad logik: när partnern har bjudit naturlig sang i ostörd budgivning räknas håll i de objudna färgerna som visat (3NT före lågfärgsutgång).
+- 1♠/1♥–2♣/2♦–3♣/3♦ (öppnaren höjer svararens lågfärg) visar femkortsfärg i högfärgen: med 4–4 och jämn hand bjuder öppnaren 2NT/3NT. Svararen med trekortsstöd väljer därför högfärgsutgång före 5 i lågfärg (giv 4).
