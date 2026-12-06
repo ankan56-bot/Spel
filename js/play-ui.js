@@ -453,7 +453,7 @@
   }
 
   /* ---------- Tvingade kort och säkra stick ---------- */
-  const AUTO_MS = 650;
+  const AUTO_MS = 450, LIFT_MS = 170; // lyfts, åker sedan in i sticket
   const isAuto = (su, r) => { const a = s.pl && s.pl.autoCard; return !!a && a.suit === su && a.rank === r; };
   const left = (st) => Math.max(...st.hands.map(count));
   const topBit = (m) => 31 - Math.clz32(m);
@@ -495,6 +495,18 @@
       return true;
     }
     return rec([], st.turn);
+  }
+  // Det lyfta kortet glider in till sin plats i sticket
+  function flyIn(seat) {
+    const el = document.querySelector(".auto-pick"), cell = $("#trick-grid " + { 0: ".tc.n", 1: ".tc.e", 2: ".tc.s", 3: ".tc.w" }[seat]);
+    if (!el || !cell) return;
+    const a = el.getBoundingClientRect(), b = cell.getBoundingClientRect();
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    const cur = getComputedStyle(el).transform, lifted = cur && cur !== "none" ? " " + cur : "";
+    el.style.animation = "none"; el.style.transform = lifted.trim() || "none"; el.style.zIndex = "50";
+    void el.offsetWidth; // håll kvar lyftet innan glidningen börjar
+    el.style.transition = "transform " + (AUTO_MS - LIFT_MS - 30) + "ms ease-in";
+    el.style.transform = "translate(" + dx + "px," + dy + "px)" + lifted;
   }
   function findClaim(st) {
     if (st.done || st.pending || st.trick.length || !st.history.length) return null; // tidigast efter första sticket
@@ -582,7 +594,9 @@
           if (lg.length === 1) {
             const seat = st.turn, n = st.history.length * 4 + st.trick.length;
             pl.autoCard = lg[0]; pl.thinking = false; render();
-            await delay(AUTO_MS);
+            await delay(LIFT_MS);
+            if (alive(id)) flyIn(seat);
+            await delay(AUTO_MS - LIFT_MS);
             pl.autoCard = null;
             if (!alive(id) || pl.ended) return;
             if (st.turn === seat && st.history.length * 4 + st.trick.length === n) {
