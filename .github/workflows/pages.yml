@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # iPhone-testversionen: när testerna gått klart på iphone-grenen publiceras den under /iphone.
+  # (workflow_run körs alltid från main, som är den gren som får publicera.)
+  workflow_run:
+    workflows: [Tester]
+    branches: [iphone]
+    types: [completed]
 permissions:
   contents: read
   pages: write
@@ -17,14 +23,31 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout (main = iPad-versionen i roten)
         uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Checkout iphone-grenen till /iphone (testadress)
+        uses: actions/checkout@v4
+        with:
+          ref: iphone
+          path: iphone-src
+        continue-on-error: true
       - name: Installera Emscripten
         uses: mymindstorm/setup-emsdk@v14
         with:
           version: 5.0.7
       - name: Bygg DDS till WebAssembly
         run: dds/build-wasm.sh
+      - name: Lägg iphone-grenen under /iphone
+        run: |
+          if [ -f iphone-src/index.html ]; then
+            mkdir -p iphone
+            (cd iphone-src && git archive HEAD) | tar -x -C iphone
+            rm -rf iphone/.github iphone/tests iphone/tools 2>/dev/null || true
+            mkdir -p iphone/dds/dist && cp -r dds/dist/. iphone/dds/dist/
+          fi
+          rm -rf iphone-src
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
