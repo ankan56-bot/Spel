@@ -24,3 +24,8 @@
 
 - [x] B-boken granskad klart (2026-12-05): tryckfel, budtabeller och texter kontrollerade och godkända. Varje rättad giv har en anteckning i `notes`. Ska inte tas upp igen.
 - [x] Bok A inläst (88 givar, 11 kapitel) från bokens sidor, 2026-12-05. Tryckfel i A5-8, A8-3, A11-5 och vridet diagram i A11-8 rättade och godkända (se `notes`). Språkliga småfel i texterna rättade.
+
+## Budmotorn – beslut 2026-12-06
+- Vänta tills expertgranskningen är klar: inga fler genererade givar (behåll G1–G16, 320 st), inga fler spelkommentarer (5 exempel finns), inga speltips om spelarens egna kort (krav om det byggs: klart inom 5 s, bara med WebAssembly-DDS).
+- Ordning: testadress för budmotor-grenen → dela upp js/bid/ostord.js → expertgranskningar och MOTHAND → slå ihop budmotor med iPad/iPhone.
+- Öppen fråga: essfrågans skala (dokumentet 5♣ = 0/3, experten 1430).
