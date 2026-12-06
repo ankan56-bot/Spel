@@ -1,0 +1,70 @@
+/* Budmotorn – Gemensamma hjälpfunktioner: kandidatlistor, val och tolkning, färgval vid öppning.
+   Del av budmotorn; laddas före js/bid/ostord.js (se README). Delarna delar objektet BidDelar (js/bid/delar.js). */
+(function (root) {
+  const C = typeof module !== "undefined" && module.exports ? require("./core.js") : root.BidCore;
+  const { STRAINS, SYM, NAME, hand, parseCall, bid, rankOf, isBid, pretty, sideOf, nextSeat, partnerOf, auctionInfo, unknown, narrow, legal } = C;
+  const B = typeof module !== "undefined" && module.exports ? require("./delar.js") : (root.BidDelar = root.BidDelar || {});
+  const NT = (...a) => B.NT(...a);
+
+  const GOAL = (s) => (s === 4 ? 25 : s >= 2 ? 26 : 28);
+  const GAMELVL = (s) => (s === 4 ? 3 : s >= 2 ? 4 : 5);
+  const lvl = (c) => +c[0];
+  const str = (c) => STRAINS.indexOf(c.slice(1));
+  const S_ = (s) => SYM[s];
+  const MAJ = [2, 3];
+
+  /* ---------- Kandidater ---------- */
+  /** id, bud (sträng eller (h,S)=>bud), villkor, vad budet visar, förklaring, {can} för dynamiska bud */
+  const K = (id, call, when, shows, text, can) => ({ id, call, when, shows, text, can });
+  const fixed = (c) => (call) => call === c;
+
+  function choose(list, h, S) {
+    for (const k of list) {
+      if (!k.when(h, S)) continue;
+      const c = typeof k.call === "function" ? k.call(h, S) : k.call;
+      if (!c || !S.ok(c)) continue;
+      if (S.blockNT && /^[1-3]NT$/.test(c) && !/STENBERG|ESSFRAGA|STAYMAN|OVERFOR/.test(k.id) && !S.blockNT(h)) continue;
+      return { call: c, id: k.id, text: typeof k.text === "function" ? k.text(h, S, c) : k.text, shows: typeof k.shows === "function" ? k.shows(c, S) : k.shows };
+    }
+    return null;
+  }
+  function interpret(list, call, S) {
+    for (const k of list) {
+      const m = typeof k.call === "string" ? k.call === call : k.can ? k.can(call, S) : false;
+      if (m) return { id: k.id, shows: typeof k.shows === "function" ? k.shows(call, S) : k.shows };
+    }
+    return null;
+  }
+
+  /* ---------- Hjälp ---------- */
+  /** Färgval vid öppning och svar: längsta; vid två 5+ högsta; vid flera 4-kort lägsta. */
+  function pickSuit(h, suits) {
+    if (!suits.length) return null;
+    const max = Math.max(...suits.map((s) => h.len[s]));
+    const top = suits.filter((s) => h.len[s] === max);
+    return max >= 5 ? Math.max(...top) : Math.min(...top);
+  }
+  const controls = (h) => [0, 1, 2, 3].reduce((a, s) => a + (h.has(s, "A") ? 2 : 0) + (h.has(s, "K") ? 1 : 0), 0);
+  const len = (s, a, b = 13) => ({ [s]: [a, b] });
+
+  /* =====================================================================
+     Nod: öppningsbud (OSTÖRD Nod 1)
+     ===================================================================== */
+  /** Öppningsfärg enligt OSTÖRD: längsta färg; två 5/6-kortsfärger → högsta; flera fyrkortsfärger → ♥, ♠, sedan ♣/♦ med flest hp
+   *  (lika: högsta honnör stegvis, sedan ♣). 4–4–4–1 → lägsta fyrkortsfärgen. */
+  function openSuit(h) {
+    const max = Math.max(...h.len), c = [0, 1, 2, 3].filter((s) => h.len[s] === max);
+    if (max >= 5 || c.length === 1) return c[c.length - 1];
+    if (h.shape === "4441") return c[0];
+    if (c.includes(2)) return 2;
+    if (c.includes(3)) return 3;
+    if (h.hpS[0] !== h.hpS[1]) return h.hpS[0] > h.hpS[1] ? 0 : 1;
+    for (const r of "AKQJ") { const a = h.has(0, r), b = h.has(1, r); if (a !== b) return a ? 0 : 1; }
+    return 0;
+  }
+
+  const isSuit = (c) => isBid(c) && str(c) < 4;
+  const cheapLvl = (S, s) => S.cheapestLevel(s);
+
+  Object.assign(B, { GAMELVL, GOAL, K, MAJ, S_, cheapLvl, choose, controls, fixed, interpret, isSuit, len, lvl, openSuit, pickSuit, str });
+})(typeof self !== "undefined" ? self : this);

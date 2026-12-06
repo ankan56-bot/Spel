@@ -1,0 +1,219 @@
+/* Budmotorn – MÅLVAL: reserven när ingen specifik regel finns (TOTAL_MIN/MAX mot målgränserna), stoppbud och tolkning.
+   Del av budmotorn; laddas före js/bid/ostord.js (se README). Delarna delar objektet BidDelar (js/bid/delar.js). */
+(function (root) {
+  const C = typeof module !== "undefined" && module.exports ? require("./core.js") : root.BidCore;
+  const { STRAINS, SYM, NAME, hand, parseCall, bid, rankOf, isBid, pretty, sideOf, nextSeat, partnerOf, auctionInfo, unknown, narrow, legal } = C;
+  const B = typeof module !== "undefined" && module.exports ? require("./delar.js") : (root.BidDelar = root.BidDelar || {});
+  const { GOAL, GAMELVL, len } = B;
+  const NT = (...a) => B.NT(...a);
+  const competitive = (...a) => B.competitive(...a);
+
+  /* =====================================================================
+     MÅLVAL – deterministisk reserv med TOTAL_MIN / TOTAL_MAX
+     ===================================================================== */
+  /** Fastställd trumf enligt det båda vet: färg där visade minimilängder ger minst 8 kort. */
+  function publicTrump(S) {
+    const c = [3, 2, 1, 0].filter((s) => S.mine.len[s][0] + S.his.len[s][0] >= 8);
+    return c.length ? c.sort((a, b) => (S.mine.len[b][0] + S.his.len[b][0]) - (S.mine.len[a][0] + S.his.len[a][0]) || b - a)[0] : null;
+  }
+  function chooseStrain(h, S) {
+    const his = S.his;
+    const fits = [0, 1, 2, 3].filter((s) => h.len[s] + his.len[s][0] >= 8);
+    const tot = (s) => h.len[s] + his.len[s][0];
+    const maj = fits.filter((s) => s >= 2).sort((a, b) => tot(b) - tot(a) || b - a);
+    if (maj.length) return maj[0];
+    const own6 = [3, 2].filter((s) => h.len[s] >= 6 && his.len[s][1] >= 2 && !S.hisSuits().some((t) => t !== s && t >= 2 && his.len[t][0] >= 5 && h.len[t] >= 3));
+    if (own6.length) return own6[0];
+    // Partnern har bjudit naturlig sang i ostörd budgivning: räkna med håll i de objudna färgerna
+    const paNT = !S.oppSuits.length && S.tl.some((x) => x.we && x.seat !== S.me && /^[1-3]NT$/.test(x.call)) && !(S.his.art);
+    const ntOK = [0, 1, 2, 3].every((s) => h.len[s] >= 4 || his.len[s][0] >= 4 || h.stopper(s) || paNT) && h.len.every((l, s) => l >= 2 || his.len[s][0] >= 4)
+      && (!S.blockNT || S.blockNT(h));
+    if (ntOK) return 4;
+    const mi = fits.filter((s) => s < 2).sort((a, b) => tot(b) - tot(a) || b - a);
+    return mi.length ? mi[0] : null;
+  }
+
+  function malval(h, S) {
+    const comp = S.interf || S.theyOpened;
+    if (comp) {
+      const c = competitive(h, S); if (c) return c;
+      // Partnern har inte bjudit något: inga fria bud på partnerns okända styrka
+      const paBid = S.tl.some((x) => x.we && x.seat !== S.me && x.call !== "Pass");
+      if (S.theyOpened && !paBid && !S.forced) return { call: "Pass", id: "MH-PASS-TYST-PARTNER", text: "pass: partnern har inte visat något, och inget bud passar handen.", shows: {}, status: "MÅLVAL" };
+    }
+    const his = S.his;
+    let strain = chooseStrain(h, S);
+    // Svar på invit sker i den inviterade benämningen
+    if (S.paInvite && S.last && !S.theirs) {
+      const t = S.last.strain;
+      if (t === 4 || h.len[t] + his.len[t][0] >= 8 || (h.len[t] >= 2 && his.len[t][0] >= 6)) strain = t;
+    }
+    const E = strain != null && strain < 4 ? h.stp(strain, his.len[strain][0]) : h.hp;
+    const Pmin = his.pts[0], Pmax = comp ? Math.min(his.pts[1], his.pts[0] + 8) : his.pts[1];
+    const Tmin = E + Pmin, Tmax = E + Pmax;
+    const g = strain == null ? 25 : GOAL(strain);
+    const cur = S.theirs ? null : S.last;
+    const atGame = S.theirs ? S.last.level >= 5 : cur && cur.level >= GAMELVL(cur.strain);
+    const must = (S.forced && !S.lastWasPass) || (S.gf && !atGame && !S.theirs);
+    const R = (call, id, why) => ({ call, id, text: `${pretty(call)}: ${why}`, shows: interpMalval(call, S).shows, status: "MÅLVAL" });
+    const unit = strain != null && strain < 4 ? "stp" : "hp";
+    const sum = Tmax - Tmin > 15 ? `tillsammans minst ${Tmin} ${unit}` : `tillsammans ${Tmin}–${Tmax} ${unit}`;
+
+    // Partnern har avslutat – respektera slutbudet
+    if (S.paSignoff && cur && !must) return R("Pass", "MALVAL-RESPEKT-SLUTBUD", "partnern har gjort ett slutbud.");
+
+    // Slam: essfråga när trumfen är fastställd och vi alltid kan stanna säkert efter svaret
+    if (strain != null && Tmin >= 29) {
+      const tr = publicTrump(S);
+      const needKc = [3, 2, 2, 0][strain];
+      // Med 29–31 kan vi bara fråga när alla svar går att stanna i (spader); annars krävs 32 (kompletterad logik, v1)
+      // Slam kräver också verklig styrka: minst 28 hp tillsammans (kompletterad logik – stödpoäng kan annars blåsa upp en svag hand)
+      const hpOK = h.hp + Pmin >= 28;
+      if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && h.keycards(strain) >= needKc && (strain === 3 || Tmin >= 32) && hpOK)
+        return { call: "4NT", id: "SLAM-ESSFRAGA", text: `4NT: essfråga med ${NAME[strain]} som trumf – ${sum}, slam kan finnas.`, shows: { ask: true, trump: strain } };
+      const margin = strain < 4 && tr !== strain ? 1 : 0; // utan fastställd trumf och essfråga: lite marginal
+      if (hpOK && Tmin >= 36 + margin && S.ok(bid(7, strain))) return R(bid(7, strain), "MALVAL-STORSLAM", `${sum} – storslam.`);
+      if (hpOK && Tmin >= 32 + margin && S.ok(bid(6, strain))) return R(bid(6, strain), "MALVAL-LILLSLAM", `${sum} – lillslam.`);
+    }
+
+    let goal;
+    if (S.paInvite) goal = E + (Pmin + Pmax) / 2 >= g ? "game" : "stop";
+    else goal = Tmin >= g ? "game" : Tmax >= g ? "invite" : "stop";
+    if (S.gf && !atGame) goal = "game";
+    if (S.side.twoOverOne && strain != null && strain < 4 && h.len[strain] + his.len[strain][0] >= 8 && goal === "invite") goal = "game";
+    if (comp && S.theirs && goal === "invite" && !S.paInvite) goal = "stop"; // över motståndarnas bud: bara uttryckligt godkända inviter
+
+    if (goal === "game") {
+      if (strain != null) {
+        const gl = GAMELVL(strain);
+        if (cur && cur.strain === strain && cur.level >= gl && !must) return R("Pass", "MALVAL-I-UTGANG", `${sum}, utgång är redan nådd.`);
+        if (S.ok(bid(gl, strain))) return R(bid(gl, strain), "MALVAL-UTGANG", `${sum} – utgång${S.paInvite ? " (accepterar inviten)" : ""}.`);
+        // Sang över 3NT är aldrig utgång (4NT är essfråga): välj lågfärgsfit eller stanna
+        const alt = strain === 4 ? [1, 0].find((t) => h.len[t] + his.len[t][0] >= 8 && S.ok(bid(5, t))) : null;
+        if (alt != null) return R(bid(5, alt), "MALVAL-UTGANG", `${sum} – lågfärgsutgång (3NT går inte längre att bjuda).`);
+        const l = strain < 4 ? S.cheapestLevel(strain) : null;
+        if (l && l <= 5) return R(bid(l, strain), "MALVAL-UTGANG-HOGRE", `${sum} – utgång.`);
+        if (!must) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – utgång i sang går inte längre att nå.`);
+      } else {
+        // Ingen benämning ännu: kravbud i ny färg (tredje/fjärde färg), annars 3NT
+        const ours = S.ourSuits();
+        const nf = [0, 1, 2, 3].filter((s) => !ours.includes(s)).map((s) => ({ s, l: S.cheapestLevel(s) })).filter((x) => x.l && x.l <= 3)
+          .sort((a, b) => rankOf(a.l, a.s) - rankOf(b.l, b.s));
+        const pick = nf.find((x) => h.len[x.s] >= 4) || (ours.length === 3 ? nf[0] : null);
+        const after1NT = S.our[1] === "1NT" && S.our.length % 2 === 1; // ny färg efter eget 1NT-svar är inte krav (NS s.4)
+        if (pick && !after1NT && !(cur && cur.level >= 3)) return R(bid(pick.l, pick.s), ours.length === 3 ? "MALVAL-FJARDE-FARG" : "MALVAL-KRAV-NY-FARG",
+          ours.length === 3 ? "fjärde färg – utgångskrav, söker håll." : `ny färg, krav – ${sum}, söker rätt utgång.`);
+        const stopOK = !S.blockNT || S.blockNT(h);
+        if (S.ok("3NT") && stopOK) return R("3NT", "MALVAL-3NT", `${sum} – utgång i sang.`);
+        if (!stopOK) {
+          // Sang utan håll i motståndarnas färg är förbjudet (expertgranskning): visa en fyrkortsfärg till, stöd partnern eller fråga efter håll
+          const nf4 = nf.find((x) => h.len[x.s] >= 4 && !S.oppSuits.includes(x.s));
+          if (nf4) return R(bid(nf4.l, nf4.s), "MALVAL-UTAN-HALL-FARG", `${sum}, men inget håll i ${NAME[S.oppSuits.find((t) => !h.stopper(t))]} – visar en fyrkortsfärg i stället för sang.`);
+          const ps = S.hisSuits().filter((t) => t < 4 && h.len[t] >= 3 && S.cheapestLevel(t) && S.cheapestLevel(t) <= GAMELVL(t)).sort((a, b) => b - a)[0];
+          if (ps != null) return R(S.cheapest(ps), "MALVAL-UTAN-HALL-STOD", `${sum}, men inget håll – stöder ${NAME[ps]} i stället för sang.`);
+          const q = S.oppSuits.find((t) => !h.stopper(t));
+          if (q != null && S.cheapestLevel(q) && S.cheapestLevel(q) <= 3) return R(S.cheapest(q), "MALVAL-FRAGA-HALL", `överbud – inget håll i ${NAME[q]}, frågar om partnern har håll.`);
+          if (S.ok("3NT")) return R("3NT", "MALVAL-3NT", `${sum} – utgång i sang (inget bättre alternativ).`);
+        }
+      }
+    }
+    if (goal === "invite" && strain != null) {
+      const il = strain < 2 && S.ok(bid(3, strain)) ? 3 : GAMELVL(strain) - 1;
+      if (S.ok(bid(il, strain)) && !(cur && cur.strain === strain && cur.level === il)) return R(bid(il, strain), "MALVAL-INVIT", `${sum} – utgång möjlig men inte säker, invit.`);
+    }
+    return stopBid(h, S, strain, must, sum, R);
+  }
+
+  function stopBid(h, S, strain, must, sum, R) {
+    const his = S.his;
+    if (S.theirs && !must) {
+      // Konkurrens om delkontrakt: lägsta lagliga stopp med säker fit, annars pass (Lagen om totala stick är inte aktiv)
+      if (strain != null && strain < 4) {
+        const fit = h.len[strain] + his.len[strain][0], l = S.cheapestLevel(strain);
+        if (l && l <= (fit >= 9 ? 3 : 2)) return R(bid(l, strain), "STORD-KONKURRENS", `${sum} – konkurrerar med ${fit} gemensamma trumf.`);
+      }
+      return R("Pass", "STORD-PASS", `${sum} – inget mer att bjuda.`);
+    }
+    const cur = S.theirs ? null : S.last;
+    if (!must && cur) {
+      if (strain != null && cur.strain === strain) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar i nuvarande kontrakt.`);
+      if (strain == null && cur.strain < 4 && h.len[cur.strain] >= 2 && !(S.paLastNatural === false)) {
+        const pref = prefSuit(h, S);
+        if (pref == null || pref === cur.strain) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar.`);
+      }
+      if (strain == null && cur.strain === 4 && h.len.every((l) => l >= 2)) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar i sang.`);
+    }
+    if (strain != null) {
+      const l = S.cheapestLevel(strain);
+      if (l && (l < GAMELVL(strain) || must)) return R(bid(l, strain), "MALVAL-STOPP-FIT", `${sum} – billigaste bud i ${strain === 4 ? "sang" : "fitfärgen"}.`);
+    }
+    const own6 = [3, 2, 1, 0].find((s) => h.len[s] >= 6 && S.cheapestLevel(s) && S.cheapestLevel(s) <= 3);
+    if (own6 != null) return R(bid(S.cheapestLevel(own6), own6), "MALVAL-STOPP-EGEN6", `${sum} – egen sexkortsfärg.`);
+    const pref = prefSuit(h, S);
+    if (pref != null) {
+      if (!must && cur && cur.strain === pref) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar.`);
+      const l = S.cheapestLevel(pref);
+      if (!must && cur && cur.strain < 4 && h.len[cur.strain] >= 2 && l > cur.level) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar hellre än att höja nivån.`);
+      if (l) return R(bid(l, pref), "MALVAL-STOPP-PREFERENS", `${sum} – preferens till partnerns färg.`);
+    }
+    if (!must && cur) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar.`);
+    const ntl = S.cheapestLevel(4);
+    if (ntl && ntl <= 3) return R(bid(ntl, 4), "MALVAL-STOPP-NT", `${sum} – billigaste sang.`);
+    const s = h.longest(), l = S.cheapestLevel(s);
+    if (l) return R(bid(l, s), "MALVAL-RESERV", `${sum} – längsta färgen (reserv).`);
+    return R("Pass", "MALVAL-RESERV-PASS", "inget lagligt beskrivande bud.");
+  }
+
+  /** Partnerns visade färger: den där handen har flest kort (lika: den som visades först). */
+  function prefSuit(h, S) {
+    const shown = S.hisSuits();
+    if (!shown.length) return null;
+    let best = null;
+    const tot = (s) => h.len[s] + S.his.len[s][0];
+    for (const s of shown) if (h.len[s] >= 2 && (best == null || tot(s) > tot(best))) best = s;
+    return best;
+  }
+
+  /** Konkurrensbud sett utifrån: kravpass och straffdubblingar. */
+  function interpComp(call, S) {
+    if (!S.theirs) return null;
+    const ourGame = S.side.gameReached || S.side.gf;
+    if (call === "Pass" && ourGame && !S.theyOpened && !S.paForcingPass) return { id: "STORD-G-KRAVPASS", shows: { forcingPass: true } };
+    if (call === "Double") return { id: "STORD-STRAFF", shows: { penalty: true } };
+    if (call === "Pass") return { id: "STORD-PASS", shows: {} };
+    return null;
+  }
+
+  /** Vad ett MÅLVAL-bud visar, sett utifrån (utan handen). */
+  function interpMalval(call, S) {
+    const his = S.his, p = parseCall(call);
+    if (p.type !== "bid") return { id: "MALVAL", shows: {} };
+    const s = p.strain, g = GOAL(s), gl = GAMELVL(s);
+    if (call === "4NT") return { id: "SLAM-ESSFRAGA", shows: { ask: true, trump: publicTrump(S) } };
+    if (p.level >= 6) return { id: "MALVAL-SLAM", shows: { pts: [Math.max(0, (p.level === 7 ? 36 : 32) - his.pts[1]), 37], signoff: true } };
+    const ours = S.ourSuits();
+    const hisS = S.hisSuits(), mineS = ours.filter((t) => !hisS.includes(t) || S.mine.len[t][0] >= 4);
+    const extra = {};
+    if (s < 4 && hisS.includes(s)) {
+      extra.len = len(s, p.level >= gl - 1 ? Math.max(2, 8 - his.len[s][0]) : 2);
+      if (S.side.twoOverOne && p.level >= gl - 1) extra.gf = true;
+    } else if (s < 4 && ours.includes(s) && !hisS.includes(s)) extra.len = len(s, 6);
+    const w = (r) => ({ id: r.id, shows: { ...r.shows, ...extra, len: { ...(r.shows.len || {}), ...(extra.len || {}) } } });
+    const myPrev = S.our.filter((c, i) => (S.our.length - i) % 2 === 0);
+    if (s < 4 && !ours.includes(s) && myPrev.includes("1NT") && S.our[1] === "1NT") {
+      // SH:s nya färg efter eget 1NT-svar är inte krav (NS s.4): sexkortsfärg, svagt eller invit
+      return { id: "MALVAL-EFTER-1NT", shows: { len: len(s, 6), pts: [6, 10], invite: p.level >= gl - 1 } };
+    }
+    if (s < 4 && !ours.includes(s)) {
+      const fourth = ours.length === 3;
+      return { id: fourth ? "MALVAL-FJARDE-FARG" : "MALVAL-NY-FARG", shows: { force: "R", len: fourth ? {} : len(s, 4), art: fourth } };
+    }
+    if (p.level >= gl) return w({ id: "MALVAL-UTGANG", shows: { pts: [Math.max(0, g - his.pts[1]), 37], signoff: true } });
+    if (!((S.interf || S.theyOpened) && S.theirs) && (p.level === gl - 1 || (s < 2 && p.level === 3)) && (s === 4 || hisS.includes(s) || extra.len)) return w({ id: "MALVAL-INVIT", shows: { pts: [Math.max(0, g - his.pts[1]), Math.max(0, g - his.pts[0] - 1)], invite: !extra.gf } });
+    // Ett stoppbud säger att utgång inte nås: egen styrka under 25 minus partnerns minimum
+    return w({ id: "MALVAL-STOPP", shows: his.pts[0] >= 6 ? { pts: [0, Math.max(0, 24 - his.pts[0])] } : {} });
+  }
+
+
+  Object.assign(B, { chooseStrain, interpComp, interpMalval, malval, prefSuit, publicTrump, stopBid });
+})(typeof self !== "undefined" ? self : this);

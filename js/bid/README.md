@@ -66,3 +66,18 @@ Grund: Jonas regelbok OSTÖRD v14 / STÖRD v1. MOTHAND byggs på Nordisk Standar
 - Svar på 1 i färg: med 11+ hp och en längre färg som måste bjudas på tvånivån bjuds den först (två-över-en), före en kortare fyrkortsfärg på ettnivån. Exempel 1♥–2♦ med ♠AKQ4 ♥J ♦AK8763 ♣92.
 - Kompletterad logik: när partnern har bjudit naturlig sang i ostörd budgivning räknas håll i de objudna färgerna som visat (3NT före lågfärgsutgång).
 - 1♠/1♥–2♣/2♦–3♣/3♦ (öppnaren höjer svararens lågfärg) visar femkortsfärg i högfärgen: med 4–4 och jämn hand bjuder öppnaren 2NT/3NT. Svararen med trekortsstöd väljer därför högfärgsutgång före 5 i lågfärg (giv 4).
+
+## Filer (uppdelat 2026-12-07)
+| Fil | Innehåll |
+|---|---|
+| core.js | Händer, bud, laglighet, intervall (gemensamt för allt) |
+| delar.js | Det gemensamma objektet som delarna nedan registrerar sina funktioner i |
+| bas.js | Kandidatlistor, val/tolkning, färgval vid öppning, små hjälpfunktioner |
+| noder.js | OSTÖRD: öppningar, svar, återbud, sangsystemet, 2♣/Herbert, svaga tvåor |
+| slam.js | Svar på essfrågan och fortsättningen (EGEN skala) |
+| malval.js | MÅLVAL-reserven, stoppbud och tolkning av reservbud |
+| stord.js | STÖRD: efter motståndarnas inkliv/dubbling |
+| mothand.js | MOTHAND: när motståndarna öppnat, konkurrens om delkontrakt |
+| ostord.js | Ingången: tillståndet (buildState), val av nod, decide och shownAll |
+
+I webbläsaren och workern laddas filerna i ordningen core, delar, bas, noder, slam, malval, stord, mothand, ostord. I Node räcker `require("js/bid/ostord.js")`.
