@@ -100,7 +100,13 @@
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stayman fungerar likadant efter 2NT – en nivå högre",
+     "text": "Nord öppnar 2NT med 20 hp. Syd har 9 hp och fyra spader och frågar med 3♣. Svaret 3♦ visar ingen fyrkortshögfärg, och Syd bjuder 3NT. Nio stick precis.",
+     "tip": "Efter 2NT: 3♣ Stayman, 3♦ och 3♥ överföringar.",
+     "forAuction": "2NT Pass 3C Pass 3D Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "H4"
   },
@@ -195,7 +201,13 @@
      "MH-PASS-TYST-PARTNER",
      "TRF-R-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Svag hand med femkortsfärg – överför och passa",
+     "text": "Syd öppnar 2NT. Nord har bara 4 hp men fem hjärter. Överföringen 3♦ gör att Syd spelar 3♥, och Nord passar – 24 hp räcker inte säkert till utgång. Tio stick den här gången.",
+     "tip": "Även efter 2NT kan svararen överföra och passa med svag hand.",
+     "forAuction": "Pass 2NT Pass 3D Pass 3H Pass Pass Pass"
+    }
    },
    "openingLead": "C4"
   },
@@ -295,7 +307,13 @@
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Ingen högfärgsfit – 3NT",
+     "text": "Nord har 21 hp och Syd 8 hp med fyra spader. Stayman ger 3♦, ingen högfärg, så Syd bjuder 3NT. Tolv stick – Nords honnörer räckte långt.",
+     "tip": "Mittemot 2NT räcker 4–5 hp för utgång.",
+     "forAuction": "2NT Pass 3C Pass 3D Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "HJ"
   },
@@ -395,7 +413,13 @@
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Fyrkortsfit hittad – 4♥",
+     "text": "Nord öppnar 2NT och Syd frågar med fyra hjärter. Svaret 3♥ visar fit, och Syd bjuder 4♥. Tio stick precis – i sang hade det varit svårare.",
+     "tip": "Fyrkortsfit i högfärg är nästan alltid bättre än 3NT.",
+     "forAuction": "2NT Pass 3C Pass 3H Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "H8"
   },
@@ -495,7 +519,13 @@
      "MH-PASS-TYST-PARTNER",
      "TRF-R-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Spader på trenivån räcker",
+     "text": "Nord har fem spader och bara 4 hp. Överföring till spader och sedan pass. 3♠ går en straff med den här kortsittningen, men det hade 2NT förmodligen också gjort – budgivningen är rätt.",
+     "tip": "Svag hand och femkortsfärg: överför och passa.",
+     "forAuction": "Pass Pass 2NT Pass 3H Pass 3S Pass Pass Pass"
+    }
    },
    "openingLead": "CT"
   },
@@ -590,7 +620,13 @@
      "MH-PASS-TYST-PARTNER",
      "TRF-R-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Hjärter i stället för sang",
+     "text": "Nord har fem hjärter och 4 hp. Överföringen gör Syd till spelförare i 3♥, och Nord passar. Nio stick precis.",
+     "tip": "Ett trumfkontrakt skyddar den svaga handen.",
+     "forAuction": "Pass 2NT Pass 3D Pass 3H Pass Pass Pass"
+    }
    },
    "openingLead": "DT"
   },
@@ -690,7 +726,13 @@
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "12 hp mittemot 2NT – lillslam",
+     "text": "Nord har 12 hp och fyra hjärter och frågar först med Stayman. Syd visar spader, så det finns ingen fit. Men 20 + 12 = 32 hp räcker till 6NT. Tretton stick.",
+     "tip": "Räkna ihop: 32 hp i sang räcker till lillslam.",
+     "forAuction": "2NT Pass 3C Pass 3S Pass 6NT Pass Pass Pass"
+    }
    },
    "openingLead": "H5"
   },
@@ -698,103 +740,8 @@
    "id": "G4-8",
    "section": "G:4",
    "board": 8,
-   "dealer": "W",
-   "vulnerability": "Ingen",
-   "hands": {
-    "N": {
-     "S": "AKT",
-     "H": "AKT",
-     "D": "K87",
-     "C": "QJ52"
-    },
-    "E": {
-     "S": "Q5",
-     "H": "Q954",
-     "D": "AQJ",
-     "C": "9863"
-    },
-    "S": {
-     "S": "8643",
-     "H": "863",
-     "D": "T963",
-     "C": "AT"
-    },
-    "W": {
-     "S": "J972",
-     "H": "J72",
-     "D": "542",
-     "C": "K74"
-    }
-   },
-   "auction": [
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "2NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "3D"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    }
-   ],
-   "answer": {
-    "contract": "3D",
-    "declarer": "N",
-    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 3♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 3♦: ingen fyrkortshögfärg.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♦ en straff om alla spelar perfekt (8 stick)."
-   },
-   "meta": {
-    "theme": "2NT-öppning",
-    "difficulty": "medel",
-    "seed": 1025913,
-    "engine": "budmotor-1",
-    "ddTricks": 8,
-    "rules": [
-     "O-PASS",
-     "O-2NT",
-     "MH-PASS-STARK",
-     "NT-STAYMAN",
-     "MH-PASS-TYST-PARTNER",
-     "NT-ST-NEJ",
-     "MH-PASS-TYST-PARTNER",
-     "ST-R-PASS",
-     "MH-PASS-TYST-PARTNER"
-    ]
-   },
-   "openingLead": "H5"
-  },
-  {
-   "id": "G4-9",
-   "section": "G:4",
-   "board": 9,
    "dealer": "S",
-   "vulnerability": "ÖV",
+   "vulnerability": "Ingen",
    "hands": {
     "N": {
      "S": "KJ4",
@@ -865,16 +812,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Sexkorts klöver – men sang är enklast",
+     "text": "Syd öppnar 2NT. Nord har 9 hp och lång klöver. Med 29 hp tillsammans och ingen högfärg att visa är 3NT det naturliga slutbudet. Elva stick.",
+     "tip": "Lång lågfärg mittemot 2NT: tänk 3NT först.",
+     "forAuction": "2NT Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "D2"
   },
   {
-   "id": "G4-10",
+   "id": "G4-9",
    "section": "G:4",
-   "board": 10,
+   "board": 9,
    "dealer": "N",
-   "vulnerability": "Alla",
+   "vulnerability": "ÖV",
    "hands": {
     "N": {
      "S": "AKJ9",
@@ -965,16 +918,22 @@
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Kort spader – men hjärterfit",
+     "text": "Syd har bara 7 hp men fyra hjärter och singel spader. Stayman hittar hjärterfiten, och Syd bjuder 4♥. Tio stick precis – med singel spader hade 3NT varit riskabelt.",
+     "tip": "Kortfärg + fyrkortsfit = spela trumf.",
+     "forAuction": "2NT Pass 3C Pass 3H Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "S4"
   },
   {
-   "id": "G4-11",
+   "id": "G4-10",
    "section": "G:4",
-   "board": 11,
+   "board": 10,
    "dealer": "S",
-   "vulnerability": "Ingen",
+   "vulnerability": "Alla",
    "hands": {
     "N": {
      "S": "Q9864",
@@ -1028,23 +987,7 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5S"
+     "call": "4S"
     },
     {
      "seat": "E",
@@ -1060,13 +1003,13 @@
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Syd: 2NT: 20–21 hp och balanserad hand.\nNord: 3♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 3♠: fyra spader, inte fyra hjärter.\nNord: 4NT: essfråga – fit och slamvärden.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 2NT: 20–21 hp och balanserad hand.\nNord: 3♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 3♠: fyra spader, inte fyra hjärter.\nNord: 4♠: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "2NT-öppning",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1026560,
     "engine": "budmotor-1",
     "ddTricks": 11,
@@ -1077,24 +1020,26 @@
      "MH-PASS-TYST-PARTNER",
      "NT-ST-SP",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-SLAM",
+     "ST-R-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "5–5 i högfärgerna – fit i spader",
+     "text": "Nord har fem spader, fem hjärter och 5 hp. Stayman hittar spaderfiten och Nord bjuder 4♠. Elva stick – fördelningen gör handen mycket starkare än poängen.",
+     "tip": "Med 5–4 eller 5–5 i högfärgerna, börja med Stayman.",
+     "forAuction": "2NT Pass 3C Pass 3S Pass 4S Pass Pass Pass"
+    }
    },
-   "openingLead": "HK"
+   "openingLead": "D2"
   },
   {
-   "id": "G4-12",
+   "id": "G4-11",
    "section": "G:4",
-   "board": 12,
+   "board": 11,
    "dealer": "W",
-   "vulnerability": "NS",
+   "vulnerability": "Ingen",
    "hands": {
     "N": {
      "S": "KT4",
@@ -1210,16 +1155,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Fem hjärter – partnern väljer",
+     "text": "Nord har exakt fem hjärter och 5 hp. Efter överföringen bjuder Nord 3NT och låter Syd välja. Syd har fyra hjärter och väljer 4♥. Tio stick precis.",
+     "tip": "Överföring och 3NT = exakt fem kort, öppnaren väljer.",
+     "forAuction": "Pass Pass Pass 2NT Pass 3D Pass 3H Pass 3NT Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "H9"
   },
   {
-   "id": "G4-13",
+   "id": "G4-12",
    "section": "G:4",
-   "board": 13,
+   "board": 12,
    "dealer": "E",
-   "vulnerability": "Alla",
+   "vulnerability": "NS",
    "hands": {
     "N": {
      "S": "AK7",
@@ -1305,16 +1256,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "9 hp – direkt till 3NT",
+     "text": "Nord öppnar 2NT och Syd har 9 hp, jämn hand och ingen fyrkortshögfärg. 3NT direkt – tio stick.",
+     "tip": "Ingen högfärg att leta efter? Bjud 3NT direkt.",
+     "forAuction": "Pass Pass Pass 2NT Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "C7"
   },
   {
-   "id": "G4-14",
+   "id": "G4-13",
    "section": "G:4",
-   "board": 14,
+   "board": 13,
    "dealer": "W",
-   "vulnerability": "Ingen",
+   "vulnerability": "Alla",
    "hands": {
     "N": {
      "S": "J84",
@@ -1420,16 +1377,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Fem plus fyra trumf – högfärg före sang",
+     "text": "Syd har fem hjärter och 11 hp och låter Nord välja efter överföringen. Nord har fyra hjärter och bjuder 4♥. Tolv stick – nära slam faktiskt.",
+     "tip": "Öppnaren med tre eller fler kort i färgen väljer högfärgsutgången.",
+     "forAuction": "Pass 2NT Pass 3D Pass 3H Pass 3NT Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "S2"
   },
   {
-   "id": "G4-15",
+   "id": "G4-14",
    "section": "G:4",
-   "board": 15,
+   "board": 14,
    "dealer": "E",
-   "vulnerability": "NS",
+   "vulnerability": "Ingen",
    "hands": {
     "N": {
      "S": "AJ7",
@@ -1535,16 +1498,22 @@
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Fel högfärg – sang",
+     "text": "Syd har fyra spader och 7 hp. Nord svarar 3♥ på Stayman, så spaderfit finns inte. Syd bjuder 3NT och Nord, som bara har tre spader, passar. Tio stick.",
+     "tip": "3NT efter Stayman visar den andra högfärgen – öppnaren rättar med fit.",
+     "forAuction": "Pass Pass Pass 2NT Pass 3C Pass 3H Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "D2"
   },
   {
-   "id": "G4-16",
+   "id": "G4-15",
    "section": "G:4",
-   "board": 16,
+   "board": 15,
    "dealer": "E",
-   "vulnerability": "ÖV",
+   "vulnerability": "NS",
    "hands": {
     "N": {
      "S": "K8",
@@ -1620,16 +1589,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Lång ruter och 12 hp – 6NT",
+     "text": "Nord har 12 hp och femkorts ruter. Mittemot 20–21 blir det minst 32 hp – 6NT direkt. Tolv stick precis.",
+     "tip": "2NT + 12 hp = lillslam i sang.",
+     "forAuction": "Pass 2NT Pass 6NT Pass Pass Pass"
+    }
    },
    "openingLead": "ST"
   },
   {
-   "id": "G4-17",
+   "id": "G4-16",
    "section": "G:4",
-   "board": 17,
+   "board": 16,
    "dealer": "W",
-   "vulnerability": "Ingen",
+   "vulnerability": "ÖV",
    "hands": {
     "N": {
      "S": "Q86543",
@@ -1695,23 +1670,7 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5S"
+     "call": "4S"
     },
     {
      "seat": "E",
@@ -1727,13 +1686,13 @@
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2NT: 20–21 hp och balanserad hand.\nNord: 3♥: överföring – minst femkorts spader.\nSyd: 3♠: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♠ en straff om alla spelar perfekt (10 stick)."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2NT: 20–21 hp och balanserad hand.\nNord: 3♥: överföring – minst femkorts spader.\nSyd: 3♠: fullföljer överföringen.\nNord: 4♠: sexkortsfärg och utgångsstyrka – slutbud.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "2NT-öppning",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1028454,
     "engine": "budmotor-1",
     "ddTricks": 10,
@@ -1747,24 +1706,26 @@
      "MH-PASS-TYST-PARTNER",
      "NT-FULLFOLJ",
      "MH-PASS-TYST-PARTNER",
-     "TRF-R-SLAM",
+     "TRF-R-4M",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Sexkortsfärg och utgång",
+     "text": "Nord har sex spader och 7 hp. Efter överföringen hoppar Nord till 4♠ – sexkortsfärgen gör fit säker och poängen räcker. Tio stick.",
+     "tip": "Överföring och sedan utgång = sexkortsfärg, slutbud.",
+     "forAuction": "Pass Pass Pass 2NT Pass 3H Pass 3S Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "C4"
   },
   {
-   "id": "G4-18",
+   "id": "G4-17",
    "section": "G:4",
-   "board": 18,
+   "board": 17,
    "dealer": "W",
-   "vulnerability": "NS",
+   "vulnerability": "Ingen",
    "hands": {
     "N": {
      "S": "A53",
@@ -1870,16 +1831,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Femkortsfärg och val mellan sang och spader",
+     "text": "Syd har fem spader och 5 hp. Efter överföringen bjuder Syd 3NT, och Nord med tre spader väljer 4♠. Elva stick.",
+     "tip": "Tre trumf hos öppnaren räcker för att välja högfärgen.",
+     "forAuction": "Pass 2NT Pass 3H Pass 3S Pass 3NT Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "HT"
   },
   {
-   "id": "G4-19",
+   "id": "G4-18",
    "section": "G:4",
-   "board": 19,
+   "board": 18,
    "dealer": "S",
-   "vulnerability": "ÖV",
+   "vulnerability": "NS",
    "hands": {
     "N": {
      "S": "AKQ2",
@@ -1990,7 +1957,119 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Renons och 5–5 – låt öppnaren välja",
+     "text": "Syd har fem spader, fem klöver och renons i hjärter. Efter överföringen visar 3NT exakt fem spader, och Nord väljer 4♠ med fyra spader. Tolv stick – fördelningen gjorde underverk.",
+     "tip": "Med obalanserad hand är trumfkontrakt nästan alltid bättre.",
+     "forAuction": "Pass Pass 2NT Pass 3H Pass 3S Pass 3NT Pass 4S Pass Pass Pass"
+    }
+   },
+   "openingLead": "D2"
+  },
+  {
+   "id": "G4-19",
+   "section": "G:4",
+   "board": 19,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AKQJ6",
+     "H": "T5",
+     "D": "AK7",
+     "C": "K84"
+    },
+    "E": {
+     "S": "T753",
+     "H": "AQ",
+     "D": "652",
+     "C": "J973"
+    },
+    "S": {
+     "S": "4",
+     "H": "8742",
+     "D": "QJT84",
+     "C": "A65"
+    },
+    "W": {
+     "S": "982",
+     "H": "KJ963",
+     "D": "93",
+     "C": "QT2"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 3♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 3♠: fyra spader, inte fyra hjärter.\nSyd: 3NT: utgångsstyrka utan fit.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "2NT-öppning",
+    "difficulty": "medel",
+    "seed": 1029272,
+    "engine": "budmotor-1",
+    "ddTricks": 8,
+    "rules": [
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Ingen hjärterfit – sang",
+     "text": "Syd har fyra hjärter och 7 hp och frågar med Stayman. Nord visar spader. Syd bjuder 3NT. Nio stick behövs men bara åtta finns med perfekt försvar – otur med hjärterplaceringen, men budgivningen är rätt.",
+     "tip": "Stayman ger svar – men inte alltid ett lyckligt slut.",
+     "forAuction": "2NT Pass 3C Pass 3S Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "D2"
   },
@@ -2090,7 +2169,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Sex hjärter och utgångsvärden",
+     "text": "Nord har sex hjärter och 9 hp. Överföring och sedan 4♥ – fit och styrka räcker. Elva stick.",
+     "tip": "Sexkortsfärg mittemot 2NT: åtta trumf är garanterat.",
+     "forAuction": "2NT Pass 3D Pass 3H Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "C2"
   }

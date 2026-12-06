@@ -55,23 +55,7 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5S"
+     "call": "4S"
     },
     {
      "seat": "E",
@@ -87,13 +71,13 @@
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "4S",
     "declarer": "N",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 2♥: inkliv, 12–17 hp och femkortsfärg (NS).\nSyd: 3♠: fyrkortsstöd och 10–12 stödpoäng (invit).\nNord: 4NT: essfråga med spader som trumf – tillsammans 30–32 stp, slam kan finnas.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Nord (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 2♥: inkliv, 12–17 hp och femkortsfärg (NS).\nSyd: 3♠: fyrkortsstöd och 10–12 stödpoäng (invit).\nNord: 4♠: tillsammans 30–32 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar efter inkliv",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1102967,
     "engine": "budmotor-1",
     "ddTricks": 12,
@@ -102,15 +86,17 @@
      "MH-INKLIV",
      "STORD-A-DUBBELHOJ",
      "STORD-PASS",
-     "SLAM-ESSFRAGA",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "STORD-PASS",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Dubbelhöjning trots inkliv",
+     "text": "Nord öppnar 1♠ och Öst kliver in med 2♥. Syd har fyra spader och 10–12 stödpoäng och dubbelhöjer till 3♠. Nord accepterar. Tolv stick.",
+     "tip": "Höjningar fungerar som vanligt efter inkliv.",
+     "forAuction": "1S 2H 3S Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "HK"
   },
@@ -205,7 +191,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Ny färg efter hoppinkliv",
+     "text": "Nord öppnar 1♦ och Öst hoppar till 2♥. Syd visar spader med 2♠ – rondkrav. Nord bjuder 2NT och Syd passar. Sju stick – en straff med den här sitsen.",
+     "tip": "Ny färg på tvånivån efter inkliv = 11+ hp.",
+     "forAuction": "Pass 1D 2H 2S Pass 2NT Pass Pass Pass"
+    }
    },
    "openingLead": "H5"
   },
@@ -300,7 +292,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "1NT som går en straff",
+     "text": "Syd öppnar 1♣ och Väst kliver in med 1♦. Nord visar spader, och Syd bjuder 1NT. Sex stick – en straff, men logiskt budat.",
+     "tip": "Ibland ligger korten fel.",
+     "forAuction": "Pass 1C 1D 1S Pass 1NT Pass Pass Pass"
+    }
    },
    "openingLead": "D2"
   },
@@ -385,7 +383,13 @@
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Dubbelhöjning – och stopp",
+     "text": "Nord öppnar 1♦ och Öst kliver in med 1♥. Syd dubbelhöjer till 3♦ – invit. Nord har minimum och passar. Nio stick precis.",
+     "tip": "Hopphöjning efter inkliv = invit.",
+     "forAuction": "Pass 1D 1H 3D Pass Pass Pass"
+    }
    },
    "openingLead": "HA"
   },
@@ -475,7 +479,13 @@
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Dubbelhöjning i hjärter",
+     "text": "Nord öppnar 1♥ och Öst kliver in med 1♠. Syd dubbelhöjer. Nord passar med minimum. Nio stick precis.",
+     "tip": "Med minimum passar du inviten.",
+     "forAuction": "Pass Pass 1H 1S 3H Pass Pass Pass"
+    }
    },
    "openingLead": "SA"
   },
@@ -570,7 +580,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Invit och accept",
+     "text": "Syd öppnar 1♥ och Väst kliver in med 1♠. Nord dubbelhöjer, och Syd accepterar. Tio stick precis.",
+     "tip": "Inklivet ändrar inte höjningarnas betydelse.",
+     "forAuction": "Pass 1H 1S 3H Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "DA"
   },
@@ -675,7 +691,13 @@
      "MALVAL-I-UTGANG",
      "STORD-G-KRAVPASS",
      "MALVAL-STOPP-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Överbud – och dubbling av deras utgång",
+     "text": "Syd öppnar 1♦ och Väst hoppar till 2♥. Nord bjuder 3♥ – överbud i deras färg, kravstöd i ruter. Öst bjuder 4♥, och Nord dubblar för straff. Elva stick för Väst – den här gången gick det hem.",
+     "tip": "Överbud i motståndarnas färg = kravstöd.",
+     "forAuction": "Pass 1D 2H 3H 4H Pass Pass Double Pass Pass Pass"
+    }
    },
    "openingLead": "DT"
   },
@@ -765,7 +787,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Ny färg och 2NT",
+     "text": "Syd öppnar 1♦ och Väst kliver in med 1♠. Nord visar klöver – rondkrav. Syd bjuder 2NT med spaderhåll, och Nord passar. Åtta stick precis.",
+     "tip": "2NT från öppnaren = 12–14 och håll.",
+     "forAuction": "1D 1S 2C Pass 2NT Pass Pass Pass"
+    }
    },
    "openingLead": "S4"
   },
@@ -845,7 +873,13 @@
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Invit avslås",
+     "text": "Syd öppnar 1♦ och Väst kliver in med 1♥. Nord dubbelhöjer, och Syd passar med minimum. Nio stick precis.",
+     "tip": "Delkontrakt på trenivån är bra efter inkliv.",
+     "forAuction": "1D 1H 3D Pass Pass Pass"
+    }
    },
    "openingLead": "HA"
   },
@@ -945,7 +979,13 @@
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Konkurrens med tio trumf",
+     "text": "Nord öppnar 1♦ och Öst kliver in med 1♠. Syd höjer till 2♦, Väst konkurrerar med 2♠, och Nord tävlar till 3♦. Tio stick.",
+     "tip": "Med många trumf: tävla på trenivån.",
+     "forAuction": "Pass Pass 1D 1S 2D 2S 3D Pass Pass Pass"
+    }
    },
    "openingLead": "SA"
   },
@@ -1030,7 +1070,13 @@
      "STORD-PASS",
      "OH4-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "1NT med håll",
+     "text": "Syd öppnar 1♦ och Väst kliver in med 1♥. Nord bjuder 1NT – 6–10 hp med hjärterhåll. Syd passar. Åtta stick.",
+     "tip": "1NT efter inkliv lovar håll i deras färg.",
+     "forAuction": "Pass 1D 1H 1NT Pass Pass Pass"
+    }
    },
    "openingLead": "HJ"
   },
@@ -1130,7 +1176,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Delkontrakt som går en straff",
+     "text": "Nord öppnar 1♣ och Öst kliver in med 1♠. Syd bjuder 1NT med håll. Nord visar femkorts klöver och Syd passar. Sju stick – en straff.",
+     "tip": "Ibland är 1NT bättre än lågfärgen.",
+     "forAuction": "Pass Pass 1C 1S 1NT Pass 2C Pass Pass Pass"
+    }
    },
    "openingLead": "H8"
   },
@@ -1240,7 +1292,13 @@
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Sexkortsfärg och spaderutgång",
+     "text": "Syd öppnar 1♦ och Väst kliver in med 1♥. Nord visar spader, Öst höjer hjärter, och Syd hoppar till 3♦ – sexkortsfärg och extra. Nord bjuder 4♠. Elva stick.",
+     "tip": "Hopp i egen färg = sexkortsfärg och 15–17 hp.",
+     "forAuction": "Pass Pass 1D 1H 1S 2H 3D Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "H4"
   },
@@ -1340,7 +1398,13 @@
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Ny färg och 3NT",
+     "text": "Syd öppnar 1♣ och Väst kliver in med 1♥. Nord visar ruter, och Syd med håll i båda högfärgerna bjuder 3NT. Elva stick.",
+     "tip": "Håll i deras färg + värden = 3NT.",
+     "forAuction": "Pass Pass 1C 1H 2D 2S 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "SQ"
   },
@@ -1435,7 +1499,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Stöd och stopp",
+     "text": "Syd öppnar 1♦ och Väst kliver in med 1♥. Nord visar spader, och Syd höjer till 2♠. Nord passar. Nio stick.",
+     "tip": "Fyrkortsstöd = höj direkt.",
+     "forAuction": "Pass 1D 1H 1S Pass 2S Pass Pass Pass"
+    }
    },
    "openingLead": "H9"
   },
@@ -1530,7 +1600,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Klöverutgång efter 2NT",
+     "text": "Syd öppnar 1♣ och Väst kliver in med 1♥. Nord bjuder 2NT – 11–12 hp och hjärterhåll. Syd har lång klöver och obalanserad hand och bjuder 5♣. Elva stick precis.",
+     "tip": "2NT efter inkliv = invit med håll.",
+     "forAuction": "Pass 1C 1H 2NT Pass 5C Pass Pass Pass"
+    }
    },
    "openingLead": "DA"
   },
@@ -1620,7 +1696,13 @@
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Enkelhöjning",
+     "text": "Nord öppnar 1♠ och Öst kliver in med 2♣. Syd höjer till 2♠ med fyrkortsstöd, och Nord passar. Tio stick.",
+     "tip": "Höj direkt – det försvårar för motståndarna.",
+     "forAuction": "Pass Pass 1S 2C 2S Pass Pass Pass"
+    }
    },
    "openingLead": "CA"
   },
@@ -1735,7 +1817,13 @@
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Hjärter och utgång",
+     "text": "Nord öppnar 1♦ och Öst kliver in med 1♠. Syd visar hjärter – rondkrav. Nord stöder till 3♥, och Syd bjuder 4♥. Tio stick precis.",
+     "tip": "Ny färg efter inkliv – visa fiten sedan.",
+     "forAuction": "Pass Pass Pass 1D 1S 2H Pass 3H Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "SJ"
   },
@@ -1825,7 +1913,13 @@
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Motståndarna tar delkontraktet",
+     "text": "Nord öppnar 1♠ och Öst kliver in med 2♣. Syd visar hjärter, men Väst konkurrerar med 3♣. Nio stick för Öst–Väst.",
+     "tip": "Tio trumf hos motståndarna gör dem svåra att slå.",
+     "forAuction": "Pass 1S 2C 2H 3C Pass Pass Pass"
+    }
    },
    "openingLead": "S8"
   },
@@ -1930,7 +2024,13 @@
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Ny färg och 3NT",
+     "text": "Syd öppnar 1♠ och Väst kliver in med 2♦. Nord visar hjärter, Syd visar klöver, och Nord med ruterhåll bjuder 3NT. Elva stick.",
+     "tip": "Håll i deras färg avgör sangen.",
+     "forAuction": "Pass 1S 2D 2H Pass 3C Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "D4"
   }

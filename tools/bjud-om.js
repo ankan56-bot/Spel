@@ -28,6 +28,7 @@ for (const f of fs.readdirSync(dir).filter((f) => /^G\d+\.json$/.test(f)).sort((
     const ct = C.contract(calls, d.dealer);
     if (!ct) { notTheme.push(`${d.id}: alla passar`); return d; }
     const tricks = G.ddTricks(solver, d, ct);
+    if (ct.level + 6 - tricks >= 2) notTheme.push(`${d.id}: ${C.pretty(ct.call)} går ${ct.level + 6 - tricks} bet – inte en lärorik giv längre`);
     const nd = G.buildDeal({ ...d, auction: log }, log, calls, tricks, theme, { id: d.id, section: d.section, board: d.board, seed: d.meta && d.meta.seed });
     if (d.meta && d.meta.comment) { nd.meta.comment = d.meta.comment; if (before !== after) { nd.meta.commentNeedsReview = true; review.push(d.id); } }
     if (before !== after) { changed++; diffs.push(`${d.id} (${theme.name})\n  före:  ${before.split(" ").map(C.pretty).join(" ")}\n  efter: ${after.split(" ").map(C.pretty).join(" ")}`); }

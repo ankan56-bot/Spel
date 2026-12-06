@@ -1,5 +1,6 @@
 /* Givgenerator: skapar tematiska givar där budmotorn skriver facit.
-   Kör: node tools/generera.js [givar per tema = 20] [startfrö = 1]      (DDS krävs: bash dds/build-native.sh)
+   Kör: node tools/generera.js [givar per tema = 20] [startfrö = 1] [--tema=12]   (DDS krävs: bash dds/build-native.sh)
+   --tema skapar bara de angivna temana på nytt (handskrivna kommentarer för dem måste då skrivas om).
    Skriver data/G1.json … data/G16.json, en fil per tema, i samma format som böckerna.
    Varje giv sparar sina händer och sitt slumpfrö, så facit kan räknas om med tools/bjud-om.js när reglerna ändras. */
 const fs = require("fs"), path = require("path");
@@ -9,6 +10,7 @@ const { createNativeSolver } = require("./native-dds.js");
 const { THEMES, difficulty, NS } = require("./teman.js");
 
 const PER = +(process.argv[2] || 20), SEED0 = +(process.argv[3] || 1);
+const ONLY = (process.argv.find((a) => a.startsWith("--tema=")) || "").split("=")[1]; // t.ex. --tema=12 eller --tema=3,12
 const ENGINE = "budmotor-1";
 const RK = "23456789TJQKA", SU = "SHDC", SEATS = "NESW";
 const SEATNAME = { N: "Nord", E: "Öst", S: "Syd", W: "Väst" };
@@ -80,6 +82,7 @@ function ddTricks(solver, d, ct) {
 function generate(solver) {
   const files = [];
   THEMES.forEach((theme, ti) => {
+    if (ONLY && !ONLY.split(",").map(Number).includes(ti + 1)) return;
     const want = {}; let given = 0;
     const cls = Object.entries(theme.mix);
     cls.forEach(([k, v], i) => { want[k] = i === cls.length - 1 ? PER - given : Math.round(PER * v); given += want[k]; });

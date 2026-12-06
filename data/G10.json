@@ -115,7 +115,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stark 2♣ och väntbud",
+     "text": "Nord öppnar 2♣ – 20+ hp och utgångskrav. Syd svarar 2♦, ett väntbud som inte säger något om styrkan. Nord visar ruter, Syd visar en fyrkortshögfärg och positiva värden, och Nord avslutar i 3NT. Tio stick.",
+     "tip": "2♣ = utgångskrav. 2♦ = väntbud.",
+     "forAuction": "Pass 2C Pass 2D Pass 3D Pass 3H Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "S3"
   },
@@ -225,7 +231,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Positivt svar – men ingen fit",
+     "text": "Syd öppnar 2♣ och visar ruter efter Nords väntbud. Nord har 6+ hp och fyra hjärter och berättar det med 3♥. Ingen fit hittas, så Syd bjuder 3NT. Tretton stick – det fanns mer, men 3NT är säkert.",
+     "tip": "Efter 2♣ visar svararen sina värden i andra ronden.",
+     "forAuction": "2C Pass 2D Pass 3D Pass 3H Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "DT"
   },
@@ -365,7 +377,13 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "2♣ och 2NT – Stayman och slam",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn med 2NT. Nord frågar med Stayman, Syd visar spader, och Nord frågar efter ess. Inga ess saknas, så Nord bjuder 6♠. Tretton stick.",
+     "tip": "Efter 2♣–2♦–2NT gäller samma system som efter 2NT-öppning.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 3C Pass 3S Pass 4NT Pass 5D Pass 6S Pass Pass Pass"
+    }
    },
    "openingLead": "ST"
   },
@@ -475,7 +493,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Ruter och spader – 3NT",
+     "text": "Syd öppnar 2♣, visar ruter, och Nord visar fyra spader. Ingen fit, och Syd bjuder 3NT. Tolv stick.",
+     "tip": "Ny högfärg från svararen efter 2♣ lovar 6+ hp.",
+     "forAuction": "2C Pass 2D Pass 3D Pass 3S Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "HT"
   },
@@ -554,7 +578,7 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
+     "call": "4D"
     },
     {
      "seat": "E",
@@ -562,7 +586,7 @@
     },
     {
      "seat": "S",
-     "call": "5C"
+     "call": "4NT"
     },
     {
      "seat": "W",
@@ -570,25 +594,17 @@
     },
     {
      "seat": "N",
-     "call": "5NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5NT",
+    "contract": "4NT",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2♣: 22+ hp och balanserad hand.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 3NT: 25–27 hp och balanserad hand.\nSyd: 4♣: Stayman.\nNord: 4NT: tillsammans 25–36 hp – billigaste bud i sang.\nSyd: 5♣: svar på essfrågan utan fastställd trumf.\nNord: 5NT: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5NT en straff om alla spelar perfekt (10 stick)."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2♣: 22+ hp och balanserad hand.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 3NT: 25–27 hp och balanserad hand.\nSyd: 4♣: Stayman.\nNord: 4♦: ingen fyrkortshögfärg.\nSyd: 4NT: ingen fit – slutbud.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stark 2♣ och Herbert",
@@ -607,15 +623,19 @@
      "MH-PASS-TYST-PARTNER",
      "2C3NT-STAYMAN",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
+     "2C3NT-ST-4D",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR-NT",
+     "2C3NT-ST-4NT",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "2C3NT-SLUT-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stayman på fyrnivån – och stopp i 4NT",
+     "text": "Nord öppnar 2♣ och visar 25–27 jämn med 3NT. Syd har 4–6 hp och en fyrkortshögfärg och frågar med 4♣. Svaret 4♦ visar ingen högfärg, och Syd stannar i 4NT. Tio stick precis.",
+     "tip": "Efter 2♣–2♦–3NT: 4♣ Stayman, 4♦/4♥ överföringar.",
+     "forAuction": "Pass Pass 2C Pass 2D Pass 3NT Pass 4C Pass 4D Pass 4NT Pass Pass Pass"
+    }
    },
    "openingLead": "HT"
   },
@@ -750,7 +770,13 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Fit, essfråga och lillslam",
+     "text": "Nord öppnar 2♣ och visar spader. Syd har trekortsstöd och 6+ hp och höjer till 3♠. Nord frågar efter ess, och svaret visar att bara ett fattas. 6♠ – tolv stick precis!",
+     "tip": "3 i partnerns högfärg efter 2♣ = minst trekortsstöd och 6+ hp.",
+     "forAuction": "Pass 2C Pass 2D Pass 2S Pass 3S Pass 4NT Pass 5D Pass 6S Pass Pass Pass"
+    }
    },
    "openingLead": "H3"
   },
@@ -855,7 +881,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Jämn hand mittemot – 3NT",
+     "text": "Nord öppnar 2♣ och visar ruter. Syd har jämn hand med 6+ hp och bjuder 3NT. Elva stick.",
+     "tip": "3NT från svararen = 6+ hp och jämn hand.",
+     "forAuction": "Pass 2C Pass 2D Pass 3D Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "H5"
   },
@@ -960,7 +992,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Spader – och sang",
+     "text": "Nord öppnar 2♣ och visar spader. Syd har jämn hand och positiva värden men inte trekortsstöd, och bjuder 3NT. Tio stick.",
+     "tip": "Utan stöd och med jämn hand: 3NT.",
+     "forAuction": "Pass 2C Pass 2D Pass 2S Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "H2"
   },
@@ -1075,7 +1113,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Herbertavslag – och 3NT ändå",
+     "text": "Syd öppnar 2♣ och visar klöver. Nord har 0–5 hp och säger det med Herbertavslaget 3♦ – nästa färg. Syd har ändå nog för utgång och bjuder 3NT. Nio stick precis.",
+     "tip": "Herbert: nästa färg efter öppnarens färg = 0–5 hp.",
+     "forAuction": "Pass 2C Pass 2D Pass 3C Pass 3D Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "D3"
   },
@@ -1200,7 +1244,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Herbert och utgång",
+     "text": "Syd öppnar 2♣ och visar hjärter. Nord bjuder 2♠ – Herbertavslag med 0–5 hp. Syd har så mycket att 4♥ ändå är rätt. Elva stick.",
+     "tip": "Herbertbudet säger inget om spader – bara att handen är svag.",
+     "forAuction": "Pass Pass Pass 2C Pass 2D Pass 2H Pass 2S Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "H2"
   },
@@ -1320,7 +1370,13 @@
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stayman efter 2♣–2NT",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn. Nord frågar med Stayman och får hjärter. Nord har spader och bjuder 3NT – öppnaren rättar om den också har spader. Elva stick.",
+     "tip": "3NT efter Stayman = utgång, ingen fit i den visade färgen.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 3C Pass 3H Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "D2"
   },
@@ -1425,7 +1481,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Positivt svar i hjärter",
+     "text": "Syd öppnar 2♣ och Nord svarar direkt 2♥ – 6+ hp och bra femkortsfärg. Syd har stöd och bjuder 4♥. Elva stick.",
+     "tip": "2♥/2♠ direkt på 2♣ = positivt svar med bra färg.",
+     "forAuction": "Pass Pass Pass 2C Pass 2H Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "SJ"
   },
@@ -1525,7 +1587,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "6NT som går en straff",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn. Nord har nog för att lägga ihop till 32+ och bjuder 6NT. Elva stick blev det – en straff, kortsittningen var elak.",
+     "tip": "32 hp räcker oftast – men inte alltid.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 6NT Pass Pass Pass"
+    }
    },
    "openingLead": "HT"
   },
@@ -1640,7 +1708,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Krav till utgång – och otur",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn. Nord har nästan inget men får inte passa och bjuder 3NT. Åtta stick – en straff, men budgivningen är rätt.",
+     "tip": "2♣–2♦–2NT är krav – svararen bjuder 3NT med 2+ hp.",
+     "forAuction": "Pass Pass Pass 2C Pass 2D Pass 2NT Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "S2"
   },
@@ -1750,7 +1824,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Herbert och spaderutgång",
+     "text": "Nord öppnar 2♣ och visar spader. Syd bjuder 2NT – Herbertavslag. Nord har nog för utgång och bjuder 4♠. Tio stick precis.",
+     "tip": "Efter 2♠ är Herbertbudet 2NT.",
+     "forAuction": "2C Pass 2D Pass 2S Pass 2NT Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "H3"
   },
@@ -1865,7 +1945,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "25–27 mittemot 7+ – 6NT",
+     "text": "Nord öppnar 2♣ och visar 25–27 jämn med 3NT. Syd räknar: med 7+ hp blir det minst 32 tillsammans, och bjuder 6NT. Tretton stick.",
+     "tip": "Räkna: partnerns minimum + ditt = slam?",
+     "forAuction": "Pass Pass Pass 2C Pass 2D Pass 3NT Pass 6NT Pass Pass Pass"
+    }
    },
    "openingLead": "HQ"
   },
@@ -1944,24 +2030,32 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3D",
-    "declarer": "S",
-    "explanation": "Nord: 2♣: 22+ hp och balanserad hand.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 2NT: 22–24 hp och balanserad hand.\nSyd: 3♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 3♦: ingen fyrkortshögfärg.\n\nSlutkontrakt: 3♦ av Syd (Nord–Syd). 3♦ går hem med 10 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 2♣: 22+ hp och balanserad hand.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 2NT: 22–24 hp och balanserad hand.\nSyd: 3♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 3♦: ingen fyrkortshögfärg.\nSyd: 3NT: utgångsstyrka utan fit.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072718,
     "engine": "budmotor-1",
-    "ddTricks": 10,
+    "ddTricks": 9,
     "rules": [
      "O-2C",
      "MH-PASS-STARK",
@@ -1973,11 +2067,19 @@
      "MH-PASS-TYST-PARTNER",
      "NT-ST-NEJ",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-PASS",
+     "ST-R-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stayman utan fit – 3NT",
+     "text": "Nord öppnar 2♣ och visar 22–24 jämn. Syd frågar med Stayman, Nord svarar 3♦ – ingen högfärg. Syd bjuder 3NT. Nio stick precis.",
+     "tip": "3♦ på Stayman = ingen fyrkortshögfärg.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 3C Pass 3D Pass 3NT Pass Pass Pass"
+    }
    },
-   "openingLead": "HJ"
+   "openingLead": "S2"
   },
   {
    "id": "G10-18",
@@ -2080,7 +2182,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Positivt svar – direkt lillslam",
+     "text": "Syd öppnar 2♣ och Nord svarar 2♥ med bra femkortsfärg. Syd har så mycket styrka och stöd att 6♥ blir slutbudet. Tretton stick!",
+     "tip": "Positivt svar mittemot 2♣ öppnar för slam.",
+     "forAuction": "Pass Pass Pass 2C Pass 2H Pass 6H Pass Pass Pass"
+    }
    },
    "openingLead": "CJ"
   },
@@ -2205,7 +2313,13 @@
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stayman och sedan 6NT",
+     "text": "Nord öppnar 2♣ och visar 22–24 jämn. Syd frågar med Stayman, Nord svarar 3♦. Syd har nog för slam och bjuder 6NT. Tolv stick precis.",
+     "tip": "Med 10+ mittemot 22–24: tänk slam.",
+     "forAuction": "Pass 2C Pass 2D Pass 2NT Pass 3C Pass 3D Pass 6NT Pass Pass Pass"
+    }
    },
    "openingLead": "H7"
   },
@@ -2325,7 +2439,13 @@
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stayman – ingen fit, 3NT",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn. Nord frågar med Stayman och Syd svarar 3♦. Nord bjuder 3NT. Tolv stick.",
+     "tip": "Stayman hittar fit – eller visar att sang är bäst.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 3C Pass 3D Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "HT"
   }

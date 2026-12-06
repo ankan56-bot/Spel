@@ -125,7 +125,13 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Essfrågan stoppar i 5♠",
+     "text": "Nord öppnar 1♥, Syd svarar 1♠ och Nord höjer till 2♠. Syd har slamintresse och frågar efter ess. Svaret visar att det fattas för mycket, och Syd stannar i 5♠. Tolv stick blev det – men 5♠ var det säkra.",
+     "tip": "Essfrågan är också ett sätt att stanna i tid.",
+     "forAuction": "Pass 1H Pass 1S Pass 2S Pass 4NT Pass 5D Pass 5S Pass Pass Pass"
+    }
    },
    "openingLead": "CQ"
   },
@@ -235,7 +241,13 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-BESLUT",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Överföring och essfråga",
+     "text": "Syd öppnar 1NT och Nord överför till spader. Med sexkortsfärg och slamvärden frågar Nord efter ess. Svaret 5♠ råkar vara samma bud som ett slutbud, och det fattas för mycket för slam – Nord passar. Tolv stick.",
+     "tip": "Efter överföring: 4NT = essfråga med partnerns färg som trumf.",
+     "forAuction": "1NT Pass 2H Pass 2S Pass 4NT Pass 5S Pass Pass Pass"
+    }
    },
    "openingLead": "D2"
   },
@@ -360,7 +372,13 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stenberg, kortfärg och slam",
+     "text": "Nord öppnar 1♥ och Syd visar stöd med Stenberg. Nord visar singel spader. Syd frågar efter ess och får ett ess fattas-beskedet. 6♥ – tolv stick precis!",
+     "tip": "Kortfärgsbudet hjälper svararen att se slam.",
+     "forAuction": "Pass 1H Pass 2NT Pass 3S Pass 4NT Pass 5D Pass 6H Pass Pass Pass"
+    }
    },
    "openingLead": "CT"
   },
@@ -480,7 +498,13 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "2NT, överföring och stopp",
+     "text": "Nord öppnar 2NT och Syd överför till spader. Syd frågar efter ess, men svaret visar att två nyckelkort fattas. 5♠ blir slutbudet. Tolv stick.",
+     "tip": "Två nyckelkort borta: stanna på femnivån.",
+     "forAuction": "2NT Pass 3H Pass 3S Pass 4NT Pass 5C Pass 5S Pass Pass Pass"
+    }
    },
    "openingLead": "HT"
   },
@@ -575,7 +599,13 @@
      "MH-PASS-TYST-PARTNER",
      "KVANT-NEJ",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Kvantitativ invit – nej tack",
+     "text": "Nord öppnar 2NT och Syd bjuder 4NT – en kvantitativ invit till 6NT. Nord har minimum och passar. Tio stick precis.",
+     "tip": "4NT direkt över 2NT = kvantitativ invit, inte essfråga.",
+     "forAuction": "Pass Pass Pass 2NT Pass 4NT Pass Pass Pass"
+    }
    },
    "openingLead": "S5"
   },
@@ -695,7 +725,13 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Alla ess finns – 6♠",
+     "text": "Nord öppnar 1NT och Syd överför till spader. Syd frågar efter ess, och svaret visar att alla finns. 6♠ – tolv stick precis!",
+     "tip": "Essfrågan bekräftar att slam är säker.",
+     "forAuction": "1NT Pass 2H Pass 2S Pass 4NT Pass 5S Pass 6S Pass Pass Pass"
+    }
    },
    "openingLead": "D2"
   },
@@ -795,7 +831,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Direkt till slam i ruter",
+     "text": "Syd öppnar 1♦ och visar minimum med 1NT efter Nords 1♠. Nord har stort ruterstöd och räknar fram slam. 6♦ – tolv stick precis.",
+     "tip": "Räkna stödpoäng – slam kan finnas även efter minimum.",
+     "forAuction": "1D Pass 1S Pass 1NT Pass 6D Pass Pass Pass"
+    }
    },
    "openingLead": "CJ"
   },
@@ -803,128 +845,8 @@
    "id": "G12-8",
    "section": "G:12",
    "board": 8,
-   "dealer": "S",
-   "vulnerability": "Ingen",
-   "hands": {
-    "N": {
-     "S": "J96543",
-     "H": "KQ",
-     "D": "K93",
-     "C": "A6"
-    },
-    "E": {
-     "S": "Q",
-     "H": "T9742",
-     "D": "JT764",
-     "C": "52"
-    },
-    "S": {
-     "S": "KT872",
-     "H": "A",
-     "D": "AQ85",
-     "C": "K87"
-    },
-    "W": {
-     "S": "A",
-     "H": "J8653",
-     "D": "2",
-     "C": "QJT943"
-    }
-   },
-   "auction": [
-    {
-     "seat": "S",
-     "call": "1S"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "2NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3H"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "4NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5S"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    }
-   ],
-   "answer": {
-    "contract": "5S",
-    "declarer": "S",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nSyd: 3♥: kortfärg (singelton eller renons) i hjärter.\nNord: 4NT: essfråga med spader som trumf – tillsammans 29–36 stp, slam kan finnas.\nSyd: 5♣: svar på essfrågan med spader som trumf.\nNord: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
-   },
-   "meta": {
-    "theme": "Slam och essfråga",
-    "difficulty": "svår",
-    "seed": 1088784,
-    "engine": "budmotor-1",
-    "ddTricks": 12,
-    "rules": [
-     "O-1F",
-     "MH-PASS",
-     "R1-STENBERG",
-     "MH-PASS-TYST-PARTNER",
-     "STEN-KORT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
-     "MH-PASS-TYST-PARTNER"
-    ]
-   },
-   "openingLead": "D2"
-  },
-  {
-   "id": "G12-9",
-   "section": "G:12",
-   "board": 9,
    "dealer": "W",
-   "vulnerability": "ÖV",
+   "vulnerability": "Ingen",
    "hands": {
     "N": {
      "S": "KQ972",
@@ -1040,16 +962,22 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stenberg och lillslam",
+     "text": "Nord öppnar 1♠ och Syd visar stöd med Stenberg. Nord visar extra styrka. Syd frågar efter ess, och ett fattas. 6♠ – tolv stick precis!",
+     "tip": "Ett ess borta och 32+: lillslam.",
+     "forAuction": "Pass 1S Pass 2NT Pass 3S Pass 4NT Pass 5C Pass 6S Pass Pass Pass"
+    }
    },
    "openingLead": "S3"
   },
   {
-   "id": "G12-10",
+   "id": "G12-9",
    "section": "G:12",
-   "board": 10,
+   "board": 9,
    "dealer": "S",
-   "vulnerability": "Alla",
+   "vulnerability": "ÖV",
    "hands": {
     "N": {
      "S": "AQJ832",
@@ -1140,16 +1068,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Sexkortsfärg och direkt slam",
+     "text": "Syd öppnar 1♦ och hoppar till 3♦ efter Nords 1♠ – sexkortsfärg och 15–17 hp. Nord räknar och bjuder 6♠ direkt. Tretton stick.",
+     "tip": "Hopp i egen färg = sexkortsfärg och extra styrka.",
+     "forAuction": "1D Pass 1S Pass 3D Pass 6S Pass Pass Pass"
+    }
    },
    "openingLead": "D6"
   },
   {
-   "id": "G12-11",
+   "id": "G12-10",
    "section": "G:12",
-   "board": 11,
+   "board": 10,
    "dealer": "E",
-   "vulnerability": "Ingen",
+   "vulnerability": "Alla",
    "hands": {
     "N": {
      "S": "AKQ643",
@@ -1265,16 +1199,22 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Överföring, essfråga och slam",
+     "text": "Syd öppnar 1NT och Nord överför till spader. Nord frågar efter ess och får svar som visar att alla finns. 6♠ – tolv stick precis.",
+     "tip": "Sexkortsfärg + slamvärden: överför, sedan essfråga.",
+     "forAuction": "Pass 1NT Pass 2H Pass 2S Pass 4NT Pass 5C Pass 6S Pass Pass Pass"
+    }
    },
    "openingLead": "HJ"
   },
   {
-   "id": "G12-12",
+   "id": "G12-11",
    "section": "G:12",
-   "board": 12,
+   "board": 11,
    "dealer": "W",
-   "vulnerability": "NS",
+   "vulnerability": "Ingen",
    "hands": {
     "N": {
      "S": "A965",
@@ -1370,16 +1310,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Hoppstöd – och svararen tar slam",
+     "text": "Nord öppnar 1♣ och hoppar till 4♥ efter Syds 1♥ – stöd och 19–21 stödpoäng. Syd har tillräckligt för slam och bjuder 6♥. Tretton stick.",
+     "tip": "Hoppstöd till fyra = slaminbjudan om svararen har extra.",
+     "forAuction": "Pass 1C Pass 1H Pass 4H Pass 6H Pass Pass Pass"
+    }
    },
    "openingLead": "H6"
   },
   {
-   "id": "G12-13",
+   "id": "G12-12",
    "section": "G:12",
-   "board": 13,
+   "board": 12,
    "dealer": "S",
-   "vulnerability": "Alla",
+   "vulnerability": "NS",
    "hands": {
     "N": {
      "S": "KJ85",
@@ -1500,16 +1446,22 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "2♣, stöd och lillslam",
+     "text": "Syd öppnar 2♣ och visar spader. Nord har trekortsstöd och höjer. Syd frågar efter ess – alla finns. 6♠ – tretton stick.",
+     "tip": "Efter 2♣ och fit är slam nära.",
+     "forAuction": "2C Pass 2D Pass 2S Pass 3S Pass 4NT Pass 5D Pass 6S Pass Pass Pass"
+    }
    },
    "openingLead": "S6"
   },
   {
-   "id": "G12-14",
+   "id": "G12-13",
    "section": "G:12",
-   "board": 14,
+   "board": 13,
    "dealer": "S",
-   "vulnerability": "Ingen",
+   "vulnerability": "Alla",
    "hands": {
     "N": {
      "S": "Q764",
@@ -1610,16 +1562,22 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Dubbelhöjning och slam",
+     "text": "Syd öppnar 1♠ och Nord dubbelhöjer. Syd har stort extra och frågar efter ess. Ett fattas, och poängen räcker. 6♠ – tolv stick precis!",
+     "tip": "Även en invit kan leda till slam.",
+     "forAuction": "1S Pass 3S Pass 4NT Pass 5D Pass 6S Pass Pass Pass"
+    }
    },
    "openingLead": "C3"
   },
   {
-   "id": "G12-15",
+   "id": "G12-14",
    "section": "G:12",
-   "board": 15,
+   "board": 14,
    "dealer": "S",
-   "vulnerability": "NS",
+   "vulnerability": "Ingen",
    "hands": {
     "N": {
      "S": "J7",
@@ -1710,16 +1668,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "18–19 jämn och 6NT",
+     "text": "Syd öppnar 1♠ och Nord svarar 2♥. Syd visar 18–19 jämn med 3NT. Nord räknar 33+ och bjuder 6NT. Tolv stick precis.",
+     "tip": "Lägg ihop: 18–19 + 14 = 32+.",
+     "forAuction": "1S Pass 2H Pass 3NT Pass 6NT Pass Pass Pass"
+    }
    },
    "openingLead": "HJ"
   },
   {
-   "id": "G12-16",
+   "id": "G12-15",
    "section": "G:12",
-   "board": 16,
+   "board": 15,
    "dealer": "N",
-   "vulnerability": "ÖV",
+   "vulnerability": "NS",
    "hands": {
     "N": {
      "S": "Q96",
@@ -1830,16 +1794,22 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stayman, fit och slam",
+     "text": "Nord öppnar 1NT och Syd frågar med Stayman. Nord visar hjärter. Syd frågar efter ess, och ett fattas. 6♥ – tolv stick precis.",
+     "tip": "Stayman + essfråga = slam i högfärg.",
+     "forAuction": "1NT Pass 2C Pass 2H Pass 4NT Pass 5S Pass 6H Pass Pass Pass"
+    }
    },
    "openingLead": "H6"
   },
   {
-   "id": "G12-17",
+   "id": "G12-16",
    "section": "G:12",
-   "board": 17,
+   "board": 16,
    "dealer": "E",
-   "vulnerability": "Ingen",
+   "vulnerability": "ÖV",
    "hands": {
     "N": {
      "S": "T2",
@@ -1955,16 +1925,22 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Essfrågan visar stopp",
+     "text": "Syd öppnar 2NT och Nord överför till hjärter. Nord frågar efter ess, men det fattas för mycket. 5♥ blir slutbudet. Tolv stick.",
+     "tip": "Ingen skam i att stanna på femnivån.",
+     "forAuction": "Pass 2NT Pass 3D Pass 3H Pass 4NT Pass 5C Pass 5H Pass Pass Pass"
+    }
    },
    "openingLead": "DQ"
   },
   {
-   "id": "G12-18",
+   "id": "G12-17",
    "section": "G:12",
-   "board": 18,
+   "board": 17,
    "dealer": "S",
-   "vulnerability": "NS",
+   "vulnerability": "Ingen",
    "hands": {
     "N": {
      "S": "AK2",
@@ -2105,16 +2081,22 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "2♣–2NT och överföring",
+     "text": "Nord öppnar 2♣ och visar 22–24 jämn. Syd överför till hjärter och frågar efter ess. Svaret visar att ett nyckelkort fattas och styrkan räcker inte riktigt, så Syd stannar i 5♥. Tolv stick.",
+     "tip": "Samma överföringar efter 2♣–2♦–2NT som efter 2NT.",
+     "forAuction": "Pass Pass 2C Pass 2D Pass 2NT Pass 3D Pass 3H Pass 4NT Pass 5D Pass 5H Pass Pass Pass"
+    }
    },
    "openingLead": "HT"
   },
   {
-   "id": "G12-19",
+   "id": "G12-18",
    "section": "G:12",
-   "board": 19,
+   "board": 18,
    "dealer": "E",
-   "vulnerability": "ÖV",
+   "vulnerability": "NS",
    "hands": {
     "N": {
      "S": "9",
@@ -2210,16 +2192,22 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Sexkortsfärg och 6NT",
+     "text": "Syd öppnar 1♠ och hoppar till 3♠ efter Nords 2♣. Nord räknar och bjuder 6NT. Tretton stick.",
+     "tip": "Med lång färg och 32+ hp: lillslam i sang.",
+     "forAuction": "Pass 1S Pass 2C Pass 3S Pass 6NT Pass Pass Pass"
+    }
    },
    "openingLead": "H8"
   },
   {
-   "id": "G12-20",
+   "id": "G12-19",
    "section": "G:12",
-   "board": 20,
+   "board": 19,
    "dealer": "E",
-   "vulnerability": "Alla",
+   "vulnerability": "ÖV",
    "hands": {
     "N": {
      "S": "QJ3",
@@ -2315,9 +2303,141 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stenberg i lågfärg och 6NT",
+     "text": "Syd öppnar 1♦ och Nord visar ruterstöd och utgångsvärden med 2NT. Syd visar extra. Nord räknar 34+ och bjuder 6NT. Tretton stick.",
+     "tip": "Lågfärgsslam spelas ofta bättre i sang.",
+     "forAuction": "Pass 1D Pass 2NT Pass 3D Pass 6NT Pass Pass Pass"
+    }
    },
    "openingLead": "H3"
+  },
+  {
+   "id": "G12-20",
+   "section": "G:12",
+   "board": 20,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "K8752",
+     "H": "AKJ8",
+     "D": "KQ",
+     "C": "J9"
+    },
+    "E": {
+     "S": "6",
+     "H": "643",
+     "D": "T653",
+     "C": "AQT83"
+    },
+    "S": {
+     "S": "AQJT3",
+     "H": "95",
+     "D": "AJ2",
+     "C": "K76"
+    },
+    "W": {
+     "S": "94",
+     "H": "QT72",
+     "D": "9874",
+     "C": "542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♠: fyra spader, inte fyra hjärter.\nNord: 4NT: essfråga – fit och slamvärden.\nSyd: 5♥: svar på essfrågan med spader som trumf.\nNord: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1091224,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN-54",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stayman och 6♠",
+     "text": "Syd öppnar 1NT och Nord frågar med Stayman. Syd visar spader. Nord frågar efter ess, och ett fattas. 6♠ – tolv stick precis!",
+     "tip": "Hitta fit, kolla ess, bjud slam.",
+     "forAuction": "1NT Pass 2C Pass 2S Pass 4NT Pass 5H Pass 6S Pass Pass Pass"
+    }
+   },
+   "openingLead": "S9"
   }
  ]
 }

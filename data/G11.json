@@ -80,7 +80,13 @@
      "MH-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Spärröppning på fyrnivån",
+     "text": "Nord öppnar 4♣ – lång klöver, 6–10 hp. Spärren tar bort mycket budutrymme för motståndarna. Alla passar, och tio stick blir det precis.",
+     "tip": "Fyrnivåspärr = åttakortsfärg eller 7–4, svag hand.",
+     "forAuction": "Pass Pass 4C Pass Pass Pass"
+    }
    },
    "openingLead": "D4"
   },
@@ -165,7 +171,13 @@
      "STORD-E-PASS",
      "STORD-PASS",
      "MALVAL-STOPP-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Spärren dubblas – men går hem",
+     "text": "Syd öppnar 3♦ med sju ruter. Väst dubblar för upplysning, men Öst passar för straff. Syd tar tio stick – ett övertrick, dubblat!",
+     "tip": "Spärr med bra färg är svår att straffa.",
+     "forAuction": "Pass Pass 3D Double Pass Pass Pass"
+    }
    },
    "openingLead": "D5"
   },
@@ -250,7 +262,13 @@
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Svag tvåa – motståndarna kliver in",
+     "text": "Syd öppnar 2♥ med sex hjärter. Öst kliver in med 2♠ och får spela där. Nio stick för Öst–Väst – Nord–Syds uppgift blir att försvara bra.",
+     "tip": "Även en svag tvåa kan tvinga motståndarna att gissa.",
+     "forAuction": "2H Pass Pass 2S Pass Pass Pass"
+    }
    },
    "openingLead": "ST"
   },
@@ -335,7 +353,13 @@
      "STORD-E-PASS",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Inkliv på trenivån",
+     "text": "Syd öppnar 2♥ och Väst kliver in med 3♦. Ingen har nog att bjuda vidare. Väst tar tio stick.",
+     "tip": "Spärren tvingade motståndarna upp en nivå.",
+     "forAuction": "Pass Pass 2H 3D Pass Pass Pass"
+    }
    },
    "openingLead": "HA"
   },
@@ -405,7 +429,13 @@
      "MH-PASS",
      "W2-PASS",
      "MH-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Svag tvåa som slutbud",
+     "text": "Nord öppnar 2♠ med sex spader och 6–10 hp. Syd har inget att tillägga och passar. Åtta stick precis.",
+     "tip": "Svag tvåa = exakt sexkortsfärg med två av de tre högsta honnörerna.",
+     "forAuction": "2S Pass Pass Pass"
+    }
    },
    "openingLead": "HA"
   },
@@ -485,7 +515,13 @@
      "MALVAL-STOPP-PASS",
      "STORD-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Straffdubbling av inklivet",
+     "text": "Syd öppnar 3♥. Väst kliver in med 3♠ och Nord dubblar för straff. Väst tar nio stick precis – dubblat och hemgånget.",
+     "tip": "Straffdubbling kräver bra trumf hos dubblaren.",
+     "forAuction": "3H 3S Double Pass Pass Pass"
+    }
    },
    "openingLead": "HJ"
   },
@@ -580,7 +616,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Ny färg efter spärr",
+     "text": "Syd öppnar 3♦ och Nord bjuder 3♠ – egen färg, krav. Syd har spaderstöd och höjer till 4♠. Tio stick precis.",
+     "tip": "Ny färg efter partnerns spärr är krav.",
+     "forAuction": "Pass 3D Pass 3S Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "H4"
   },
@@ -627,23 +669,7 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5S"
+     "call": "4S"
     },
     {
      "seat": "E",
@@ -659,9 +685,9 @@
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nNord: 4NT: essfråga – slam är möjlig.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nNord: 4♠: minst dubbeltonstöd och 17+ stödpoäng – slutbud.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
@@ -672,15 +698,17 @@
     "rules": [
      "O-SVAG2",
      "MH-PASS",
-     "W2-SLAM",
+     "W2-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Höjning till utgång",
+     "text": "Syd öppnar 2♠. Nord har stöd och 17+ stödpoäng och bjuder 4♠ direkt. Tolv stick.",
+     "tip": "Med 17+ stödpoäng och stöd: höj till utgång.",
+     "forAuction": "2S Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "HA"
   },
@@ -760,7 +788,13 @@
      "STORD-E-PASS",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Motståndarna kliver in",
+     "text": "Nord öppnar 2♥ och Öst kliver in med 3♦. Ingen bjuder mer. Öst tar nio stick precis.",
+     "tip": "Spärren tvingade Öst att kliva in på trenivån.",
+     "forAuction": "Pass 2H 3D Pass Pass Pass"
+    }
    },
    "openingLead": "SA"
   },
@@ -830,7 +864,13 @@
      "MH-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Spärr som går en straff",
+     "text": "Syd öppnar 3♥. Alla passar, och det blir åtta stick – en straff. Ofta är det billigare än vad motståndarna hade kunnat göra.",
+     "tip": "En straff i en spärr är ofta en bra affär.",
+     "forAuction": "3H Pass Pass Pass"
+    }
    },
    "openingLead": "S8"
   },
@@ -905,7 +945,13 @@
      "MH-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "4♠ direkt",
+     "text": "Syd öppnar 4♠ med lång spader. Alla passar, och Syd tar tio stick precis.",
+     "tip": "Fyrnivåspärr i högfärg är också ett slutbud.",
+     "forAuction": "Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "HA"
   },
@@ -990,7 +1036,13 @@
      "MALVAL-STOPP-PASS",
      "STORD-PASS",
      "MALVAL-STOPP-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Upplysningsdubbling passas för straff",
+     "text": "Nord öppnar 2♥. Väst dubblar för upplysning, och Öst passar för straff. Nord tar ändå åtta stick – hemgånget dubblat.",
+     "tip": "Bra sexkortsfärg ger trick även dubblat.",
+     "forAuction": "2H Pass Pass Double Pass Pass Pass"
+    }
    },
    "openingLead": "D3"
   },
@@ -1060,7 +1112,13 @@
      "MH-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Spärr som slutbud",
+     "text": "Syd öppnar 3♥ och alla passar. Tolv stick – Nord hade mer än vanligt, men det är svårt att veta.",
+     "tip": "Svararen höjer med fit och styrka.",
+     "forAuction": "3H Pass Pass Pass"
+    }
    },
    "openingLead": "DT"
   },
@@ -1119,25 +1177,17 @@
     },
     {
      "seat": "S",
-     "call": "5S"
+     "call": "Pass"
     },
     {
      "seat": "W",
      "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "4S",
     "declarer": "N",
-    "explanation": "Syd: 4♥: spärr, 6–10 hp med åttakortsfärg eller 7–4.\nNord: 4♠: tillsammans 27–31 stp – utgång.\nSyd: 5♠: tillsammans minst 14 stp – billigaste bud i fitfärgen.\n\nSlutkontrakt: 5♠ av Nord (Nord–Syd). 5♠ går hem med 13 stick om alla spelar perfekt."
+    "explanation": "Syd: 4♥: spärr, 6–10 hp med åttakortsfärg eller 7–4.\nNord: 4♠: tillsammans 27–31 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
@@ -1151,11 +1201,15 @@
      "MH-PASS",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "SP-SLUTBUD-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Partnern väljer kontrakt",
+     "text": "Syd öppnar 4♥. Nord har lång spader och bjuder 4♠ – ett slutbud. Syd respekterar det och passar. Tretton stick!",
+     "tip": "Efter spärren bestämmer partnern.",
+     "forAuction": "Pass 4H Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "DK"
   },
@@ -1230,7 +1284,13 @@
      "STORD-E-PASS",
      "STORD-PASS",
      "MALVAL-STOPP-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Dubblad svag tvåa",
+     "text": "Syd öppnar 2♥, Väst dubblar för upplysning och Öst passar för straff. Syd tar nio stick – övertrick dubblat.",
+     "tip": "Svag tvåa med bra färg står sig.",
+     "forAuction": "2H Double Pass Pass Pass"
+    }
    },
    "openingLead": "CK"
   },
@@ -1305,7 +1365,13 @@
      "MH-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Lång ruter på fyrnivån",
+     "text": "Syd öppnar 4♦. Alla passar. Elva stick.",
+     "tip": "Lågfärgsspärr på fyrnivån tar bort hela trenivån för motståndarna.",
+     "forAuction": "Pass 4D Pass Pass Pass"
+    }
    },
    "openingLead": "H7"
   },
@@ -1395,7 +1461,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Ny färg – och sang",
+     "text": "Syd öppnar 3♣. Nord bjuder 3♠, och Syd utan spaderstöd men med håll bjuder 3NT. Nio stick precis.",
+     "tip": "Lång lågfärg + håll = 3NT kan fungera.",
+     "forAuction": "3C Pass 3S Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "H9"
   },
@@ -1465,7 +1537,13 @@
      "MH-PASS",
      "W2-PASS",
      "MH-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Svag tvåa i ruter",
+     "text": "Nord öppnar 2♦. Alla passar. Elva stick – men Syd hade inte nog för att bjuda vidare.",
+     "tip": "2♦ som svag tvåa är också ett spärrbud.",
+     "forAuction": "2D Pass Pass Pass"
+    }
    },
    "openingLead": "H2"
   },
@@ -1555,7 +1633,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Invit och accept",
+     "text": "Nord öppnar 2♥ och Syd höjer till 3♥ – invit med 14–16 stödpoäng. Nord har maximum och bjuder 4♥. Tio stick precis.",
+     "tip": "Höjning till tre efter svag tvåa = invit.",
+     "forAuction": "2H Pass 3H Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "C8"
   },
@@ -1630,7 +1714,13 @@
      "MH-PASS",
      "W2-PASS",
      "MH-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Svag tvåa och pass",
+     "text": "Nord öppnar 2♥ och alla passar. Åtta stick precis.",
+     "tip": "Utan stöd och 15+ hp: passa svag tvåa.",
+     "forAuction": "Pass 2H Pass Pass Pass"
+    }
    },
    "openingLead": "S3"
   }

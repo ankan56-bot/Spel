@@ -227,8 +227,8 @@
         (h, S, c) => `${pretty(c)}: överföring – minst femkorts ${c === trH ? "hjärter" : "spader"}.`, (c) => c === trH || c === trS),
       K("NT-STAYMAN", stay, (h) => (h.len[2] >= 4 || h.len[3] >= 4) && h.hp + hi >= 25, { pts: [25 - hi, 37], force: "R", art: true },
         `${pretty(stay)}: Stayman – frågar efter fyrkortshögfärg.`),
-      K("NT-7NT", "7NT", (h) => h.hp + lo >= 36, { pts: [36 - lo, 37], signoff: true }, "7NT: tillsammans minst 36 hp."),
-      K("NT-6NT", "6NT", (h) => h.hp + lo >= 32, { pts: [32 - lo, 35 - lo], signoff: true }, "6NT: tillsammans minst 32 hp."),
+      K("NT-7NT", "7NT", (h) => h.hp + lo >= 36 && h.len.every((l) => l >= 2), { pts: [36 - lo, 37], signoff: true }, "7NT: tillsammans minst 36 hp."),
+      K("NT-6NT", "6NT", (h) => h.hp + lo >= 32 && h.len.every((l) => l >= 2), { pts: [32 - lo, 35 - lo], signoff: true }, "6NT: tillsammans minst 32 hp."),
       K("NT-4NT-KVANT", "4NT", (h) => (b === 1 && h.hp === 16) || (b === 2 && h.hp === 11), { pts: b === 1 ? [16, 16] : [11, 11], quant: true },
         "4NT: kvantitativ invit till 6NT."),
       K("NT-3NT", "3NT", (h) => h.hp + lo >= 25, { pts: [25 - lo, 31 - lo], signoff: true }, "3NT: tillsammans minst 25 hp – slutbud."),
@@ -292,7 +292,7 @@
     const s3 = (h) => [0, 1, 2, 3].filter((s) => s !== X).every((s) => h.stopper(s));
     const st = (h) => h.stp(X, 6);
     return [
-      K("W2-SLAM", "4NT", (h, S) => h.len[X] >= 2 && st(h) + 6 >= (X === 3 ? 29 : 32) && X >= 2, { ask: true, trump: X }, "4NT: essfråga – slam är möjlig."),
+      K("W2-SLAM", "4NT", (h, S) => h.len[X] >= 2 && st(h) + 6 >= (X === 3 ? 29 : 32) && h.hp + 6 >= 28 && X >= 2, { ask: true, trump: X }, "4NT: essfråga – slam är möjlig."),
       K("W2-UTGANG", bid(4, X), (h) => X >= 2 && h.len[X] >= 2 && st(h) >= 17, { pts: [17, 37], signoff: true }, `4${S_(X)}: minst dubbeltonstöd och 17+ stödpoäng – slutbud.`),
       K("W2-3NT", "3NT", (h) => h.hp >= 17 && s3(h), { pts: [17, 37], signoff: true }, "3NT: 17+ hp och håll i de tre andra färgerna."),
       K("W2-5D", "5D", (h) => X === 1 && h.len[1] >= 2 && st(h) >= 22, { pts: [22, 37], signoff: true }, "5♦: stöd och styrka för lågfärgsutgång."),
@@ -406,11 +406,13 @@
       const tr = publicTrump(S);
       const needKc = [3, 2, 2, 0][strain];
       // Med 29–31 kan vi bara fråga när alla svar går att stanna i (spader); annars krävs 32 (kompletterad logik, v1)
-      if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && h.keycards(strain) >= needKc && (strain === 3 || Tmin >= 32))
+      // Slam kräver också verklig styrka: minst 28 hp tillsammans (kompletterad logik – stödpoäng kan annars blåsa upp en svag hand)
+      const hpOK = h.hp + Pmin >= 28;
+      if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && h.keycards(strain) >= needKc && (strain === 3 || Tmin >= 32) && hpOK)
         return { call: "4NT", id: "SLAM-ESSFRAGA", text: `4NT: essfråga med ${NAME[strain]} som trumf – ${sum}, slam kan finnas.`, shows: { ask: true, trump: strain } };
       const margin = strain < 4 && tr !== strain ? 1 : 0; // utan fastställd trumf och essfråga: lite marginal
-      if (Tmin >= 36 + margin && S.ok(bid(7, strain))) return R(bid(7, strain), "MALVAL-STORSLAM", `${sum} – storslam.`);
-      if (Tmin >= 32 + margin && S.ok(bid(6, strain))) return R(bid(6, strain), "MALVAL-LILLSLAM", `${sum} – lillslam.`);
+      if (hpOK && Tmin >= 36 + margin && S.ok(bid(7, strain))) return R(bid(7, strain), "MALVAL-STORSLAM", `${sum} – storslam.`);
+      if (hpOK && Tmin >= 32 + margin && S.ok(bid(6, strain))) return R(bid(6, strain), "MALVAL-LILLSLAM", `${sum} – lillslam.`);
     }
 
     let goal;
@@ -892,6 +894,7 @@
       if (n === 2 && o[1] === "2D") return C2_OH;
       if (n === 3 && o[1] === "2D" && o[2] !== "2NT" && o[2] !== "3NT") return C2_RR(str(o[2]));
       if (n === 3 && o[1] === "2D" && o[2] === "3NT") return C2_3NT;
+      if (n >= 4 && o[1] === "2D" && o[2] === "3NT") return C2_3NT_FORTS(o.slice(3));
       return null;
     }
     if (/^2[DHS]$/.test(o0)) {
@@ -900,6 +903,11 @@
       if (n === 2 && o[1] === bid(3, X)) return W2_ACC(X);
       if (n === 2 && isBid(o[1]) && str(o[1]) < 4 && str(o[1]) !== X && lvl(o[1]) <= 3) return W2_NYFARG(X, str(o[1]));
       return null;
+    }
+    if (/^[34][CDHS]$/.test(o0) && n === 2 && isBid(o[1])) {
+      const c = o[1], L = lvl(c), s = str(c);
+      const game = c === "3NT" || L >= 6 || (L === 4 && s >= 2) || (L === 5 && s < 4);
+      if (game && c !== "4NT") return [K("SP-SLUTBUD-PASS", "Pass", () => true, {}, "Pass: partnern har bestämt kontraktet efter spärren.")];
     }
     return null;
   }
@@ -914,7 +922,7 @@
     const fitM = (h) => ansS >= 2 && h.len[ansS] >= 4;
     const st = (h) => h.stp(ansS, 4);
     return [
-      K("ST-R-SLAM", "4NT", (h) => fitM(h) && st(h) + lo >= (ansS === 3 ? 29 : 32), { ask: true, trump: ansS }, "4NT: essfråga – fit och slamvärden."),
+      K("ST-R-SLAM", "4NT", (h) => fitM(h) && st(h) + lo >= (ansS === 3 ? 29 : 32) && h.hp + lo >= 28, { ask: true, trump: ansS }, "4NT: essfråga – fit och slamvärden."),
       K("ST-R-UTGANG", bid(4, ansS), (h) => fitM(h) && st(h) + lo >= 26, { signoff: true, len: len(ansS, 4) }, `${pretty(bid(4, ansS))}: fyrkortsfit och utgångsstyrka.`),
       K("ST-R-INVIT", bid(3, ansS), (h) => fitM(h) && b === 1 && st(h) + hi >= 26, { invite: true, pts: [26 - hi, 25 - lo], len: len(ansS, 4) }, `${pretty(bid(3, ansS))}: fyrkortsfit och invit.`),
       K("ST-R-SVAG54", (h) => bid(2, h.len[3] >= 5 ? 3 : 2), (h) => b === 1 && ansS === 1 && h.hp + hi < 25 && Math.max(h.len[2], h.len[3]) >= 5,
@@ -922,7 +930,7 @@
       K("ST-R-5HO-UK", (h, S) => { const m = [3, 2].find((m) => h.len[m] >= 5 && m !== ansS); return m == null ? null : ansS === 1 ? bid(3, m) : S.cheapest(m); }, (h) => h.hp + lo >= 25,
         (c) => ({ gf: true, len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: femkortsfärg och utgångskrav.`, (c) => isBid(c) && str(c) >= 2 && str(c) < 4),
       K("ST-R-6NT", "6NT", (h) => h.hp + lo >= 32, { signoff: true }, "6NT: tillsammans minst 32 hp."),
-      K("ST-R-3NT", "3NT", (h) => h.hp + lo >= 25, { pts: [25 - lo, 31 - lo] }, "3NT: utgångsstyrka utan fit."),
+      K("ST-R-3NT", "3NT", (h) => h.hp + (b === 2 ? hi : lo) >= 25, { pts: [25 - lo, 31 - lo] }, "3NT: utgångsstyrka utan fit."),
       K("ST-R-2NT", "2NT", (h) => b === 1 && h.hp + hi >= 25, { pts: [25 - hi, 24 - lo], invite: true }, "2NT: invit utan fit."),
       K("ST-R-PASS", "Pass", () => true, {}, "Pass."),
     ];
@@ -939,6 +947,8 @@
       K("ST-O-ACC-M", bid(4, ansS), (h, S) => h.stp(ansS, 4) + (S.his.pts[0] + S.his.pts[1]) / 2 >= 26, { signoff: true }, "Accepterar inviten."),
       K("ST-O-AVSLAG", "Pass", () => true, {}, "Avslår inviten."),
     ];
+    if (isBid(r2) && str(r2) >= 2 && str(r2) < 4 && b === 1 && ansS === 1 && lvl(r2) === 2)
+      return [K("ST-O-PASS-SVAG", "Pass", () => true, {}, "Pass: partnern har en svag hand med femkortsfärg och har avslutat.")];
     if (isBid(r2) && str(r2) >= 2 && str(r2) < 4 && str(r2) !== ansS && lvl(r2) <= 3) {
       const M = str(r2);
       return [
@@ -952,7 +962,7 @@
     if (superacc) return null;
     const side = (h) => [0, 1, 2, 3].filter((s) => s !== M && h.len[s] >= 4);
     return [
-      K("TRF-R-SLAM", "4NT", (h) => h.len[M] >= 6 && h.stp(M, 2) + lo >= (M === 3 ? 29 : 32), { ask: true, trump: M }, "4NT: essfråga – sexkortsfärg och slamvärden."),
+      K("TRF-R-SLAM", "4NT", (h) => h.len[M] >= 6 && h.stp(M, 2) + lo >= (M === 3 ? 29 : 32) && h.hp + lo >= 28, { ask: true, trump: M }, "4NT: essfråga – sexkortsfärg och slamvärden."),
       K("TRF-R-4M", bid(4, M), (h) => h.len[M] >= 6 && h.hp + lo >= 25, { signoff: true, len: len(M, 6) }, `4${S_(M)}: sexkortsfärg och utgångsstyrka – slutbud.`),
       K("TRF-R-NYFARG", (h, S) => { const s = side(h); const c = s.length ? S.cheapest(pickSuit(h, s)) : null; return c && lvl(c) <= 3 ? c : null; }, (h) => h.hp + lo >= 25 && !h.balanced,
         (c) => ({ gf: true, len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: ny färg – utgångskrav med minst 5–4.`, (c) => isBid(c) && str(c) < 4 && str(c) !== M && lvl(c) <= 3),
@@ -989,6 +999,40 @@
     K("2C3NT-6NT", "6NT", (h) => h.hp >= 7, { signoff: true }, "6NT: tillsammans minst 32 hp."),
     K("2C3NT-PASS", "Pass", () => true, {}, "Pass: 0–3 hp."),
   ];
+
+  /** Fortsättning efter 2♣–2♦–3NT–4♣/4♦/4♥ (Stayman och överföringar på fyrnivån). */
+  function C2_3NT_FORTS(r) {
+    const m = r.length;
+    if (m === 1 && r[0] === "4C") return [
+      K("2C3NT-ST-4H", "4H", (h) => h.len[2] >= 4, { len: len(2, 4) }, "4♥: fyra hjärter (kan också ha fyra spader)."),
+      K("2C3NT-ST-4S", "4S", (h) => h.len[3] >= 4, { len: len(3, 4) }, "4♠: fyra spader, inte fyra hjärter."),
+      K("2C3NT-ST-4D", "4D", () => true, { art: true, len: len(2, 0, 3) }, "4♦: ingen fyrkortshögfärg."),
+    ];
+    if (m === 1 && (r[0] === "4D" || r[0] === "4H")) {
+      const M = r[0] === "4D" ? 2 : 3;
+      return [K("2C3NT-TRF-KOMPL", bid(4, M), () => true, {}, `4${S_(M)}: fullföljer överföringen.`)];
+    }
+    if (m === 2 && r[0] === "4C") {
+      const fit = (h) => (r[1] === "4H" && h.len[2] >= 4) || (r[1] === "4S" && h.len[3] >= 4);
+      if (r[1] === "4H") return [
+        K("2C3NT-ST-PASS", "Pass", (h) => h.len[2] >= 4, { signoff: true }, "Pass: fit i hjärter – utgång räcker."),
+        K("2C3NT-ST-4S", "4S", (h) => h.len[3] >= 4, { signoff: true, len: len(3, 4) }, "4♠: fyra spader – öppnaren väljer."),
+        K("2C3NT-ST-4NT", "4NT", () => true, { signoff: true }, "4NT: ingen fit – slutbud."),
+      ];
+      return [
+        K("2C3NT-ST-PASS", "Pass", fit, { signoff: true }, "Pass: fit – utgång räcker."),
+        K("2C3NT-ST-4NT", "4NT", () => true, { signoff: true }, "4NT: ingen fit – slutbud."),
+      ];
+    }
+    if (m === 2) return [K("2C3NT-TRF-PASS", "Pass", () => true, {}, "Pass: 4–6 hp, utgång räcker.")];
+    if (m === 3 && r[2] === "4S") return [
+      K("2C3NT-4S-PASS", "Pass", (h) => h.len[3] >= 4, {}, "Pass: fit i spader."),
+      K("2C3NT-4S-4NT", "4NT", () => true, { signoff: true }, "4NT: ingen spaderfit – slutbud."),
+    ];
+    if (m === 3) return [K("2C3NT-SLUT-PASS", "Pass", () => true, {}, "Pass: slutbud.")];
+    if (m === 4) return [K("2C3NT-SLUT-PASS", "Pass", () => true, {}, "Pass: slutbud.")];
+    return null;
+  }
 
   /* =====================================================================
      Sekvensminne: spela upp vår sidas bud och bygg det båda vet
