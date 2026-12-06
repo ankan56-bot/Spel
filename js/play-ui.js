@@ -335,6 +335,14 @@
       pr.querySelector(".res").textContent = ended ? "Given avslutad innan spelet var klart." : msg;
       const ans = (s.deal && s.deal.answer) || {};
       if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
+      const pc = s.deal && s.deal.meta && s.deal.meta.playComment;
+      if (pc && !ans.play) {
+        const b = pr.querySelector(".book"); b.replaceChildren(); b.classList.add("pc");
+        const add = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; e.textContent = txt; b.append(e); };
+        if (!pl.facit) add("span", "pc-note", "Kommentaren gäller facits kontrakt, " + ans.contract + " av " + seatName[ans.declarer] + ".");
+        add("span", "cm-title", pc.title); add("span", "cm-text", pc.text);
+        if (pc.tip) add("span", "cm-tip", "Tips: " + pc.tip);
+      }
       pr.classList.remove("hidden");
       ddsReady().then((ok) => { if (ok) startDds(pl); });
     }
