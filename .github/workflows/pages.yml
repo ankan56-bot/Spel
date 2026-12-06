@@ -1,8 +1,14 @@
 name: Publish Spel to GitHub Pages
 on:
   push:
-    branches: [main, iphone]
+    branches: [main]
   workflow_dispatch:
+  # iPhone-testversionen: när testerna gått klart på iphone-grenen publiceras den under /iphone.
+  # (workflow_run körs alltid från main, som är den gren som får publicera.)
+  workflow_run:
+    workflows: [Tester]
+    branches: [iphone]
+    types: [completed]
 permissions:
   contents: read
   pages: write
