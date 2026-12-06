@@ -1,0 +1,84 @@
+// Kör: node tests/bid.test.js – budmotorns kärna och OSTÖRD
+const assert = require("assert");
+const C = require("../js/bid/core.js");
+const O = require("../js/bid/ostord.js");
+
+const H = (s) => { const [S, Hh, D, Cc] = s.split(" "); return { S: S === "-" ? "" : S, H: Hh === "-" ? "" : Hh, D: D === "-" ? "" : D, C: Cc === "-" ? "" : Cc }; };
+const bidOf = (hand, calls, dealer = "N") => O.decide(H(hand), calls, dealer);
+const expect = (hand, calls, want, msg) => {
+  const r = bidOf(hand, calls);
+  assert.strictEqual(r.call, want, `${msg}: fick ${r.call} (${r.id})`);
+  assert.ok(C.legal(calls, "N", r.call), msg + ": olagligt");
+  return r;
+};
+
+// Kärnan
+const h = C.hand(H("AK52 KQ3 Q74 J52"));
+assert.strictEqual(h.hp, 15); assert.ok(h.balanced); assert.ok(h.stopper(3)); assert.ok(!h.stopper(0), "J52 är inte håll"); assert.ok(C.hand(H("J852 Q32 K2 A32")).stopper(0) && C.hand(H("J852 Q32 K2 A32")).stopper(3) && C.hand(H("J852 Q32 K2 A32")).stopper(1) && C.hand(H("J852 Q32 K2 A32")).stopper(2), "A, Kx, Dxx, Knxxx");
+assert.strictEqual(C.hand(H("A5432 K2 Q32 J32")).shape, "5332");
+assert.ok(C.legal(["1H"], "N", "1S")); assert.ok(!C.legal(["1H"], "N", "1D"));
+assert.deepStrictEqual(C.contract(["1H", "Pass", "2H", "Pass", "Pass", "Pass"], "N"), { call: "2H", level: 2, strain: 2, declarer: "N", dbl: "" });
+const n = C.narrow(C.unknown(), { pts: [6, 10] }); assert.deepStrictEqual(C.narrow(n, { pts: [8, 37] }).pts, [8, 10], "monoton inskränkning");
+
+// Öppningar
+expect("AK52 KQ3 Q74 J52", [], "1NT", "1NT 15–17 balanserad");
+expect("AKJ52 KQ3 Q74 52", [], "1NT", "1NT även med femkortshögfärg");
+expect("AK52 KQ3 AJ4 QJ2", [], "2NT", "2NT 20–21");
+expect("AKQJ52 AK3 A4 K2", [], "2C", "2♣ obalanserad 20+");
+expect("KQJ952 43 852 42", [], "2S", "svag tvåa");
+expect("K52 Q43 AQ8532 2", [], "Pass", "11 hp öppnar inte (12–19)");
+expect("A852 K643 A72 K2", [], "1H", "två fyrkortsfärger: lägsta");
+expect("AQ852 KJ643 A2 2", [], "1S", "5–5: högsta");
+expect("K852 A643 Q752 A", [], "1D", "4441: lägsta fyrkortsfärg");
+
+// Svar på 1 i färg
+expect("Q852 K63 752 Q42", ["1H", "Pass"], "1S", "en-över-en");
+expect("Q852 K632 752 42", ["1H", "Pass"], "2H", "enkelhöjning 6–9");
+expect("Q852 K632 A52 42", ["1H", "Pass"], "3H", "dubbelhöjning 10–12");
+expect("Q852 K632 A52 A2", ["1H", "Pass"], "2NT", "Stenberg 13+");
+expect("Q85 K63 Q752 J42", ["1H", "Pass"], "1NT", "1NT 6–10");
+expect("Q85 K6 Q752 AJ42", ["1H", "Pass"], "2C", "två-över-en, två fyrkortsfärger: lägsta");
+expect("852 63 Q752 J842", ["1H", "Pass"], "Pass", "0–5 hp passar");
+expect("Q8 KQ963 752 A42", ["1S", "Pass"], "2H", "1♠–2♥ kräver femkorts hjärter");
+expect("Q8 KQ96 7652 A42", ["1S", "Pass"], "2D", "1♠–2♥ med bara fyra hjärter: annan färg");
+
+// Öppnarens återbud
+expect("AK52 KQ53 J4 J52", ["1C", "Pass", "1H", "Pass"], "2H", "stöd 12–15");
+expect("AK52 KQ53 A4 J52", ["1C", "Pass", "1H", "Pass"], "3H", "stöd 16–18");
+expect("AK5 Q53 J4 KJ752", ["1C", "Pass", "1H", "Pass"], "1NT", "1NT 12–14");
+expect("A5 KQ5 A4 KJ7532", ["1C", "Pass", "1H", "Pass"], "3C", "sexkortsfärg 15–17");
+expect("A5 KQ52 A4 KJ753", ["1C", "Pass", "1S", "Pass"], "2H", "reverse 16+");
+expect("A5 KQ52 64 KJ753", ["1C", "Pass", "1S", "Pass"], "1NT", "ingen reverse under 16 – 1NT med 12–14");
+
+// 1NT-systemet
+expect("Q852 K632 752 42", ["1NT", "Pass"], "Pass", "svag utan femkortsfärg");
+expect("Q8652 K3 752 842", ["1NT", "Pass"], "2H", "överföring till spader");
+expect("Q852 K632 A52 42", ["1NT", "Pass"], "2C", "Stayman");
+expect("Q85 K63 Q752 J42", ["1NT", "Pass"], "2NT", "invit 8–9");
+expect("Q85 K63 A752 K42", ["1NT", "Pass"], "3NT", "utgång");
+expect("AK52 KQ3 Q74 J52", ["1NT", "Pass", "2C", "Pass"], "2S", "Stayman-svar: spader");
+expect("AK5 KQ3 Q742 J52", ["1NT", "Pass", "2C", "Pass"], "2D", "Stayman-svar: ingen högfärg");
+expect("AK5 KQ3 Q742 J52", ["1NT", "Pass", "2D", "Pass"], "2H", "fullföljer överföringen");
+expect("AK5 KQ32 A742 J2", ["1NT", "Pass", "2D", "Pass"], "3H", "superaccept 16–17 med fyrkortsstöd");
+
+// 2♣ med Herbert
+expect("852 632 752 8432", ["2C", "Pass"], "2D", "2♦ väntbud");
+expect("852 AQ632 752 32", ["2C", "Pass"], "2H", "positivt 2♥");
+expect("852 632 Q752 J32", ["2C", "Pass", "2D", "Pass", "2H", "Pass"], "2S", "Herbert efter 2♥");
+expect("852 632 Q752 J32", ["2C", "Pass", "2D", "Pass", "2S", "Pass"], "2NT", "Herbert efter 2♠");
+
+// Svag tvåa
+expect("A52 Q2 Q7532 AJ2", ["2S", "Pass"], "3S", "invit 14–16 stp");
+expect("A52 K2 KQ752 AJ2", ["2S", "Pass"], "4S", "utgång 17+ stp");
+
+// Hela auktioner – exakt ett lagligt bud hela vägen
+const deal = { N: H("AK52 KQ3 Q74 J52"), E: H("T96 J98 KJ32 AT9"), S: H("Q843 A742 Q6 K43"), W: H("J7 T65 T985 Q876") };
+const calls = [];
+while (!C.auctionInfo(calls, "N").over) { const t = C.auctionInfo(calls, "N").turn; const r = O.decide(deal[t], calls, "N"); assert.ok(C.legal(calls, "N", r.call)); calls.push(r.call); }
+assert.strictEqual(C.contract(calls, "N").call, "4S", "1NT–2♣–2♠–4♠: " + calls.join(" "));
+// Slamundersökning från 29 stp: essfråga, svaret 5♠ saknar ett nyckelkort och under 32 – passar 5♠
+const deal2 = { ...deal, S: H("Q843 A742 A6 K43") }, c2 = [];
+while (!C.auctionInfo(c2, "N").over) { const t = C.auctionInfo(c2, "N").turn; c2.push(O.decide(deal2[t], c2, "N").call); }
+assert.strictEqual(C.contract(c2, "N").call, "5S", "essfråga och stopp i 5♠: " + c2.join(" "));
+
+console.log("bid.test.js: alla tester gick igenom");
