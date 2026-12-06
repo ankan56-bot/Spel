@@ -292,7 +292,7 @@
     const s3 = (h) => [0, 1, 2, 3].filter((s) => s !== X).every((s) => h.stopper(s));
     const st = (h) => h.stp(X, 6);
     return [
-      K("W2-SLAM", "4NT", (h, S) => h.len[X] >= 2 && st(h) + 6 >= 29 && X >= 2, { ask: true, trump: X }, "4NT: essfråga – slam är möjlig."),
+      K("W2-SLAM", "4NT", (h, S) => h.len[X] >= 2 && st(h) + 6 >= (X === 3 ? 29 : 32) && X >= 2, { ask: true, trump: X }, "4NT: essfråga – slam är möjlig."),
       K("W2-UTGANG", bid(4, X), (h) => X >= 2 && h.len[X] >= 2 && st(h) >= 17, { pts: [17, 37], signoff: true }, `4${S_(X)}: minst dubbeltonstöd och 17+ stödpoäng – slutbud.`),
       K("W2-3NT", "3NT", (h) => h.hp >= 17 && s3(h), { pts: [17, 37], signoff: true }, "3NT: 17+ hp och håll i de tre andra färgerna."),
       K("W2-5D", "5D", (h) => X === 1 && h.len[1] >= 2 && st(h) >= 22, { pts: [22, 37], signoff: true }, "5♦: stöd och styrka för lågfärgsutgång."),
@@ -437,7 +437,8 @@
         const nf = [0, 1, 2, 3].filter((s) => !ours.includes(s)).map((s) => ({ s, l: S.cheapestLevel(s) })).filter((x) => x.l && x.l <= 3)
           .sort((a, b) => rankOf(a.l, a.s) - rankOf(b.l, b.s));
         const pick = nf.find((x) => h.len[x.s] >= 4) || (ours.length === 3 ? nf[0] : null);
-        if (pick && !(cur && cur.level >= 3)) return R(bid(pick.l, pick.s), ours.length === 3 ? "MALVAL-FJARDE-FARG" : "MALVAL-KRAV-NY-FARG",
+        const after1NT = S.our[1] === "1NT" && S.our.length % 2 === 1; // ny färg efter eget 1NT-svar är inte krav (NS s.4)
+        if (pick && !after1NT && !(cur && cur.level >= 3)) return R(bid(pick.l, pick.s), ours.length === 3 ? "MALVAL-FJARDE-FARG" : "MALVAL-KRAV-NY-FARG",
           ours.length === 3 ? "fjärde färg – utgångskrav, söker håll." : `ny färg, krav – ${sum}, söker rätt utgång.`);
         if (S.ok("3NT")) return R("3NT", "MALVAL-3NT", `${sum} – utgång i sang.`);
       }
@@ -913,7 +914,7 @@
     const fitM = (h) => ansS >= 2 && h.len[ansS] >= 4;
     const st = (h) => h.stp(ansS, 4);
     return [
-      K("ST-R-SLAM", "4NT", (h) => fitM(h) && st(h) + lo >= 29, { ask: true, trump: ansS }, "4NT: essfråga – fit och slamvärden."),
+      K("ST-R-SLAM", "4NT", (h) => fitM(h) && st(h) + lo >= (ansS === 3 ? 29 : 32), { ask: true, trump: ansS }, "4NT: essfråga – fit och slamvärden."),
       K("ST-R-UTGANG", bid(4, ansS), (h) => fitM(h) && st(h) + lo >= 26, { signoff: true, len: len(ansS, 4) }, `${pretty(bid(4, ansS))}: fyrkortsfit och utgångsstyrka.`),
       K("ST-R-INVIT", bid(3, ansS), (h) => fitM(h) && b === 1 && st(h) + hi >= 26, { invite: true, pts: [26 - hi, 25 - lo], len: len(ansS, 4) }, `${pretty(bid(3, ansS))}: fyrkortsfit och invit.`),
       K("ST-R-SVAG54", (h) => bid(2, h.len[3] >= 5 ? 3 : 2), (h) => b === 1 && ansS === 1 && h.hp + hi < 25 && Math.max(h.len[2], h.len[3]) >= 5,
@@ -951,7 +952,7 @@
     if (superacc) return null;
     const side = (h) => [0, 1, 2, 3].filter((s) => s !== M && h.len[s] >= 4);
     return [
-      K("TRF-R-SLAM", "4NT", (h) => h.len[M] >= 6 && h.stp(M, 2) + lo >= 29, { ask: true, trump: M }, "4NT: essfråga – sexkortsfärg och slamvärden."),
+      K("TRF-R-SLAM", "4NT", (h) => h.len[M] >= 6 && h.stp(M, 2) + lo >= (M === 3 ? 29 : 32), { ask: true, trump: M }, "4NT: essfråga – sexkortsfärg och slamvärden."),
       K("TRF-R-4M", bid(4, M), (h) => h.len[M] >= 6 && h.hp + lo >= 25, { signoff: true, len: len(M, 6) }, `4${S_(M)}: sexkortsfärg och utgångsstyrka – slutbud.`),
       K("TRF-R-NYFARG", (h, S) => { const s = side(h); const c = s.length ? S.cheapest(pickSuit(h, s)) : null; return c && lvl(c) <= 3 ? c : null; }, (h) => h.hp + lo >= 25 && !h.balanced,
         (c) => ({ gf: true, len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: ny färg – utgångskrav med minst 5–4.`, (c) => isBid(c) && str(c) < 4 && str(c) !== M && lvl(c) <= 3),

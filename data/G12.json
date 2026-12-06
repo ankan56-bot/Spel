@@ -1,0 +1,2323 @@
+{
+ "section": "G12",
+ "source": "Budmotorn (generator)",
+ "engine": "budmotor-1",
+ "theme": "Slam och essfråga",
+ "deals": [
+  {
+   "id": "G12-1",
+   "section": "G:12",
+   "board": 1,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "QJ92",
+     "H": "AQ76",
+     "D": "J5",
+     "C": "K54"
+    },
+    "E": {
+     "S": "A75",
+     "H": "T953",
+     "D": "98764",
+     "C": "T"
+    },
+    "S": {
+     "S": "KT43",
+     "H": "KJ4",
+     "D": "AK3",
+     "C": "A63"
+    },
+    "W": {
+     "S": "86",
+     "H": "82",
+     "D": "QT2",
+     "C": "QJ9872"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5S",
+    "declarer": "S",
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♠: fyrkortsstöd och 12–15 stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 30–33 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1087384,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-HOJ2",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-ESSFRAGA",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CQ"
+  },
+  {
+   "id": "G12-2",
+   "section": "G:12",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "KQJ863",
+     "H": "",
+     "D": "KQ75",
+     "C": "K73"
+    },
+    "E": {
+     "S": "4",
+     "H": "QT862",
+     "D": "9843",
+     "C": "AT9"
+    },
+    "S": {
+     "S": "A5",
+     "H": "K53",
+     "D": "AJT6",
+     "C": "QJ65"
+    },
+    "W": {
+     "S": "T972",
+     "H": "AJ974",
+     "D": "2",
+     "C": "842"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5S",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 2♠: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♠: svar på essfrågan med spader som trumf.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1087553,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-OVERFORING",
+     "MH-PASS-TYST-PARTNER",
+     "NT-FULLFOLJ",
+     "MH-PASS-TYST-PARTNER",
+     "TRF-R-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D2"
+  },
+  {
+   "id": "G12-3",
+   "section": "G:12",
+   "board": 3,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "",
+     "H": "KQT64",
+     "D": "KJ42",
+     "C": "K942"
+    },
+    "E": {
+     "S": "KJ9653",
+     "H": "7",
+     "D": "AT73",
+     "C": "T8"
+    },
+    "S": {
+     "S": "A7",
+     "H": "AJ983",
+     "D": "Q6",
+     "C": "AQJ3"
+    },
+    "W": {
+     "S": "QT842",
+     "H": "52",
+     "D": "985",
+     "C": "765"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6H",
+    "declarer": "N",
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i hjärter och 13+ stödpoäng, utgångskrav.\nNord: 3♠: kortfärg (singelton eller renons) i spader.\nSyd: 4NT: essfråga med hjärter som trumf – tillsammans 33–40 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med hjärter som trumf.\nSyd: 6♥: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1087560,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-STENBERG",
+     "MH-PASS-TYST-PARTNER",
+     "STEN-KORT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-ESSFRAGA",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CT"
+  },
+  {
+   "id": "G12-4",
+   "section": "G:12",
+   "board": 4,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AQ6",
+     "H": "AQ6",
+     "D": "A873",
+     "C": "KJT"
+    },
+    "E": {
+     "S": "5",
+     "H": "T9743",
+     "D": "J94",
+     "C": "A932"
+    },
+    "S": {
+     "S": "JT9432",
+     "H": "J8",
+     "D": "KQ2",
+     "C": "Q5"
+    },
+    "W": {
+     "S": "K87",
+     "H": "K52",
+     "D": "T65",
+     "C": "8764"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5S",
+    "declarer": "N",
+    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 3♥: överföring – minst femkorts spader.\nNord: 3♠: fullföljer överföringen.\nSyd: 4NT: essfråga – sexkortsfärg och slamvärden.\nNord: 5♣: svar på essfrågan med spader som trumf.\nSyd: 5♠: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♠ av Nord (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1087666,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-OVERFORING",
+     "MH-PASS-TYST-PARTNER",
+     "NT-FULLFOLJ",
+     "MH-PASS-TYST-PARTNER",
+     "TRF-R-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HT"
+  },
+  {
+   "id": "G12-5",
+   "section": "G:12",
+   "board": 5,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "A83",
+     "H": "KQ962",
+     "D": "AK4",
+     "C": "A3"
+    },
+    "E": {
+     "S": "J954",
+     "H": "T5",
+     "D": "Q972",
+     "C": "K92"
+    },
+    "S": {
+     "S": "Q62",
+     "H": "AJ7",
+     "D": "J853",
+     "C": "QJ8"
+    },
+    "W": {
+     "S": "KT7",
+     "H": "843",
+     "D": "T6",
+     "C": "T7654"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1087777,
+    "engine": "budmotor-1",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S5"
+  },
+  {
+   "id": "G12-6",
+   "section": "G:12",
+   "board": 6,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "T6",
+     "H": "KQ7",
+     "D": "AQ4",
+     "C": "AQ982"
+    },
+    "E": {
+     "S": "9",
+     "H": "9865",
+     "D": "J7532",
+     "C": "KJ4"
+    },
+    "S": {
+     "S": "AKJ732",
+     "H": "AT2",
+     "D": "KT6",
+     "C": "6"
+    },
+    "W": {
+     "S": "Q854",
+     "H": "J43",
+     "D": "98",
+     "C": "T753"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♥: överföring – minst femkorts spader.\nNord: 2♠: fullföljer överföringen.\nSyd: 4NT: essfråga – sexkortsfärg och slamvärden.\nNord: 5♠: svar på essfrågan med spader som trumf.\nSyd: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1088142,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-OVERFORING",
+     "MH-PASS-TYST-PARTNER",
+     "NT-FULLFOLJ",
+     "MH-PASS-TYST-PARTNER",
+     "TRF-R-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D2"
+  },
+  {
+   "id": "G12-7",
+   "section": "G:12",
+   "board": 7,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AJT3",
+     "H": "AT3",
+     "D": "AKQ6",
+     "C": "Q9"
+    },
+    "E": {
+     "S": "Q742",
+     "H": "KQ72",
+     "D": "T95",
+     "C": "52"
+    },
+    "S": {
+     "S": "K8",
+     "H": "J854",
+     "D": "J843",
+     "C": "AK8"
+    },
+    "W": {
+     "S": "965",
+     "H": "96",
+     "D": "72",
+     "C": "JT7643"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6D",
+    "declarer": "S",
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1NT: 12–14 hp och balanserad hand utan stöd.\nNord: 6♦: tillsammans 33–35 stp – lillslam.\n\nSlutkontrakt: 6♦ av Syd (Nord–Syd). 6♦ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1088614,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-1NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CJ"
+  },
+  {
+   "id": "G12-8",
+   "section": "G:12",
+   "board": 8,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "J96543",
+     "H": "KQ",
+     "D": "K93",
+     "C": "A6"
+    },
+    "E": {
+     "S": "Q",
+     "H": "T9742",
+     "D": "JT764",
+     "C": "52"
+    },
+    "S": {
+     "S": "KT872",
+     "H": "A",
+     "D": "AQ85",
+     "C": "K87"
+    },
+    "W": {
+     "S": "A",
+     "H": "J8653",
+     "D": "2",
+     "C": "QJT943"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5S",
+    "declarer": "S",
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nSyd: 3♥: kortfärg (singelton eller renons) i hjärter.\nNord: 4NT: essfråga med spader som trumf – tillsammans 29–36 stp, slam kan finnas.\nSyd: 5♣: svar på essfrågan med spader som trumf.\nNord: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1088784,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-STENBERG",
+     "MH-PASS-TYST-PARTNER",
+     "STEN-KORT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-ESSFRAGA",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D2"
+  },
+  {
+   "id": "G12-9",
+   "section": "G:12",
+   "board": 9,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "KQ972",
+     "H": "AKT4",
+     "D": "AQ",
+     "C": "JT"
+    },
+    "E": {
+     "S": "853",
+     "H": "76",
+     "D": "T875",
+     "C": "A943"
+    },
+    "S": {
+     "S": "AJT64",
+     "H": "J9",
+     "D": "KJ6",
+     "C": "KQ8"
+    },
+    "W": {
+     "S": "",
+     "H": "Q8532",
+     "D": "9432",
+     "C": "7652"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "N",
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nNord: 3♠: ingen kortfärg, 16+ stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 33–36 stp, slam kan finnas.\nNord: 5♣: svar på essfrågan med spader som trumf.\nSyd: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1088835,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-STENBERG",
+     "MH-PASS-TYST-PARTNER",
+     "STEN-STARK",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-ESSFRAGA",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S3"
+  },
+  {
+   "id": "G12-10",
+   "section": "G:12",
+   "board": 10,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AQJ832",
+     "H": "",
+     "D": "A32",
+     "C": "A764"
+    },
+    "E": {
+     "S": "5",
+     "H": "KQJ86432",
+     "D": "6",
+     "C": "QT3"
+    },
+    "S": {
+     "S": "K9",
+     "H": "A95",
+     "D": "KQJT75",
+     "C": "K8"
+    },
+    "W": {
+     "S": "T764",
+     "H": "T7",
+     "D": "984",
+     "C": "J952"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "N",
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♦: sexkortsfärg, 15–17 hp.\nNord: 6♠: tillsammans 33–37 stp – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1089376,
+    "engine": "budmotor-1",
+    "ddTricks": 13,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D6"
+  },
+  {
+   "id": "G12-11",
+   "section": "G:12",
+   "board": 11,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AKQ643",
+     "H": "4",
+     "D": "KQJ5",
+     "C": "83"
+    },
+    "E": {
+     "S": "T872",
+     "H": "Q83",
+     "D": "843",
+     "C": "QJ6"
+    },
+    "S": {
+     "S": "95",
+     "H": "AK52",
+     "D": "A762",
+     "C": "A52"
+    },
+    "W": {
+     "S": "J",
+     "H": "JT976",
+     "D": "T9",
+     "C": "KT974"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 2♠: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♣: svar på essfrågan med spader som trumf.\nNord: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1089763,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-OVERFORING",
+     "MH-PASS-TYST-PARTNER",
+     "NT-FULLFOLJ",
+     "MH-PASS-TYST-PARTNER",
+     "TRF-R-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HJ"
+  },
+  {
+   "id": "G12-12",
+   "section": "G:12",
+   "board": 12,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "A965",
+     "H": "KT75",
+     "D": "A",
+     "C": "AKJ6"
+    },
+    "E": {
+     "S": "QJ84",
+     "H": "4",
+     "D": "KT73",
+     "C": "T972"
+    },
+    "S": {
+     "S": "3",
+     "H": "AQJ983",
+     "D": "QJ82",
+     "C": "53"
+    },
+    "W": {
+     "S": "KT72",
+     "H": "62",
+     "D": "9654",
+     "C": "Q84"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6H",
+    "declarer": "S",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♥: fyrkortsstöd och 19–21 stödpoäng.\nSyd: 6♥: tillsammans 34–34 stp – lillslam.\n\nSlutkontrakt: 6♥ av Syd (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1089848,
+    "engine": "budmotor-1",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-HOJ4",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H6"
+  },
+  {
+   "id": "G12-13",
+   "section": "G:12",
+   "board": 13,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "KJ85",
+     "H": "J2",
+     "D": "QJ965",
+     "C": "72"
+    },
+    "E": {
+     "S": "3",
+     "H": "T64",
+     "D": "K742",
+     "C": "QT964"
+    },
+    "S": {
+     "S": "AQT972",
+     "H": "AQ",
+     "D": "AT",
+     "C": "AK5"
+    },
+    "W": {
+     "S": "64",
+     "H": "K98753",
+     "D": "83",
+     "C": "J83"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "S",
+    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 2♠: femkortsfärg – utgångskrav.\nNord: 3♠: 6+ hp och minst trekortsstöd.\nSyd: 4NT: essfråga med spader som trumf – tillsammans minst 32 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1090026,
+    "engine": "budmotor-1",
+    "ddTricks": 13,
+    "rules": [
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-STOD3",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-ESSFRAGA",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S6"
+  },
+  {
+   "id": "G12-14",
+   "section": "G:12",
+   "board": 14,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "Q764",
+     "H": "QJ94",
+     "D": "8",
+     "C": "AJT6"
+    },
+    "E": {
+     "S": "T8",
+     "H": "AT853",
+     "D": "6543",
+     "C": "94"
+    },
+    "S": {
+     "S": "AK953",
+     "H": "K2",
+     "D": "AQJT9",
+     "C": "Q"
+    },
+    "W": {
+     "S": "J2",
+     "H": "76",
+     "D": "K72",
+     "C": "K87532"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "S",
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 3♠: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nSyd: 4NT: essfråga med spader som trumf – tillsammans 33–35 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1090028,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-DUBBELHOJ",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-ESSFRAGA",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C3"
+  },
+  {
+   "id": "G12-15",
+   "section": "G:12",
+   "board": 15,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "J7",
+     "H": "AQ752",
+     "D": "Q62",
+     "C": "AQ9"
+    },
+    "E": {
+     "S": "QT8",
+     "H": "9",
+     "D": "T754",
+     "C": "J8753"
+    },
+    "S": {
+     "S": "AK643",
+     "H": "K3",
+     "D": "AJ9",
+     "C": "K62"
+    },
+    "W": {
+     "S": "952",
+     "H": "JT864",
+     "D": "K83",
+     "C": "T4"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2♥: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nSyd: 3NT: 18–19 hp och balanserad hand.\nNord: 6NT: tillsammans 33–34 hp – lillslam.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1090070,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-2OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH4-2O1-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HJ"
+  },
+  {
+   "id": "G12-16",
+   "section": "G:12",
+   "board": 16,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "Q96",
+     "H": "AKJ5",
+     "D": "KQJ8",
+     "C": "62"
+    },
+    "E": {
+     "S": "832",
+     "H": "64",
+     "D": "A932",
+     "C": "T754"
+    },
+    "S": {
+     "S": "AKJ74",
+     "H": "QT972",
+     "D": "T",
+     "C": "AQ"
+    },
+    "W": {
+     "S": "T5",
+     "H": "83",
+     "D": "7654",
+     "C": "KJ983"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6H",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 4NT: essfråga – fit och slamvärden.\nNord: 5♠: svar på essfrågan med hjärter som trumf.\nSyd: 6♥: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1090137,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN-54",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H6"
+  },
+  {
+   "id": "G12-17",
+   "section": "G:12",
+   "board": 17,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "T2",
+     "H": "AKJ952",
+     "D": "76",
+     "C": "Q87"
+    },
+    "E": {
+     "S": "J6",
+     "H": "Q643",
+     "D": "8542",
+     "C": "643"
+    },
+    "S": {
+     "S": "AK984",
+     "H": "T87",
+     "D": "AK",
+     "C": "AK5"
+    },
+    "W": {
+     "S": "Q753",
+     "H": "",
+     "D": "QJT93",
+     "C": "JT92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5H",
+    "declarer": "S",
+    "explanation": "Syd: 2NT: 20–21 hp och balanserad hand.\nNord: 3♦: överföring – minst femkorts hjärter.\nSyd: 3♥: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♣: svar på essfrågan med hjärter som trumf.\nNord: 5♥: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♥ av Syd (Nord–Syd). 5♥ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1090512,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-OVERFORING",
+     "MH-PASS-TYST-PARTNER",
+     "NT-FULLFOLJ",
+     "MH-PASS-TYST-PARTNER",
+     "TRF-R-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DQ"
+  },
+  {
+   "id": "G12-18",
+   "section": "G:12",
+   "board": 18,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AK2",
+     "H": "KQ",
+     "D": "AQJ65",
+     "C": "A52"
+    },
+    "E": {
+     "S": "Q98654",
+     "H": "T6",
+     "D": "K72",
+     "C": "Q3"
+    },
+    "S": {
+     "S": "JT3",
+     "H": "AJ9532",
+     "D": "94",
+     "C": "K6"
+    },
+    "W": {
+     "S": "7",
+     "H": "874",
+     "D": "T83",
+     "C": "JT9874"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5H",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2♣: 22+ hp och balanserad hand.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 2NT: 22–24 hp och balanserad hand.\nSyd: 3♦: överföring – minst femkorts hjärter.\nNord: 3♥: fullföljer överföringen.\nSyd: 4NT: essfråga – sexkortsfärg och slamvärden.\nNord: 5♦: svar på essfrågan med hjärter som trumf.\nSyd: 5♥: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♥ av Nord (Nord–Syd). 5♥ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1090526,
+    "engine": "budmotor-1",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "NT-OVERFORING",
+     "MH-PASS-TYST-PARTNER",
+     "NT-FULLFOLJ",
+     "MH-PASS-TYST-PARTNER",
+     "TRF-R-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HT"
+  },
+  {
+   "id": "G12-19",
+   "section": "G:12",
+   "board": 19,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "9",
+     "H": "A42",
+     "D": "AQ3",
+     "C": "AK7542"
+    },
+    "E": {
+     "S": "6432",
+     "H": "Q98",
+     "D": "K42",
+     "C": "863"
+    },
+    "S": {
+     "S": "AKQT85",
+     "H": "K6",
+     "D": "J87",
+     "C": "QT"
+    },
+    "W": {
+     "S": "J7",
+     "H": "JT753",
+     "D": "T965",
+     "C": "J9"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2♣: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nSyd: 3♠: sexkortsfärg, 15+ hp (krav).\nNord: 6NT: tillsammans 32–36 hp – lillslam.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1090569,
+    "engine": "budmotor-1",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-2OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH4-2O1-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H8"
+  },
+  {
+   "id": "G12-20",
+   "section": "G:12",
+   "board": 20,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "QJ3",
+     "H": "Q97",
+     "D": "AT93",
+     "C": "AKQ"
+    },
+    "E": {
+     "S": "T65",
+     "H": "KT8632",
+     "D": "Q5",
+     "C": "72"
+    },
+    "S": {
+     "S": "AK",
+     "H": "AJ",
+     "D": "KJ8764",
+     "C": "JT6"
+    },
+    "W": {
+     "S": "98742",
+     "H": "54",
+     "D": "2",
+     "C": "98543"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nSyd: 3♦: ingen kortfärg, 16+ stödpoäng.\nNord: 6NT: tillsammans 34–37 hp – lillslam.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Slam och essfråga",
+    "difficulty": "svår",
+    "seed": 1090948,
+    "engine": "budmotor-1",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-STENBERG-LAG",
+     "MH-PASS-TYST-PARTNER",
+     "STEN-STARK",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H3"
+  }
+ ]
+}

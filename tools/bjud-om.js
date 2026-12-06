@@ -1,0 +1,43 @@
+/* Räknar om facit för de genererade givarna (data/G*.json) med budmotorns nuvarande regler.
+   Kör: node tools/bjud-om.js [--prov]     (--prov = visa ändringarna utan att spara; DDS krävs: bash dds/build-native.sh)
+   Händerna ändras aldrig. Rapporten visar:
+     - givar där budgivningen ändrades (före → efter)
+     - givar som inte längre passar sitt tema (de bör bytas ut: kör tools/generera.js för temat)
+     - givar med handskriven kommentar som behöver granskas eftersom facit ändrades */
+const fs = require("fs"), path = require("path");
+const C = require("../js/bid/core.js");
+const { THEMES, NS } = require("./teman.js");
+const G = require("./generera.js");
+const { createNativeSolver } = require("./native-dds.js");
+
+const dry = process.argv.includes("--prov");
+const dir = path.join(__dirname, "../data");
+const solver = createNativeSolver();
+let total = 0, changed = 0;
+const notTheme = [], review = [], diffs = [];
+for (const f of fs.readdirSync(dir).filter((f) => /^G\d+\.json$/.test(f)).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)))) {
+  const file = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+  const ti = parseInt(f.slice(1)) - 1, theme = THEMES[ti];
+  file.deals = file.deals.map((d) => {
+    total++;
+    const { calls, log } = G.bid(d);
+    const before = d.auction.map((x) => x.call).join(" "), after = calls.join(" ");
+    const first = log.find((x) => x.call !== "Pass");
+    if (!theme || !first || !NS(first) || !theme.ok(log)) notTheme.push(`${d.id}: ${C.pretty ? after.split(" ").map(C.pretty).join(" ") : after}`);
+    if (before === after && d.meta && d.meta.engine === G.ENGINE) return d;
+    const ct = C.contract(calls, d.dealer);
+    if (!ct) { notTheme.push(`${d.id}: alla passar`); return d; }
+    const tricks = G.ddTricks(solver, d, ct);
+    const nd = G.buildDeal({ ...d, auction: log }, log, calls, tricks, theme, { id: d.id, section: d.section, board: d.board, seed: d.meta && d.meta.seed });
+    if (d.meta && d.meta.comment) { nd.meta.comment = d.meta.comment; if (before !== after) { nd.meta.commentNeedsReview = true; review.push(d.id); } }
+    if (before !== after) { changed++; diffs.push(`${d.id} (${theme.name})\n  före:  ${before.split(" ").map(C.pretty).join(" ")}\n  efter: ${after.split(" ").map(C.pretty).join(" ")}`); }
+    return nd;
+  });
+  file.engine = G.ENGINE;
+  if (!dry) fs.writeFileSync(path.join(dir, f), JSON.stringify(file, null, 1) + "\n");
+}
+solver.close();
+console.log(`${total} givar, ${changed} med ändrad budgivning${dry ? " (provkörning – inget sparat)" : ""}.`);
+if (diffs.length) console.log("\nÄndrade givar:\n" + diffs.join("\n"));
+if (notTheme.length) console.log("\nPassar inte längre sitt tema (bör bytas ut):\n" + notTheme.map((x) => "  " + x).join("\n"));
+if (review.length) console.log("\nHandskrivna kommentarer att granska: " + review.join(", "));
