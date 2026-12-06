@@ -5,7 +5,7 @@ Ny budmotor för Spel, byggd från grunden i grenen `budmotor`. Påverkar inte i
 ## Filer
 
 - `core.js` – CORE: handvärdering (hp, stödpoäng, håll A/Kx/Dxx/Knxxx, handtyper), bud, laglighet, slutkontrakt och monotona intervall.
-- `ostord.js` – OSTÖRD: budgivning när motståndarna bara passar, MÅLVAL-reserven och slammodulen (essfråga).
+- `ostord.js` – OSTÖRD, STÖRD, MOTHAND (första version), MÅLVAL-reserven och slammodulen (essfråga).
 - `../../tools/budsim.js` – givgenerator och simulering: `node tools/budsim.js 3000 1 --exempel=10` (lägg till `--dds` för jämförelse med double dummy).
 - `../../tests/bid.test.js` – regeltester.
 
@@ -37,5 +37,11 @@ Grund: Jonas regelbok OSTÖRD v14 / STÖRD v1. MOTHAND byggs på Nordisk Standar
 ## Status
 
 - Klart: CORE, OSTÖRD (öppningar, svar, återbud, 1NT/2NT-systemet, 2♣ med Herbert, svaga tvåor, spärrar), MÅLVAL, essfrågan.
-- Förenklat i version 1: kungfrågan och färgreläer efter essfrågan, splinter (av), öppnarens tredje bud utöver MÅLVAL.
-- Inte byggt: STÖRD (motståndarna kliver in efter vår öppning) och MOTHAND (motståndarna öppnar) – motorn passar där tills vidare.
+- STÖRD (version 1): A naturligt inkliv (negativ dubbling, nya färger, NT med håll, höjningar, Stenberg, överbud),
+  öppnarens återbud efter negativ dubbling, B upplysningsdubbling (redubbelt 10+), C 1NT-inkliv (straffdubbling),
+  D störd 2♣, E störd svag tvåa/spärr, H störd 1NT/2NT (naturligt enligt NS), F öppnaren när motståndarna kliver in efter vårt svar,
+  G kravpass över vår utgång, M straffdubbling efter visat straffintresse. Övrigt: MÅLVAL i konkurrens
+  (inga inviter över motståndarnas bud, delkontraktskonkurrens med säker fit, Lagen om totala stick inte aktiv).
+- MOTHAND (första version, Nordisk Standard): inkliv 12–17 (1 i högfärg 10+ med bra femkortsfärg), 1NT-inkliv 15–17,
+  hoppinkliv 6–10, upplysningsdubbling 12+/17+, försvar mot spärr, svar på inkliv och på upplysningsdubbling.
+- Förenklat: kungfrågan och färgreläer efter essfrågan, splinter (av), artificiella inkliv (behandlas som naturliga).

@@ -82,3 +82,19 @@ while (!C.auctionInfo(c2, "N").over) { const t = C.auctionInfo(c2, "N").turn; c2
 assert.strictEqual(C.contract(c2, "N").call, "5S", "essfråga och stopp i 5♠: " + c2.join(" "));
 
 console.log("bid.test.js: alla tester gick igenom");
+
+// STÖRD
+const E2 = (hand, calls, want, msg) => { const r = O.decide(H(hand), calls, "N"); assert.strictEqual(r.call, want, `${msg}: fick ${r.call} (${r.id})`); assert.strictEqual(r.module, "STORD", msg + ": modul"); };
+E2("Q852 K63 752 Q42", ["1C", "1H"], "Double", "1♣–(1♥): negativ dubbling med exakt fyra spader");
+E2("Q8652 K63 72 Q42", ["1C", "1H"], "1S", "1♣–(1♥): 1♠ med femkortsfärg");
+E2("Q85 K63 Q752 J42", ["1C", "1H"], "1NT", "1♣–(1♥): 1NT med håll");
+E2("Q852 K632 A52 A2", ["1H", "1S"], "2NT", "1♥–(1♠)–2NT Stenberg");
+E2("Q8 K632 752 Q542", ["1H", "1S"], "2H", "1♥–(1♠): enkelhöjning");
+E2("Q85 K63 A752 K42", ["1H", "Double"], "Redouble", "1♥–(D): redubbelt 10+");
+E2("Q85 K63 A752 K42", ["1H", "1NT"], "Double", "1♥–(1NT): straffdubbling 10+");
+E2("985 K632 A752 K4", ["1NT", "2S"], "Double", "1NT–(2♠): upplysningsdubbling (NS)");
+E2("Q8 K6 AQ752 K432", ["1NT", "2S"], "3D", "1NT–(2♠) utan håll: ny färg på trenivån, utgångskrav");
+const mh = O.decide(H("AQ852 K63 72 A42"), ["1C"], "N");
+assert.strictEqual(mh.call, "1S", "MOTHAND: inkliv 1♠"); assert.strictEqual(mh.module, "MOTHAND");
+assert.strictEqual(O.decide(H("A852 KJ63 Q72 A2"), ["1C"], "N").call, "Double", "MOTHAND: upplysningsdubbling");
+console.log("bid.test.js: STÖRD-tester gick igenom");

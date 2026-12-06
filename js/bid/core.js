@@ -118,7 +118,7 @@
   /** Monoton inskränkning: NEW_MIN = max, NEW_MAX = min. Vidgar aldrig. Motsägelse -> behåll det nya (budet gäller). */
   function narrow(r, shows) {
     if (!shows) return r;
-    const n = { pts: r.pts.slice(), len: r.len.map((x) => x.slice()), bal: r.bal };
+    const n = { pts: r.pts.slice(), len: r.len.map((x) => x.slice()), bal: r.bal, stop: r.stop };
     const cut = (old, nw) => {
       const lo = Math.max(old[0], nw[0] ?? 0), hi = Math.min(old[1], nw[1] ?? 99);
       return lo <= hi ? [lo, hi] : [nw[0] ?? lo, nw[1] ?? hi];
