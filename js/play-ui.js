@@ -497,7 +497,7 @@
     return rec([], st.turn);
   }
   function findClaim(st) {
-    if (st.done || st.pending || st.trick.length) return null;
+    if (st.done || st.pending || st.trick.length || !st.history.length) return null; // tidigast efter första sticket
     const n = left(st);
     if (n < 2) return null;
     const decl = Engine.side(st.declarer);
