@@ -390,7 +390,8 @@
     if (strain != null && Tmin >= 29) {
       const tr = publicTrump(S);
       const needKc = [3, 2, 2, 0][strain];
-      if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && h.keycards(strain) >= needKc)
+      // Med 29–31 kan vi bara fråga när alla svar går att stanna i (spader); annars krävs 32 (kompletterad logik, v1)
+      if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && h.keycards(strain) >= needKc && (strain === 3 || Tmin >= 32))
         return { call: "4NT", id: "SLAM-ESSFRAGA", text: `4NT: essfråga med ${NAME[strain]} som trumf – ${sum}, slam kan finnas.`, shows: { ask: true, trump: strain } };
       const margin = strain < 4 && tr !== strain ? 1 : 0; // utan fastställd trumf och essfråga: lite marginal
       if (Tmin >= 36 + margin && S.ok(bid(7, strain))) return R(bid(7, strain), "MALVAL-STORSLAM", `${sum} – storslam.`);
