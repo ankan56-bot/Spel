@@ -748,6 +748,15 @@
   })();
 
   window.replay = () => { if (s.pl && !s.pl.ended && !s.pl.st.done) { render(); advance(); } };
+  // Dubbeldummy-stick för ett kontrakt (bara med DDS – annars null). Används av jämförelsen med facit.
+  window.ddContractTricks = async (call, declarer) => {
+    try {
+      if (!(await ddsReady())) return null;
+      const st = Engine.newPlay({ hands: s.deal.hands, contract: call, declarer });
+      const ns = await ddsAsk({ hands: st.hands, trump: st.trump, turn: st.turn });
+      return "NS".includes(declarer) ? ns : 13 - ns;
+    } catch (e) { return null; }
+  };
   window.startPlay = startPlay;
   window.stopPlay = stopPlay;
   window.revealHands = revealHands;
