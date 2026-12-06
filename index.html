@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="sv">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06251e"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Bridge"><link rel="apple-touch-icon" href="./assets/icon-180.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06251e"><script>/* Telefonläge: bara på små skärmar (iPhone). iPaden påverkas aldrig. ?telefon=1 tvingar fram det för test. */(function(){var w=Math.min(screen.width,screen.height),q=/[?&]telefon=1/.test(location.search);if(w<600||q)document.documentElement.classList.add("phone")})()</script><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Bridge"><link rel="apple-touch-icon" href="./assets/icon-180.png">
 <title>Spel · Bridge</title>
 <style>
 :root{color-scheme:dark;--bg:#06251e;--panel:#10372d;--panel2:#0b3027;--line:#205444;--cream:#f4efdc;--muted:#a1b9ad;--green:#17624d;--gold:#a18a3d;--red:#e65b61}
@@ -256,12 +256,84 @@ html{scroll-behavior:auto!important}.wrap{min-height:100svh}
 /* Tydligare bud */
 @keyframes bidIn{0%{opacity:0;transform:scale(.55)}60%{opacity:1;transform:scale(1.18);box-shadow:0 0 0 3px #e8cf7a,0 0 22px rgba(232,207,122,.8)}100%{opacity:1;transform:scale(1)}}.incoming{animation:bidIn .55s ease-out both;animation-delay:var(--d,0ms)}#game:not(.play-mode) .player-last-bid{font-size:1.35rem;padding:2px 10px;border-radius:9px;line-height:1.25;min-width:2.6ch}#game:not(.play-mode) .dummy.west strong,#game:not(.play-mode) .dummy.east strong{min-width:84px}body.bids-incoming #bid-controls{pointer-events:none;opacity:.55;transition:opacity .2s}#game:not(.play-mode) .player-last-bid .suit-symbol{font-size:1.2em;line-height:1}.auction-call.c-bad .suit-symbol.red,.auction-call.c-bad .suit-symbol.black{color:#fff!important}
 .claim-box{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:35;background:rgba(6,37,30,.96);border:2px solid var(--gold);border-radius:22px;padding:18px 24px 20px;box-shadow:0 20px 60px rgba(0,0,0,.6);text-align:center;width:max-content;max-width:90%}.claim-box p{margin:0 0 14px;font-size:1.2rem;font-weight:600}.claim-box p b{color:#e8cf7a}.claim-actions{display:flex;gap:12px;justify-content:center}.claim-actions button{padding:12px 20px;white-space:nowrap}.claim-box p b{white-space:nowrap}@keyframes autoLift{from{transform:translateY(0)}to{transform:translateY(-16px)}}@keyframes autoLiftChip{from{transform:scale(1)}to{transform:scale(1.15)}}.card.auto-pick{animation:autoLift .15s ease-out both;box-shadow:0 0 0 3px #e8cf7a,0 8px 20px rgba(0,0,0,.4);position:relative}.rchip.auto-pick{animation:autoLiftChip .15s ease-out both;box-shadow:0 0 0 3px #e8cf7a;position:relative}
+
+/* ================= Telefonläge (html.phone) – påverkar aldrig iPaden ================= */
+.phone-only{display:none}
+html.phone .phone-only{display:block}
+html.phone .room-panel{display:none}
+html.phone .solo-btn{width:100%;padding:18px;font-size:1.2rem}
+html.phone #home .brand-space img{max-height:30vh;width:auto;margin:0 auto;display:block}
+/* temaval */
+html.phone #themes.wrap{padding:10px 10px 90px}
+html.phone .th-row{gap:8px}
+html.phone .th-left{gap:10px}
+html.phone .page-title{font-size:1.6rem}
+html.phone .th-start{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(6,37,30,.97);border-top:1px solid var(--line)}
+html.phone .th-start #start{flex:none;padding:12px 18px;font-size:1rem}
+html.phone .th-start .theme-sum{font-size:.85rem}
+html.phone .role-pick button{min-height:38px;padding:6px 14px;font-size:.95rem}
+html.phone .book-grid{grid-template-columns:1fr;gap:10px}
+html.phone .book-toggle{font-size:1.15rem;display:flex;gap:10px;align-items:baseline}
+html.phone .topic{font-size:.95rem;padding:10px}
+/* spelare */
+html.phone #players .choice{font-size:1.1rem;min-height:64px}
+/* spelbordet */
+html.phone .game-toolbar{gap:5px;padding:6px 6px 6px;flex-wrap:wrap;justify-content:flex-start}
+html.phone.app-mode .game-toolbar,html.phone body.app-mode .game-toolbar{padding-top:6px}
+html.phone .game-toolbar button,html.phone .game-toolbar .deal-chip{padding:6px 10px;font-size:.78rem;min-height:32px}
+html.phone #change-room,html.phone #fullscreen,html.phone #sync-chip{display:none}
+html.phone .tb-right{margin-left:auto;display:flex;gap:5px}
+html.phone .game-layout{display:flex;flex-direction:column;gap:6px;padding:4px 6px 10px}
+html.phone .side{display:contents}
+html.phone #history-box{order:0;padding:6px 8px;margin:0}
+html.phone .table-area{order:1;min-height:0!important;padding:6px 4px}
+html.phone .side>*:not(#history-box){order:2}
+html.phone #history .auction-call{min-height:26px;font-size:.82rem;padding:2px}
+html.phone #history .auction-heading,html.phone #history h3{font-size:.72rem;margin:0}
+html.phone #history{gap:3px}
+html.phone .center-board{grid-template-columns:48px minmax(0,1fr) 48px;gap:6px 4px}
+html.phone .seat-hand{--w:min(48px,calc((100cqw - 36px)/7.7))!important;padding:4px 0 2px}html.phone .seat-hand .card{margin-left:calc(var(--w)*-.6)}html.phone .seat-hand .sgroup .card:first-child{margin-left:0}
+html.phone .sgroup{margin-left:3px;padding:3px 3px 3px 2px}
+html.phone .dummy strong{font-size:.75rem}
+html.phone .player-last-bid{font-size:.95rem!important}
+html.phone .center-stack{max-width:none}
+html.phone .bid-controls{gap:5px}
+html.phone .bid-controls button{min-height:40px;font-size:1rem;padding:4px}
+html.phone .hand-stats{font-size:.8rem}
+html.phone .trick-grid{--w:44px!important}
+html.phone .rchip{min-width:20px;height:26px;font-size:.78rem;padding:0 2px}
+html.phone .side-hand{gap:2px}
+html.phone .last-trick-btn{right:4px;bottom:4px;padding:4px 8px;font-size:.72rem}
+html.phone .claim-box{min-width:0;width:92%;padding:14px}
+html.phone .claim-box p{font-size:1rem}
+html.phone .claim-actions{flex-direction:column}
+html.phone .last-trick-box{padding:10px}
+html.phone .play-msg{font-size:.85rem}
+html.phone .north-head{flex-wrap:wrap;gap:4px}
+html.phone .play-info{font-size:.75rem}
+
+html.phone .dummy.west .backs,html.phone .dummy.east .backs{display:none}
+html.phone .center-board.wide-sides{grid-template-columns:minmax(0,1fr)!important}
+html.phone .wide-sides .dummy.north{grid-row:1;grid-column:1}
+html.phone .wide-sides .dummy.west{grid-row:2;grid-column:1;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px}
+html.phone .wide-sides .center-stack{grid-row:3;grid-column:1}
+html.phone .wide-sides .dummy.east{grid-row:4;grid-column:1;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px}
+html.phone .wide-sides .dummy.south{grid-row:5;grid-column:1}
+html.phone .wide-sides .side-hand{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;width:auto;flex:1;gap:2px 4px}
+html.phone .wide-sides .dummy:not(.show-hand) .side-hand{display:none}
+html.phone .wide-sides .suitrow{padding:1px 2px}
+
+html.phone #game.play-mode:not(.show-auction) #history-box{display:none}
+html.phone #game.play-mode .play-info:first-child{cursor:pointer}
+html.phone #game.play-mode .play-info:first-child .pchip::after{content:" ▾";font-size:.7em;opacity:.7}
+html.phone #game.play-mode.show-auction .play-info:first-child .pchip::after{content:" ▴"}
+html.phone .wide-sides .dummy:not(.show-hand) strong{padding:4px 8px}
 </style></head>
 <body>
 <section id="home" class="wrap">
 <div class="brand-space"><img src="./assets/logo.webp" width="1318" height="756" alt="Jonas Bridge budgivning – Nordisk standard" decoding="async" fetchpriority="high"></div>
 
-<section class="panel"><div class="field"><label for="room">Rumskod</label><input id="room" placeholder="T.EX. SKVIS 47" maxlength="12" autocomplete="off"></div><div class="field"><label for="name">Namn (valfritt)</label><input id="name" placeholder="Ditt namn" maxlength="24"></div><div class="actions"><button id="make">Skapa ny kod</button><button id="qr-btn">Bjud in med QR-kod</button><button id="join" class="primary">Anslut</button></div><p id="home-msg" class="note">Skriv samma rumskod på enheterna för att spela tillsammans.</p></section>
+<section class="panel phone-only"><button id="solo" class="primary solo-btn">Öva själv mot datorn</button><p class="note">Du spelar Syd. Datorn spelar de andra händerna.</p></section><section class="panel room-panel"><div class="field"><label for="room">Rumskod</label><input id="room" placeholder="T.EX. SKVIS 47" maxlength="12" autocomplete="off"></div><div class="field"><label for="name">Namn (valfritt)</label><input id="name" placeholder="Ditt namn" maxlength="24"></div><div class="actions"><button id="make">Skapa ny kod</button><button id="qr-btn">Bjud in med QR-kod</button><button id="join" class="primary">Anslut</button></div><p id="home-msg" class="note">Skriv samma rumskod på enheterna för att spela tillsammans.</p></section>
 </section>
 <div id="qr-modal" class="qr-modal hidden" role="dialog" aria-modal="true" aria-label="QR-kod"><div class="qr-card"><div id="qr-img" class="qr-img"></div><p id="qr-text" class="qr-text"></p><button id="qr-close" class="primary">Stäng</button></div></div><section id="players" class="wrap hidden"><h1 class="page-title">Spelarrum</h1><p id="roomline" class="roomline"></p><section class="panel"><h2>Hur många spelare?</h2><div class="choice-grid"><button class="choice" data-count="1">1 spelare</button><button class="choice" data-count="2">2 spelare</button><button class="choice" data-count="3">3 spelare</button><button class="choice" data-count="4">4 spelare</button></div><div id="seat-section"><h2 class="section-label">Var vill du sitta?</h2><p id="seat-help" class="note"></p><div id="seat-grid" class="choice-grid seat-grid"></div><p id="seat-status" class="ready"></p></div><div class="footer-actions"><button id="back-home">Byt rum</button><button id="to-themes" class="primary" disabled>Fortsätt</button></div></section></section>
 <section id="themes" class="wrap hidden"><div class="th-head"><div class="th-row"><div class="th-left"><button id="back-players" class="th-back">← Tillbaka</button><div><h1 class="page-title">Välj speltema</h1><p id="theme-line" class="roomline"></p></div></div><div class="th-start"><span id="theme-sum" class="theme-sum"></span><button id="start" class="primary">Starta träning</button></div></div><div class="th-row th-set"><div class="role-pick" role="group" aria-label="Din roll"><span>Du spelar:</span><button type="button" data-role="decl">Spelförare</button><button type="button" data-role="def">Försvar</button></div><div class="role-pick" role="group" aria-label="Vilka givar"><span>Givar:</span><button type="button" data-comp="0">Alla</button><button type="button" data-comp="1">Med motbud</button></div></div></div><div id="book-grid" class="book-grid"></div></section>
@@ -322,7 +394,7 @@ try{const r=new URLSearchParams(location.search).get("rum");if(r){$("#room").val
 function roomUrl(code){const u=new URL(location.href);u.search="";u.hash="";if(code)u.searchParams.set("rum",code);return u.toString()}
 $("#qr-btn").onclick=()=>{let code=normCode($("#room").value);if(code.length<5){code=newCode();$("#room").value=showCode(code)}$("#qr-img").innerHTML=QR.svg(roomUrl(code),{label:"QR-kod till rum "+showCode(code)});$("#qr-text").innerHTML="Skanna med kameran på den andra iPaden.<br>Rum <b>"+showCode(code)+"</b>";$("#qr-modal").classList.remove("hidden")};
 $("#qr-close").onclick=()=>$("#qr-modal").classList.add("hidden");$("#qr-modal").onclick=e=>{if(e.target.id==="qr-modal")$("#qr-modal").classList.add("hidden")};
-$("#make").onclick=()=>{$("#room").value=showCode(newCode());$("#home-msg").textContent="Ny kod skapad. Tryck Anslut för att gå vidare."};$("#join").onclick=()=>enter(false);$("#back-home").onclick=()=>{leaveRoom();page("home")};$("#back-players").onclick=()=>page("players");
+document.addEventListener("click",e=>{if(document.documentElement.classList.contains("phone")&&e.target.closest("#play-info"))$("#game").classList.toggle("show-auction")});$("#solo").onclick=()=>{enter(true);setTimeout(()=>{document.querySelector('[data-count="1"]')?.click();setTimeout(()=>{const sb=[...document.querySelectorAll("#seat-grid button")].find(b=>b.textContent.trim().startsWith("Syd"));if(sb&&!sb.classList.contains("selected"))sb.click();const go=$("#to-themes");if(go&&!go.disabled)go.click()},60)},60)};$("#make").onclick=()=>{$("#room").value=showCode(newCode());$("#home-msg").textContent="Ny kod skapad. Tryck Anslut för att gå vidare."};$("#join").onclick=()=>enter(false);$("#back-home").onclick=()=>{leaveRoom();page("home")};$("#back-players").onclick=()=>page("players");
 all("[data-count]").forEach(b=>b.onclick=()=>{const was=s.count;s.count=+b.dataset.count;s.seats=[];all("[data-count]").forEach(x=>x.classList.toggle("selected",x===b));$("#seat-section").classList.remove("hidden");$("#seat-help").textContent=s.count===1?"En spelare kan välja Nord, Syd eller styra båda händerna.":"Varje iPad väljer sin plats. Skriv samma rumskod på alla."+(s.count===3?" En kan ta Nord och Syd – annars spelar datorn den lediga platsen.":"");if(s.count>=2){if(was<2||s.mySeat==="NS"&&s.count!==3||"EW".includes(s.mySeat||"-")&&s.count===2)s.mySeat=null;s.linked=false;connectRoom();sendHello(false)}drawSeats()});
 /* ---- Platser för 1–4 spelare. Platserna anges i riktiga väderstreck (N, E, S, W, NS = båda). ---- */
 const REAL_NAME={N:"Nord",E:"Öst",S:"Syd",W:"Väst",NS:"Nord och Syd"};
