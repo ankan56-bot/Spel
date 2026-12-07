@@ -305,7 +305,7 @@
     },
     {
      "seat": "E",
-     "call": "Pass"
+     "call": "2S"
     },
     {
      "seat": "S",
@@ -359,7 +359,7 @@
    "answer": {
     "contract": "6H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i hjärter och 13+ stödpoäng, utgångskrav.\nNord: 3♠: kortfärg (singelton eller renons) i spader.\nSyd: 4NT: essfråga med hjärter som trumf – tillsammans 33–40 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med hjärter som trumf.\nSyd: 6♥: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 2♠: hoppinkliv, 6–10 hp och sexkortsfärg (NS).\nSyd: 2NT Stenberg: fyrkortsstöd i hjärter och 13+ stödpoäng, utgångskrav (även efter inkliv).\nNord: 3♠: kortfärg (singelton eller renons) i spader.\nSyd: 4NT: essfråga med hjärter som trumf – tillsammans 33–40 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med hjärter som trumf.\nSyd: 6♥: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -370,17 +370,17 @@
     "rules": [
      "O-PASS",
      "O-1F",
-     "MH-PASS",
-     "R1-STENBERG",
-     "MH-PASS-TYST-PARTNER",
+     "MH-HOPP",
+     "STORD-A-STENBERG",
+     "STORD-PASS",
      "STEN-KORT",
      "MH-PASS-TYST-PARTNER",
      "SLAM-ESSFRAGA",
-     "MH-PASS-TYST-PARTNER",
+     "STORD-PASS",
      "SLAM-SVAR",
      "MH-PASS-TYST-PARTNER",
      "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
+     "STORD-PASS",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
@@ -389,7 +389,8 @@
      "text": "Nord öppnar 1♥ och Syd visar stöd med Stenberg. Nord visar singel spader. Syd frågar efter ess och får ett ess fattas-beskedet. 6♥ – tolv stick precis!",
      "tip": "Kortfärgsbudet hjälper svararen att se slam.",
      "forAuction": "Pass 1H Pass 2NT Pass 3S Pass 4NT Pass 5D Pass 6H Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "CT"
   },
@@ -1521,7 +1522,7 @@
     },
     {
      "seat": "W",
-     "call": "Pass"
+     "call": "3C"
     },
     {
      "seat": "N",
@@ -1567,7 +1568,7 @@
    "answer": {
     "contract": "6S",
     "declarer": "S",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 3♠: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nSyd: 4NT: essfråga med spader som trumf – tillsammans 33–35 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 3♣: hoppinkliv, 6–10 hp och sexkortsfärg (NS).\nNord: 3♠: fyrkortsstöd och 10–12 stödpoäng (invit).\nSyd: 4NT: essfråga med spader som trumf – tillsammans 33–35 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -1577,24 +1578,25 @@
     "ddTricks": 12,
     "rules": [
      "O-1F",
-     "MH-PASS",
-     "R1-DUBBELHOJ",
-     "MH-PASS-TYST-PARTNER",
+     "MH-HOPP",
+     "STORD-A-DUBBELHOJ",
+     "STORD-PASS",
      "SLAM-ESSFRAGA",
      "MH-PASS-TYST-PARTNER",
      "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
+     "STORD-PASS",
      "SLAM-BESLUT",
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
-     "MH-PASS-TYST-PARTNER"
+     "STORD-PASS"
     ],
     "comment": {
      "title": "Dubbelhöjning och slam",
      "text": "Syd öppnar 1♠ och Nord dubbelhöjer. Syd har stort extra och frågar efter ess. Ett fattas, och poängen räcker. 6♠ – tolv stick precis!",
      "tip": "Även en invit kan leda till slam.",
      "forAuction": "1S Pass 3S Pass 4NT Pass 5D Pass 6S Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "C3"
   },
