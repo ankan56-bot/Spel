@@ -29,3 +29,10 @@
 - Vänta tills expertgranskningen är klar: inga fler genererade givar (behåll G1–G16, 320 st), inga fler spelkommentarer (5 exempel finns), inga speltips om spelarens egna kort (krav om det byggs: klart inom 5 s, bara med WebAssembly-DDS).
 - Ordning: testadress för budmotor-grenen → dela upp js/bid/ostord.js → expertgranskningar och MOTHAND → slå ihop budmotor med iPad/iPhone.
 - Beslutat 2026-12-07: essfrågans skala i trumf är 5♣ = 0/4, 5♦ = 1/5, 5♥ = 2, 5♠ = 3 (fem nyckelkort: fyra ess och trumfkungen). Visar ingen trumfdam.
+
+## Budmotorn – luckor i motståndarbudgivning (2026-12-07)
+Fylls efter expertgranskningen av MOTHAND. Inget av detta är byggt. Sparat till senare (beslut 2026-12-08), Landy inkluderat.
+Mätning (3000 slumpgivar, 2026-12-08): ca 2,4 % av givarna har en tvåfärgshand över motståndarnas 1NT (motorn passar alltid), ca 0,5 % över starkt 2♣ och ca 3,7 % direkta tvåfärgshänder (5-5, 8+ hp) över andra öppningar (motorn passar i drygt hälften). Totalt ca 5 % av givarna. Nordisk Standard (nordisk_standard.pdf) har inget om Landy, tvåfärgsbud, utspelsdubbling, svarsdubbling eller Lightner – reglerna får bestämmas själva.
+- [ ] **Försvar mot motståndarnas 1NT och starka 2♣:** i dag passar motorn (`MH-PASS-STARK`). Behövs: Landy eller motsvarande, dubbling av 1NT och inkliv i färg.
+- [ ] **Tvåfärgsbud direkt över ett 1-bud:** överbud som visar 5-5 i två färger och 2NT för de två lägsta färgerna.
+- [ ] **Utspelsdubbling, svarsdubbling och Lightner.**
