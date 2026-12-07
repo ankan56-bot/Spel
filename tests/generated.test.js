@@ -9,8 +9,6 @@ let n = 0;
 for (const f of fs.readdirSync(dir).filter((x) => /^G\d+\.json$/.test(x))) {
   for (const d of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).deals) {
     n++;
-    // Facit väntar på omräkning (genererade givar pausade till expertgranskningen är klar; ändrat av sang-reglerna och 11 hp-öppningen 2026-12-07)
-    if (["G1-15", "G11-1", "G13-8", "G13-10", "G13-18", "G13-20", "G14-13", "G14-18", "G6-15", "G7-7", "G7-14", "G9-1", "G9-8", "G9-19"].includes(d.id)) continue;
     assert.deepStrictEqual(checkDeal(d).errors, [], d.id + ": givfel");
     assert.ok(d.meta && d.meta.theme && ["lätt", "medel", "svår"].includes(d.meta.difficulty) && d.meta.engine, d.id + ": meta");
     const first = d.auction.find((x) => x.call !== "Pass");

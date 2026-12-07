@@ -12,34 +12,34 @@
    "vulnerability": "Ingen",
    "hands": {
     "N": {
-     "S": "QT54",
-     "H": "3",
-     "D": "J",
-     "C": "AQJ8742"
+     "S": "KQ8",
+     "H": "A72",
+     "D": "A",
+     "C": "AJT752"
     },
     "E": {
-     "S": "A98763",
-     "H": "A976",
-     "D": "4",
-     "C": "T9"
+     "S": "A53",
+     "H": "T96",
+     "D": "JT954",
+     "C": "63"
     },
     "S": {
-     "S": "K",
-     "H": "K54",
-     "D": "Q98762",
-     "C": "K53"
+     "S": "T64",
+     "H": "KQ8543",
+     "D": "873",
+     "C": "K"
     },
     "W": {
-     "S": "J2",
-     "H": "QJT82",
-     "D": "AKT53",
-     "C": "6"
+     "S": "J972",
+     "H": "J",
+     "D": "KQ62",
+     "C": "Q984"
     }
    },
    "auction": [
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "2H"
     },
     {
      "seat": "W",
@@ -47,7 +47,7 @@
     },
     {
      "seat": "N",
-     "call": "4C"
+     "call": "4H"
     },
     {
      "seat": "E",
@@ -63,32 +63,32 @@
     }
    ],
    "answer": {
-    "contract": "4C",
-    "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 4♣: spärr, 6–10 hp med åttakortsfärg eller 7–4.\n\nSlutkontrakt: 4♣ av Nord (Nord–Syd). 4♣ går hem med 10 stick om alla spelar perfekt."
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 4♥: minst dubbeltonstöd och 17+ stödpoäng – slutbud.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
-    "seed": 1079242,
+    "seed": 901055075,
     "engine": "budmotor-2",
-    "ddTricks": 10,
+    "ddTricks": 12,
     "rules": [
-     "O-PASS",
-     "O-PASS",
-     "O-4",
+     "O-SVAG2",
      "MH-PASS",
-     "MALVAL-STOPP-PASS",
-     "MH-PASS"
+     "W2-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Spärröppning på fyrnivån",
-     "text": "Nord öppnar 4♣ – lång klöver, 6–10 hp. Spärren tar bort mycket budutrymme för motståndarna. Alla passar, och tio stick blir det precis.",
-     "tip": "Fyrnivåspärr = åttakortsfärg eller 7–4, svag hand.",
-     "forAuction": "Pass Pass 4C Pass Pass Pass"
+     "title": "Spärren och utgången",
+     "text": "Syd öppnar 2♥ med sex bra hjärter (KQ8543) och 8 hp. Nord har 18 hp och tre kort i hjärter, och med 26 hp tillsammans bjuder han utgång direkt, 4♥. Det finns ingen anledning att utforska mer när trumfen är bestämd. Dubbeldummy ger tolv stick.",
+     "tip": "Svag tvåa: partnern avgör – med utgångspoäng bjud 4♥ direkt.",
+     "forAuction": "2H Pass 4H Pass Pass Pass"
     }
    },
-   "openingLead": "D4"
+   "openingLead": "DK"
   },
   {
    "id": "G11-2",

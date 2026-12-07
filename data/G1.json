@@ -1602,70 +1602,58 @@
    "id": "G1-15",
    "section": "G:1",
    "board": 15,
-   "dealer": "S",
+   "dealer": "E",
    "vulnerability": "NS",
    "hands": {
     "N": {
-     "S": "K532",
-     "H": "KJ74",
-     "D": "AJ3",
-     "C": "A8"
+     "S": "KJ53",
+     "H": "T9",
+     "D": "965",
+     "C": "AT75"
     },
     "E": {
-     "S": "",
-     "H": "T9863",
-     "D": "KT852",
-     "C": "763"
+     "S": "64",
+     "H": "AQ42",
+     "D": "Q872",
+     "C": "Q98"
     },
     "S": {
-     "S": "J876",
-     "H": "A",
-     "D": "76",
-     "C": "KQJT42"
+     "S": "T82",
+     "H": "KJ73",
+     "D": "AKJ4",
+     "C": "K6"
     },
     "W": {
-     "S": "AQT94",
-     "H": "Q52",
-     "D": "Q94",
-     "C": "95"
+     "S": "AQ97",
+     "H": "865",
+     "D": "T3",
+     "C": "J432"
     }
    },
    "auction": [
     {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
      "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
      "call": "1NT"
     },
     {
-     "seat": "E",
+     "seat": "W",
      "call": "Pass"
     },
     {
-     "seat": "S",
+     "seat": "N",
      "call": "2C"
     },
     {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "2H"
-    },
-    {
      "seat": "E",
      "call": "Pass"
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "2H"
     },
     {
      "seat": "W",
@@ -1673,7 +1661,7 @@
     },
     {
      "seat": "N",
-     "call": "4S"
+     "call": "2NT"
     },
     {
      "seat": "E",
@@ -1689,18 +1677,17 @@
     }
    ],
    "answer": {
-    "contract": "4S",
-    "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 3NT: utgångsstyrka utan fit.\nNord: 4♠: partnern har visat fyra spader – vi har spaderfit.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+    "contract": "2NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 2NT: invit utan fit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). 2NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "1NT – Stayman",
-    "difficulty": "svår",
-    "seed": 1001497,
+    "difficulty": "medel",
+    "seed": 900116760,
     "engine": "budmotor-2",
-    "ddTricks": 10,
+    "ddTricks": 9,
     "rules": [
-     "O-PASS",
      "O-PASS",
      "O-1NT",
      "MH-PASS-STARK",
@@ -1708,21 +1695,19 @@
      "MH-PASS-TYST-PARTNER",
      "NT-ST-HJ",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-3NT",
+     "ST-R-2NT",
      "MH-PASS-TYST-PARTNER",
-     "ST-O-SPADER",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-I-UTGANG",
+     "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Öppnaren hittar spaderfiten",
-     "text": "Nord har båda högfärgerna och svarar 2♥. Syd har fyra spader och 11 hp och bjuder 3NT. Eftersom Syd frågade med Stayman men inte stödjer hjärter måste hen ha spader – så Nord bjuder 4♠. Tio stick, och 3NT hade varit sämre.",
-     "tip": "Öppnaren med båda högfärgerna rättar 3NT till 4♠.",
-     "forAuction": "Pass Pass 1NT Pass 2C Pass 2H Pass 3NT Pass 4S Pass Pass Pass"
+     "title": "Nej till inviten med minimum",
+     "text": "Syd öppnar 1NT med 15 hp. Nord har 8 hp och fyra spader och frågar med Stayman 2♣. Syd har fyra hjärter men inte fyra spader och svarar 2♥. Ingen högfärgsfit finns (Nord har bara två hjärter, Syd tre spader), så Nord inviterar med 2NT. Syd har bara minimum och passar. 2NT går hem, dubbeldummy ger nio stick.",
+     "tip": "Stayman hittar högfärgsfit – saknas den, spela sang.",
+     "forAuction": "Pass 1NT Pass 2C Pass 2H Pass 2NT Pass Pass Pass"
     }
    },
-   "openingLead": "HT"
+   "openingLead": "S9"
   },
   {
    "id": "G1-16",

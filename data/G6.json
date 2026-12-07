@@ -1619,50 +1619,38 @@
    "id": "G6-15",
    "section": "G:6",
    "board": 15,
-   "dealer": "W",
+   "dealer": "S",
    "vulnerability": "NS",
    "hands": {
     "N": {
-     "S": "Q852",
-     "H": "K543",
-     "D": "Q",
-     "C": "AT62"
+     "S": "QJ",
+     "H": "AQ53",
+     "D": "62",
+     "C": "KQJ52"
     },
     "E": {
-     "S": "7",
-     "H": "9762",
-     "D": "KT972",
-     "C": "K84"
+     "S": "KT853",
+     "H": "64",
+     "D": "Q53",
+     "C": "T94"
     },
     "S": {
-     "S": "KJ643",
-     "H": "AT",
-     "D": "AJ64",
-     "C": "J5"
+     "S": "A",
+     "H": "KT987",
+     "D": "A84",
+     "C": "A873"
     },
     "W": {
-     "S": "AT9",
-     "H": "QJ8",
-     "D": "853",
-     "C": "Q973"
+     "S": "97642",
+     "H": "J2",
+     "D": "KJT97",
+     "C": "6"
     }
    },
    "auction": [
     {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
      "seat": "S",
-     "call": "1S"
+     "call": "1H"
     },
     {
      "seat": "W",
@@ -1686,7 +1674,7 @@
     },
     {
      "seat": "N",
-     "call": "4S"
+     "call": "4H"
     },
     {
      "seat": "E",
@@ -1702,25 +1690,22 @@
     }
    ],
    "answer": {
-    "contract": "4S",
+    "contract": "4H",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nSyd: 3♠: ingen kortfärg, 16+ stödpoäng.\nNord: 4♠: tillsammans 29–32 stp – utgång.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i hjärter och 13+ stödpoäng, utgångskrav.\nSyd: 3♠: kortfärg (singelton eller renons) i spader.\nNord: 4♥: tillsammans 29–36 stp – utgång.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
-    "seed": 1044616,
+    "seed": 900641326,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 12,
     "rules": [
-     "O-PASS",
-     "O-PASS",
-     "O-PASS",
      "O-1F",
      "MH-PASS",
      "R1-STENBERG",
-     "MH-PASS-TYST-PARTNER",
-     "STEN-STARK",
+     "MH-R-PASS",
+     "STEN-KORT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
@@ -1728,13 +1713,13 @@
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Stöd, extra styrka – utgång",
-     "text": "Syd öppnar 1♠ och Nord har fyra spader och singel ruter. Stenberg, och Syd visar 16+ stödpoäng. Nord har bara 11 hp och bjuder 4♠. Elva stick.",
-     "tip": "Räkna båda sidors poäng innan du letar slam.",
-     "forAuction": "Pass Pass Pass 1S Pass 2NT Pass 3S Pass 4S Pass Pass Pass"
+     "title": "Nord ser singeln och nöjer sig",
+     "text": "Syd öppnar 1♥ och Nord har fyra hjärter och 15 hp: Stenbergs 2NT visar hjärterstöd och utgångsstyrka. Syd svarar 3♠ och visar singel spader. Nords ♠QJ är nu nästan värdelösa, och tillsammans har paret 30 hp, så Nord stannar i utgång, 4♥. Dubbeldummy ger tolv stick.",
+     "tip": "Efter Stenberg visar Syd kortfärg – räkna om värdet på honnörerna i den.",
+     "forAuction": "1H Pass 2NT Pass 3S Pass 4H Pass Pass Pass"
     }
    },
-   "openingLead": "HQ"
+   "openingLead": "C6"
   },
   {
    "id": "G6-16",
