@@ -7,7 +7,7 @@ const fs = require("fs"), path = require("path");
 const E = require("../js/engine.js"), R = require("../js/play-rules.js"), SD = require("../js/single-dummy.js");
 const SEAT = "NESW", NM = { N: "Nord", E: "Öst", S: "Syd", W: "Väst" }, SUIT = "♠♥♦♣", RK = "23456789TJQKA";
 const cn = (c) => SUIT[c.suit] + (RK[c.rank] === "T" ? "10" : RK[c.rank]);
-const SAMPLES = 24;
+const SAMPLES = 32; // samma tak som appen (play-ui: max 32 kortsittningar per beslut)
 
 function findDeal(id) {
   const f = JSON.parse(fs.readFileSync(path.join(__dirname, "../data", id.split("-")[0] + ".json"), "utf8"));
