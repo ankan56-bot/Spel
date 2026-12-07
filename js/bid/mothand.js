@@ -32,7 +32,7 @@
     return [
       // Balanserad 16–18 med håll bjuder 2NT före upplysningsdubbling även med 17+ (bokjämförelse D11-2)
       K("MH-SP-2NT", "2NT", (h) => L === 2 && h.balanced && h.hp >= 16 && h.hp <= 18 && h.stopper(X), { pts: [16, 18], bal: true, stop: X }, "2NT: 16–18 hp, balanserad med håll (NS)."),
-      K("MH-SP-UD", "Double", (h) => (h.hp >= 13 && h.len[X] <= 2 && others(h)) || h.hp >= 17, { pts: [13, 37], takeout: true, len: len(X, 0, 4) }, "Dubbelt: upplysning mot spärröppning (NS)."),
+      K("MH-SP-UD", "Double", (h) => (h.hp >= 13 && h.len[X] <= 2 && others(h) && !(h.hp < 17 && [0, 1, 2, 3].some((s) => s !== X && h.len[s] >= 6 && h.top3(s) >= 2))) || h.hp >= 17, { pts: [13, 37], takeout: true, len: len(X, 0, 4) }, "Dubbelt: upplysning mot spärröppning (NS)."),
       // Inkliv på fyrnivån i högfärg över en spärr: sexkortsfärg och 15+ hp (kompletterad logik, bokjämförelse B11-7)
       K("MH-SP-4M", (h, S) => { const c = [3, 2].filter((s) => s !== X && h.len[s] >= 6 && cheapLvl(S, s) === 4); return c.length ? bid(4, c[0]) : null; },
         (h) => h.hp >= 15, (c) => ({ pts: [15, 37], len: len(str(c), 6), signoff: true }), (h, S, c) => `${pretty(c)}: sexkortsfärg och 15+ hp – utgång över spärren.`, () => false),
@@ -41,6 +41,12 @@
       K("MH-PASS", "Pass", () => true, {}, "Pass."),
     ];
   }
+  /** Färgval i svar på partnerns dubbling: längsta färgen; lika långa färger → den högsta, utom två fyrkorts högfärger där hjärter går före spader (beslut 2026-12-08, bokjämförelse E8-2, E8-9). */
+  const respSuit = (h, suits) => {
+    const max = Math.max(...suits.map((s) => h.len[s])), top = suits.filter((s) => h.len[s] === max);
+    if (max < 5 && top.includes(2) && top.includes(3)) return 2;
+    return Math.max(...top);
+  };
   function mhAdv(oc, ours) {
     const X = str(oc);
     if (ours === "Double") return [
@@ -56,10 +62,10 @@
         (c) => ({ pts: [10, 12], len: len(str(c), 5), invite: true }), (h, S, c) => `${pretty(c)}: 11–12 stp och femkortsfärg, invit.`, (c) => isSuit(c) && lvl(c) === 3),
       K("MH-UD-2NT", "2NT", (h) => h.hp >= 10 && h.hp <= 12 && h.stopper(X), { pts: [10, 12], stop: X, invite: true }, "2NT: 10–12 hp och håll (NS)."),
       K("MH-UD-OVERBUD2", (h, S) => S.cheapest(X), (h) => h.hp >= 10, { pts: [10, 37], force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 10+ hp, krav (NS).`, () => false),
-      K("MH-UD-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 4 && h.stp(s, 3) >= 8 && h.stp(s, 3) <= 10); if (!c.length) return null; const s = pickSuit(h, c) ?? c[0]; const l = cheapLvl(S, s); return l + 1 <= 3 ? bid(l + 1, s) : null; },
+      K("MH-UD-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 4 && h.stp(s, 3) >= 8 && h.stp(s, 3) <= 10); if (!c.length) return null; const s = respSuit(h, c); const l = cheapLvl(S, s); return l + 1 <= 3 ? bid(l + 1, s) : null; },
         (h) => h.hp >= 6 && h.hp <= 9, (c) => ({ pts: [6, 9], len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: hopp – 8–10 stp och fyrkortsfärg.`, () => false),
       K("MH-UD-1NT", "1NT", (h) => h.hp >= 6 && h.hp <= 9 && h.stopper(X), { pts: [6, 9], stop: X }, "1NT: 6–9 hp och håll i öppningsfärgen (NS)."),
-      K("MH-UD-FARG", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X).sort((a, b) => h.len[b] - h.len[a] || b - a); return S.cheapest(c[0]); }, () => true,
+      K("MH-UD-FARG", (h, S) => S.cheapest(respSuit(h, [3, 2, 1, 0].filter((s) => s !== X))), () => true,
         (c) => ({ pts: [0, 9], len: len(str(c), 3) }), (h, S, c) => `${pretty(c)}: lägsta nivå, 0–7 hp (NS) – längsta objudna färgen.`, (c) => isSuit(c) && str(c) !== X),
     ];
     if (ours === "1NT") return NT(1, 15, 17, false).R;
@@ -103,7 +109,7 @@
       K("MH-SPUD-OVERBUD", (h, S) => S.cheapest(X), (h) => h.hp >= 13, { pts: [13, 37], force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 13+ hp, krav, söker rätt utgång.`, () => false),
       K("MH-SPUD-HOPP", (h, S) => { const c = majors(h, S, 4).filter((s) => cheapLvl(S, s) === 2); return c.length ? bid(3, c[0]) : null; }, (h) => h.hp >= 8 && h.hp <= 10,
         (c) => ({ pts: [8, 10], len: len(str(c), 4), invite: true }), (h, S, c) => `${pretty(c)}: hopp – 8–10 hp och fyrkortsfärg, invit.`, () => false),
-      K("MH-SPUD-FARG", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X).sort((a, b) => h.len[b] - h.len[a] || b - a); return S.cheapest(c[0]); }, () => true,
+      K("MH-SPUD-FARG", (h, S) => S.cheapest(respSuit(h, [3, 2, 1, 0].filter((s) => s !== X))), () => true,
         (c) => ({ pts: [0, 10], len: len(str(c), 3) }), (h, S, c) => `${pretty(c)}: lägsta nivå i längsta objudna färgen – partnern har bett mig bjuda.`, (c) => isSuit(c) && str(c) !== X),
     ];
   }

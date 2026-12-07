@@ -141,3 +141,5 @@ Bokjämförelsen: 6 fler spärröppningar rätt (B10-1, B10-3, C9-3, C10-2, D11-
 - Naturligt inkliv även efter att motståndarna öppnat och svarat (MH-R-INKLIV).
 - Höjning av partnerns inkliv lovar trekortsstöd.
 - Fritt bud efter partnerns upplysningsdubbling när motståndaren bjuder (MH-UD-FRI, 7–12 hp, femkortsfärg).
+
+**Rättningar 2026-12-08 (bokjämförelse E8-2, E8-9, E11-11):** svar på partnerns dubbling väljer vid lika långa färger den högsta, men hjärter före spader med 4–4 i högfärgerna; hopp med 8–10 stp går därför i fyrkortshögfärg före lågfärg. Mot spärr bjuds en stark sexkortsfärg (två topphonnörer, under 17 hp) naturligt i stället för upplysningsdubbling.
