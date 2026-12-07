@@ -23,8 +23,9 @@
       return s == null ? null : bid(2, s);
     }, (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6, 6) }),
       (h, S, c) => `${pretty(c)}: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.`, (c) => /^2[DHS]$/.test(c)),
-    K("O-1F", (h) => bid(1, openSuit(h)), (h) => h.hp >= 12 && h.hp <= 19,
-      (c) => ({ pts: [12, 19], len: len(str(c), 4) }),
+    // Beslut 2026-12-07: 11 hp öppnar med sexkortsfärg eller singleton/renons (E1-1, E1-2, E1-6 m.fl. i Plus-boken)
+    K("O-1F", (h) => bid(1, openSuit(h)), (h) => (h.hp >= 12 && h.hp <= 19) || (h.hp === 11 && h.len.some((l) => l >= 6 || l <= 1)),
+      (c) => ({ pts: [11, 19], len: len(str(c), 4) }),
       (h, S, c) => `${pretty(c)}: 12–19 hp och minst fyrkortsfärg. ${h.len[str(c)] >= 5 ? "Längsta färgen (vid två lika långa femkortsfärger den högsta)." : (h.shape === "4441" ? "Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen." : "Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.")}`,
       (c) => /^1[CDHS]$/.test(c)),
     K("O-PASS", "Pass", () => true, { pts: [0, 19] }, "Pass: ingen öppning passar handen."),
