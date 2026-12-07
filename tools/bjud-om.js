@@ -44,7 +44,7 @@ for (const f of fs.readdirSync(dir).filter((f) => /^G\d+\.json$/.test(f)).sort((
     const nd = G.buildDeal({ ...d, auction: log }, log, calls, tricks, theme, { id: d.id, section: d.section, board: d.board, seed: d.meta && d.meta.seed });
     if (d.meta && d.meta.playComment && before !== after) { nd.meta.playComment = d.meta.playComment; nd.meta.playCommentNeedsReview = true; playReview.push(d.id + " (budgivningen ändrad)"); }
     else if (d.meta && d.meta.playComment) { nd.meta.playComment = d.meta.playComment; if (d.meta.playCommentNeedsReview) nd.meta.playCommentNeedsReview = true; }
-    if (d.meta && d.meta.comment) { nd.meta.comment = d.meta.comment; if (before !== after) { nd.meta.commentNeedsReview = true; review.push(d.id); } }
+    if (d.meta && d.meta.comment) { nd.meta.comment = d.meta.comment; if (before !== after || d.meta.commentNeedsReview || (d.meta.comment.forAuction && d.meta.comment.forAuction !== after)) { nd.meta.commentNeedsReview = true; review.push(d.id); } }
     if (before !== after) { changed++; diffs.push(`${d.id} (${theme.name})\n  före:  ${before.split(" ").map(C.pretty).join(" ")}\n  efter: ${after.split(" ").map(C.pretty).join(" ")}`); }
     return nd;
   });

@@ -16,7 +16,8 @@
     const others = (h) => [0, 1, 2, 3].filter((s) => s !== X).every((s) => h.len[s] >= 3);
     if (L === 1) return [
       K("MH-1NT", "1NT", (h) => h.balanced && h.hp >= 15 && h.hp <= 17 && h.stopper(X), { pts: [15, 17], bal: true, stop: X }, `1NT-inkliv: 15–17 hp med håll i ${NAME[X]} (NS).`),
-      K("MH-UD", "Double", (h) => (h.hp >= 12 && h.len[X] <= 2 && others(h)) || h.hp >= 17, { pts: [12, 37], len: len(X, 0, 4), takeout: true },
+      // Med femkorts högfärg och 12–16 hp kliver man hellre in i färgen (NS: inkliv 12–17; bokjämförelse A11-1, B8-5, B8-7, C1-12)
+      K("MH-UD", "Double", (h) => (h.hp >= 12 && h.len[X] <= 2 && others(h) && ![2, 3].some((s) => s !== X && h.len[s] >= 5)) || h.hp >= 17, { pts: [12, 37], len: len(X, 0, 4), takeout: true },
         "Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS)."),
       K("MH-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 6 && h.top3(s) >= 2); if (!c.length) return null; const l = cheapLvl(S, c[0]); return l + 1 <= 3 ? bid(l + 1, c[0]) : null; },
         (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6) }), (h, S, c) => `${pretty(c)}: hoppinkliv, 6–10 hp och sexkortsfärg (NS).`, () => false),
@@ -30,6 +31,9 @@
     return [
       K("MH-SP-UD", "Double", (h) => (h.hp >= 13 && h.len[X] <= 2 && others(h)) || h.hp >= 17, { pts: [13, 37], takeout: true, len: len(X, 0, 4) }, "Dubbelt: upplysning mot spärröppning (NS)."),
       K("MH-SP-2NT", "2NT", (h) => L === 2 && h.balanced && h.hp >= 16 && h.hp <= 18 && h.stopper(X), { pts: [16, 18], bal: true, stop: X }, "2NT: 16–18 hp, balanserad med håll (NS)."),
+      // Inkliv på fyrnivån i högfärg över en spärr: sexkortsfärg och 15+ hp (kompletterad logik, bokjämförelse B11-7)
+      K("MH-SP-4M", (h, S) => { const c = [3, 2].filter((s) => s !== X && h.len[s] >= 6 && cheapLvl(S, s) === 4); return c.length ? bid(4, c[0]) : null; },
+        (h) => h.hp >= 15, (c) => ({ pts: [15, 37], len: len(str(c), 6), signoff: true }), (h, S, c) => `${pretty(c)}: sexkortsfärg och 15+ hp – utgång över spärren.`, () => false),
       K("MH-SP-INKLIV", (h, S) => { const c = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= (cheapLvl(S, s) >= 3 ? 6 : 5) && cheapLvl(S, s) <= 3); return c.length ? S.cheapest(pickSuit(h, c)) : null; },
         (h, S) => h.hp >= 12 && h.hp <= 17, (c) => ({ pts: [12, 17], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: naturligt inkliv.`, (c) => isSuit(c) && lvl(c) <= 3),
       K("MH-PASS", "Pass", () => true, {}, "Pass."),
@@ -56,7 +60,8 @@
     const Y = str(ours), jump = lvl(ours) > (rankOf(1, Y) > rankOf(lvl(oc), X) ? 1 : 2);
     if (jump) return null;
     return [
-      K("MH-A-OVERBUD", (h, S) => S.cheapest(X), (h) => h.hp >= 10 && h.len[Y] >= 3, { pts: [10, 37], len: len(Y, 3), force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 10+ hp och trekortsstöd (NS).`, (c) => isSuit(c) && str(c) === X),
+      // Efter inkliv i lågfärg: balanserad hand med håll bjuder hellre sang (siktar på 3NT) än överbud (bokjämförelse A11-3, A11-8, B7-6)
+      K("MH-A-OVERBUD", (h, S) => S.cheapest(X), (h) => h.hp >= 10 && h.len[Y] >= 3 && !(Y < 2 && h.balanced && h.stopper(X) && h.hp <= 13), { pts: [10, 37], len: len(Y, 3), force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 10+ hp och trekortsstöd (NS).`, (c) => isSuit(c) && str(c) === X),
       K("MH-A-3NT", "3NT", (h) => h.hp >= 14 && h.balanced && h.stopper(X), { pts: [14, 37], stop: X, signoff: true }, "3NT: 14+ hp, balanserad med bra håll (NS)."),
       K("MH-A-2NT", "2NT", (h) => h.hp >= 11 && h.hp <= 13 && h.balanced && h.stopper(X), { pts: [11, 13], stop: X, invite: true }, "2NT: 11–13 hp, balanserad med håll (NS)."),
       K("MH-A-1NT", "1NT", (h) => h.hp >= 8 && h.hp <= 10 && h.balanced && h.stopper(X), { pts: [8, 10], stop: X }, "1NT: 8–10 hp, balanserad med håll (NS)."),

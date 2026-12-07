@@ -1,7 +1,7 @@
 {
  "section": "G14",
  "source": "Budmotorn (generator)",
- "engine": "budmotor-1",
+ "engine": "budmotor-2",
  "theme": "Svar efter inkliv",
  "deals": [
   {
@@ -79,7 +79,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1102967,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-1F",
@@ -183,7 +183,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 901377209,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-1F",
@@ -285,7 +285,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1103562,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 6,
     "rules": [
      "O-PASS",
@@ -378,7 +378,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "lätt",
     "seed": 1103607,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-PASS",
@@ -467,13 +467,13 @@
    "answer": {
     "contract": "3H",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nÖst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 3♥: fyrkortsstöd och 10–12 stödpoäng (invit).\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 3♥: fyrkortsstöd och 10–12 stödpoäng (invit).\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar efter inkliv",
     "difficulty": "lätt",
     "seed": 1103657,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-PASS",
@@ -573,7 +573,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1103685,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -682,7 +682,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1103879,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -789,7 +789,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 901424062,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-PASS",
@@ -907,7 +907,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 901431538,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -1016,7 +1016,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1104298,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -1110,7 +1110,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "lätt",
     "seed": 1104381,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 8,
     "rules": [
      "O-PASS",
@@ -1207,13 +1207,13 @@
    "answer": {
     "contract": "2C",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♣: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nÖst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 1NT: 6–10 hp med håll i spader.\nNord: 2♣: femkortsfärg (kompletterad logik, NS s.3).\n\nSlutkontrakt: 2♣ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2♣ en straff om alla spelar perfekt (7 stick)."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nÖst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 1NT: 6–10 hp med håll i spader.\nNord: 2♣: femkortsfärg (kompletterad logik, NS s.3).\n\nSlutkontrakt: 2♣ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2♣ en straff om alla spelar perfekt (7 stick)."
    },
    "meta": {
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1104408,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 7,
     "rules": [
      "O-PASS",
@@ -1291,7 +1291,7 @@
     },
     {
      "seat": "E",
-     "call": "2H"
+     "call": "Pass"
     },
     {
      "seat": "S",
@@ -1321,13 +1321,13 @@
    "answer": {
     "contract": "4S",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nNord: 1♠: naturligt, 6+ hp – rondkrav.\nÖst: 2♥: tillsammans 11–18 stp – konkurrerar med 8 gemensamma trumf.\nSyd: 3♦: sexkortsfärg, 15–17 hp.\nNord: 4♠: tillsammans 29–33 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nNord: 1♠: naturligt, 6+ hp – rondkrav.\nSyd: 3♦: sexkortsfärg, 15–17 hp.\nNord: 4♠: tillsammans 29–33 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1105125,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -1335,19 +1335,19 @@
      "O-1F",
      "MH-INKLIV",
      "STORD-A-NY",
-     "STORD-KONKURRENS",
-     "OH3-OMBUD",
      "STORD-PASS",
+     "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
-     "STORD-PASS"
+     "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Sexkortsfärg och spaderutgång",
-     "text": "Syd öppnar 1♦ och Väst kliver in med 1♥. Nord visar spader, Öst höjer hjärter, och Syd hoppar till 3♦ – sexkortsfärg och extra. Nord bjuder 4♠. Elva stick.",
-     "tip": "Hopp i egen färg = sexkortsfärg och 15–17 hp.",
-     "forAuction": "Pass Pass 1D 1H 1S 2H 3D Pass 4S Pass Pass Pass"
+     "title": "Ny färg och utgång",
+     "text": "Syd öppnar 1♦ och Väst kliver in med 1♥. Nord visar sexkorts spader på ettnivån. Syd hoppar till 3♦ – sexkortsfärg och 15–17 hp. Nord räknar och bjuder 4♠. Elva stick.",
+     "tip": "Hopp i egen färg efter inkliv betyder samma sak som utan: 15–17 och sexkortsfärg.",
+     "forAuction": "Pass Pass 1D 1H 1S Pass 3D Pass 4S Pass Pass Pass"
     }
    },
    "openingLead": "H4"
@@ -1407,7 +1407,7 @@
     },
     {
      "seat": "E",
-     "call": "2S"
+     "call": "Pass"
     },
     {
      "seat": "S",
@@ -1429,13 +1429,13 @@
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nNord: 2♦: naturligt, 11+ hp (10+ med sexkortsfärg) – rondkrav.\nÖst: 2♠: tillsammans 16–23 stp – konkurrerar med 7 gemensamma trumf.\nSyd: 3NT: tillsammans 25–26 hp – utgång.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nNord: 2♦: naturligt, 11+ hp (10+ med sexkortsfärg) – rondkrav.\nSyd: 3NT: tillsammans 25–26 hp – utgång.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1105440,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -1443,20 +1443,20 @@
      "O-1F",
      "MH-INKLIV",
      "STORD-A-NY",
-     "STORD-KONKURRENS",
-     "MALVAL-UTGANG",
      "STORD-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
     ],
     "comment": {
-     "title": "Ny färg och 3NT",
-     "text": "Syd öppnar 1♣ och Väst kliver in med 1♥. Nord visar ruter, och Syd med håll i båda högfärgerna bjuder 3NT. Elva stick.",
-     "tip": "Håll i deras färg + värden = 3NT.",
-     "forAuction": "Pass Pass 1C 1H 2D 2S 3NT Pass Pass Pass"
+     "title": "Naturlig ny färg och 3NT",
+     "text": "Syd öppnar 1♣ och Väst kliver in med 1♥. Nord visar ruter på tvånivån – 11+ hp, rondkrav. Syd har hjärterhåll och 15 hp och bjuder 3NT. Elva stick.",
+     "tip": "Håll i deras färg + utgångsvärden = 3NT.",
+     "forAuction": "Pass Pass 1C 1H 2D Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "SQ"
+   "openingLead": "H5"
   },
   {
    "id": "G14-15",
@@ -1537,7 +1537,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1105524,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-PASS",
@@ -1638,7 +1638,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1105610,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -1735,7 +1735,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "lätt",
     "seed": 1105714,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -1845,13 +1845,13 @@
    "answer": {
     "contract": "4H",
     "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nÖst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 2♥: naturligt, 11+ hp (10+ med sexkortsfärg) – rondkrav.\nNord: 3♥: tillsammans 23–24 stp – billigaste bud i fitfärgen.\nSyd: 4♥: tillsammans 29–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 2♥: naturligt, 11+ hp (10+ med sexkortsfärg) – rondkrav.\nNord: 3♥: tillsammans 23–24 stp – billigaste bud i fitfärgen.\nSyd: 4♥: tillsammans 29–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1106385,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -1928,7 +1928,23 @@
     },
     {
      "seat": "W",
-     "call": "3C"
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     },
     {
      "seat": "N",
@@ -1937,41 +1953,40 @@
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3C",
-    "declarer": "E",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 2♣: inkliv, 12–17 hp och femkortsfärg (NS).\nSyd: 2♥: naturligt, 11+ hp (10+ med sexkortsfärg) – rondkrav.\nVäst: 3♣: tillsammans 20–25 stp – konkurrerar med 10 gemensamma trumf.\nNord: pass: tillsammans 24–32 stp – inget mer att bjuda.\n\nSlutkontrakt: 3♣ av Öst (Öst–Väst). 3♣ går hem med 9 stick om alla spelar perfekt."
+    "contract": "2NT",
+    "declarer": "S",
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 2♣: inkliv, 12–17 hp och femkortsfärg (NS).\nSyd: 2♥: naturligt, 11+ hp (10+ med sexkortsfärg) – rondkrav.\nNord: 2♠: sexkortsfärg, 12–14 hp.\nSyd: 2NT: tillsammans 23–25 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). 2NT går hem med 8 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar efter inkliv",
-    "difficulty": "lätt",
+    "difficulty": "medel",
     "seed": 1106721,
-    "engine": "budmotor-1",
-    "ddTricks": 9,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
     "rules": [
      "O-PASS",
      "O-1F",
      "MH-INKLIV",
      "STORD-A-NY",
-     "STORD-KONKURRENS",
+     "STORD-PASS",
+     "OH4-2O1-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
-     "STORD-PASS"
+     "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Motståndarna tar delkontraktet",
-     "text": "Nord öppnar 1♠ och Öst kliver in med 2♣. Syd visar hjärter, men Väst konkurrerar med 3♣. Nio stick för Öst–Väst.",
-     "tip": "Tio trumf hos motståndarna gör dem svåra att slå.",
-     "forAuction": "Pass 1S 2C 2H 3C Pass Pass Pass"
+     "title": "Ny färg efter inkliv – och stopp i 2NT",
+     "text": "Nord öppnar 1♠ och Öst kliver in med 2♣. Syd visar hjärter på tvånivån. Nord återbjuder sexkorts spader. Syd har klöverhåll och inviterar med 2NT, och Nord med minimum passar. Åtta stick precis.",
+     "tip": "Ny färg på tvånivån efter inkliv = 11+ hp – men inte utgångskrav.",
+     "forAuction": "Pass 1S 2C 2H Pass 2S Pass 2NT Pass Pass Pass"
     }
    },
-   "openingLead": "S8"
+   "openingLead": "CT"
   },
   {
    "id": "G14-20",
@@ -2060,7 +2075,7 @@
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1107103,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",

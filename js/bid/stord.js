@@ -31,8 +31,10 @@
     const negOK = (h, S) => {
       if (h.hp < negMin) return false;
       if (U.length === 1) return h.len[U[0]] === 4 || (h.len[U[0]] >= 5 && !natOK(h, S, U[0]));
-      if (U.length === 2) return (h.len[2] >= 4 && h.len[3] >= 4) || ([2, 3].some((m) => h.len[m] >= 4) && ![2, 3].some((m) => natOK(h, S, m)));
-      if (L === 1) return h.hp >= 8 && [0, 1].some((m) => m !== X && h.len[m] >= 4);
+      // STÖRD 14.2: exakt fyra kort i högfärgen ger DUBBELT, minst fem kort ger naturligt färgbud
+      if (U.length === 2) return ![2, 3].some((m) => h.len[m] >= 5 && natOK(h, S, m)) && [2, 3].some((m) => h.len[m] >= 4);
+      // 1♥-(1♠): naturligt 2♣/2♦ med tvånivåstyrka och femkortsfärg går före dubbelt (STÖRD 14.2)
+      if (L === 1) return h.hp >= 8 && [0, 1].some((m) => m !== X && h.len[m] >= 4) && ![0, 1].some((m) => h.len[m] >= 5 && natOK(h, S, m));
       return L === 2 && h.hp >= 8;
     };
     const negShows = () => {
@@ -149,7 +151,7 @@
     const st = (h) => h.stp(X, openLvl === 2 ? 6 : 7);
     return [
       K("STORD-E-STRAFF", "Double", (h) => Y != null && h.len[Y] >= 4 && h.hp >= 10, { penalty: true, pts: [10, 37] }, "Dubbelt: straff."),
-      K("STORD-E-UTGANG", (h, S) => (S.ok(bid(4, X)) ? bid(4, X) : null), (h) => X >= 2 && h.len[X] >= 2 && st(h) + 6 >= 26, { signoff: true },
+      K("STORD-E-UTGANG", (h, S) => (S.ok(bid(4, X)) ? bid(4, X) : null), (h) => X >= 2 && h.len[X] >= 2 && st(h) >= (openLvl === 2 ? 17 : 15), { signoff: true },
         `4${S_(X)}: stöd och utgångsstyrka.`, (c) => c === bid(4, X)),
       K("STORD-E-3NT", "3NT", (h) => h.hp >= 17 && h.len[X] >= 2 && [0, 1, 2, 3].filter((s) => s !== X).every((s) => h.stopper(s)), { signoff: true, stop: Y }, "3NT: 17+ hp och håll."),
       K("STORD-E-NY", (h, S) => { const c = [0, 1, 2, 3].filter((s) => s !== X && s !== Y && h.len[s] >= 6 && cheapLvl(S, s) <= 3); return c.length ? S.cheapest(pickSuit(h, c)) : null; },

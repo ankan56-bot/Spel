@@ -11,7 +11,7 @@ const { THEMES, difficulty, NS } = require("./teman.js");
 
 const PER = +(process.argv[2] || 20), SEED0 = +(process.argv[3] || 1);
 const ONLY = (process.argv.find((a) => a.startsWith("--tema=")) || "").split("=")[1]; // t.ex. --tema=12 eller --tema=3,12
-const ENGINE = "budmotor-1";
+const ENGINE = "budmotor-2";
 const RK = "23456789TJQKA", SU = "SHDC", SEATS = "NESW";
 const SEATNAME = { N: "Nord", E: "Öst", S: "Syd", W: "Väst" };
 const VUL = ["Ingen", "NS", "ÖV", "Alla", "NS", "ÖV", "Alla", "Ingen", "ÖV", "Alla", "Ingen", "NS", "Alla", "Ingen", "NS", "ÖV"];

@@ -1,7 +1,7 @@
 {
  "section": "G12",
  "source": "Budmotorn (generator)",
- "engine": "budmotor-1",
+ "engine": "budmotor-2",
  "theme": "Slam och essfråga",
  "deals": [
   {
@@ -101,13 +101,13 @@
    "answer": {
     "contract": "5S",
     "declarer": "S",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♠: fyrkortsstöd och 12–15 stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 30–33 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♠: fyrkortsstöd och 12–15 stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 30–33 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1087384,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -226,7 +226,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1087553,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-1NT",
@@ -354,7 +354,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1087560,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -481,7 +481,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1087666,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-2NT",
@@ -587,7 +587,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1087777,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -708,7 +708,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1088142,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-1NT",
@@ -818,7 +818,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1088614,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-1F",
@@ -944,7 +944,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1088835,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -1055,7 +1055,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1089376,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-1F",
@@ -1181,7 +1181,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1089763,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -1290,13 +1290,13 @@
    "answer": {
     "contract": "6H",
     "declarer": "S",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger öppnas den lägsta.\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♥: fyrkortsstöd och 19–21 stödpoäng.\nSyd: 6♥: tillsammans 34–34 stp – lillslam.\n\nSlutkontrakt: 6♥ av Syd (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♥: fyrkortsstöd och 19–21 stödpoäng.\nSyd: 6♥: tillsammans 34–34 stp – lillslam.\n\nSlutkontrakt: 6♥ av Syd (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1089848,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-PASS",
@@ -1427,7 +1427,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1090026,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-2C",
@@ -1547,7 +1547,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1090028,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-1F",
@@ -1655,7 +1655,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1090070,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-1F",
@@ -1777,7 +1777,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1090137,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-1NT",
@@ -1907,7 +1907,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1090512,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -2058,7 +2058,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1090526,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -2178,7 +2178,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1090569,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-PASS",
@@ -2289,7 +2289,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1090948,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-PASS",
@@ -2412,7 +2412,7 @@
     "theme": "Slam och essfråga",
     "difficulty": "svår",
     "seed": 1091224,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-1NT",

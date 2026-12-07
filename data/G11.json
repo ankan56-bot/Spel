@@ -1,7 +1,7 @@
 {
  "section": "G11",
  "source": "Budmotorn (generator)",
- "engine": "budmotor-1",
+ "engine": "budmotor-2",
  "theme": "Svag tvåa och spärr",
  "deals": [
   {
@@ -71,7 +71,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079242,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -161,7 +161,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079285,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -170,7 +170,7 @@
      "MH-SP-UD",
      "STORD-E-PASS",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS"
+     "MALVAL-SPARROPPNARE-PASS"
     ],
     "comment": {
      "title": "Spärren dubblas – men går hem",
@@ -246,20 +246,20 @@
    "answer": {
     "contract": "2S",
     "declarer": "E",
-    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nNord: Pass: utgång är inte möjlig.\nÖst: 2♠: naturligt inkliv.\nSyd: pass: tillsammans 12–20 stp – inget mer att bjuda.\n\nSlutkontrakt: 2♠ av Öst (Öst–Väst). 2♠ går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nNord: Pass: utgång är inte möjlig.\nÖst: 2♠: naturligt inkliv.\nSyd: pass: spärröppnaren har redan beskrivit handen – partnern bestämmer.\n\nSlutkontrakt: 2♠ av Öst (Öst–Väst). 2♠ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079286,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-SVAG2",
      "MH-PASS",
      "W2-PASS",
      "MH-SP-INKLIV",
-     "STORD-PASS",
+     "MALVAL-SPARROPPNARE-PASS",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
     ],
@@ -343,7 +343,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079287,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -352,7 +352,7 @@
      "MH-SP-INKLIV",
      "STORD-E-PASS",
      "MALVAL-STOPP-PASS",
-     "STORD-PASS"
+     "MALVAL-SPARROPPNARE-PASS"
     ],
     "comment": {
      "title": "Inkliv på trenivån",
@@ -422,7 +422,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079395,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 8,
     "rules": [
      "O-SVAG2",
@@ -506,14 +506,14 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079482,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-3",
      "MH-SP-INKLIV",
      "STORD-E-STRAFF",
      "MALVAL-STOPP-PASS",
-     "STORD-PASS",
+     "MALVAL-SPARROPPNARE-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
@@ -598,21 +598,21 @@
    "answer": {
     "contract": "4S",
     "declarer": "N",
-    "explanation": "Syd: 3♦: spärr, 6–10 hp och sjukortsfärg med minst två av ess, kung, dam.\nNord: 3♠: tillsammans 24–28 stp – utgång möjlig men inte säker, invit.\nSyd: 4♠: tillsammans minst 7 hp – preferens till partnerns färg.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Syd: 3♦: spärr, 6–10 hp och sjukortsfärg med minst två av ess, kung, dam.\nNord: 3♠: egen femkortsfärg och 14+ hp – krav, öppnaren stöder med tre kort.\nSyd: 4♠: tillsammans minst 24 stp – billigaste bud i fitfärgen.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079490,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-3",
      "MH-PASS",
-     "MALVAL-INVIT",
+     "SP3-NY",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PREFERENS",
+     "MALVAL-STOPP-FIT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
@@ -693,7 +693,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079513,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-SVAG2",
@@ -779,7 +779,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079533,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-PASS",
@@ -787,7 +787,7 @@
      "MH-SP-INKLIV",
      "STORD-E-PASS",
      "MALVAL-STOPP-PASS",
-     "STORD-PASS"
+     "MALVAL-SPARROPPNARE-PASS"
     ],
     "comment": {
      "title": "Motståndarna kliver in",
@@ -857,12 +857,12 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079843,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 8,
     "rules": [
      "O-3",
      "MH-PASS",
-     "MALVAL-STOPP-PASS",
+     "SP3-PASS",
      "MH-PASS"
     ],
     "comment": {
@@ -937,7 +937,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079891,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -1020,20 +1020,20 @@
    "answer": {
     "contract": "2H",
     "declarer": "N",
-    "explanation": "Nord: 2♥: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nSyd: Pass: utgång är inte möjlig.\nVäst: Dubbelt: upplysning mot spärröppning (NS).\nNord: pass: tillsammans 11–19 stp – stannar i nuvarande kontrakt.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 8 stick om alla spelar perfekt."
+    "explanation": "Nord: 2♥: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nSyd: Pass: utgång är inte möjlig.\nVäst: Dubbelt: upplysning mot spärröppning (NS).\nNord: pass: spärröppnaren har redan beskrivit handen – partnern bestämmer.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 8 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1079939,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 8,
     "rules": [
      "O-SVAG2",
      "MH-PASS",
      "W2-PASS",
      "MH-SP-UD",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-SPARROPPNARE-PASS",
      "STORD-PASS",
      "MALVAL-STOPP-PASS"
     ],
@@ -1089,35 +1089,45 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4H"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3H",
+    "contract": "4H",
     "declarer": "S",
-    "explanation": "Syd: 3♥: spärr, 6–10 hp och sjukortsfärg med minst två av ess, kung, dam.\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). 3♥ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: 3♥: spärr, 6–10 hp och sjukortsfärg med minst två av ess, kung, dam.\nNord: 4♥: utgång – styrka nog mittemot spärren (partnerns långa färg ger stick).\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1081246,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-3",
      "MH-PASS",
-     "MALVAL-STOPP-PASS",
-     "MH-PASS"
+     "SP3-4M",
+     "MH-PASS-TYST-PARTNER",
+     "SP-SLUTBUD-PASS",
+     "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Spärr som slutbud",
-     "text": "Syd öppnar 3♥ och alla passar. Tolv stick – Nord hade mer än vanligt, men det är svårt att veta.",
-     "tip": "Svararen höjer med fit och styrka.",
-     "forAuction": "3H Pass Pass Pass"
+     "title": "Höj spärren till utgång",
+     "text": "Syd öppnar 3♥ med sju hjärter. Nord har 14 hp och fyra hjärter – partnerns långa färg ger många stick, och Nords honnörer fyller ut resten. Nord bjuder 4♥ direkt. Tolv stick.",
+     "tip": "Mittemot en spärr: räkna stick, inte poäng. Med stöd och 14+ hp: bjud utgång.",
+     "forAuction": "3H Pass 4H Pass Pass Pass"
     }
    },
    "openingLead": "DT"
@@ -1193,7 +1203,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1081512,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-PASS",
@@ -1276,14 +1286,14 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1081585,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-SVAG2",
      "MH-SP-UD",
      "STORD-E-PASS",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS"
+     "MALVAL-SPARROPPNARE-PASS"
     ],
     "comment": {
      "title": "Dubblad svag tvåa",
@@ -1357,7 +1367,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1081697,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -1444,18 +1454,18 @@
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Syd: 3♣: spärr, 6–10 hp och sjukortsfärg med minst två av ess, kung, dam.\nNord: 3♠: tillsammans 24–28 stp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans minst 8 hp – billigaste sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Syd: 3♣: spärr, 6–10 hp och sjukortsfärg med minst två av ess, kung, dam.\nNord: 3♠: egen femkortsfärg och 14+ hp – krav, öppnaren stöder med tre kort.\nSyd: 3NT: tillsammans minst 22 hp – billigaste sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1081735,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-3",
      "MH-PASS",
-     "MALVAL-INVIT",
+     "SP3-NY",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-NT",
      "MH-PASS-TYST-PARTNER",
@@ -1530,7 +1540,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1081738,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-SVAG2",
@@ -1622,7 +1632,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1081815,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-SVAG2",
@@ -1706,7 +1716,7 @@
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1082508,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 8,
     "rules": [
      "O-PASS",

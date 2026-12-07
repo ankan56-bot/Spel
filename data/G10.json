@@ -1,7 +1,7 @@
 {
  "section": "G10",
  "source": "Budmotorn (generator)",
- "engine": "budmotor-1",
+ "engine": "budmotor-2",
  "theme": "Stark 2♣ och Herbert",
  "deals": [
   {
@@ -99,7 +99,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1071418,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -192,7 +192,7 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "3S"
     },
     {
      "seat": "W",
@@ -200,23 +200,31 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "6H"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3NT",
-    "declarer": "S",
-    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 3♦: femkortsfärg – utgångskrav.\nNord: 3♥: 6+ hp och fyrkortshögfärg.\nSyd: 3NT: tillsammans 22–27 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 13 stick om alla spelar perfekt."
+    "contract": "6H",
+    "declarer": "N",
+    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 3♦: femkortsfärg – utgångskrav.\nNord: 3♥: 6+ hp och fyrkortshögfärg.\nSyd: 3♠: ny färg, krav – tillsammans 22–27 hp, söker rätt utgång.\nNord: 6♥: tillsammans minst 34 stp – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1071486,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-2C",
@@ -227,19 +235,21 @@
      "MH-PASS-TYST-PARTNER",
      "2C-HO4",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-3NT",
+     "MALVAL-KRAV-NY-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Positivt svar – men ingen fit",
-     "text": "Syd öppnar 2♣ och visar ruter efter Nords väntbud. Nord har 6+ hp och fyra hjärter och berättar det med 3♥. Ingen fit hittas, så Syd bjuder 3NT. Tretton stick – det fanns mer, men 3NT är säkert.",
-     "tip": "Efter 2♣ visar svararen sina värden i andra ronden.",
-     "forAuction": "2C Pass 2D Pass 3D Pass 3H Pass 3NT Pass Pass Pass"
+     "title": "Stark 2♣ – fit och lillslam",
+     "text": "Syd öppnar 2♣ och visar ruter. Nord visar hjärter med 3♥, och Syd visar spader för att höra mer. Nord har sex hjärter och vet att Syd har stora värden – med fit och minst 34 stödpoäng bjuder Nord 6♥. Tretton stick.",
+     "tip": "Efter 2♣: positiva svar och nya färger hjälper att hitta fit för slam.",
+     "forAuction": "2C Pass 2D Pass 3D Pass 3H Pass 3S Pass 6H Pass Pass Pass"
     }
    },
-   "openingLead": "DT"
+   "openingLead": "ST"
   },
   {
    "id": "G10-3",
@@ -356,7 +366,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1071541,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-2C",
@@ -478,7 +488,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1071607,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-2C",
@@ -610,7 +620,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1071682,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -750,7 +760,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1071742,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -867,7 +877,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1071828,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -978,7 +988,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1071982,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -990,7 +1000,7 @@
      "MH-PASS-TYST-PARTNER",
      "2C-3NT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-I-UTGANG",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
@@ -1073,7 +1083,7 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "3H"
     },
     {
      "seat": "W",
@@ -1081,24 +1091,32 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4S"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3NT",
-    "declarer": "S",
-    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 3♣: femkortsfärg – utgångskrav.\nNord: 3♦: Herbertavslag – 0–5 hp, säger inget om färgen.\nSyd: 3NT: tillsammans 23–28 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 3♣: femkortsfärg – utgångskrav.\nNord: 3♦: Herbertavslag – 0–5 hp, säger inget om färgen.\nSyd: 3♥: ny färg, krav – tillsammans 23–28 hp, söker rätt utgång.\nNord: 4♠: tillsammans minst 26 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072170,
-    "engine": "budmotor-1",
-    "ddTricks": 9,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-2C",
@@ -1109,19 +1127,21 @@
      "MH-PASS-TYST-PARTNER",
      "2C-HERBERT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-3NT",
+     "MALVAL-KRAV-NY-FARG",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Herbertavslag – och 3NT ändå",
-     "text": "Syd öppnar 2♣ och visar klöver. Nord har 0–5 hp och säger det med Herbertavslaget 3♦ – nästa färg. Syd har ändå nog för utgång och bjuder 3NT. Nio stick precis.",
-     "tip": "Herbert: nästa färg efter öppnarens färg = 0–5 hp.",
-     "forAuction": "Pass 2C Pass 2D Pass 3C Pass 3D Pass 3NT Pass Pass Pass"
+     "title": "Herbert – och sedan egen färg",
+     "text": "Syd öppnar 2♣ och visar klöver. Nord har bara 4 hp och säger det med Herbertavslaget 3♦. Syd visar hjärter, och Nord med sex spader väljer 4♠ – färgen räcker som trumf mittemot en så stark hand. Tio stick precis.",
+     "tip": "Herbertavslaget säger bara 'svag' – egen lång färg visas sedan.",
+     "forAuction": "Pass 2C Pass 2D Pass 3C Pass 3D Pass 3H Pass 4S Pass Pass Pass"
     }
    },
-   "openingLead": "D3"
+   "openingLead": "HQ"
   },
   {
    "id": "G10-10",
@@ -1226,7 +1246,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072176,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -1353,7 +1373,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072228,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-2C",
@@ -1467,7 +1487,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072332,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -1482,18 +1502,18 @@
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
-    "comment": {
-     "title": "Positivt svar i hjärter",
-     "text": "Syd öppnar 2♣ och Nord svarar direkt 2♥ – 6+ hp och bra femkortsfärg. Syd har stöd och bjuder 4♥. Elva stick.",
-     "tip": "2♥/2♠ direkt på 2♣ = positivt svar med bra färg.",
-     "forAuction": "Pass Pass Pass 2C Pass 2H Pass 4H Pass Pass Pass"
-    },
     "playComment": {
      "title": "Kasta förlorarna på spadern",
      "text": "Träkarlen har ♠AKQ75 och Nord bara två spader. När trumfen är dragen kastar Nord två ruterförlorare på spadersticken. Försvarets enda chans är ruterutspel genom träkarlens kung mot Västs ess-dam – då tar de två stick direkt. Med spaderutspel blir det bara ett.",
      "tip": "Räkna stick att kasta förlorare på innan du rör den farliga färgen.",
      "forAuction": "Pass Pass Pass 2C Pass 2H Pass 4H Pass Pass Pass",
      "forPlay": "♠J ♠Q ♠4 ♠2 ♥3 ♥4 ♥J ♥9 ♠6 ♠3 ♠K ♠9 ♠5 ♣10 ♥2 ♠8 ♥Q ♥10 ♥7 ♥6 ♣3 ♣2 ♣A ♣6 ♣K ♣8 ♣4 ♣5 ♠A ♥8 ♥A ♠10 ♣9 ♣7 ♥K ♦4 ♠7 ♦7 ♦8 ♦10 ♦2 ♦J ♦3 ♦6 ♦A ♥5 ♦9 ♦5 ♣J ♣Q ♦K ♦Q"
+    },
+    "comment": {
+     "title": "Positivt svar i hjärter",
+     "text": "Syd öppnar 2♣ och Nord svarar direkt 2♥ – 6+ hp och bra femkortsfärg. Syd har stöd och bjuder 4♥. Elva stick.",
+     "tip": "2♥/2♠ direkt på 2♣ = positivt svar med bra färg.",
+     "forAuction": "Pass Pass Pass 2C Pass 2H Pass 4H Pass Pass Pass"
     }
    },
    "openingLead": "SJ"
@@ -1581,7 +1601,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072521,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-2C",
@@ -1699,7 +1719,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072614,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 8,
     "rules": [
      "O-PASS",
@@ -1816,7 +1836,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072672,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-2C",
@@ -1936,7 +1956,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072699,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-PASS",
@@ -2061,7 +2081,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072718,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-2C",
@@ -2175,7 +2195,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072832,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-PASS",
@@ -2302,7 +2322,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1072885,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -2429,7 +2449,7 @@
     "theme": "Stark 2♣ och Herbert",
     "difficulty": "svår",
     "seed": 1073250,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-2C",

@@ -129,6 +129,7 @@
       K("OH4-LAGRE", (h) => { const s = lower.filter((s) => h.len[s] >= 4); return s.length ? bid(h.hp >= 18 ? 3 : 2, pickSuit(h, s)) : null; },
         (h) => h.len[X] >= 5, (c) => ({ pts: lvl(c) === 3 ? [18, 19] : [12, 17], len: { [X]: [5, 13], [str(c)]: [4, 13] }, force: lvl(c) === 3 ? "R" : null }),
         (h, S, c) => `${pretty(c)}: tvåfärgshand${lvl(c) === 3 ? ", 18–19 hp (hopp)" : ", 12–17 hp"}.`, (c) => lower.includes(str(c))),
+      K("OH4-3NT-20", "3NT", (h) => h.balanced && h.hp >= 20, { pts: [20, 21], bal: true }, "3NT: 20+ hp och balanserad (handen öppnades i färg) – utgång även mittemot minimum (bokjämförelse)."),
       K("OH4-2NT", "2NT", (h) => h.balanced && h.hp >= 18, { pts: [18, 19], bal: true, invite: true }, "2NT: 18–19 hp och balanserad hand."),
       K("OH4-PASS", "Pass", (h) => h.balanced && h.hp <= 14, { pts: [12, 14] }, "Pass: 12–14 hp och balanserad – 1NT är rätt kontrakt."),
       K("OH4-RESERV-OMBUD5", bid(2, X), () => true, { pts: [12, 17], len: len(X, 5) }, `2${S_(X)}: femkortsfärg (kompletterad logik, NS s.3).`),
@@ -318,6 +319,17 @@
       if (n === 2 && o[1] === bid(3, X)) return W2_ACC(X);
       if (n === 2 && isBid(o[1]) && str(o[1]) < 4 && str(o[1]) !== X && lvl(o[1]) <= 3) return W2_NYFARG(X, str(o[1]));
       return null;
+    }
+    // Svar på partnerns spärröppning på trenivån (bokjämförelse B11-2): utgång med styrka, annars pass
+    if (/^3[CDHS]$/.test(o0) && n === 1) {
+      const X = str(o0), others = [0, 1, 2, 3].filter((t) => t !== X);
+      return [
+        K("SP3-4M", bid(4, X), (h) => X >= 2 && (h.hp >= 16 || (h.hp >= 14 && h.len[X] >= 2)), { pts: [14, 37], signoff: true }, `4${S_(X)}: utgång – styrka nog mittemot spärren (partnerns långa färg ger stick).`),
+        K("SP3-NY", (h, S) => { const c = [3, 2].filter((t) => t !== X && h.len[t] >= 5 && S.ok(bid(3, t))); return c.length ? bid(3, c[0]) : null; },
+          (h) => h.hp >= 14, (c) => ({ pts: [14, 37], len: len(str(c), 5), force: "R" }), (h, S, c) => `${pretty(c)}: egen femkortsfärg och 14+ hp – krav, öppnaren stöder med tre kort.`, (c) => /^3[HS]$/.test(c) && str(c) !== X),
+        K("SP3-3NT", "3NT", (h) => X < 2 && h.hp >= 15 && others.every((t) => h.stopper(t)), { pts: [15, 37], signoff: true }, "3NT: 15+ hp och håll i de andra färgerna – partnerns lågfärg ger stick."),
+        K("SP3-PASS", "Pass", () => true, {}, "Pass: spärren är ett slutbud utan stora värden mittemot."),
+      ];
     }
     if (/^[34][CDHS]$/.test(o0) && n === 2 && isBid(o[1])) {
       const c = o[1], L = lvl(c), s = str(c);

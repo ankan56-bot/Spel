@@ -81,3 +81,21 @@ Grund: Jonas regelbok OSTÖRD v14 / STÖRD v1. MOTHAND byggs på Nordisk Standar
 | ostord.js | Ingången: tillståndet (buildState), val av nod, decide och shownAll |
 
 I webbläsaren och workern laddas filerna i ordningen core, delar, bas, noder, slam, malval, stord, mothand, ostord. I Node räcker `require("js/bid/ostord.js")`.
+
+## Jämförelse med bokens facit (2026-12-07)
+`node tools/bokjamforelse.js` låter motorn bjuda varje bud i bokgivarna (A, B, C) med bokens budgivning fram till dess.
+Före rättningarna: 2273 av 2524 bud lika (90 %). Efter: 2305 (91 %). Rättade fall ligger i `tests/bok.test.js`.
+
+Rättat (motorfel oberoende av system):
+- Inget bud över partnerns utgång/5-läge när målet är att stanna (B11-1, B10-7, C10-5). Partnerns naturliga utgångsbud är aldrig krav.
+- Spärröppnaren bjuder inte igen på eget initiativ (B10-4).
+- Partnerns preferens till öppnarens färg räcker (A8-3).
+- Partnerns naturliga sang (även inkliv) visar håll i objudna färger (C9-3).
+- 4♥ med stöd och 17+ stödpoäng mittemot svag tvåa i konkurrens (C10-2).
+- Fyrkortshögfärg före 3NT i utgångskrav; egen sjukorts högfärg före inviterad sang (B9-3, B9-5).
+- MOTHAND: femkorts högfärg kliver in i stället för upplysningsdubbling med 12–16 hp; 2NT naturligt före överbud efter lågfärgsinkliv; 4♥/4♠-inkliv över spärr med sexkortsfärg och 15+.
+- STÖRD 14.2: femkortsfärg ger naturligt bud, fyrkortsfärg negativ dubbling (B7-1, C6-4).
+- 20+ balanserad efter 1X–1NT: 3NT. Svar på 3-spärr: 4M med 16+ (14+ med dubbelton), 3NT efter lågfärgsspärr med 15+ och håll, ny högfärg 14+ krav.
+- Ingen konkurrens som första bud med under 6 hp (utom efter redubbelt); passad hand inviterar inte till sang i konkurrens; stopp i sang ovanpå partnerns färgbud ger inget.
+
+Systemskillnader (boken ≠ Jonas system) – inte ändrade, väntar på beslut: se rapporten i chatten 2026-12-07.

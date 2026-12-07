@@ -1,7 +1,7 @@
 {
  "section": "G6",
  "source": "Budmotorn (generator)",
- "engine": "budmotor-1",
+ "engine": "budmotor-2",
  "theme": "Stenbergs 2NT",
  "deals": [
   {
@@ -79,7 +79,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1040134,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-1F",
@@ -187,7 +187,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1040172,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-PASS",
@@ -290,7 +290,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1040575,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -415,7 +415,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "svår",
     "seed": 1041057,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -530,7 +530,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1041424,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -641,7 +641,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1041917,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -756,7 +756,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1042280,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -868,7 +868,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1043286,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -975,7 +975,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1043315,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 9,
     "rules": [
      "O-1F",
@@ -1085,7 +1085,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1043377,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -1204,7 +1204,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "svår",
     "seed": 1043496,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -1333,7 +1333,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "svår",
     "seed": 1043527,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-PASS",
@@ -1352,18 +1352,18 @@
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
-    "comment": {
-     "title": "Ett nyckelkort fattas – 6♠",
-     "text": "Syd öppnar 1♠ och Nord visar stöd med Stenberg. Syd har singel hjärter, och Nord med ess-kung i hjärter och ess i spader och klöver frågar efter ess. Svaret visar ett nyckelkort – bara ett fattas, och poängen räcker. 6♠ – tretton stick!",
-     "tip": "Stenberg + essfråga är en stark kombination för slam.",
-     "forAuction": "Pass 1S Pass 2NT Pass 3H Pass 4NT Pass 5D Pass 6S Pass Pass Pass"
-    },
     "playComment": {
      "title": "Stjäl i den korta handen",
      "text": "Nord har renons i ruter, så Syds ruterförlorare kan stjälas i träkarlen. Syd tar hjärterkungen, spelar trumf och stjäl ruter två gånger i Nord, och tar sig tillbaka över klöverkungen och hjärteress. Ruteress faller på vägen, och alla tretton stick går hem.",
      "tip": "Stjäl i handen med få trumf – det ger extra stick. Att stjäla i den långa trumfhanden ger inget.",
      "forAuction": "Pass 1S Pass 2NT Pass 3H Pass 4NT Pass 5D Pass 6S Pass Pass Pass",
      "forPlay": "♥J ♥K ♥3 ♥8 ♠2 ♠8 ♠J ♠5 ♦5 ♦3 ♠3 ♦2 ♣3 ♣2 ♣K ♣4 ♦9 ♦6 ♠4 ♦4 ♥2 ♥5 ♠6 ♥4 ♦10 ♦7 ♠A ♦8 ♥6 ♥9 ♠7 ♥7 ♠Q ♠9 ♣7 ♠10 ♣6 ♣5 ♣Q ♣9 ♣A ♣10 ♦J ♣J ♥A ♥Q ♦K ♥10 ♣8 ♦A ♠K ♦Q"
+    },
+    "comment": {
+     "title": "Ett nyckelkort fattas – 6♠",
+     "text": "Syd öppnar 1♠ och Nord visar stöd med Stenberg. Syd har singel hjärter, och Nord med ess-kung i hjärter och ess i spader och klöver frågar efter ess. Svaret visar ett nyckelkort – bara ett fattas, och poängen räcker. 6♠ – tretton stick!",
+     "tip": "Stenberg + essfråga är en stark kombination för slam.",
+     "forAuction": "Pass 1S Pass 2NT Pass 3H Pass 4NT Pass 5D Pass 6S Pass Pass Pass"
     }
    },
    "openingLead": "HJ"
@@ -1471,7 +1471,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "svår",
     "seed": 1043711,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 13,
     "rules": [
      "O-PASS",
@@ -1590,7 +1590,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1043881,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -1710,7 +1710,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1044616,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -1819,7 +1819,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1045069,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-1F",
@@ -1929,7 +1929,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1045099,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
@@ -2056,7 +2056,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "svår",
     "seed": 1045283,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
@@ -2171,7 +2171,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1046883,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-PASS",
@@ -2282,7 +2282,7 @@
     "theme": "Stenbergs 2NT",
     "difficulty": "medel",
     "seed": 1047579,
-    "engine": "budmotor-1",
+    "engine": "budmotor-2",
     "ddTricks": 12,
     "rules": [
      "O-PASS",
