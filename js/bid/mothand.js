@@ -17,7 +17,8 @@
     if (L === 1) return [
       K("MH-1NT", "1NT", (h) => h.balanced && h.hp >= 15 && h.hp <= 17 && h.stopper(X), { pts: [15, 17], bal: true, stop: X }, `1NT-inkliv: 15–17 hp med håll i ${NAME[X]} (NS).`),
       // Med femkorts högfärg eller sexkorts lågfärg och 12–16 hp kliver man hellre in i färgen (OSTÖRD kap 9; bokjämförelse A11-1, B8-5, B8-7, C1-12, D teori 9b)
-      K("MH-UD", "Double", (h) => (h.hp >= 12 && h.len[X] <= 2 && others(h) && ![2, 3].some((s) => s !== X && h.len[s] >= 5) && ![0, 1].some((s) => s !== X && h.len[s] >= 6)) || h.hp >= 17, { pts: [12, 37], len: len(X, 0, 4), takeout: true },
+      // Beslut 2026-12-07: 12+ hp och minst tre kort i varje objuden färg ger aldrig pass (E11-1: 3-4-3-3 över 1♠); därför får öppningsfärgen vara trekortsfärg
+      K("MH-UD", "Double", (h) => (h.hp >= 12 && h.len[X] <= 3 && others(h) && ![2, 3].some((s) => s !== X && h.len[s] >= 5) && ![0, 1].some((s) => s !== X && h.len[s] >= 6)) || h.hp >= 17, { pts: [12, 37], len: len(X, 0, 4), takeout: true },
         "Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS)."),
       K("MH-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 6 && B.goodSuit(h, s, S)); if (!c.length) return null; const l = cheapLvl(S, c[0]); return l + 1 <= 3 ? bid(l + 1, c[0]) : null; },
         (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6) }), (h, S, c) => `${pretty(c)}: hoppinkliv, 6–10 hp och sexkortsfärg (NS).`, () => false),

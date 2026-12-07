@@ -97,6 +97,9 @@ E2("Q8 K6 AQ752 K432", ["1NT", "2S"], "3D", "1NT–(2♠) utan håll: ny färg p
 const mh = O.decide(H("AQ852 K63 72 A42"), ["1C"], "N");
 assert.strictEqual(mh.call, "1S", "MOTHAND: inkliv 1♠"); assert.strictEqual(mh.module, "MOTHAND");
 assert.strictEqual(O.decide(H("A852 KJ63 Q72 A2"), ["1C"], "N").call, "Double", "MOTHAND: upplysningsdubbling");
+// Beslut 2026-12-07 (E11-1): 12+ hp och minst tre kort i varje objuden färg ger aldrig pass
+assert.strictEqual(O.decide(H("KJ98 A7 A32 9872"), ["1S"], "E").call, "Pass", "kontroll: 4-2-3-4 med 4 i öppningsfärgen passar");
+assert.strictEqual(O.decide(H("K98 AJ72 K32 J72"), ["1S"], "E").call, "Double", "MOTHAND: 12 hp 3-4-3-3 över 1♠ dubblar (E11-1)");
 console.log("bid.test.js: STÖRD-tester gick igenom");
 
 // Expertgranskning 2026-12-06
