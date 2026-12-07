@@ -142,5 +142,7 @@ console.log("bid.test.js: beslut 2026-12-07 ok");
   A.strictEqual(dec("72 QT3 K3 AKJ643", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass"], "N"), "2NT", "E5-1: 2NT = håll i ruter");
   A.strictEqual(dec("AQ543 AK87 87 Q8", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass", "2NT", "Pass"], "N"), "3NT", "E5-1: Syd bjuder 3NT");
   A.strictEqual(dec("AK743 AK53 74 T4", ["1D", "Pass", "1S", "Pass", "2D", "Pass"], "S"), "2H", "E6-10: tredje färg i stället för 5♦");
+  A.strictEqual(dec("A2 QT3 KQ3 AKJ643", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass"], "N"), "3NT", "håll i fjärde färgen och utgångspoäng, slam inte möjlig: 3NT direkt");
+  A.strictEqual(dec("A2 AQ3 KQ3 AKJ643", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass"], "N"), "2NT", "håll i fjärde färgen men slam möjlig: 2NT");
   console.log("bid.test.js: sang före lågfärg ok");
 }
