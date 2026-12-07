@@ -21,7 +21,7 @@
       K("MH-UD", "Double", (h) => (h.hp >= 12 && h.len[X] <= 3 && others(h) && ![2, 3].some((s) => s !== X && h.len[s] >= 5) && ![0, 1].some((s) => s !== X && h.len[s] >= 6)) || h.hp >= 17, { pts: [12, 37], len: len(X, 0, 4), takeout: true },
         "Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS)."),
       K("MH-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 6 && B.goodSuit(h, s, S)); if (!c.length) return null; const l = cheapLvl(S, c[0]); return l + 1 <= 3 ? bid(l + 1, c[0]) : null; },
-        (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6) }), (h, S, c) => `${pretty(c)}: hoppinkliv, 6–10 hp och sexkortsfärg (NS).`, () => false),
+        (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6) }), (h, S, c) => `${pretty(c)}: hoppinkliv, 6–10 hp och sexkortsfärg (NS).`, (c, S) => isSuit(c) && str(c) !== X && lvl(c) === cheapLvl(S, str(c)) + 1),
       K("MH-INKLIV", (h, S) => {
         const c = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= 5 && cheapLvl(S, s) <= 2 && (h.hp >= 12 || (cheapLvl(S, s) === 1 && s >= 2 && h.hp >= 10 && h.top3(s) >= 2)));
         return c.length ? S.cheapest(pickSuit(h, c)) : null;
