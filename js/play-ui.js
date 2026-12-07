@@ -125,7 +125,7 @@
   const playsDone = (st) => st.history.length * 4 + st.trick.length;
   const isArmed = (st, su, r) => !!armed && armed.suit === su && armed.rank === r && armed.n === playsDone(st) && armed.turn === st.turn;
   function tapCard(st, b, su, r) {
-    if (isArmed(st, su, r)) { armed = null; onPlay(su, r); return; }
+    if (isArmed(st, su, r)) { armed = null; if (s.pl) s.pl.src = { seat: st.turn, rect: b.getBoundingClientRect() }; onPlay(su, r); return; }
     armed = { suit: su, rank: r, n: playsDone(st), turn: st.turn };
     document.querySelectorAll(".card.lift,.rchip.lift").forEach((x) => x.classList.remove("lift"));
     b.classList.add("lift");
@@ -322,13 +322,26 @@
     const cells = { 0: ".tc.n", 1: ".tc.e", 2: ".tc.s", 3: ".tc.w" };
     Object.values(cells).forEach((q) => $("#trick-grid " + q).replaceChildren());
     const winner = st.pending ? Engine.trickWinner(st.trick, st.trump) : -1;
+    const total = playsDone(st), prevTotal = pl.animTotal == null ? total : pl.animTotal;
+    let flyEl = null;
     st.trick.forEach((c, i) => {
       const el = cardEl(c.suit, c.rank, "div");
       el.classList.add("trick-card");
+      if (i === 0) el.classList.add("lead"); // markerar vem som spelade ut
       el.style.zIndex = String(i + 1);
       if (c.seat === winner) { el.classList.add("winner"); el.style.zIndex = "9"; }
       $("#trick-grid " + cells[c.seat]).append(el);
+      if (i === st.trick.length - 1) flyEl = { el, c };
     });
+    // kortet glider från handen till bordet (inte när ett tvingat kort redan glidit in)
+    if (flyEl && total > prevTotal && !pl.flown) {
+      const from = pl.src && pl.src.seat === flyEl.c.seat ? pl.src.rect : (document.querySelector(".dummy." + POS[flyEl.c.seat]) || document.body).getBoundingClientRect();
+      const to = flyEl.el.getBoundingClientRect();
+      const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      try { flyEl.el.animate([{ translate: dx + "px " + dy + "px", scale: "0.85" }, { translate: "0 0", scale: "1" }], { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" }); } catch (e) {}
+    }
+    if (total > prevTotal) { pl.flown = false; pl.src = null; }
+    pl.animTotal = total;
     drawLastTrickBtn();
     const declNS = Engine.side(st.declarer) === 0, need = Engine.needed(st);
     $("#play-info").innerHTML = '<span class="pchip"><b>' + contractHtml(st) + "</b> " + seatName[Engine.SEATS[st.declarer]] + "</span>";
@@ -344,6 +357,7 @@
       const over = decl - Engine.needed(st);
       msg = (over >= 0 ? "Kontraktet går hem" + (over ? " med " + over + " överstick" : "") : "Kontraktet går " + -over + " bet") + " (" + decl + " stick).";
     } else if (ended) msg = "Given avslutad i förtid.";
+    else if (!st.history.length && !st.trick.length && !pl.ended) msg = "Utspel: " + seatName[Engine.SEATS[st.turn]] + (controlled(st, st.turn) ? " – din tur." : ".");
     else if (st.pending) msg = seatName[Engine.SEATS[winner]] + " tar sticket. Tryck för att gå vidare.";
     else if (pl.thinking) msg = "Datorn tänker …";
     else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
@@ -521,6 +535,7 @@
   }
   // Det lyfta kortet glider in till sin plats i sticket
   function flyIn(seat) {
+    if (s.pl) s.pl.flown = true;
     const el = document.querySelector(".auto-pick"), cell = $("#trick-grid " + { 0: ".tc.n", 1: ".tc.e", 2: ".tc.s", 3: ".tc.w" }[seat]);
     if (!el || !cell) return;
     const a = el.getBoundingClientRect(), b = cell.getBoundingClientRect();

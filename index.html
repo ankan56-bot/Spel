@@ -196,9 +196,15 @@ html{scroll-behavior:auto!important}.wrap{min-height:100svh}
 .card.illegal,.rchip.illegal{filter:brightness(.93) saturate(.85);cursor:default;pointer-events:none}
 .play-mode .seat-hand{--w:min(84px,calc((100cqw - 64px)/8.6),8.6dvh)}.card:disabled{color:var(--ink)}.card.red:disabled{color:var(--card-red)}.rchip:disabled{color:#171a1f}.rchip.red:disabled{color:#c8202f}
 @media(hover:hover){.card:hover{transform:none}button.card.playable:hover{transform:translateY(-8px);z-index:3}}
+/* Vems tur: gul ram som blinkar i tre sekunder och sedan lyser stadigt */
+@keyframes turnBlink{0%,100%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35)}50%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42)}}
+.dummy.active strong{animation:turnBlink .75s ease-in-out 4}
+@keyframes bidFlash{0%{box-shadow:0 0 0 0 rgba(255,224,102,0)}30%{box-shadow:0 0 0 5px #ffe066,0 0 30px rgba(255,224,102,.9)}100%{box-shadow:0 0 0 0 rgba(255,224,102,0)}}
+.bidflash{animation:bidFlash 1.3s ease-out both;animation-delay:var(--d,0ms)}
+.trick-card.lead{position:relative;overflow:visible}.trick-card.lead::after{content:"Utspel";position:absolute;top:-11px;left:50%;transform:translateX(-50%);z-index:20;font:800 .64rem Inter,system-ui,sans-serif;letter-spacing:.03em;background:var(--gold);color:#1b1b1b;padding:2px 8px;border-radius:9px;box-shadow:0 2px 5px rgba(0,0,0,.4)}
 /* Lyft kort: första trycket lyfter, andra lägger */
-button.card.lift,button.card.lift:hover{transform:translateY(-18px);z-index:6;box-shadow:0 0 0 3px var(--gold),0 12px 20px rgba(0,0,0,.45)}
-.rchip.lift{transform:translateY(-7px);z-index:6;box-shadow:0 0 0 2px var(--gold),0 6px 10px rgba(0,0,0,.45)}
+button.card.lift,button.card.lift:hover{transform:translateY(-30px);z-index:6;box-shadow:0 0 0 3px var(--gold),0 12px 20px rgba(0,0,0,.45)}
+.rchip.lift{transform:translateY(-13px);z-index:6;box-shadow:0 0 0 2px var(--gold),0 6px 10px rgba(0,0,0,.45)}
 .trick-area{gap:4px}
 .trick-grid{--w:clamp(48px,min(8.8dvh,11vw),78px);display:block;position:relative;width:calc(var(--w)*2.25);height:calc(var(--w)*2.72);margin:0 auto}
 .tc{position:absolute;display:flex}
@@ -304,21 +310,21 @@ const Full=(function(){
 })();
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
-<script src="./js/engine.js?v=2026-12-07i"></script>
-<script src="./js/dds.js?v=2026-12-07i"></script>
-<script src="./js/sync.js?v=2026-12-07i"></script>
-<script src="./js/qr.js?v=2026-12-07i"></script>
-<script src="./js/deal-rotate.js?v=2026-12-07i"></script>
-<script src="./js/play-rules.js?v=2026-12-07i"></script>
-<script src="./js/bid/core.js?v=2026-12-07i"></script>
-<script src="./js/bid/delar.js?v=2026-12-07i"></script>
-<script src="./js/bid/bas.js?v=2026-12-07i"></script>
-<script src="./js/bid/noder.js?v=2026-12-07i"></script>
-<script src="./js/bid/slam.js?v=2026-12-07i"></script>
-<script src="./js/bid/malval.js?v=2026-12-07i"></script>
-<script src="./js/bid/stord.js?v=2026-12-07i"></script>
-<script src="./js/bid/mothand.js?v=2026-12-07i"></script>
-<script src="./js/bid/ostord.js?v=2026-12-07i"></script>
+<script src="./js/engine.js?v=2026-12-07j"></script>
+<script src="./js/dds.js?v=2026-12-07j"></script>
+<script src="./js/sync.js?v=2026-12-07j"></script>
+<script src="./js/qr.js?v=2026-12-07j"></script>
+<script src="./js/deal-rotate.js?v=2026-12-07j"></script>
+<script src="./js/play-rules.js?v=2026-12-07j"></script>
+<script src="./js/bid/core.js?v=2026-12-07j"></script>
+<script src="./js/bid/delar.js?v=2026-12-07j"></script>
+<script src="./js/bid/bas.js?v=2026-12-07j"></script>
+<script src="./js/bid/noder.js?v=2026-12-07j"></script>
+<script src="./js/bid/slam.js?v=2026-12-07j"></script>
+<script src="./js/bid/malval.js?v=2026-12-07j"></script>
+<script src="./js/bid/stord.js?v=2026-12-07j"></script>
+<script src="./js/bid/mothand.js?v=2026-12-07j"></script>
+<script src="./js/bid/ostord.js?v=2026-12-07j"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -433,16 +439,16 @@ function renderAuctionState(){
   ["N","E","S","W"].forEach(seat=>{
     const node=document.querySelector(".dummy."+({N:"north",E:"east",S:"south",W:"west"})[seat]);
     if(!node)return;
-    node.classList.toggle("active",!s.ended&&seat===turn);
+    node.classList.toggle("active",!s.ended&&seat===turn&&!document.body.classList.contains("bids-incoming"));
     const strong=node.querySelector("strong");
     if(!strong)return;
-    strong.replaceChildren();
+    strong.replaceChildren();strong.classList.remove("bidflash");
     const name=document.createElement("span"),badge=document.createElement("span"),bid=document.createElement("span");
     name.className="player-name";name.textContent=playerName(seat);
     badge.className="seat-badge";badge.textContent=seatName[seat];
     const latest=[...s.bids].reverse().find(item=>item.seat===seat);
     bid.className="player-last-bid"+(latest&&bidSuitClass(latest.call)?" "+bidSuitClass(latest.call):"");bid.innerHTML=latest?formatCallHtml(latest.call):"";
-    bid.setAttribute("aria-label",latest?"Senaste bud: "+formatCall(latest.call):"");if(latest){const w=bidWait(s.bids.lastIndexOf(latest));if(w>0){bid.classList.add("incoming");bid.style.setProperty("--d",w+"ms")}}
+    bid.setAttribute("aria-label",latest?"Senaste bud: "+formatCall(latest.call):"");if(latest){const w=bidWait(s.bids.lastIndexOf(latest));if(w>0){bid.classList.add("incoming");bid.style.setProperty("--d",w+"ms");strong.classList.add("bidflash");strong.style.setProperty("--d",w+"ms")}}
     if(seat==="E"||seat==="W")strong.append(badge,bid,name);
     else strong.append(name,badge,bid);
   });
@@ -492,8 +498,9 @@ function engineCall(seat){try{if(!window.BidOstord||!s.deal)return null;return B
 function applyCall(call){
   const seat=auctionSeat();
   const expected=s.deal?.auction?.[s.turnIndex];
-  /* Rättningen sker mot budmotorn, inte mot boken. Bokens bud används bara som reserv om motorn saknas eller kraschar. */
-  if(s.deal){const r=engineCall(seat);if(r)s.checks.push({seat,call,expected:r.call,ok:call===r.call,i:s.bids.length,engine:true,why:r.text});else if(onFacit()&&expected&&expected.seat===seat)s.checks.push({seat,call,expected:expected.call,ok:call===expected.call,i:s.bids.length})}
+  /* Rättning: mot boken så länge budgivningen följer bokens facit. Finns ingen bok (eller har man lämnat facit) rättas mot budmotorn. */
+  if(s.deal&&onFacit()&&expected&&expected.seat===seat)s.checks.push({seat,call,expected:expected.call,ok:call===expected.call,i:s.bids.length});
+  else if(s.deal){const r=engineCall(seat);if(r)s.checks.push({seat,call,expected:r.call,ok:call===r.call,i:s.bids.length,engine:true,why:r.text,})}
   s.selectedLevel=null;
   recordCall(seat,call);
   if(s.deal)advanceForcedEW();
@@ -510,12 +517,12 @@ function recordCall(seat,call){s.bids.push({seat,call});s.turnIndex++;s.passes=c
 /* Datorns bud visas ett i taget (BID_STEP ms mellan buden) så att man hinner se vem som bjöd vad. Själva budgivningen är klar direkt; bara visningen dröjer. */
 const BID_STEP=900;
 function bidWait(i){const at=s.revealAt&&s.revealAt[i];return at?Math.max(0,Math.round(at-Date.now())):0}
-function lockBidding(until){s.bidLock=until;const ms=until-Date.now();document.body.classList.toggle("bids-incoming",ms>0);clearTimeout(s.bidLockT);if(ms>0)s.bidLockT=setTimeout(()=>{document.body.classList.remove("bids-incoming");if(s.ended&&s.deal&&s.pendingAnswer){s.pendingAnswer=false;showB4Answer()}},ms)}
+function lockBidding(until){s.bidLock=until;const ms=until-Date.now();document.body.classList.toggle("bids-incoming",ms>0);clearTimeout(s.bidLockT);if(ms>0)s.bidLockT=setTimeout(()=>{document.body.classList.remove("bids-incoming");if(s.deal&&!s.ended)renderAuctionState();if(s.ended&&s.deal&&s.pendingAnswer){s.pendingAnswer=false;showB4Answer()}},ms)}
 function advanceForcedEW(){if(!s.revealAt||!s.bids.length)s.revealAt=[];const t0=Math.max(Date.now()+250,(s.bidLock||0)+BID_STEP-450);let k=0;while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal?.auction?.[s.turnIndex];let call;if(onFacit()&&expected&&expected.seat===seat)call=expected.call;else{const r=engineCall(seat);call=r?r.call:"Pass";if(r)s.engineUsed=true}const o=bidOrder(call);if(o!==null&&o<=currentContractOrder())call="Pass";if(call==="Double"&&!canDouble(seat))call="Pass";if(call==="Redouble"&&!canRedouble(seat))call="Pass";s.revealAt[s.bids.length]=t0+k*BID_STEP;k++;recordCall(seat,call)}if(k)lockBidding(t0+(k-1)*BID_STEP+450);renderAuctionState();if(s.ended&&s.deal){if(k){s.pendingAnswer=true}else showB4Answer()}}
 function bidResultHtml(){const n=s.checks.length,okc=s.checks.filter(x=>x.ok).length;return "<span>Budgivning</span><span>"+(okc===n?"Allt rätt":okc+" av "+n+" rätt")+"</span>"}
 /* Budmotorns egen budgivning för givens händer (alla fyra bjuder med motorn) – visas som "rätt" budgivning vid fel */
 function engineAuction(){if(!window.BidOstord||!s.deal)return null;const out=[],calls=[];let seat=s.deal.dealer,passes=0,has=false;for(let n=0;n<60;n++){let r;try{r=BidOstord.decide(s.deal.hands[seat],calls,s.deal.dealer,s.deal.vulnerability)}catch(e){return null}out.push({seat,call:r.call});calls.push(r.call);if(r.call==="Pass")passes++;else{passes=0;if(bidOrder(r.call)!==null)has=true}if(passes>=(has?3:4))return out;seat=nextSeat[seat]}return null}
-function showB4Answer(){let box=$("#answer");let correct=s.checks.length>0&&s.checks.every(x=>x.ok);const hb=$("#history-box"),cb=$("#history-correct-box"),rc=$("#bid-result");hb.classList.remove("ok","bad");if(s.checks.length){rc.innerHTML=bidResultHtml();rc.classList.remove("hidden")}else rc.classList.add("hidden");renderBidHistory();if(correct||!s.checks.length)cb.classList.add("hidden");else{const ea=engineAuction();cb.classList.remove("hidden");cb.querySelector("h2").textContent=ea?"Budmotorn bjuder":"Facit";fillHistory($("#history-correct"),ea||s.deal.auction,false)}box.innerHTML="<p>Facit: "+formatCallHtml(s.deal.answer.contract)+" · Spelförare: "+seatName[s.deal.answer.declarer]+" · Utspel: "+formatLead(s.deal.openingLead)+"</p>";$("#explanation-box").classList.remove("hidden");$("#explanation-box h2").textContent="Budgivning";renderExplanation();showEngineNotes()}
+function showB4Answer(){let box=$("#answer");let correct=s.checks.length>0&&s.checks.every(x=>x.ok);const hb=$("#history-box"),cb=$("#history-correct-box"),rc=$("#bid-result");hb.classList.remove("ok","bad");if(s.checks.length){rc.innerHTML=bidResultHtml();rc.classList.remove("hidden")}else rc.classList.add("hidden");renderBidHistory();if(correct||!s.checks.length)cb.classList.add("hidden");else{cb.classList.remove("hidden");cb.querySelector("h2").textContent="Facit";fillHistory($("#history-correct"),s.deal.auction,false)}box.innerHTML="<p>Facit: "+formatCallHtml(s.deal.answer.contract)+" · Spelförare: "+seatName[s.deal.answer.declarer]+" · Utspel: "+formatLead(s.deal.openingLead)+"</p>";$("#explanation-box").classList.remove("hidden");$("#explanation-box h2").textContent="Budgivning";renderExplanation();showEngineNotes()}
 /* Genererade givar har en lärarkommentar (meta.comment); budmotorns förklaring bud för bud ligger då i en utfällbar ruta */
 function renderExplanation(){const el=$("#explanation"),c=s.deal.meta&&s.deal.meta.comment;if(!c){el.textContent=s.deal.answer.explanation;return}el.replaceChildren();const h=document.createElement("h3");h.className="cm-title";h.textContent=c.title;const p=document.createElement("p");p.className="cm-text";p.textContent=c.text;el.append(h,p);if(c.tip){const t=document.createElement("p");t.className="cm-tip";t.textContent="Tips: "+c.tip;el.append(t)}const det=document.createElement("details");det.className="cm-bids";const sm=document.createElement("summary");sm.textContent="Bud för bud";const pre=document.createElement("div");pre.textContent=s.deal.answer.explanation;det.append(sm,pre);el.append(det)}
 function showEngineNotes(){let box=$("#engine-notes");if(!box){box=document.createElement("div");box.id="engine-notes";box.className="engine-notes";$("#explanation-box").append(box)}const eng=s.checks.filter(x=>x.engine);const a=s.deal.auction||[];const dev=s.bids.findIndex((b,i)=>!a[i]||a[i].seat!==b.seat||a[i].call!==b.call);if(dev<0&&!eng.length){box.classList.add("hidden");return}const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));let h="<h3>Utanför facit</h3>";if(dev>=0)h+="<p>"+(a[dev]?seatName[s.bids[dev].seat]+" bjöd "+formatCallHtml(s.bids[dev].call)+" där facit har "+formatCallHtml(a[dev].call)+".":"Budgivningen fortsatte efter facit.")+" Därefter bjöd datorn med budmotorn.</p>";eng.forEach(x=>{h+='<p class="'+(x.ok?"en-ok":"en-bad")+'"><b>'+seatName[x.seat]+" "+formatCallHtml(x.call)+"</b> – "+(x.ok?"samma som budmotorn.":"budmotorn hade bjudit "+formatCallHtml(x.expected)+".")+" <span>"+esc(x.why||"")+"</span></p>"});const showCmp=dev>=0&&s.ended&&s.revealed;if(showCmp)h+='<p class="cmp-line" id="cmp-line">Jämför med facit …</p>';box.innerHTML=h;box.classList.remove("hidden");if(showCmp)compareWithFacit()}
@@ -581,4 +588,4 @@ function requestCatchUp(){if(s.count<2||!s.deal||!s.linked)return;const pc=windo
 Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bids.length>m.bids)Sync.send("have",{deal:m.deal,calls:s.bids.map(b=>b.call)});if(window.sendPlaysFrom)window.sendPlaysFrom(Math.max(0,m.plays),m.plays>=0)});
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){if(seatOwner(auctionSeat())!=="peer")break;const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
-<script src="./js/play-ui.js?v=2026-12-07i"></script><div class="build" id="build">v2026-12-07i</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-07j"></script><div class="build" id="build">v2026-12-07j</div></body></html>
