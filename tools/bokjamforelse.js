@@ -11,7 +11,7 @@ const C = require("../js/bid/core.js"), O = require("../js/bid/ostord.js");
 const dir = path.join(__dirname, "../data");
 const rows = []; let total = 0, same = 0, deals = 0;
 const isNT1 = (c) => c === "1NT" || c === "2NT";
-for (const f of fs.readdirSync(dir).filter((x) => /^[ABCD]\d+\.json$/.test(x)).sort((a, b) => a.localeCompare(b, "sv", { numeric: true }))) {
+for (const f of fs.readdirSync(dir).filter((x) => /^[ABCDE]\d+\.json$/.test(x)).sort((a, b) => a.localeCompare(b, "sv", { numeric: true }))) {
   for (const d of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).deals) {
     const auc = (d.auction || []).map((a) => a.call);
     if (!auc.length) continue;
