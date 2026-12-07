@@ -1211,7 +1211,7 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "3H"
     },
     {
      "seat": "E",
@@ -1219,7 +1219,7 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "4H"
     },
     {
      "seat": "W",
@@ -1235,16 +1235,16 @@
     }
    ],
    "answer": {
-    "contract": "3NT",
-    "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: tvåfärgshand, 12–17 hp.\nNord: 2NT: tillsammans 20–25 hp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 24–27 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: tvåfärgshand, 12–17 hp.\nNord: 3♥: tillsammans 22–27 stp – utgång möjlig men inte säker, invit.\nSyd: 4♥: tillsammans 27–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens återbud",
     "difficulty": "svår",
     "seed": 1047653,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-PASS",
@@ -1262,13 +1262,13 @@
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Sang med stopp i ruter",
-     "text": "Syd öppnar 1♥ och Nord svarar 1♠. Syd visar klöver med 2♣. Nord har ruter och inviterar med 2NT. Syd har 16 hp och accepterar. Nio stick precis.",
-     "tip": "2NT från svararen = invit och stopp i odelad färg.",
-     "forAuction": "Pass Pass 1H Pass 1S Pass 2C Pass 2NT Pass 3NT Pass Pass Pass"
+     "title": "Tvåfärgshand visar femkortsfärg – och fit",
+     "text": "Syd öppnar 1♥ och visar klöver med 2♣ efter Nords 1♠. Det betyder minst fem hjärter, så Nords tre hjärter räcker för fit. Nord inviterar med 3♥ och Syd accepterar. Tio stick precis.",
+     "tip": "1♥–1♠–2♣: öppnaren har minst fem hjärter – tre kort räcker för stöd.",
+     "forAuction": "Pass Pass 1H Pass 1S Pass 2C Pass 3H Pass 4H Pass Pass Pass"
     }
    },
-   "openingLead": "DK"
+   "openingLead": "CK"
   },
   {
    "id": "G7-12",

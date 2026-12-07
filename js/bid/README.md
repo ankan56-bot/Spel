@@ -99,3 +99,11 @@ Rättat (motorfel oberoende av system):
 - Ingen konkurrens som första bud med under 6 hp (utom efter redubbelt); passad hand inviterar inte till sang i konkurrens; stopp i sang ovanpå partnerns färgbud ger inget.
 
 Systemskillnader (boken ≠ Jonas system): beslut 2026-12-07 – systemet behålls, inga regler ändras efter boken. Bokjämförelsen används bara för att hitta motorfel.
+
+## Bok D – Grundkurs B Femkorts (2026-12-07)
+76 givar inlästa (data/D1–D10.json, källa tools/bok-d-givar.txt; texterna är egna sammanfattningar, tools/bok-d-texter.py).
+Kontroll: alla 52 kort unika per giv, slutkontrakt och spelförare stämmer, DDS inom ±1 stick från bokens resultat i alla givar.
+Ett tryckfel rättat (giv 8:5: Östs ruter AQJ83, inte AQJ82). Givar med Ö/V som spelförare är vridna till N/S som i övriga böcker.
+Budmotorn mot bokens facit: 744 bud, 710 lika (95 %). Rättat i motorn: hopp i egen färg är invit, 1♥–1♠–2♣ visar femkorts hjärter,
+sang före lågfärg efter lågfärgsinvit, egen sexkorts högfärg går före partnerns lågfärg, överföring efter 1NT-inkliv, femkorts högfärg före 1NT efter partnerns inkliv.
+Boken är femkorts – höjningar med trekortsstöd, Blackwood, Stenberg-svar och UD-svar skiljer sig från systemet (inte ändrat).

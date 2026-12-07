@@ -14,7 +14,7 @@ assert.strictEqual(rotateText("(Nord)"), "(Öst)");
 // Alla givar i data/: spelföraren hamnar i Ö/V, händerna följer med, bokens kontrakt går fortfarande att spela
 const dir = path.join(__dirname, "../data");
 let n = 0;
-for (const f of fs.readdirSync(dir).filter((x) => /^[ABC]\d+\.json$/.test(x)) /* bokgivarna; genererade G-givar har egna tester */) {
+for (const f of fs.readdirSync(dir).filter((x) => /^[ABCD]\d+\.json$/.test(x)) /* bokgivarna; genererade G-givar har egna tester */) {
   for (const d of JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).deals) {
     const r = rotateDeal(d);
     n++;

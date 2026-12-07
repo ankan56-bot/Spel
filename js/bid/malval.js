@@ -47,7 +47,7 @@
     if (S.paInvite && S.last && !S.theirs) {
       const t = S.last.strain;
       const ownLong = strain != null && strain >= 2 && strain < 4 && h.len[strain] >= 6; // egen lång högfärg går före inviterad sang (bokjämförelse B9-3)
-      if (!(t === 4 && ownLong) && (t === 4 || h.len[t] + his.len[t][0] >= 8 || (h.len[t] >= 2 && his.len[t][0] >= 6))) strain = t;
+      if (!ownLong && !(t < 2 && strain === 4) && (t === 4 || h.len[t] + his.len[t][0] >= 8 || (h.len[t] >= 2 && his.len[t][0] >= 6))) strain = t;
     }
     const E = strain != null && strain < 4 ? h.stp(strain, his.len[strain][0]) : h.hp;
     const Pmin = his.pts[0], Pmax = comp ? Math.min(his.pts[1], his.pts[0] + 8) : his.pts[1];

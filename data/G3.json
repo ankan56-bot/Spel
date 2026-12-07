@@ -1685,28 +1685,28 @@
    "vulnerability": "ÖV",
    "hands": {
     "N": {
-     "S": "5",
-     "H": "2",
-     "D": "Q83",
-     "C": "KQJT9875"
+     "S": "A2",
+     "H": "T3",
+     "D": "AKQT",
+     "C": "AT532"
     },
     "E": {
-     "S": "JT8",
-     "H": "JT986",
-     "D": "A7642",
-     "C": ""
+     "S": "QJT6",
+     "H": "J82",
+     "D": "J64",
+     "C": "987"
     },
     "S": {
-     "S": "AK94",
-     "H": "K5",
-     "D": "KT5",
-     "C": "A642"
+     "S": "K74",
+     "H": "AK9",
+     "D": "852",
+     "C": "KQJ4"
     },
     "W": {
-     "S": "Q7632",
-     "H": "AQ743",
-     "D": "J9",
-     "C": "3"
+     "S": "9853",
+     "H": "Q7654",
+     "D": "973",
+     "C": "6"
     }
    },
    "auction": [
@@ -1724,7 +1724,7 @@
     },
     {
      "seat": "N",
-     "call": "3C"
+     "call": "6NT"
     },
     {
      "seat": "E",
@@ -1732,51 +1732,41 @@
     },
     {
      "seat": "S",
-     "call": "5C"
+     "call": "Pass"
     },
     {
      "seat": "W",
      "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5C",
-    "declarer": "N",
-    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♣: invit med bra sexkorts klöver.\nSyd: 5♣: tillsammans 28–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♣ av Nord (Nord–Syd). 5♣ går hem med 11 stick om alla spelar perfekt."
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 6NT: tillsammans minst 32 hp.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "1NT – invit och utgång",
-    "difficulty": "lätt",
-    "seed": 1252339,
+    "difficulty": "svår",
+    "seed": 900361439,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 13,
     "rules": [
      "O-PASS",
      "O-1NT",
      "MH-PASS-STARK",
-     "NT-3LAG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
+     "NT-6NT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Klöverinvit – och partnern väljer femnivån",
-     "text": "Nord har åtta klöver och 8 hp och inviterar med 3♣. Syd har 17 hp och bra stöd och bjuder 5♣. Elva stick precis.",
-     "tip": "Lågfärgsutgång kräver mer än 3NT – men med fit och maximum går den.",
-     "forAuction": "Pass 1NT Pass 3C Pass 5C Pass Pass Pass"
+     "title": "17 + 16 = 33 – direkt 6NT",
+     "text": "Syd öppnar 1NT med 16 hp. Nord har 17 hp och jämn hand och räknar: minst 32 tillsammans. Ingen anledning att leta högfärg – 6NT direkt. Tretton stick.",
+     "tip": "Mittemot 1NT: 17+ hp och jämn hand = 6NT.",
+     "forAuction": "Pass 1NT Pass 6NT Pass Pass Pass"
     }
    },
-   "openingLead": "HJ"
+   "openingLead": "H4"
   },
   {
    "id": "G3-20",
@@ -1833,7 +1823,7 @@
     },
     {
      "seat": "N",
-     "call": "5C"
+     "call": "3NT"
     },
     {
      "seat": "E",
@@ -1849,16 +1839,16 @@
     }
    ],
    "answer": {
-    "contract": "5C",
-    "declarer": "S",
-    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 3♣: invit med bra sexkorts klöver.\nNord: 5♣: tillsammans 28–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♣ av Syd (Nord–Syd). 5♣ går hem med 12 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 3♣: invit med bra sexkorts klöver.\nNord: 3NT: tillsammans 25–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "1NT – invit och utgång",
     "difficulty": "lätt",
     "seed": 1897958,
     "engine": "budmotor-2",
-    "ddTricks": 12,
+    "ddTricks": 8,
     "rules": [
      "O-PASS",
      "O-1NT",
@@ -1871,13 +1861,13 @@
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Maximum och stöd – 5♣",
-     "text": "Syd har sex bra klöver och 9 hp och inviterar med 3♣. Nord har 17 hp och klöverstöd och bjuder 5♣. Tolv stick.",
-     "tip": "Accepterar du en lågfärgsinvit utan håll överallt, välj femnivån.",
-     "forAuction": "Pass 1NT Pass 3C Pass 5C Pass Pass Pass"
+     "title": "Klöverinvit – sang före lågfärg",
+     "text": "Nord öppnar 1NT och Syd inviterar med 3♣ – bra sexkorts klöver. Nord har maximum och accepterar, och då är 3NT utgången, inte 5♣. Med den här kortsittningen blir det åtta stick, en straff – men 3NT är rätt kontrakt oftast.",
+     "tip": "Efter lågfärgsinvit accepterar öppnaren med 3NT – nio stick är lättare än elva.",
+     "forAuction": "Pass 1NT Pass 3C Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "HK"
+   "openingLead": "H5"
   }
  ]
 }

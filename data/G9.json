@@ -1044,7 +1044,7 @@
     },
     {
      "seat": "S",
-     "call": "5D"
+     "call": "4S"
     },
     {
      "seat": "W",
@@ -1060,9 +1060,9 @@
     }
    ],
    "answer": {
-    "contract": "5D",
-    "declarer": "N",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2♦: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nSyd: 2♥: ny färg, minst 5–4 – krav.\nNord: 3♦: tillsammans 23–30 hp – egen sexkortsfärg.\nSyd: 5♦: tillsammans 30–35 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Nord (Nord–Syd). 5♦ går hem med 12 stick om alla spelar perfekt."
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2♦: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nSyd: 2♥: ny färg, minst 5–4 – krav.\nNord: 3♦: tillsammans 23–30 hp – egen sexkortsfärg.\nSyd: 4♠: tillsammans 31–36 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Två-över-en",
@@ -1086,13 +1086,13 @@
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Sexkorts ruter och utgång",
-     "text": "Syd öppnar 1♠ och Nord svarar 2♦. Syd visar hjärter, och Nord visar sexkorts ruter med 3♦. Syd har ruterstöd och extra och bjuder 5♦. Tolv stick.",
-     "tip": "Egen färg igen = sexkortsfärg.",
-     "forAuction": "Pass 1S Pass 2D Pass 2H Pass 3D Pass 5D Pass Pass Pass"
+     "title": "Sexkorts spader går före lågfärgen",
+     "text": "Syd öppnar 1♠ med sex spader och 18 hp. Nord svarar 2♦ och visar sexkortsfärgen igen med 3♦. Syd har ruteress men sex egna spader och väljer 4♠ framför 5♦. Tolv stick.",
+     "tip": "Egen sexkorts högfärg är oftast bättre trumf än partnerns lågfärg.",
+     "forAuction": "Pass 1S Pass 2D Pass 2H Pass 3D Pass 4S Pass Pass Pass"
     }
    },
-   "openingLead": "CK"
+   "openingLead": "D4"
   },
   {
    "id": "G9-11",

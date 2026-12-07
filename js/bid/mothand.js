@@ -64,6 +64,9 @@
       K("MH-A-OVERBUD", (h, S) => S.cheapest(X), (h) => h.hp >= 10 && h.len[Y] >= 3 && !(Y < 2 && h.balanced && h.stopper(X) && h.hp <= 13), { pts: [10, 37], len: len(Y, 3), force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 10+ hp och trekortsstöd (NS).`, (c) => isSuit(c) && str(c) === X),
       K("MH-A-3NT", "3NT", (h) => h.hp >= 14 && h.balanced && h.stopper(X), { pts: [14, 37], stop: X, signoff: true }, "3NT: 14+ hp, balanserad med bra håll (NS)."),
       K("MH-A-2NT", "2NT", (h) => h.hp >= 11 && h.hp <= 13 && h.balanced && h.stopper(X), { pts: [11, 13], stop: X, invite: true }, "2NT: 11–13 hp, balanserad med håll (NS)."),
+      // Femkorts högfärg på ettnivån visas före 1NT (bokjämförelse D10-2; NS: ny färg 8+ och femkortsfärg)
+      K("MH-A-NY1M", (h, S) => { const c = [3, 2].filter((s) => s !== X && s !== Y && h.len[s] >= 5 && cheapLvl(S, s) === 1); return c.length ? bid(1, c[0]) : null; },
+        (h) => h.hp >= 8 && h.hp <= 10, (c) => ({ pts: [8, 37], len: len(str(c), 5), force: "R" }), (h, S, c) => `${pretty(c)}: ny färg, femkortsfärg – rondkrav (NS).`, () => false),
       K("MH-A-1NT", "1NT", (h) => h.hp >= 8 && h.hp <= 10 && h.balanced && h.stopper(X), { pts: [8, 10], stop: X }, "1NT: 8–10 hp, balanserad med håll (NS)."),
       K("MH-A-HOJ3", (h, S) => { const l = cheapLvl(S, Y); return l + 2 <= 4 ? bid(l + 2, Y) : null; }, (h) => h.len[Y] >= 5 && h.hp >= 6 && h.hp <= 9, { pts: [6, 9], len: len(Y, 5) },
         (h, S, c) => `${pretty(c)}: trippelhöjning, 6–9 hp och femkortsstöd (NS).`, () => false),
@@ -83,6 +86,11 @@
     if (n === 1) return mhDirect(oc);
     if (n === 3 && tl[1].call === "Pass" && tl[2].call === "Pass") return mhDirect(oc);
     const ours = tl.filter((x) => x.we && x.call !== "Pass"), theirsActs = tl.filter((x) => !x.we && x.call !== "Pass");
+    // Efter vårt 1NT-inkliv gäller samma system som efter 1NT-öppning (NS), så länge motståndarna inte bjuder igen
+    if (ours.length >= 2 && ours[0].call === "1NT" && theirsActs.length === 1) {
+      const node = B.ostordNode({ ...S, our: ours.map((x) => x.call) });
+      if (node) return node;
+    }
     if (ours.length === 1 && theirsActs.length === 1 && ours[0].seat !== S.me && tl[n - 1].call === "Pass" && tl[n - 2] === ours[0] && isSuit(oc) && lvl(oc) === 1)
       return mhAdv(oc, ours[0].call);
     return null;

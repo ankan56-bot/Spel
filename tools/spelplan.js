@@ -58,7 +58,7 @@ if (require.main === module) {
   const solver = createNativeSolver();
   for (const id of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
     const d = findDeal(id);
-    console.log(`\n### ${id} ${d.answer.contract} av ${NM[d.answer.declarer]} – DD ${d.meta.ddTricks} stick`);
+    console.log(`\n### ${id} ${d.answer.contract} av ${NM[d.answer.declarer]} – DD ${d.meta ? d.meta.ddTricks : "?"} stick`);
     console.log(honestPlay(solver, d, N).lines.join("\n"));
   }
   solver.close();

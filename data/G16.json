@@ -1526,24 +1526,32 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "4S"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3C",
-    "declarer": "N",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♥: tillsammans 16–24 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 2♥: tillsammans 14–22 hp – preferens till partnerns färg.\nSyd: 2♠: tillsammans 25–32 stp – konkurrerar med egen 6-kortsfärg.\nNord: 3♣: tillsammans 23–31 hp – egen sexkortsfärg.\n\nSlutkontrakt: 3♣ av Nord (Nord–Syd). 3♣ går hem med 11 stick om alla spelar perfekt."
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♥: tillsammans 16–24 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 2♥: tillsammans 14–22 hp – preferens till partnerns färg.\nSyd: 2♠: tillsammans 25–32 stp – konkurrerar med egen 6-kortsfärg.\nNord: 3♣: tillsammans 23–31 hp – egen sexkortsfärg.\nSyd: 4♠: tillsammans 25–30 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Konkurrens om delkontrakt",
     "difficulty": "svår",
     "seed": 1123237,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-1F",
@@ -1556,17 +1564,19 @@
      "STORD-PASS",
      "MALVAL-STOPP-EGEN6",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
     ],
     "comment": {
-     "title": "Redubbelt och klöver",
-     "text": "Nord öppnar 1♣, Öst dubblar och Syd redubblar. Öst–Väst hittar hjärter, Syd visar spader och Nord återbjuder klöver. Elva stick.",
-     "tip": "Efter redubbelt kan vi tävla i lugn och ro.",
-     "forAuction": "Pass 1C Double Redouble 1H Pass 2H 2S Pass 3C Pass Pass Pass"
+     "title": "Redubbelt – och spaderutgång",
+     "text": "Nord öppnar 1♣, Öst dubblar och Syd redubblar med 11 hp. Öst–Väst hittar hjärter, Syd visar sexkorts spader och Nord sin sexkorts klöver. Syd har sex spader och bjuder 4♠. Tio stick precis.",
+     "tip": "Efter redubbelt vet vi att styrkan är vår – sök utgång.",
+     "forAuction": "Pass 1C Double Redouble 1H Pass 2H 2S Pass 3C Pass 4S Pass Pass Pass"
     }
    },
-   "openingLead": "HA"
+   "openingLead": "H3"
   },
   {
    "id": "G16-15",

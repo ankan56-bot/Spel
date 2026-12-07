@@ -1,0 +1,575 @@
+{
+ "section": "D2",
+ "source": "Grundkurs B Femkorts – Nya Bridgeskolan (givar; texterna är egna sammanfattningar)",
+ "topic": "Trumfstöd",
+ "deals": [
+  {
+   "id": "D2-3",
+   "section": "D:2",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "Q973",
+     "H": "KT83",
+     "D": "65",
+     "C": "KT5"
+    },
+    "E": {
+     "S": "J",
+     "H": "AQ9642",
+     "D": "T83",
+     "C": "J64"
+    },
+    "S": {
+     "S": "AKT64",
+     "H": "J7",
+     "D": "AQ42",
+     "C": "A8"
+    },
+    "W": {
+     "S": "852",
+     "H": "5",
+     "D": "KJ97",
+     "C": "Q9732"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H5",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Syd öppnar 1♠ och Nord höjer till 2♠ med 6–10 stödpoäng. Syd har en stark hand och bjuder 4♠.",
+    "play": "Väst spelar ut hjärter. Spelföraren lägger lågt från bordet, och Öst tar sina två hjärterstick. Syd drar trumf, maskar i ruter (den går fel) men kan stjäla en ruter på bordet. Tio stick.\nBokens resultat: 4♠ NS =."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "egen sammanfattning"
+   },
+   "source": {
+    "file": "Grundkurs B Femkorts – Nya Bridgeskolan",
+    "chapterDeal": "2:3"
+   }
+  },
+  {
+   "id": "D2-4",
+   "section": "D:2",
+   "board": 4,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "E": {
+     "S": "K8743",
+     "H": "T972",
+     "D": "9",
+     "C": "J85"
+    },
+    "S": {
+     "S": "JT2",
+     "H": "QJ",
+     "D": "QJ852",
+     "C": "A64"
+    },
+    "W": {
+     "S": "Q96",
+     "H": "A8653",
+     "D": "T",
+     "C": "KT32"
+    },
+    "N": {
+     "S": "A5",
+     "H": "K4",
+     "D": "AK7643",
+     "C": "Q97"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S3",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord öppnar 1♦ och Syd hoppar till 3♦ – trumfstöd och 11–12 stödpoäng. Nord har sex ruter och spaderhåll och bjuder 3NT.",
+    "play": "Öst spelar ut spader. Nord vinner, och ruterfärgen ger sex stick. Med spaderess, hjärterkung och klöver blir det nio stick – kanske tio om försvaret slarvar.\nBokens resultat: 3NT NS =."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "egen sammanfattning"
+   },
+   "source": {
+    "file": "Grundkurs B Femkorts – Nya Bridgeskolan",
+    "chapterDeal": "2:4"
+   }
+  },
+  {
+   "id": "D2-5",
+   "section": "D:2",
+   "board": 5,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "82",
+     "H": "K9862",
+     "D": "AK83",
+     "C": "A9"
+    },
+    "E": {
+     "S": "J3",
+     "H": "4",
+     "D": "QJT972",
+     "C": "T865"
+    },
+    "S": {
+     "S": "AK76",
+     "H": "QJ75",
+     "D": "6",
+     "C": "KQ74"
+    },
+    "W": {
+     "S": "QT954",
+     "H": "AT3",
+     "D": "54",
+     "C": "J32"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H",
+     "alert": true
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5S",
+     "alert": true
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DQ",
+   "answer": {
+    "contract": "6H",
+    "declarer": "N",
+    "explanation": "Nord öppnar 1♥. Syd bjuder Stenbergs 2NT: trumfstöd och minst 13 stödpoäng. Nord visar 16+ med 3♥. Syd frågar efter ess, Nord visar tre, och Syd bjuder 6♥.",
+    "play": "Öst spelar ut ruterdam. Nord vinner och börjar direkt dra trumf – rätt är att spela lågt mot bordets dam. Försvaret får bara trumfesset. Tolv stick.\nBokens resultat: 6♥ NS =."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "egen sammanfattning"
+   },
+   "source": {
+    "file": "Grundkurs B Femkorts – Nya Bridgeskolan",
+    "chapterDeal": "2:5"
+   }
+  },
+  {
+   "id": "D2-6",
+   "section": "D:2",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "E": {
+     "S": "A32",
+     "H": "A3",
+     "D": "T6432",
+     "C": "J82"
+    },
+    "S": {
+     "S": "97",
+     "H": "JT975",
+     "D": "AKQ",
+     "C": "AT3"
+    },
+    "W": {
+     "S": "J854",
+     "H": "42",
+     "D": "J87",
+     "C": "KQ94"
+    },
+    "N": {
+     "S": "KQT6",
+     "H": "KQ86",
+     "D": "95",
+     "C": "765"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CK",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd öppnar 1♥ och Nord dubbelhöjer till 3♥ med 11–12 stödpoäng. Syd har 16 stödpoäng och accepterar.",
+    "play": "Väst spelar ut klöverkung. Spelföraren tar ess och spelar ruter tre ronder för att kasta en klöverförlorare. Sedan dras trumfen. Tio stick.\nBokens resultat: 4♥ NS =."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "egen sammanfattning"
+   },
+   "source": {
+    "file": "Grundkurs B Femkorts – Nya Bridgeskolan",
+    "chapterDeal": "2:6"
+   }
+  },
+  {
+   "id": "D2-7",
+   "section": "D:2",
+   "board": 7,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "E": {
+     "S": "76",
+     "H": "JT965",
+     "D": "97",
+     "C": "9832"
+    },
+    "S": {
+     "S": "KQJ82",
+     "H": "A4",
+     "D": "KQJ63",
+     "C": "4"
+    },
+    "W": {
+     "S": "T",
+     "H": "K32",
+     "D": "T542",
+     "C": "KQJ76"
+    },
+    "N": {
+     "S": "A9543",
+     "H": "Q87",
+     "D": "A8",
+     "C": "AT5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5S",
+     "alert": true
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "7S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HJ",
+   "answer": {
+    "contract": "7S",
+    "declarer": "N",
+    "explanation": "Syd visar trumfstöd och 13+ stödpoäng med Stenbergs 2NT. Nord har minimum och hoppar till 4♠. Syd frågar efter ess, får tre, och bjuder storslam.",
+    "play": "Öst spelar ut hjärterknekt. Nord vinner med bordets ess och drar trumf. Sedan ruteress och ruter till bordet; på bordets höga ruter kastar Nord hjärter och stjäl den sista hjärtern i handen. Tretton stick.\nBokens resultat: 7♠ NS =."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "egen sammanfattning"
+   },
+   "source": {
+    "file": "Grundkurs B Femkorts – Nya Bridgeskolan",
+    "chapterDeal": "2:7"
+   }
+  },
+  {
+   "id": "D2-8",
+   "section": "D:2",
+   "board": 8,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AK854",
+     "H": "7",
+     "D": "AJT5",
+     "C": "742"
+    },
+    "E": {
+     "S": "T6",
+     "H": "KQJ64",
+     "D": "92",
+     "C": "T986"
+    },
+    "S": {
+     "S": "QJ32",
+     "H": "95",
+     "D": "Q74",
+     "C": "AQJ3"
+    },
+    "W": {
+     "S": "97",
+     "H": "AT832",
+     "D": "K863",
+     "C": "K5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT",
+     "alert": true
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord öppnar 1♠. Syd har trumfstöd och 13 stödpoäng och bjuder Stenbergs 2NT. Nord har minimum och bjuder 4♠.",
+    "play": "Öst spelar ut hjärterkung. Nord stjäl andra hjärtern, drar trumf och maskar i både klöver och ruter. Rutermasken går, klövermasken inte. Elva stick.\nBokens resultat: 4♠ NS +1."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "disturbedBidding": false,
+    "misprintCorrected": false,
+    "textQuality": "egen sammanfattning"
+   },
+   "source": {
+    "file": "Grundkurs B Femkorts – Nya Bridgeskolan",
+    "chapterDeal": "2:8"
+   }
+  }
+ ]
+}

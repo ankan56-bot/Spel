@@ -104,11 +104,11 @@
         (h) => h.len[X] >= 5 && h.hp >= 16, (c) => ({ pts: [16, 19], len: { [X]: [5, 13], [str(c)]: [4, 13] }, force: "R" }),
         (h, S, c) => `${pretty(c)}: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.`, (c) => lvl(c) === 2 && reverseSuits.includes(str(c))),
       K("OH3-OMBUD", (h) => (h.hp <= 14 ? bid(2, X) : h.hp <= 17 ? bid(3, X) : X >= 2 ? bid(4, X) : unbidStop(h) ? "3NT" : bid(3, X)),
-        (h) => h.len[X] >= 6, (c) => ({ pts: lvl(c) === 2 ? [12, 14] : c === "3NT" || lvl(c) === 4 ? [18, 19] : X >= 2 ? [15, 17] : [15, 19], len: len(X, 6) }),
+        (h) => h.len[X] >= 6, (c) => ({ pts: lvl(c) === 2 ? [12, 14] : c === "3NT" || lvl(c) === 4 ? [18, 19] : X >= 2 ? [15, 17] : [15, 19], len: len(X, 6), invite: lvl(c) === 3 && c !== "3NT" }),
         (h, S, c) => `${pretty(c)}: sexkortsfärg, ${h.hp <= 14 ? "12–14" : h.hp <= 17 ? "15–17" : "18–19"} hp.`,
         (c) => c === bid(2, X) || c === bid(3, X) || c === bid(4, X)),
       K("OH3-LAGRE", (h) => { const s = lower.filter((s) => h.len[s] >= 4); return s.length ? bid(h.hp >= 18 ? 3 : 2, pickSuit(h, s)) : null; },
-        (h) => h.len[X] >= 5 || h.shape === "4441", (c) => ({ pts: lvl(c) === 3 ? [18, 19] : [12, 17], len: { [X]: [4, 13], [str(c)]: [4, 13] }, force: lvl(c) === 3 ? "R" : null }),
+        (h) => h.len[X] >= 5 || h.shape === "4441", (c) => ({ pts: lvl(c) === 3 ? [18, 19] : [12, 17], len: { [X]: [5, 13], [str(c)]: [4, 13] }, force: lvl(c) === 3 ? "R" : null }),
         (h, S, c) => `${pretty(c)}: tvåfärgshand, ${lvl(c) === 3 ? "18–19 hp (hopp, rondkrav)" : "12–17 hp"}.`, (c) => lower.includes(str(c)) && lvl(c) <= 3),
       K("OH3-1NT", "1NT", (h) => h.hp <= 14, { pts: [12, 14], len: len(Y, 0, 3) }, "1NT: 12–14 hp och balanserad hand utan stöd."),
       K("OH3-RESERV-OMBUD5", bid(2, X), () => true, { pts: [12, 17], len: len(X, 5) }, `2${S_(X)}: femkortsfärg utan annat passande bud (kompletterad logik, NS s.3).`),
@@ -121,7 +121,7 @@
     const stopRest = (h) => [0, 1, 2, 3].filter((s) => s !== X).every((s) => h.stopper(s));
     return [
       K("OH4-OMBUD", (h) => (h.hp <= 14 ? bid(2, X) : h.hp <= 17 ? bid(3, X) : X >= 2 ? bid(4, X) : stopRest(h) ? "3NT" : bid(3, X)),
-        (h) => h.len[X] >= 6, (c) => ({ pts: lvl(c) === 2 ? [12, 14] : lvl(c) === 3 && c !== "3NT" ? (X >= 2 ? [15, 17] : [15, 19]) : [18, 19], len: len(X, 6) }),
+        (h) => h.len[X] >= 6, (c) => ({ pts: lvl(c) === 2 ? [12, 14] : lvl(c) === 3 && c !== "3NT" ? (X >= 2 ? [15, 17] : [15, 19]) : [18, 19], len: len(X, 6), invite: lvl(c) === 3 && c !== "3NT" }),
         (h, S, c) => `${pretty(c)}: sexkortsfärg.`, (c) => c === bid(2, X) || c === bid(3, X) || c === bid(4, X)),
       K("OH4-REVERSE", (h) => { const s = higher.filter((s) => h.len[s] >= 4); return s.length ? bid(2, pickSuit(h, s)) : null; },
         (h) => h.len[X] >= 5 && h.hp >= 16, (c) => ({ pts: [16, 19], len: { [X]: [5, 13], [str(c)]: [4, 13] }, force: "R" }),

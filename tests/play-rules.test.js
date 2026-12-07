@@ -110,7 +110,7 @@ for (const [east, card] of [["AT4", "ST"], ["AQ4", "SQ"], ["AT53", "S3"]]) {
 {
   const fs = require("fs"), path = require("path"), dir = path.join(__dirname, "../data");
   let n = 0, book = 0;
-  for (const f of fs.readdirSync(dir).filter((f) => /^[ABC]\d+\.json$/.test(f)) /* bokgivarna */) for (const d of JSON.parse(fs.readFileSync(path.join(dir, f))).deals) {
+  for (const f of fs.readdirSync(dir).filter((f) => /^[ABCD]\d+\.json$/.test(f)) /* bokgivarna */) for (const d of JSON.parse(fs.readFileSync(path.join(dir, f))).deals) {
     const a = d.answer, ct = E.parseContract(a.contract), leader = (E.seatIndex(a.declarer) + 1) & 3;
     const hand = E.parseHand(d.hands[E.SEATS[leader]]), lead = E.parseCard(d.openingLead);
     const adv = R.leadAdvice(hand, ct.trump, d.auction, leader, lead);
@@ -118,7 +118,7 @@ for (const [east, card] of [["AT4", "ST"], ["AQ4", "SQ"], ["AT53", "S3"]]) {
     assert.strictEqual(R.leadGrade(lead, adv), "ok", d.id + ": bokens utspel ska bli grönt");
     n++; if (adv.length === 1) book++;
   }
-  assert.strictEqual(n, 296);
+  assert.strictEqual(n, 372);
   const adv = [{ suit: 3, rank: 12, why: "ess från ess-kung" }];
   assert.strictEqual(R.leadGrade({ suit: 3, rank: 11 }, adv), "warn");
   assert.strictEqual(R.leadGrade({ suit: 1, rank: 4 }, adv), "bad");
