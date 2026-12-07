@@ -327,7 +327,9 @@
         K("SP3-4M", bid(4, X), (h) => X >= 2 && (h.hp >= 16 || (h.hp >= 14 && h.len[X] >= 2)), { pts: [14, 37], signoff: true }, `4${S_(X)}: utgång – styrka nog mittemot spärren (partnerns långa färg ger stick).`),
         K("SP3-NY", (h, S) => { const c = [3, 2].filter((t) => t !== X && h.len[t] >= 5 && S.ok(bid(3, t))); return c.length ? bid(3, c[0]) : null; },
           (h) => h.hp >= 14, (c) => ({ pts: [14, 37], len: len(str(c), 5), force: "R" }), (h, S, c) => `${pretty(c)}: egen femkortsfärg och 14+ hp – krav, öppnaren stöder med tre kort.`, (c) => /^3[HS]$/.test(c) && str(c) !== X),
-        K("SP3-3NT", "3NT", (h) => X < 2 && h.hp >= 15 && others.every((t) => h.stopper(t)), { pts: [15, 37], signoff: true }, "3NT: 15+ hp och håll i de andra färgerna – partnerns lågfärg ger stick."),
+        // 3NT kräver ingång till partnerns långa lågfärg (honnör eller trekortsstöd); annars 5 i lågfärgen (bokjämförelse D teori 11 k–l)
+        K("SP3-5m", bid(5, X), (h) => X < 2 && h.hp >= 15 && h.len[X] >= 2 && h.len[X] <= 2 && h.top3(X) === 0, { pts: [15, 37], signoff: true }, `5${S_(X)}: utgång – egna snabbstick plus partnerns långa färg; utan ingång till partnerns hand går 3NT inte.`),
+        K("SP3-3NT", "3NT", (h) => X < 2 && h.hp >= 15 && (h.top3(X) >= 1 || h.len[X] >= 3) && others.every((t) => h.stopper(t)), { pts: [15, 37], signoff: true }, "3NT: 15+ hp och håll i de andra färgerna – partnerns lågfärg ger stick."),
         K("SP3-PASS", "Pass", () => true, {}, "Pass: spärren är ett slutbud utan stora värden mittemot."),
       ];
     }
@@ -363,7 +365,8 @@
     ];
   }
   function STAY_O(b, lo, hi, ansS, r2) {
-    const accept = (h, S) => h.hp + (S.his.pts[0] + S.his.pts[1]) / 2 >= 25;
+    // Efter 1NT: 15 hp avslår, 16–17 hp accepterar (OSTÖRD sida 21, tabellerna "OH efter 2NT-invit")
+    const accept = (h, S) => (b === 1 ? h.hp >= 16 : h.hp + (S.his.pts[0] + S.his.pts[1]) / 2 >= 25);
     if (r2 === "2NT" || r2 === "3NT") return [
       K("ST-O-SPADER", (h, S) => (r2 === "3NT" || accept(h, S) ? "4S" : "3S"), (h) => ansS === 2 && h.len[3] >= 4, { len: len(3, 4) },
         (h, S, c) => `${pretty(c)}: partnern har visat fyra spader – vi har spaderfit.`, (c) => c === "3S" || c === "4S"),
@@ -390,17 +393,18 @@
     const side = (h) => [0, 1, 2, 3].filter((s) => s !== M && h.len[s] >= 4);
     return [
       K("TRF-R-SLAM", "4NT", (h) => h.len[M] >= 6 && h.stp(M, 2) + lo >= (M === 3 ? 29 : 32) && h.hp + lo >= 28, { ask: true, trump: M }, "4NT: essfråga – sexkortsfärg och slamvärden."),
-      K("TRF-R-4M", bid(4, M), (h) => h.len[M] >= 6 && h.hp + lo >= 25, { signoff: true, len: len(M, 6) }, `4${S_(M)}: sexkortsfärg och utgångsstyrka – slutbud.`),
+      K("TRF-R-4M", bid(4, M), (h) => h.len[M] >= 6 && h.stp(M, 2) + lo >= 25, // 6+ högfärg: stp (OSTÖRD sida 21: 10–15 stp)
+        { signoff: true, len: len(M, 6) }, `4${S_(M)}: sexkortsfärg och utgångsstyrka – slutbud.`),
       K("TRF-R-NYFARG", (h, S) => { const s = side(h); const c = s.length ? S.cheapest(pickSuit(h, s)) : null; return c && lvl(c) <= 3 ? c : null; }, (h) => h.hp + lo >= 25 && !h.balanced,
         (c) => ({ gf: true, len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: ny färg – utgångskrav med minst 5–4.`, (c) => isBid(c) && str(c) < 4 && str(c) !== M && lvl(c) <= 3),
       K("TRF-R-3NT", "3NT", (h) => h.hp + lo >= 25, { pts: [25 - lo, 31 - lo], len: len(M, 5, 5) }, `3NT: exakt fem ${NAME[M]} och utgångsstyrka – öppnaren väljer.`),
-      K("TRF-R-3M", bid(3, M), (h) => b === 1 && h.len[M] >= 6 && h.hp + hi >= 25, { pts: [25 - hi, 24 - lo], invite: true, len: len(M, 6) }, `3${S_(M)}: invit med sexkortsfärg.`),
+      K("TRF-R-3M", bid(3, M), (h) => b === 1 && h.len[M] >= 6 && h.stp(M, 2) + hi >= 25, { pts: [25 - hi, 24 - lo], invite: true, len: len(M, 6) }, `3${S_(M)}: invit med sexkortsfärg.`),
       K("TRF-R-2NT", "2NT", (h) => b === 1 && h.hp + hi >= 25, { pts: [25 - hi, 24 - lo], invite: true, len: len(M, 5, 5) }, `2NT: invit med exakt fem ${NAME[M]}.`),
       K("TRF-R-PASS", "Pass", () => true, { pts: [0, 24 - hi] }, "Pass: svag hand, spelar hellre trumf än sang."),
     ];
   }
   function TRF_O(b, M, r2) {
-    const acc = (h, S) => h.hp + (S.his.pts[0] + S.his.pts[1]) / 2 >= 25;
+    const acc = (h, S) => (b === 1 ? h.hp >= 16 : h.hp + (S.his.pts[0] + S.his.pts[1]) / 2 >= 25);
     if (r2 === "2NT") return [
       K("TRF-O-4M", bid(4, M), (h, S) => h.len[M] >= 3 && acc(h, S), { signoff: true }, `4${S_(M)}: trekortsstöd och accept.`),
       K("TRF-O-3M", bid(3, M), (h) => h.len[M] >= 3, { signoff: true }, `3${S_(M)}: trekortsstöd, avslår inviten.`),

@@ -118,7 +118,7 @@ for (const [east, card] of [["AT4", "ST"], ["AQ4", "SQ"], ["AT53", "S3"]]) {
     assert.strictEqual(R.leadGrade(lead, adv), "ok", d.id + ": bokens utspel ska bli grönt");
     n++; if (adv.length === 1) book++;
   }
-  assert.strictEqual(n, 372);
+  assert.strictEqual(n, 382);
   const adv = [{ suit: 3, rank: 12, why: "ess från ess-kung" }];
   assert.strictEqual(R.leadGrade({ suit: 3, rank: 11 }, adv), "warn");
   assert.strictEqual(R.leadGrade({ suit: 1, rank: 4 }, adv), "bad");

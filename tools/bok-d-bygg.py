@@ -35,7 +35,7 @@ for d in G:
           'flags':{'rotatedToNS':False,'disturbedBidding':any(a['call']!='Pass' for a in auc if (a['seat'] in 'NS')!=(d['decl'] in 'NS')),'misprintCorrected':d['id']=='8:5','textQuality':'egen sammanfattning'},
           'source':{'file':'Grundkurs B Femkorts – Nya Bridgeskolan','chapterDeal':d['id']}}
     chap.setdefault(c,[]).append(deal)
-topics=["Introduktion","Trumfstöd","Fortsatt budgivning I","Fortsatt budgivning II","Fortsatt budgivning III","Högfärgsfrågan 2♣","Överföringsbuden 2♦ och 2♥","Inkliv","Upplysningsdubbling","Starka öppningsbud"]
+topics=["Introduktion","Trumfstöd","Fortsatt budgivning I","Fortsatt budgivning II","Fortsatt budgivning III","Högfärgsfrågan 2♣","Överföringsbuden 2♦ och 2♥","Inkliv","Upplysningsdubbling","Starka öppningsbud","Svaga öppningsbud"]
 for c,deals in chap.items():
     json.dump({'section':f'D{c}','source':'Grundkurs B Femkorts – Nya Bridgeskolan (givar; texterna är egna sammanfattningar)','topic':topics[c-1],'deals':deals},open(f'/home/claude/spel/data/D{c}.json','w'),ensure_ascii=False,indent=1)
 print({c:len(v) for c,v in chap.items()})

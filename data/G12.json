@@ -1272,6 +1272,22 @@
     },
     {
      "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
      "call": "6H"
     },
     {
@@ -1290,7 +1306,7 @@
    "answer": {
     "contract": "6H",
     "declarer": "S",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♥: fyrkortsstöd och 19–21 stödpoäng.\nSyd: 6♥: tillsammans 34–34 stp – lillslam.\n\nSlutkontrakt: 6♥ av Syd (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♥: fyrkortsstöd och 19–21 stödpoäng.\nSyd: 4NT: essfråga med hjärter som trumf – tillsammans 34–34 stp, slam om inte för många ess saknas.\nNord: 5♦: svar på essfrågan med hjärter som trumf.\nSyd: 6♥: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♥ av Syd (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -1306,16 +1322,20 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-HOJ4",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-LILLSLAM",
+     "SLAM-ESSFRAGA",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Hoppstöd – och svararen tar slam",
-     "text": "Nord öppnar 1♣ och hoppar till 4♥ efter Syds 1♥ – stöd och 19–21 stödpoäng. Syd har tillräckligt för slam och bjuder 6♥. Tretton stick.",
-     "tip": "Hoppstöd till fyra = slaminbjudan om svararen har extra.",
-     "forAuction": "Pass 1C Pass 1H Pass 4H Pass 6H Pass Pass Pass"
+     "title": "Fråga hellre än att gissa",
+     "text": "Nord hoppar till 4♥ efter Syds 1♥ – fyrkortsstöd och 19–21 stödpoäng. Syd har sexkortsfärg och singel spader och ser slam, men har själv bara ett nyckelkort. Därför frågar Syd med 4NT i stället för att bjuda slam direkt. 5♦ visar ett eller fyra – med Nords styrka är det fyra – och Syd bjuder 6♥. Tretton stick.",
+     "tip": "Med slamvärden men få egna nyckelkort: fråga med 4NT innan du bjuder slam.",
+     "forAuction": "Pass 1C Pass 1H Pass 4H Pass 4NT Pass 5D Pass 6H Pass Pass Pass"
     }
    },
    "openingLead": "H6"

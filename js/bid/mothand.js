@@ -29,8 +29,9 @@
       K("MH-PASS", "Pass", () => true, { pts: [0, 16] }, "Pass."),
     ];
     return [
-      K("MH-SP-UD", "Double", (h) => (h.hp >= 13 && h.len[X] <= 2 && others(h)) || h.hp >= 17, { pts: [13, 37], takeout: true, len: len(X, 0, 4) }, "Dubbelt: upplysning mot spärröppning (NS)."),
+      // Balanserad 16–18 med håll bjuder 2NT före upplysningsdubbling även med 17+ (bokjämförelse D11-2)
       K("MH-SP-2NT", "2NT", (h) => L === 2 && h.balanced && h.hp >= 16 && h.hp <= 18 && h.stopper(X), { pts: [16, 18], bal: true, stop: X }, "2NT: 16–18 hp, balanserad med håll (NS)."),
+      K("MH-SP-UD", "Double", (h) => (h.hp >= 13 && h.len[X] <= 2 && others(h)) || h.hp >= 17, { pts: [13, 37], takeout: true, len: len(X, 0, 4) }, "Dubbelt: upplysning mot spärröppning (NS)."),
       // Inkliv på fyrnivån i högfärg över en spärr: sexkortsfärg och 15+ hp (kompletterad logik, bokjämförelse B11-7)
       K("MH-SP-4M", (h, S) => { const c = [3, 2].filter((s) => s !== X && h.len[s] >= 6 && cheapLvl(S, s) === 4); return c.length ? bid(4, c[0]) : null; },
         (h) => h.hp >= 15, (c) => ({ pts: [15, 37], len: len(str(c), 6), signoff: true }), (h, S, c) => `${pretty(c)}: sexkortsfärg och 15+ hp – utgång över spärren.`, () => false),
@@ -81,6 +82,25 @@
       K("MH-A-PASS", "Pass", () => true, {}, "Pass."),
     ];
   }
+  /** Svar på partnerns upplysningsdubbling av en svag tvåa eller spärr (partnern har 13+ hp).
+      Pass är bara straff med lång och stark trumf (STÖRD 30.4); annars måste svarshanden bjuda (bokjämförelse D11-1, D11-7). */
+  function mhAdvSp(oc) {
+    const X = str(oc);
+    const majors = (h, S, min) => [3, 2].filter((s) => s !== X && h.len[s] >= min && cheapLvl(S, s) <= 4).sort((a, b) => h.len[b] - h.len[a] || b - a);
+    const gameM = (h, S) => majors(h, S, 4).find((s) => h.stp(s, 3) >= (h.len[s] >= 5 ? 11 : 12));
+    return [
+      K("MH-SPUD-STRAFFPASS", "Pass", (h) => h.hp >= 8 && ((h.len[X] >= 5 && h.top3(X) >= 1) || (h.len[X] >= 4 && h.top3(X) >= 2)), { penalty: true, len: len(X, 4) },
+        `Pass: straff – lång och stark i ${NAME[X]} (STÖRD 30.4).`),
+      K("MH-SPUD-4M", (h, S) => { const s = gameM(h, S); return s != null ? bid(4, s) : null; }, () => true,
+        (c) => ({ pts: [9, 37], len: len(str(c), 4), signoff: true }), (h, S, c) => `${pretty(c)}: utgång – partnern har minst 13 hp och stöd, och handen räcker till ${h.stp(str(c), 3)} stödpoäng.`, () => false),
+      K("MH-SPUD-3NT", "3NT", (h, S) => h.hp >= 11 && h.stopper(X) && S.ok("3NT"), { pts: [11, 37], stop: X, signoff: true }, `3NT: 11+ hp och håll i ${NAME[X]}.`),
+      K("MH-SPUD-OVERBUD", (h, S) => S.cheapest(X), (h) => h.hp >= 13, { pts: [13, 37], force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 13+ hp, krav, söker rätt utgång.`, () => false),
+      K("MH-SPUD-HOPP", (h, S) => { const c = majors(h, S, 4).filter((s) => cheapLvl(S, s) === 2); return c.length ? bid(3, c[0]) : null; }, (h) => h.hp >= 8 && h.hp <= 10,
+        (c) => ({ pts: [8, 10], len: len(str(c), 4), invite: true }), (h, S, c) => `${pretty(c)}: hopp – 8–10 hp och fyrkortsfärg, invit.`, () => false),
+      K("MH-SPUD-FARG", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X).sort((a, b) => h.len[b] - h.len[a] || b - a); return S.cheapest(c[0]); }, () => true,
+        (c) => ({ pts: [0, 10], len: len(str(c), 3) }), (h, S, c) => `${pretty(c)}: lägsta nivå i längsta objudna färgen – partnern har bett mig bjuda.`, (c) => isSuit(c) && str(c) !== X),
+    ];
+  }
   function mothandNode(S) {
     const tl = S.tl, n = tl.length, oc = tl[0].call;
     if (n === 1) return mhDirect(oc);
@@ -93,6 +113,8 @@
     }
     if (ours.length === 1 && theirsActs.length === 1 && ours[0].seat !== S.me && tl[n - 1].call === "Pass" && tl[n - 2] === ours[0] && isSuit(oc) && lvl(oc) === 1)
       return mhAdv(oc, ours[0].call);
+    if (ours.length === 1 && ours[0].call === "Double" && theirsActs.length === 1 && ours[0].seat !== S.me && tl[n - 1].call === "Pass" && tl[n - 2] === ours[0] && isSuit(oc) && lvl(oc) >= 2 && oc !== "2C")
+      return mhAdvSp(oc);
     return null;
   }
 
@@ -114,5 +136,5 @@
   }
 
 
-  Object.assign(B, { competitive, mhAdv, mhDirect, mothandNode });
+  Object.assign(B, { competitive, mhAdv, mhAdvSp, mhDirect, mothandNode });
 })(typeof self !== "undefined" ? self : this);

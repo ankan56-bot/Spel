@@ -1254,47 +1254,35 @@
    "id": "G1-12",
    "section": "G:1",
    "board": 12,
-   "dealer": "W",
+   "dealer": "S",
    "vulnerability": "NS",
    "hands": {
     "N": {
-     "S": "762",
-     "H": "Q876",
-     "D": "AK32",
-     "C": "94"
+     "S": "Q6",
+     "H": "QT43",
+     "D": "K764",
+     "C": "K63"
     },
     "E": {
-     "S": "K843",
-     "H": "KJ94",
-     "D": "JT96",
-     "C": "7"
+     "S": "AT982",
+     "H": "J5",
+     "D": "Q532",
+     "C": "97"
     },
     "S": {
-     "S": "QT5",
-     "H": "AT5",
-     "D": "Q7",
-     "C": "AKJ53"
+     "S": "43",
+     "H": "K862",
+     "D": "AJT",
+     "C": "AQJ8"
     },
     "W": {
-     "S": "AJ9",
-     "H": "32",
-     "D": "854",
-     "C": "QT862"
+     "S": "KJ75",
+     "H": "A97",
+     "D": "98",
+     "C": "T542"
     }
    },
    "auction": [
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
     {
      "seat": "S",
      "call": "1NT"
@@ -1313,7 +1301,7 @@
     },
     {
      "seat": "S",
-     "call": "2D"
+     "call": "2H"
     },
     {
      "seat": "W",
@@ -1321,7 +1309,7 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "4H"
     },
     {
      "seat": "E",
@@ -1337,39 +1325,36 @@
     }
    ],
    "answer": {
-    "contract": "2NT",
+    "contract": "4H",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 2NT: invit utan fit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2NT en straff om alla spelar perfekt (7 stick)."
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 4♥: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "1NT – Stayman",
     "difficulty": "medel",
-    "seed": 1001207,
+    "seed": 900093374,
     "engine": "budmotor-2",
-    "ddTricks": 7,
+    "ddTricks": 10,
     "rules": [
-     "O-PASS",
-     "O-PASS",
-     "O-PASS",
      "O-1NT",
      "MH-PASS-STARK",
      "NT-STAYMAN",
      "MH-PASS-TYST-PARTNER",
-     "NT-ST-NEJ",
+     "NT-ST-HJ",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-2NT",
+     "ST-R-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Rätt budgivning, otur med korten",
-     "text": "Nord har 9 hp och fyra hjärter. Syd svarar 2♦, ingen högfärg, och Nord inviterar med 2NT. Syd har 16 hp – lite i underkant – och passar. 2NT går en straff med den här kortsittningen, men budgivningen följer systemet.",
-     "tip": "Invit och avslag hör ihop: ibland blir det en straff i 2NT.",
-     "forAuction": "Pass Pass Pass 1NT Pass 2C Pass 2D Pass 2NT Pass Pass Pass"
+     "title": "Stayman hittar fyra–fyra",
+     "text": "Syd öppnar 1NT med 15 hp. Nord har 10 hp och fyra hjärter och frågar efter högfärg med 2♣. Syd svarar 2♥ – fyra hjärter. Nu vet Nord att paret har hjärterfit och minst 25 hp, och bjuder 4♥ direkt. Tio stick.",
+     "tip": "Hittar Stayman en fyrkortsfit och styrkan räcker: bjud utgången i högfärgen direkt.",
+     "forAuction": "1NT Pass 2C Pass 2H Pass 4H Pass Pass Pass"
     }
    },
-   "openingLead": "C2"
+   "openingLead": "S7"
   },
   {
    "id": "G1-13",

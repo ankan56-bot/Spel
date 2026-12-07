@@ -21,7 +21,9 @@
     return { call: c, id: "SLAM-SVAR-NT", text: `${pretty(c)}: svar på essfrågan utan fastställd trumf.`, shows: { resp: c } };
   }
   function afterAnswer(h, S) {
-    const tr = S.side.trump, resp = S.side.resp, isT = tr != null && tr < 4;
+    // Utan uttryckligen fastställd trumf: en känd åttakortsfit (t.ex. partnerns spärrfärg) är trumf (bokjämförelse D11-8)
+    const fitT = [3, 2, 1, 0].find((s) => h.len[s] + S.his.len[s][0] >= 8);
+    const tr = S.side.trump != null ? S.side.trump : fitT != null ? fitT : null, resp = S.side.resp, isT = tr != null && tr < 4;
     const own = isT ? h.keycards(tr) : h.aces();
     const opts = isT ? { "5C": [0, 3], "5D": [1, 4], "5H": [2], "5S": [2] }[resp] : { "5C": [0, 4], "5D": [1], "5H": [2], "5S": [3] }[resp];
     const total = isT ? 5 : 4;

@@ -1,0 +1,2 @@
+const fs=require('fs');const {rotateDeal}=require("../js/deal-rotate.js");
+for(const f of process.argv.slice(2)){const j=JSON.parse(fs.readFileSync(f));j.deals=j.deals.map(d=>{if('EW'.includes(d.answer.declarer)){const r=rotateDeal(d);r.flags.rotatedToNS=true;delete r.defense;r.id=d.id;r.section=d.section;r.board=d.board;r.source=d.source;return r}return d});fs.writeFileSync(f,JSON.stringify(j,null,1)+"\n");console.log(f,j.deals.filter(d=>d.flags.rotatedToNS).length)}

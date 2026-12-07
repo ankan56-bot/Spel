@@ -76,6 +76,9 @@
       const hpOK = h.hp + Pmin >= 28;
       if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && h.keycards(strain) >= needKc && (strain === 3 || Tmin >= 32) && hpOK)
         return { call: "4NT", id: "SLAM-ESSFRAGA", text: `4NT: essfråga med ${NAME[strain]} som trumf – ${sum}, slam kan finnas.`, shows: { ask: true, trump: strain } };
+      // Med slamstyrka men för få egna nyckelkort: fråga hellre än att bjuda slam i blindo (bokjämförelse D teori 2 ex 4)
+      if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && Tmin >= 32 && hpOK)
+        return { call: "4NT", id: "SLAM-ESSFRAGA", text: `4NT: essfråga med ${NAME[strain]} som trumf – ${sum}, slam om inte för många ess saknas.`, shows: { ask: true, trump: strain } };
       const margin = strain < 4 && tr !== strain ? 1 : 0; // utan fastställd trumf och essfråga: lite marginal
       if (hpOK && Tmin >= 36 + margin && S.ok(bid(7, strain))) return R(bid(7, strain), "MALVAL-STORSLAM", `${sum} – storslam.`);
       if (hpOK && Tmin >= 32 + margin && S.ok(bid(6, strain))) return R(bid(6, strain), "MALVAL-LILLSLAM", `${sum} – lillslam.`);
@@ -84,6 +87,8 @@
     let goal;
     if (S.paInvite) goal = E + (Pmin + Pmax) / 2 >= g ? "game" : "stop";
     else goal = Tmin >= g ? "game" : Tmax >= g ? "invite" : "stop";
+    // SH:s andra bud efter öppnarens enkla återbud (OSTÖRD sida 14): 6–10 svag, 11–12 invit, 13+ utgång – tabellen går före formeln
+    if (!comp && !S.paInvite && sh2Simple(S)) goal = E >= 13 ? "game" : E >= 11 ? "invite" : "stop";
     if (S.gf && !atGame) goal = "game";
     if (S.side.twoOverOne && strain != null && strain < 4 && h.len[strain] + his.len[strain][0] >= 8 && goal === "invite") goal = "game";
     if (comp && S.theirs && goal === "invite" && !S.paInvite) goal = "stop"; // över motståndarnas bud: bara uttryckligt godkända inviter
@@ -132,6 +137,19 @@
     return stopBid(h, S, strain, must, sum, R);
   }
 
+  /** 1x – 1y/1NT – enkelt återbud (inget hopp, ingen reverse, inte 2NT) – och nu SH:s andra bud. */
+  function sh2Simple(S) {
+    if (S.our.length !== 3 || S.side.gf) return false;
+    const mine = S.tl.filter((x) => x.we && x.call !== "Pass");
+    if (mine.length !== 3 || mine[1].seat !== S.me || mine[0].seat === S.me) return false;
+    const [o, r, x] = S.our;
+    if (!/^1[CDHS]$/.test(o) || !/^1([DHS]|NT)$/.test(r) || !isBid(x)) return false;
+    const P = parseCall(x), Rr = parseCall(r), Oo = parseCall(o);
+    if (P.level > 1 && rankOf(P.level - 1, P.strain) > rankOf(Rr.level, Rr.strain)) return false; // hopp
+    if (P.strain === 4 && P.level >= 2) return false; // 2NT/3NT
+    if (P.level === 2 && P.strain < 4 && P.strain !== Oo.strain && P.strain !== Rr.strain && P.strain > Oo.strain) return false; // reverse
+    return true;
+  }
   function stopBid(h, S, strain, must, sum, R) {
     const his = S.his;
     if (S.theirs && !must) {
@@ -158,7 +176,13 @@
     // Inget skäl att gå över ett kontrakt på fyrnivån eller högre när målet är att stanna (bokjämförelse: 4♠ → 5♠, 5♦ → 6♦)
     if (!must && cur && cur.level >= 4) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar, kontraktet är redan högt nog.`);
     // Stopp i sang ovanpå partnerns färgbud ger inget (G16-19: 2NT med 6 hp och singel i partnerns färg)
-    if (!must && cur && strain === 4 && cur.strain < 4) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar i partnerns färg.`);
+    if (!must && cur && strain === 4 && cur.strain < 4) {
+      // Billig preferens till partnerns första färg när den ger fler gemensamma kort (OSTÖRD stoppordning; bokjämförelse D teori 5i)
+      const pref = S.paLastNatural === false ? null : prefSuit(h, S);
+      if (pref != null && pref !== cur.strain && S.cheapestLevel(pref) === cur.level && h.len[pref] + his.len[pref][0] > h.len[cur.strain] + his.len[cur.strain][0])
+        return R(S.cheapest(pref), "MALVAL-PREFERENS", `${sum} – preferens till partnerns första färg, där vi har fler kort tillsammans.`);
+      return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar i partnerns färg.`);
+    }
     if (strain != null) {
       const l = S.cheapestLevel(strain);
       if (l && (l < GAMELVL(strain) || must)) return R(bid(l, strain), "MALVAL-STOPP-FIT", `${sum} – billigaste bud i ${strain === 4 ? "sang" : "fitfärgen"}.`);

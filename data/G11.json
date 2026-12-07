@@ -94,54 +94,46 @@
    "id": "G11-2",
    "section": "G:11",
    "board": 2,
-   "dealer": "N",
+   "dealer": "S",
    "vulnerability": "NS",
    "hands": {
     "N": {
-     "S": "AQ",
-     "H": "K876",
-     "D": "T",
-     "C": "T87542"
+     "S": "AK43",
+     "H": "AJT2",
+     "D": "K4",
+     "C": "AT4"
     },
     "E": {
-     "S": "T985",
-     "H": "Q93",
-     "D": "J64",
-     "C": "KJ3"
+     "S": "QJ876",
+     "H": "Q9854",
+     "D": "J8",
+     "C": "2"
     },
     "S": {
-     "S": "J3",
-     "H": "T42",
-     "D": "AKQ9872",
-     "C": "6"
+     "S": "92",
+     "H": "3",
+     "D": "AQT752",
+     "C": "QJ86"
     },
     "W": {
-     "S": "K7642",
-     "H": "AJ5",
-     "D": "53",
-     "C": "AQ9"
+     "S": "T5",
+     "H": "K76",
+     "D": "963",
+     "C": "K9753"
     }
    },
    "auction": [
     {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
      "seat": "S",
-     "call": "3D"
+     "call": "2D"
     },
     {
      "seat": "W",
-     "call": "Double"
+     "call": "Pass"
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "E",
@@ -149,37 +141,40 @@
     },
     {
      "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3D",
-    "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 3♦: spärr, 6–10 hp och sjukortsfärg med minst två av ess, kung, dam.\nVäst: Dubbelt: upplysning mot spärröppning (NS).\nNord: Pass.\n\nSlutkontrakt: 3♦ av Syd (Nord–Syd). 3♦ går hem med 10 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd: 2♦: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nNord: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
-    "seed": 1079285,
+    "seed": 901062877,
     "engine": "budmotor-2",
-    "ddTricks": 10,
+    "ddTricks": 12,
     "rules": [
-     "O-PASS",
-     "O-PASS",
-     "O-3",
-     "MH-SP-UD",
-     "STORD-E-PASS",
-     "STORD-PASS",
-     "MALVAL-SPARROPPNARE-PASS"
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Spärren dubblas – men går hem",
-     "text": "Syd öppnar 3♦ med sju ruter. Väst dubblar för upplysning, men Öst passar för straff. Syd tar tio stick – ett övertrick, dubblat!",
-     "tip": "Spärr med bra färg är svår att straffa.",
-     "forAuction": "Pass Pass 3D Double Pass Pass Pass"
+     "title": "Svag tvåa och 3NT",
+     "text": "Syd öppnar med svag tvåa i ruter – sex kort med ess och dam. Nord har 19 hp och håll i alla andra färger, och kungen i ruter ger ingång till Syds långa färg. Nord bjuder 3NT. Ruterfärgen löper och det blir tolv stick.",
+     "tip": "Mittemot en svag tvåa i lågfärg: 3NT med håll i resten och en honnör i partnerns färg.",
+     "forAuction": "2D Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "D5"
+   "openingLead": "S6"
   },
   {
    "id": "G11-3",
@@ -1010,17 +1005,29 @@
     },
     {
      "seat": "E",
-     "call": "Pass"
+     "call": "3D"
     },
     {
      "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2H",
+    "contract": "3H",
     "declarer": "N",
-    "explanation": "Nord: 2♥: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nSyd: Pass: utgång är inte möjlig.\nVäst: Dubbelt: upplysning mot spärröppning (NS).\nNord: pass: spärröppnaren har redan beskrivit handen – partnern bestämmer.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 8 stick om alla spelar perfekt."
+    "explanation": "Nord: 2♥: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nSyd: Pass: utgång är inte möjlig.\nVäst: Dubbelt: upplysning mot spärröppning (NS).\nNord: pass: spärröppnaren har redan beskrivit handen – partnern bestämmer.\nÖst: 3♦: lägsta nivå i längsta objudna färgen – partnern har bett mig bjuda.\nSyd: 3♥: tillsammans 19–23 stp – konkurrerar med 9 gemensamma trumf.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♥ en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
@@ -1034,14 +1041,17 @@
      "W2-PASS",
      "MH-SP-UD",
      "MALVAL-SPARROPPNARE-PASS",
+     "MH-SPUD-FARG",
+     "STORD-KONKURRENS",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS"
+     "MALVAL-SPARROPPNARE-PASS",
+     "STORD-PASS"
     ],
     "comment": {
-     "title": "Upplysningsdubbling passas för straff",
-     "text": "Nord öppnar 2♥. Väst dubblar för upplysning, och Öst passar för straff. Nord tar ändå åtta stick – hemgånget dubblat.",
-     "tip": "Bra sexkortsfärg ger trick även dubblat.",
-     "forAuction": "2H Pass Pass Double Pass Pass Pass"
+     "title": "Upplysningsdubbling – partnern måste bjuda",
+     "text": "Nord öppnar med svag tvåa i hjärter, och Väst dubblar för upplysning i balansläge. Öst har fyra hjärter men bara en av de höga honnörerna – för lite för att passa för straff – och bjuder sin längsta färg, 3♦. Syd har tre hjärter, nio trumf tillsammans, och konkurrerar med 3♥. Åtta stick, en straff – men 3♦ hade gått hem med övertrick för Öst–Väst.",
+     "tip": "Pass på partnerns upplysningsdubbling kräver lång och stark trumf. Annars bjuder du.",
+     "forAuction": "2H Pass Pass Double Pass 3D 3H Pass Pass Pass"
     }
    },
    "openingLead": "D3"
@@ -1270,39 +1280,49 @@
     },
     {
      "seat": "E",
-     "call": "Pass"
+     "call": "2S"
     },
     {
      "seat": "S",
      "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2H",
-    "declarer": "S",
-    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nVäst: Dubbelt: upplysning mot spärröppning (NS).\nNord: Pass.\n\nSlutkontrakt: 2♥ av Syd (Nord–Syd). 2♥ går hem med 9 stick om alla spelar perfekt."
+    "contract": "2S",
+    "declarer": "E",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.\nVäst: Dubbelt: upplysning mot spärröppning (NS).\nNord: Pass.\nÖst: 2♠: lägsta nivå i längsta objudna färgen – partnern har bett mig bjuda.\nSyd: pass: spärröppnaren har redan beskrivit handen – partnern bestämmer.\n\nSlutkontrakt: 2♠ av Öst (Öst–Väst). Budgivningen följer systemet, men med den här kortsittningen går 2♠ en straff om alla spelar perfekt (7 stick)."
    },
    "meta": {
     "theme": "Svag tvåa och spärr",
     "difficulty": "lätt",
     "seed": 1081585,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 7,
     "rules": [
      "O-SVAG2",
      "MH-SP-UD",
      "STORD-E-PASS",
-     "STORD-PASS",
-     "MALVAL-SPARROPPNARE-PASS"
+     "MH-SPUD-FARG",
+     "MALVAL-SPARROPPNARE-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
     ],
     "comment": {
-     "title": "Dubblad svag tvåa",
-     "text": "Syd öppnar 2♥, Väst dubblar för upplysning och Öst passar för straff. Syd tar nio stick – övertrick dubblat.",
-     "tip": "Svag tvåa med bra färg står sig.",
-     "forAuction": "2H Double Pass Pass Pass"
+     "title": "Spärren gör sitt jobb",
+     "text": "Syd öppnar med svag tvåa i hjärter och Väst dubblar för upplysning. Öst har bara 3 hp men måste bjuda – pass vore straff och kräver lång och stark hjärter. Med fyra spader blir det 2♠. Öst får sju stick, en straff.",
+     "tip": "Svarshanden måste bjuda på upplysningsdubbling även med svag hand.",
+     "forAuction": "2H Double Pass 2S Pass Pass Pass"
     }
    },
-   "openingLead": "CK"
+   "openingLead": "HK"
   },
   {
    "id": "G11-16",

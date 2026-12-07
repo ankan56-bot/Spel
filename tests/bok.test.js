@@ -53,3 +53,13 @@ for (const [hh, calls, want, why] of TEORI) {
   if (r.call !== want) { console.error(`teori: ${why}: motorn ${r.call} (${r.id}), bok ${want}`); process.exitCode = 1; }
 }
 console.log(`bok.test.js: ${TEORI.length} teoriexempel ur bok D stämmer`);
+
+// Grundkurs B, del 2 (kapitel 1–7 och 11): övningshänder som stämmer med systemet (tests/fixtures/bok-d-teori2.json).
+// Sju övningar skiljer sig av systemskäl och ingår inte: 1a (fyrkortshögfärg), 2a (femkortshögfärg), 2h/2j (essfrågans skala),
+// 2 ex 1 (1♣ lovar fyra kort → Stenberg), 11j (3♥ invit med 16 stp enligt intervallet) och 5k (pass på 1♠ med trekortsstöd).
+const T2 = require("./fixtures/bok-d-teori2.json");
+for (const t of T2) {
+  const r = O.decide({ S: t.hand[0], H: t.hand[1], D: t.hand[2], C: t.hand[3] }, t.calls, "N");
+  if (r.call !== t.want) { console.error(`teori del 2 ${t.ex}: motorn ${r.call} (${r.id}), bok ${t.want}`); process.exitCode = 1; }
+}
+console.log(`bok.test.js: ${T2.length} övningshänder ur Grundkurs B del 2 stämmer`);
