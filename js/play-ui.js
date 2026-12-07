@@ -120,6 +120,17 @@
     if (!st.trick.length || st.turn !== seat) return -1;
     return st.hands[seat][st.trick[0].suit] ? st.trick[0].suit : -1;
   }
+  /* Två tryck för att lägga ett kort: första trycket lyfter kortet, andra trycket på samma kort lägger det (skydd mot felklick). */
+  let armed = null;
+  const playsDone = (st) => st.history.length * 4 + st.trick.length;
+  const isArmed = (st, su, r) => !!armed && armed.suit === su && armed.rank === r && armed.n === playsDone(st) && armed.turn === st.turn;
+  function tapCard(st, b, su, r) {
+    if (isArmed(st, su, r)) { armed = null; onPlay(su, r); return; }
+    armed = { suit: su, rank: r, n: playsDone(st), turn: st.turn };
+    document.querySelectorAll(".card.lift,.rchip.lift").forEach((x) => x.classList.remove("lift"));
+    b.classList.add("lift");
+    const m = $("#play-msg"); if (m) m.textContent = "Tryck igen på kortet för att lägga det.";
+  }
   function fillFan(root, st, seat) {
     root.replaceChildren();
     const hand = st.hands[seat];
@@ -137,7 +148,8 @@
           const ok = legal.some((c) => c.suit === su && c.rank === r);
           b.classList.add(ok ? "playable" : "illegal");
           b.disabled = !ok;
-          if (ok) b.onclick = () => onPlay(su, r);
+          if (ok) b.onclick = () => tapCard(st, b, su, r);
+          if (ok && isArmed(st, su, r)) b.classList.add("lift");
           if (ok && isAuto(su, r)) b.classList.add("auto-pick");
         }
         grp.append(b);
@@ -173,7 +185,8 @@
           const ok = legal.some((c) => c.suit === su && c.rank === r);
           b.classList.add(ok ? "playable" : "illegal");
           b.disabled = !ok;
-          if (ok) b.onclick = () => onPlay(su, r);
+          if (ok) b.onclick = () => tapCard(st, b, su, r);
+          if (ok && isArmed(st, su, r)) b.classList.add("lift");
           if (ok && isAuto(su, r)) b.classList.add("auto-pick");
         }
         row.append(b);
@@ -213,6 +226,14 @@
     $(".bid-panel").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
     $("#play-msg").textContent = "";
+    // efter "Avsluta handen" utan spel: möjlighet att ändå spela handen
+    if (!s.pl && !$("#replay-reveal") && Engine.finalContract(s.bids)) {
+      const b = document.createElement("button");
+      b.type = "button"; b.id = "replay-reveal"; b.className = "play-btn secondary";
+      b.textContent = "Spela handen";
+      b.onclick = () => { s.count >= 2 && Sync.send("replay"); stopPlay(); startPlay(true); };
+      $("#center-result").after(b);
+    }
     // poäng och fördelning för alla fyra i namnskyltarna
     ["N", "E", "S", "W"].forEach((seat, i) => {
       const plate = document.querySelector(".dummy." + POS[i] + " strong");
@@ -225,8 +246,8 @@
     });
   }
   // Resultattext mitt på bordet, t.ex. "4♥ Syd – går hem med 1 överstick"
-  const playedOutcome = (over) => (over > 0 ? over + " övertrick" : over === 0 ? "jämn hemgång" : -over + " straff");
-  const outcome = (over) => (over > 0 ? "går hem med " + over + " överstick" : over === 0 ? "går hem" : "går " + -over + " ner");
+  const playedOutcome = (over) => (over > 0 ? "går hem med " + over + " överstick" : over === 0 ? "går hem" : "går " + -over + " bet");
+  const outcome = (over) => (over > 0 ? "går hem med " + over + " överstick" : over === 0 ? "går hem" : "går " + -over + " bet");
   function setCenter(head, rest, note) {
     const c = $("#center-result");
     c.innerHTML = '<span class="cr-head"></span> <span class="cr-rest"></span>' + (note ? "<small></small>" : "");
@@ -242,6 +263,7 @@
     if (!s.deal || !s.ended || s.pl || s.revealed) return;
     if (s.count >= 2 && fromRemote !== true) Sync.send("endhand");
     revealHands();
+    if (typeof showEngineNotes === "function") showEngineNotes(); // jämförelsen med facit visas först nu, när man valt att inte spela
     const deal = s.deal, live = () => s.deal === deal && s.revealed && !s.pl;
     const fc = Engine.finalContract(s.bids);
     let st = null;
@@ -320,7 +342,7 @@
     const endBtn = $("#end-deal"); if (endBtn) endBtn.classList.toggle("hidden", st.done || ended);
     if (st.done) {
       const over = decl - Engine.needed(st);
-      msg = (over >= 0 ? "Kontraktet går hem" + (over ? " med " + over + " överstick" : "") : "Kontraktet går " + -over + " ner") + " (" + decl + " stick).";
+      msg = (over >= 0 ? "Kontraktet går hem" + (over ? " med " + over + " överstick" : "") : "Kontraktet går " + -over + " bet") + " (" + decl + " stick).";
     } else if (ended) msg = "Given avslutad i förtid.";
     else if (st.pending) msg = seatName[Engine.SEATS[winner]] + " tar sticket. Tryck för att gå vidare.";
     else if (pl.thinking) msg = "Datorn tänker …";
@@ -331,7 +353,8 @@
     else if (ended) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), "given avslutad i förtid");
     const pr = $("#play-result");
     if (st.done || ended) {
-      pr.innerHTML = "<h2>Kommentar till spelet</h2><p class=\"book\"></p><p class=\"res\"></p>";
+      pr.innerHTML = "<h2>Kommentar till spelet</h2><p class=\"book\"></p><p class=\"res\"></p><button type=\"button\" class=\"play-btn secondary replay-btn\">Spela om handen</button>";
+      pr.querySelector(".replay-btn").onclick = () => replayHand(false);
       pr.querySelector(".res").textContent = ended ? "Given avslutad innan spelet var klart." : msg;
       const ans = (s.deal && s.deal.answer) || {};
       if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
@@ -546,6 +569,7 @@
     if (!pl || pl.running) return;
     const st = pl.st;
     if (pl.ended || st.pending || st.done || !controlled(st, st.turn)) return;
+    armed = null;
     try { Engine.playCard(st, { suit, rank }); } catch (e) { return; }
     sendPlay(pl, { suit, rank });
     render();
@@ -665,6 +689,13 @@
     render();
     advance();
   }
+  /* Spela om handen: samma giv och samma kontrakt, spelet börjar om från första utspelet */
+  function replayHand(fromRemote) {
+    if (!s.deal || !s.ended || !Engine.finalContract(s.bids)) return;
+    if (s.count >= 2 && fromRemote !== true) Sync.send("replay");
+    stopPlay();
+    startPlay(true);
+  }
   function endDeal(fromRemote) {
     const pl = s.pl;
     if (!pl || pl.st.done || pl.ended) return;
@@ -680,6 +711,7 @@
     s.pl = null;
     stopDds();
     $("#end-deal").classList.add("hidden");
+    const rr = $("#replay-reveal"); if (rr) rr.remove();
     $("#play-result").classList.add("hidden");
     $("#lead-box").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
@@ -706,6 +738,7 @@
   $("#end-hand").onclick = () => endHand(false);
   if (typeof Sync !== "undefined") {
     Sync.on("endplay", () => endDeal(true));
+    Sync.on("replay", () => { if (s.count >= 2) replayHand(true); });
     Sync.on("claim", (m) => { const pl = s.pl; if (pl && m.h === pl.st.history.length) { if (!pl.claim) { const cl = findClaim(pl.st); if (cl) pl.claim = cl; } acceptClaim(true); } });
     Sync.on("claimskip", (m) => { const pl = s.pl; if (pl && pl.claim && m.h === pl.st.history.length) declineClaim(true); });
     Sync.on("endhand", () => { if (s.count >= 2) endHand(true); });
@@ -764,6 +797,14 @@
       const ns = await ddsAsk({ hands: st.hands, trump: st.trump, turn: st.turn });
       return "NS".includes(declarer) ? ns : 13 - ns;
     } catch (e) { return null; }
+  };
+  // Hjälp för återanslutning (se index.html): hur många kort som spelats, och skicka om kort som en annan iPad missat
+  window.playCount = () => (s.pl ? s.pl.sent + s.pl.queue.length : -1);
+  window.sendPlaysFrom = (from, playing) => {
+    const pl = s.pl; if (!pl) return;
+    if (!playing) Sync.send("playstart");
+    const all = pl.st.history.flatMap((x) => x.cards).concat(pl.st.trick);
+    for (let n = from; n < all.length; n++) Sync.send("play", { suit: all[n].suit, rank: all[n].rank, n });
   };
   window.startPlay = startPlay;
   window.stopPlay = stopPlay;

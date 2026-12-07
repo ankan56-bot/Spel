@@ -70,10 +70,13 @@ const Sync = (function () {
       if (k > SLOTS) { setStatus("fullt"); return; }
       setStatus("ansluter");
       peer = new Peer(base + "-" + k);
+      const mine = peer;
+      // Anslutningen till signalservern kan dö helt (t.ex. när iPaden sovit): ta en ny plats
+      mine.on("close", () => { if (!closed && peer === mine && !mine._skip) { setStatus("ansluter"); setTimeout(() => { if (!closed && peer === mine) take(1); }, 800); } });
       peer.on("open", () => { slot = k; update(); linkAll(); clearInterval(retry); retry = setInterval(linkAll, 4000); });
       peer.on("connection", attach);
       peer.on("error", (e) => {
-        if (e.type === "unavailable-id") { try { peer.destroy(); } catch (x) {} take(k + 1); }
+        if (e.type === "unavailable-id") { mine._skip = true; try { mine.destroy(); } catch (x) {} take(k + 1); }
         else if (e.type === "peer-unavailable") { /* platsen är tom – försöker igen senare */ }
         else update();
       });
@@ -88,15 +91,19 @@ const Sync = (function () {
     for (const [from, cp] of owners) if (cp === connPeer) { owners.delete(from); peers.delete(from); const fn = handlers.bye; if (fn) { try { fn({ t: "bye", from }); } catch (e) {} } }
   }
 
+  let lastRoom = null;
   return {
     id,
     /** Öppnar rummet. onStatus får "ansluter" | "väntar" | "ansluten" | "bruten" | "fullt". */
     open(room, onStatus) {
       this.close();
       statusFn = onStatus || (() => {});
+      lastRoom = room;
       const local = /(?:^|[?&])sync=local(?:&|$)/.test(location.search);
       transport = local ? broadcastTransport(room) : peerTransport(room);
     },
+    /** Öppnar samma rum igen från grunden (efter skärmsläckare, flygplansläge eller tappad uppkoppling). */
+    reconnect() { if (lastRoom == null) return false; const st = statusFn; this.open(lastRoom, st); return true; },
     close() { if (transport) transport.close(); transport = null; connected = false; peers.clear(); },
     on(type, fn) { handlers[type] = fn; },
     send(type, data) { if (!transport) return false; transport.send(Object.assign({ t: type, from: id, mid: id + ":" + (counter++) }, data || {})); return true; },
