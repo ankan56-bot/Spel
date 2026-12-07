@@ -333,12 +333,15 @@
       $("#trick-grid " + cells[c.seat]).append(el);
       if (i === st.trick.length - 1) flyEl = { el, c };
     });
-    // kortet glider från handen till bordet (inte när ett tvingat kort redan glidit in)
+    // kortet glider från handen till bordet (inte när ett tvingat kort redan glidit in). Render körs flera gånger i följd, så glidningen återupptas i varje ny kortbild.
     if (flyEl && total > prevTotal && !pl.flown) {
       const from = pl.src && pl.src.seat === flyEl.c.seat ? pl.src.rect : (document.querySelector(".dummy." + POS[flyEl.c.seat]) || document.body).getBoundingClientRect();
       const to = flyEl.el.getBoundingClientRect();
-      const dx = from.left + from.width / 2 - (to.left + to.width / 2), dy = from.top + from.height / 2 - (to.top + to.height / 2);
-      try { flyEl.el.animate([{ translate: dx + "px " + dy + "px", scale: "0.85" }, { translate: "0 0", scale: "1" }], { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" }); } catch (e) {}
+      pl.fly = { suit: flyEl.c.suit, rank: flyEl.c.rank, t0: performance.now(), dx: from.left + from.width / 2 - (to.left + to.width / 2), dy: from.top + from.height / 2 - (to.top + to.height / 2) };
+    }
+    if (flyEl && pl.fly && pl.fly.suit === flyEl.c.suit && pl.fly.rank === flyEl.c.rank) {
+      const used = performance.now() - pl.fly.t0;
+      if (used < 420) { try { flyEl.el.animate([{ transform: "translate(" + pl.fly.dx + "px," + pl.fly.dy + "px) scale(.85)" }, { transform: "translate(0,0) scale(1)" }], { duration: 420, delay: -used, easing: "cubic-bezier(.2,.8,.2,1)" }); } catch (e) {} }
     }
     if (total > prevTotal) { pl.flown = false; pl.src = null; }
     pl.animTotal = total;
