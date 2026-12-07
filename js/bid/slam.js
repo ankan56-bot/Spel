@@ -33,7 +33,6 @@
     const strain = isT ? tr : 4;
     const E = isT ? h.stp(tr, S.his.len[tr][0]) : h.hp;
     const Tmin = E + S.his.pts[0];
-    const haveQ = isT && h.has(tr, "Q"); // skalan visar ingen trumfdam: storslam kräver att vi själva har den
     const out = (c, txt) => ({ call: c, id: "SLAM-BESLUT", text: txt, shows: { slamEnd: true, signoff: true } });
     if (missing >= 2 || Tmin < 32) {
       const stop = isT ? bid(5, tr) : "5NT";
@@ -41,7 +40,7 @@
       if (S.ok(stop)) return out(stop, `${pretty(stop)}: ${missing >= 2 ? `vi saknar ${missing} ${isT ? "nyckelkort" : "ess"}` : "för lite styrka för slam"} – stannar.`);
       return out(bid(6, strain), `${pretty(bid(6, strain))}: kan inte stanna lägre.`);
     }
-    if (missing === 0 && Tmin >= 36 && (!isT || haveQ)) return out(bid(7, strain), `${pretty(bid(7, strain))}: alla ${isT ? "nyckelkort och trumfdamen" : "ess"} och minst 36 poäng.`);
+    if (missing === 0 && Tmin >= 36) return out(bid(7, strain), `${pretty(bid(7, strain))}: alla ${isT ? "nyckelkort" : "ess"} och minst 36 poäng.`);
     return out(bid(6, strain), `${pretty(bid(6, strain))}: ${missing ? "ett ess saknas" : "alla ess finns"} och minst 32 poäng – lillslam.`);
   }
 
