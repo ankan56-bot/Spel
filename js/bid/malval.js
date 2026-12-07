@@ -29,7 +29,7 @@
     if (own6.length) return own6[0];
     // Partnern har bjudit naturlig sang i ostörd budgivning: räkna med håll i de objudna färgerna
     const paNT = S.tl.some((x) => x.we && x.seat !== S.me && /^[1-3]NT$/.test(x.call)) && !(S.his.art);
-    const ntOK = [0, 1, 2, 3].every((s) => h.len[s] >= 4 || his.len[s][0] >= 4 || h.stopper(s) || paNT) && h.len.every((l, s) => l >= 2 || his.len[s][0] >= 4)
+    const ntOK = [0, 1, 2, 3].every((s) => h.len[s] >= 4 || his.len[s][0] >= 4 || h.stopper(s) || his.stop?.[s] || paNT) && h.len.every((l, s) => l >= 2 || his.len[s][0] >= 4)
       && (!S.blockNT || S.blockNT(h));
     if (ntOK) return 4;
     const mi = fits.filter((s) => s < 2).sort((a, b) => tot(b) - tot(a) || b - a);
@@ -100,6 +100,14 @@
 
     if (goal === "game") {
       if (strain != null) {
+        // Beslut 2026-12-07: utgång i högfärg först, sedan sang och sist lågfärg (minst åtta gemensamma kort). Före lågfärgsutgång letas sang:
+        // objuden färg bjuds (fyrkortsfärg, annars den där vi saknar håll); fjärde färg lovar att bjudaren SAKNAR håll.
+        if (strain < 2 && !S.theirs && !comp) { const ns = ntSearch(h, S, sum, R); if (ns) return ns; }
+        // Håll i sista objudna färgen efter partnerns tredje färg: 3NT direkt när poängen räcker till utgång och slam inte är möjlig, annars 2NT (beslut 2026-12-07)
+        if (strain === 4 && !S.theirs && !comp) {
+          const lu = lastUnbidSuit(S);
+          if (lu != null && h.stopper(lu) && Tmin >= 29 && S.ok("2NT")) return R("2NT", "MALVAL-2NT-HALL", `${sum} – håll i ${NAME[lu]}, slam kan finnas: 2NT i stället för 3NT.`);
+        }
         const gl = GAMELVL(strain);
         if (cur && cur.strain === strain && cur.level >= gl && !must) return R("Pass", "MALVAL-I-UTGANG", `${sum}, utgång är redan nådd.`);
         if (S.ok(bid(gl, strain))) return R(bid(gl, strain), "MALVAL-UTGANG", `${sum} – utgång${S.paInvite ? " (accepterar inviten)" : ""}.`);
@@ -138,6 +146,27 @@
       if (S.ok(bid(il, strain)) && !(cur && cur.strain === strain && cur.level === il)) return R(bid(il, strain), "MALVAL-INVIT", `${sum} – utgång möjlig men inte säker, invit.`);
     }
     return stopBid(h, S, strain, must, sum, R);
+  }
+
+  /** Partnern har just bjudit tredje färgen och en enda färg är objuden: returnerar den sista objudna färgen, annars null. */
+  function lastUnbidSuit(S) {
+    const bidAll = new Set(S.tl.filter((x) => isBid(x.call) && str(x.call) < 4).map((x) => str(x.call)));
+    const rest = [0, 1, 2, 3].filter((t) => !bidAll.has(t));
+    const pl = S.tl.filter((x) => x.we && x.seat !== S.me && x.call !== "Pass").slice(-1)[0];
+    return rest.length === 1 && bidAll.size === 3 && pl && isBid(pl.call) && str(pl.call) < 4 ? rest[0] : null;
+  }
+
+  /** Sök sang innan lågfärgsutgång: bjud en objuden färg (fyrkortsfärg först, annars en där vi saknar håll). Null när alla färger är bjudna. */
+  function ntSearch(h, S, sum, R) {
+    const bidSuits = new Set(S.tl.filter((x) => isBid(x.call) && str(x.call) < 4).map((x) => str(x.call)));
+    const unbid = [0, 1, 2, 3].filter((t) => !bidSuits.has(t) && S.cheapestLevel(t) && S.cheapestLevel(t) <= 3);
+    if (!unbid.length) return null;
+    const byRank = (a, b) => rankOf(S.cheapestLevel(a), a) - rankOf(S.cheapestLevel(b), b);
+    const own = unbid.filter((t) => h.len[t] >= 4).sort(byRank)[0];
+    if (own != null) return R(S.cheapest(own), "MALVAL-NT-SOK-FARG", `${sum} – söker sang/högfärg före lågfärgsutgång: ny färg, krav.`);
+    const lack = unbid.filter((t) => !h.stopper(t)).sort(byRank)[0];
+    if (lack != null) return R(S.cheapest(lack), "MALVAL-FJARDE-FARG-UTAN-HALL", `${sum} – saknar håll i ${NAME[lack]}: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).`);
+    return null;
   }
 
   /** 1x – 1y/1NT – enkelt återbud (inget hopp, ingen reverse, inte 2NT) – och nu SH:s andra bud. */
@@ -236,6 +265,15 @@
 
   /** Vad ett MÅLVAL-bud visar, sett utifrån (utan handen). */
   function interpMalval(call, S) {
+    const r = interpMalval0(call, S);
+    if (call === "2NT" && !S.theirs) {
+      // 2NT efter partnerns nya (tredje/fjärde) färg: håll i den sista objudna färgen (beslut 2026-12-07)
+      const lu = lastUnbidSuit(S);
+      if (lu != null) return { id: "MALVAL-2NT-HALL", shows: { ...r.shows, stop: lu } };
+    }
+    return r;
+  }
+  function interpMalval0(call, S) {
     const his = S.his, p = parseCall(call);
     if (p.type !== "bid") return { id: "MALVAL", shows: {} };
     const s = p.strain, g = GOAL(s), gl = GAMELVL(s);

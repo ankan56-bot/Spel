@@ -97,6 +97,9 @@ E2("Q8 K6 AQ752 K432", ["1NT", "2S"], "3D", "1NT–(2♠) utan håll: ny färg p
 const mh = O.decide(H("AQ852 K63 72 A42"), ["1C"], "N");
 assert.strictEqual(mh.call, "1S", "MOTHAND: inkliv 1♠"); assert.strictEqual(mh.module, "MOTHAND");
 assert.strictEqual(O.decide(H("A852 KJ63 Q72 A2"), ["1C"], "N").call, "Double", "MOTHAND: upplysningsdubbling");
+// Beslut 2026-12-07 (E11-1): 12+ hp och minst tre kort i varje objuden färg ger aldrig pass
+assert.strictEqual(O.decide(H("KJ98 A7 A32 9872"), ["1S"], "E").call, "Pass", "kontroll: 4-2-3-4 med 4 i öppningsfärgen passar");
+assert.strictEqual(O.decide(H("K98 AJ72 K32 J72"), ["1S"], "E").call, "Double", "MOTHAND: 12 hp 3-4-3-3 över 1♠ dubblar (E11-1)");
 console.log("bid.test.js: STÖRD-tester gick igenom");
 
 // Expertgranskning 2026-12-06
@@ -130,3 +133,16 @@ assert.strictEqual(O.decide(H("A7 KQT74 KT3 962"), ["1C", "Double", "Pass"], "N"
 assert.strictEqual(O.decide(H("AKQJT9 AKQ 32 32"), [], "N").call, "2C", "2♣ med 19 hp och nio säkra stick");
 assert.strictEqual(O.decide(H("AKQJ96 AKJ 32 32"), [], "N").call, "1S", "19 hp men bara åtta säkra stick: 1♠");
 console.log("bid.test.js: beslut 2026-12-07 ok");
+
+// Beslut 2026-12-07: utgång i högfärg före sang före lågfärg; fjärde färg = saknar håll; 2NT = håll i sista objudna färgen (E5-1, E6-10)
+{
+  const A = require("assert"), Ob = require("../js/bid/ostord.js"), Hh = (s) => { const [S, H, D, C] = s.split(" "); return { S, H, D, C }; };
+  const dec = (hand, calls, dealer) => Ob.decide(Hh(hand), calls, dealer).call;
+  A.strictEqual(dec("AQ543 AK87 87 Q8", ["1C", "Pass", "1S", "Pass", "2C", "Pass"], "N"), "2H", "E5-1: tredje färg i stället för 5♣");
+  A.strictEqual(dec("72 QT3 K3 AKJ643", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass"], "N"), "2NT", "E5-1: 2NT = håll i ruter");
+  A.strictEqual(dec("AQ543 AK87 87 Q8", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass", "2NT", "Pass"], "N"), "3NT", "E5-1: Syd bjuder 3NT");
+  A.strictEqual(dec("AK743 AK53 74 T4", ["1D", "Pass", "1S", "Pass", "2D", "Pass"], "S"), "2H", "E6-10: tredje färg i stället för 5♦");
+  A.strictEqual(dec("A2 QT3 KQ3 AKJ643", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass"], "N"), "3NT", "håll i fjärde färgen och utgångspoäng, slam inte möjlig: 3NT direkt");
+  A.strictEqual(dec("A2 AQ3 KQ3 AKJ643", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass"], "N"), "2NT", "håll i fjärde färgen men slam möjlig: 2NT");
+  console.log("bid.test.js: sang före lågfärg ok");
+}
