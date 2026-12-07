@@ -380,10 +380,12 @@
     const st = (h) => h.stp(ansS, 4);
     return [
       K("ST-R-SLAM", "4NT", (h) => fitM(h) && st(h) + lo >= (ansS === 3 ? 29 : 32) && h.hp + lo >= 28, { ask: true, trump: ansS }, "4NT: essfråga – fit och slamvärden."),
-      K("ST-R-UTGANG", bid(4, ansS), (h) => fitM(h) && st(h) + lo >= 26, { signoff: true, len: len(ansS, 4) }, `${pretty(bid(4, ansS))}: fyrkortsfit och utgångsstyrka.`),
-      K("ST-R-INVIT", bid(3, ansS), (h) => fitM(h) && b === 1 && st(h) + hi >= 26, { invite: true, pts: [26 - hi, 25 - lo], len: len(ansS, 4) }, `${pretty(bid(3, ansS))}: fyrkortsfit och invit.`),
-      K("ST-R-SVAG54", (h) => bid(2, h.len[3] >= 5 ? 3 : 2), (h) => b === 1 && ansS === 1 && h.hp + hi < 25 && Math.max(h.len[2], h.len[3]) >= 5,
-        (c) => ({ signoff: true, len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: svag hand med femkortsfärg – slutbud.`, (c) => b === 1 && ansS === 1 && (c === "2H" || c === "2S")),
+      // OSTÖRD sida 20: 4M med 4+ stöd och 10–15 stp, 3M med 8–9 stp
+      K("ST-R-UTGANG", bid(4, ansS), (h) => fitM(h) && (b === 1 ? st(h) >= 10 : st(h) + lo >= 26), { signoff: true, len: len(ansS, 4) }, `${pretty(bid(4, ansS))}: fyrkortsfit och utgångsstyrka.`),
+      K("ST-R-INVIT", bid(3, ansS), (h) => fitM(h) && b === 1 && st(h) >= 8, { invite: true, pts: [26 - hi, 25 - lo], len: len(ansS, 4) }, `${pretty(bid(3, ansS))}: fyrkortsfit och invit.`),
+      // OSTÖRD sida 20: 1NT–2♣–2♦–2♥/2♠ = 5–4 i högfärgerna, 7–9 hp, naturlig invit
+      K("ST-R-SVAG54", (h) => bid(2, h.len[3] >= 5 ? 3 : 2), (h) => b === 1 && ansS === 1 && h.hp <= 9 && Math.max(h.len[2], h.len[3]) >= 5 && Math.min(h.len[2], h.len[3]) >= 4,
+        (c) => ({ invite: true, pts: [7, 9], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: femkortsfärg och fyra i andra högfärgen, 7–9 hp – invit.`, (c) => b === 1 && ansS === 1 && (c === "2H" || c === "2S")),
       K("ST-R-5HO-UK", (h, S) => { const m = [3, 2].find((m) => h.len[m] >= 5 && m !== ansS); return m == null ? null : ansS === 1 ? bid(3, m) : S.cheapest(m); }, (h) => h.hp + lo >= 25,
         (c) => ({ gf: true, len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: femkortsfärg och utgångskrav.`, (c) => isBid(c) && str(c) >= 2 && str(c) < 4),
       K("ST-R-6NT", "6NT", (h) => h.hp + lo >= 32, { signoff: true }, "6NT: tillsammans minst 32 hp."),
@@ -406,7 +408,11 @@
       K("ST-O-AVSLAG", "Pass", () => true, {}, "Avslår inviten."),
     ];
     if (isBid(r2) && str(r2) >= 2 && str(r2) < 4 && b === 1 && ansS === 1 && lvl(r2) === 2)
-      return [K("ST-O-PASS-SVAG", "Pass", () => true, {}, "Pass: partnern har en svag hand med femkortsfärg och har avslutat.")];
+      return [
+        K("ST-O-54-UTG", bid(4, str(r2)), (h) => h.hp >= 16 && h.len[str(r2)] >= 3, { signoff: true }, "Accepterar inviten med trekortsstöd och 16–17 hp."),
+        K("ST-O-54-3NT", "3NT", (h) => h.hp >= 16, { signoff: true }, "3NT: accepterar inviten utan stöd."),
+        K("ST-O-PASS-SVAG", "Pass", () => true, {}, "Pass: minimum – avslår inviten."),
+      ];
     if (isBid(r2) && str(r2) >= 2 && str(r2) < 4 && str(r2) !== ansS && lvl(r2) <= 3) {
       const M = str(r2);
       return [

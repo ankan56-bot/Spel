@@ -97,7 +97,9 @@
       const sh = r.shows || {};
       R[x.seat] = narrow(R[x.seat], sh);
       if (sh.stop != null) R[x.seat].stop = { ...(R[x.seat].stop || {}), [sh.stop]: true };
-      if (isBid(x.call) && lvl(x.call) >= GAMELVL(str(x.call))) side.gameReached = true;
+      // Spärröppning (svag tvåa, tre- eller fyraläget): en senare utgång kan vara offerbud, så den skapar inget kravpassläge (bokjämförelse C10-5)
+      if (isBid(x.call) && !S.theyOpened && seq.slice(0, k).every((y) => y.call === "Pass") && /^(2[DHS]|3[CDHS]|4[CDHS])$/.test(x.call)) side.preempt = true;
+      if (isBid(x.call) && lvl(x.call) >= GAMELVL(str(x.call)) && !side.preempt) side.gameReached = true;
       if (sh.penalty) side.penalty = true;
       lastShows[x.seat] = sh;
       if (sh.art) artFlags.set(x.i, true);

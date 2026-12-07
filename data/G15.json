@@ -1020,25 +1020,37 @@
     },
     {
      "seat": "W",
+     "call": "2S"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "3S"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     },
     {
      "seat": "N",
      "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2D",
-    "declarer": "N",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: 2♦: fyrkortsstöd, 6–9 stödpoäng.\n\nSlutkontrakt: 2♦ av Nord (Nord–Syd). 2♦ går hem med 9 stick om alla spelar perfekt."
+    "contract": "3S",
+    "declarer": "W",
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: 2♦: fyrkortsstöd, 6–9 stödpoäng.\nVäst: 2♠: fritt bud efter partnerns upplysningsdubbling – femkortsfärg och 7–12 hp.\nNord: 3♦: tillsammans 23–26 stp – konkurrerar med 9 gemensamma trumf.\nÖst: 3♠: tillsammans 22–26 stp – konkurrerar med 9 gemensamma trumf.\nSyd: pass: tillsammans 19–25 stp – inget mer att bjuda.\n\nSlutkontrakt: 3♠ av Väst (Öst–Väst). 3♠ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Upplysningsdubbling av vår öppning",
-    "difficulty": "lätt",
+    "difficulty": "medel",
     "seed": 1111451,
     "engine": "budmotor-2",
     "ddTricks": 9,
@@ -1047,18 +1059,21 @@
      "O-1F",
      "MH-UD",
      "STORD-B-HOJ",
+     "MH-UD-FRI",
+     "STORD-KONKURRENS",
+     "STORD-KONKURRENS",
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
-     "MH-PASS-TYST-PARTNER"
+     "STORD-PASS"
     ],
     "comment": {
-     "title": "Höjning i ruter",
-     "text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦. Nord passar. Nio stick.",
-     "tip": "Enkel höjning = 6–9 stödpoäng.",
-     "forAuction": "Pass 1D Double 2D Pass Pass Pass"
+     "title": "Fritt bud efter upplysningsdubbling",
+     "text": "Nord öppnar 1♦ och Öst dubblar. Syd höjer till 2♦. Väst har fem spader och 10 hp och bjuder 2♠ – ett fritt bud som visar värden. Nord konkurrerar med 3♦ med nio trumf, men Öst har stöd och bjuder 3♠. Väst tar nio stick.",
+     "tip": "När motståndaren bjuder efter partnerns upplysningsdubbling visar ett bud värden – pass visar svag hand.",
+     "forAuction": "Pass 1D Double 2D 2S 3D 3S Pass Pass Pass"
     }
    },
-   "openingLead": "SK"
+   "openingLead": "DA"
   },
   {
    "id": "G15-12",
@@ -1588,28 +1603,28 @@
    "vulnerability": "Ingen",
    "hands": {
     "N": {
-     "S": "AKT32",
-     "H": "",
-     "D": "64",
-     "C": "AQJT92"
+     "S": "QT32",
+     "H": "T3",
+     "D": "A",
+     "C": "AKT752"
     },
     "E": {
-     "S": "9865",
-     "H": "AQ8",
-     "D": "AK92",
-     "C": "75"
+     "S": "AKJ5",
+     "H": "AK8",
+     "D": "J52",
+     "C": "J84"
     },
     "S": {
-     "S": "J74",
-     "H": "KT75",
-     "D": "QJ85",
-     "C": "K6"
+     "S": "94",
+     "H": "QJ6542",
+     "D": "KQ96",
+     "C": "6"
     },
     "W": {
-     "S": "Q",
-     "H": "J96432",
-     "D": "T73",
-     "C": "843"
+     "S": "876",
+     "H": "97",
+     "D": "T8743",
+     "C": "Q93"
     }
    },
    "auction": [
@@ -1627,23 +1642,23 @@
     },
     {
      "seat": "S",
-     "call": "Redouble"
-    },
-    {
-     "seat": "W",
      "call": "1H"
     },
     {
-     "seat": "N",
+     "seat": "W",
      "call": "Pass"
     },
     {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
      "seat": "E",
-     "call": "2H"
+     "call": "Pass"
     },
     {
      "seat": "S",
-     "call": "Double"
+     "call": "3H"
     },
     {
      "seat": "W",
@@ -1659,37 +1674,37 @@
     }
    ],
    "answer": {
-    "contract": "2H",
-    "declarer": "W",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♥: tillsammans 17–25 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 2♥: tillsammans 13–21 hp – preferens till partnerns färg.\nSyd: dubbelt: straff – vi har visat straffintresse och har fyra kort i deras färg.\n\nSlutkontrakt: 2♥ av Väst (Öst–Väst). Budgivningen följer systemet, men med den här kortsittningen går 2♥ en straff om alla spelar perfekt (7 stick)."
+    "contract": "3H",
+    "declarer": "S",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: 1♥: naturligt, 6–9 hp (inte krav).\nNord: 1♠: ny färg på entricksnivån, 12–17 hp och minst fyra kort.\nSyd: 3♥: tillsammans 23–28 stp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Upplysningsdubbling av vår öppning",
     "difficulty": "medel",
-    "seed": 1112321,
+    "seed": 901598443,
     "engine": "budmotor-2",
-    "ddTricks": 7,
+    "ddTricks": 9,
     "rules": [
      "O-PASS",
      "O-1F",
      "MH-UD",
-     "STORD-B-RD",
-     "STORD-KONKURRENS",
-     "STORD-B-OH-PASS",
-     "MALVAL-STOPP-PREFERENS",
-     "STORD-M-STRAFF",
-     "MALVAL-STOPP-PASS",
+     "STORD-B-NY1",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS"
+     "OH3-NYFARG1",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Redubbelt och straffdubbling",
-     "text": "Nord öppnar 1♣, Öst dubblar och Syd redubblar. Väst flyr till 1♥ och Öst höjer till 2♥. Syd har fyra hjärter och dubblar för straff. Sju stick – en straff, dubblat.",
-     "tip": "Efter redubbelt är dubblingar straff.",
-     "forAuction": "Pass 1C Double Redouble 1H Pass 2H Double Pass Pass Pass"
+     "title": "Naturligt svar efter upplysningsdubbling",
+     "text": "Nord öppnar 1♣ och Öst dubblar. Syd har sex hjärter och bjuder 1♥ – naturligt, inte krav. Nord visar spader, och Syd med sexkortsfärgen hoppar till 3♥ som invit. Nord passar. Nio stick precis.",
+     "tip": "Efter motståndarnas upplysningsdubbling är ny färg på entricksnivån naturlig och inte krav.",
+     "forAuction": "Pass 1C Double 1H Pass 1S Pass 3H Pass Pass Pass"
     }
    },
-   "openingLead": "SA"
+   "openingLead": "H9"
   },
   {
    "id": "G15-18",

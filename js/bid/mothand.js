@@ -106,10 +106,27 @@
         (c) => ({ pts: [0, 10], len: len(str(c), 3) }), (h, S, c) => `${pretty(c)}: lägsta nivå i längsta objudna färgen – partnern har bett mig bjuda.`, (c) => isSuit(c) && str(c) !== X),
     ];
   }
+  /** Naturligt inkliv efter att motståndarna öppnat och svarat (partnern har passat): samma krav som direkt inkliv,
+      men bara i objudna färger och utan upplysningsdubbling (bokjämförelse B8-8, B10-6, C9-2). */
+  function mhAfterResp(oc, rc) {
+    const opp = [str(oc)].concat(isSuit(rc) ? [str(rc)] : []);
+    const pick = (h, S) => {
+      const c = [3, 2, 1, 0].filter((s) => !opp.includes(s) && h.len[s] >= 5 && cheapLvl(S, s) <= 2 && (cheapLvl(S, s) === 1 ? h.hp >= 12 || (s >= 2 && h.hp >= 10 && h.top3(s) >= 2) : h.hp >= 12 && h.len[s] >= 5));
+      if (!c.length) return null;
+      c.sort((a, b) => h.len[b] - h.len[a] || b - a);
+      return S.cheapest(c[0]);
+    };
+    return [
+      K("MH-R-INKLIV", pick, (h) => h.hp <= 17, (c) => ({ pts: [10, 17], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: inkliv efter motståndarnas svar – femkortsfärg och 12–17 hp (NS).`,
+        (c) => isSuit(c) && !opp.includes(str(c)) && lvl(c) <= 2),
+      K("MH-R-PASS", "Pass", () => true, {}, "Pass."),
+    ];
+  }
   function mothandNode(S) {
     const tl = S.tl, n = tl.length, oc = tl[0].call;
     if (n === 1) return mhDirect(oc);
     if (n === 3 && tl[1].call === "Pass" && tl[2].call === "Pass") return mhDirect(oc);
+    if (n === 3 && tl[1].call === "Pass" && isBid(tl[2].call) && isSuit(oc) && lvl(oc) === 1 && lvl(tl[2].call) <= 2) return mhAfterResp(oc, tl[2].call);
     const ours = tl.filter((x) => x.we && x.call !== "Pass"), theirsActs = tl.filter((x) => !x.we && x.call !== "Pass");
     // Efter vårt 1NT-inkliv gäller samma system som efter 1NT-öppning (NS), så länge motståndarna inte bjuder igen
     if (ours.length >= 2 && ours[0].call === "1NT" && theirsActs.length === 1) {
@@ -120,6 +137,15 @@
       return mhAdv(oc, ours[0].call);
     if (ours.length === 1 && ours[0].call === "Double" && theirsActs.length === 1 && ours[0].seat !== S.me && tl[n - 1].call === "Pass" && tl[n - 2] === ours[0] && isSuit(oc) && lvl(oc) >= 2 && oc !== "2C")
       return mhAdvSp(oc);
+    // Partnerns upplysningsdubbling och motståndarna bjuder igen: fritt bud med femkortsfärg och 7+ hp (pass visar svag hand; bokjämförelse B8-1, B10-4)
+    if (ours.length === 1 && ours[0].call === "Double" && theirsActs.length === 2 && ours[0].seat !== S.me && tl[n - 2] === ours[0] && isBid(tl[n - 1].call) && isSuit(oc)) {
+      const opp = theirsActs.filter((x) => isSuit(x.call)).map((x) => str(x.call));
+      const pick = (h, S) => { const c = [3, 2, 1, 0].filter((s) => !opp.includes(s) && h.len[s] >= 5 && S.cheapestLevel(s) && S.cheapestLevel(s) <= 3); return c.length ? S.cheapest(c.sort((a, b) => h.len[b] - h.len[a] || b - a)[0]) : null; };
+      return [
+        K("MH-UD-FRI", pick, (h) => h.hp >= 7 && h.hp <= 12, (c) => ({ pts: [7, 12], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: fritt bud efter partnerns upplysningsdubbling – femkortsfärg och 7–12 hp.`,
+          (c) => isSuit(c) && !opp.includes(str(c)) && lvl(c) <= 3),
+      ];
+    }
     return null;
   }
 

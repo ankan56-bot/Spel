@@ -761,24 +761,32 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2S",
-    "declarer": "S",
-    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♦: ingen fyrkortshögfärg.\nSyd: 2♠: svag hand med femkortsfärg – slutbud.\n\nSlutkontrakt: 2♠ av Syd (Nord–Syd). 2♠ går hem med 9 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♦: ingen fyrkortshögfärg.\nSyd: 2♠: femkortsfärg och fyra i andra högfärgen, 7–9 hp – invit.\nNord: 3NT: accepterar inviten utan stöd.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "1NT – Stayman",
-    "difficulty": "medel",
+    "difficulty": "svår",
     "seed": 1000507,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 8,
     "rules": [
      "O-PASS",
      "O-1NT",
@@ -789,17 +797,19 @@
      "MH-PASS-TYST-PARTNER",
      "ST-R-SVAG54",
      "MH-PASS-TYST-PARTNER",
-     "ST-O-PASS-SVAG",
+     "ST-O-54-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Svag med 5–4 i högfärgerna – Stayman ändå",
-     "text": "Syd har bara 7 hp men fem spader och fyra hjärter. Med 5–4 i högfärgerna får man använda Stayman även med svag hand: hittar man fit är det bra, och annars bjuder man sin femkortsfärg som slutbud. Nord svarar 2♦, Syd bjuder 2♠ och Nord passar. Nio stick – mycket bättre än 1NT.",
-     "tip": "Stayman med 5–4 i högfärgerna och svag hand: avsluta i femkortsfärgen.",
-     "forAuction": "Pass 1NT Pass 2C Pass 2D Pass 2S Pass Pass Pass"
+     "title": "Stayman med 5–4 – och invit",
+     "text": "Nord öppnar 1NT. Syd har 7 hp, fem spader och fyra hjärter och frågar med 2♣. Nord svarar 2♦ – ingen fyrkortshögfärg. Syd bjuder 2♠: femkortsfärg, fyra hjärter och 7–9 hp, en invit. Nord har 17 hp, maximum, men bara två spader och väljer 3NT. Åtta stick – en straff; korten satt illa.",
+     "tip": "1NT–2♣–2♦–2♠ = 5–4 i högfärgerna och 7–9 hp, invit. Med maximum accepterar öppnaren.",
+     "forAuction": "Pass 1NT Pass 2C Pass 2D Pass 2S Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "H8"
+   "openingLead": "C3"
   },
   {
    "id": "G1-8",
@@ -2017,7 +2027,7 @@
     },
     {
      "seat": "N",
-     "call": "3S"
+     "call": "4S"
     },
     {
      "seat": "E",
@@ -2033,9 +2043,9 @@
     }
    ],
    "answer": {
-    "contract": "3S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♠: fyra spader, inte fyra hjärter.\nNord: 3♠: fyrkortsfit och invit.\n\nSlutkontrakt: 3♠ av Syd (Nord–Syd). 3♠ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♠: fyra spader, inte fyra hjärter.\nNord: 4♠: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "1NT – Stayman",
@@ -2053,16 +2063,16 @@
      "MH-PASS-TYST-PARTNER",
      "NT-ST-SP",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-INVIT",
+     "ST-R-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "ST-O-AVSLAG",
+     "ST-O-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Fyrkortsfit och invit",
-     "text": "Nord har fem spader, fyra hjärter och 7 hp. Stayman ger 2♠ – fit. Nord inviterar med 3♠, och Syd med 15 hp passar. 4♠ hade gått hem den här gången, men med minimum är pass rätt beslut.",
-     "tip": "Minimum och invit: passa, även om det ibland kostar ett övertrick.",
-     "forAuction": "Pass Pass Pass 1NT Pass 2C Pass 2S Pass 3S Pass Pass Pass"
+     "title": "Stayman, fit och utgång",
+     "text": "Syd öppnar 1NT. Nord har fem spader, fyra hjärter och 7 hp, men singel klöver gör handen värd 10 stödpoäng när fit finns. Stayman ger 2♠ – fit – och Nord bjuder 4♠ direkt. Tio stick.",
+     "tip": "Efter Stayman med fit: 8–9 stp invit, 10–15 stp utgång.",
+     "forAuction": "Pass Pass Pass 1NT Pass 2C Pass 2S Pass 4S Pass Pass Pass"
     }
    },
    "openingLead": "CT"

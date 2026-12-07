@@ -1609,38 +1609,42 @@
    "id": "G7-15",
    "section": "G:7",
    "board": 15,
-   "dealer": "N",
+   "dealer": "W",
    "vulnerability": "NS",
    "hands": {
     "N": {
-     "S": "864",
-     "H": "AKT2",
-     "D": "T64",
-     "C": "KT6"
+     "S": "863",
+     "H": "K9",
+     "D": "A6",
+     "C": "AKT972"
     },
     "E": {
-     "S": "AQT75",
-     "H": "985",
-     "D": "K9",
-     "C": "J72"
+     "S": "KJ752",
+     "H": "AQ64",
+     "D": "432",
+     "C": "4"
     },
     "S": {
-     "S": "K2",
-     "H": "64",
-     "D": "AQJ85",
-     "C": "A983"
+     "S": "QT",
+     "H": "T8752",
+     "D": "KQJ5",
+     "C": "J5"
     },
     "W": {
-     "S": "J93",
-     "H": "QJ73",
-     "D": "732",
-     "C": "Q54"
+     "S": "A94",
+     "H": "J3",
+     "D": "T987",
+     "C": "Q863"
     }
    },
    "auction": [
     {
-     "seat": "N",
+     "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1C"
     },
     {
      "seat": "E",
@@ -1648,47 +1652,15 @@
     },
     {
      "seat": "S",
-     "call": "1D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
      "call": "1H"
     },
     {
-     "seat": "E",
+     "seat": "W",
      "call": "Pass"
     },
     {
-     "seat": "S",
+     "seat": "N",
      "call": "2C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "2D"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "2NT"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "3NT"
     },
     {
      "seat": "E",
@@ -1704,42 +1676,35 @@
     }
    ],
    "answer": {
-    "contract": "3NT",
-    "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: tvåfärgshand, 12–17 hp.\nNord: 2♦: tillsammans 22–27 hp – preferens till partnerns färg.\nSyd: 2NT: tillsammans 20–25 hp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 24–27 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 11 stick om alla spelar perfekt."
+    "contract": "2C",
+    "declarer": "N",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: sexkortsfärg, 12–14 hp.\n\nSlutkontrakt: 2♣ av Nord (Nord–Syd). 2♣ går hem med 8 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens återbud",
-    "difficulty": "svår",
-    "seed": 1047719,
+    "difficulty": "medel",
+    "seed": 900745057,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 8,
     "rules": [
-     "O-PASS",
      "O-PASS",
      "O-1F",
      "MH-PASS",
      "R1-1OVER1",
+     "MH-R-PASS",
+     "OH3-OMBUD",
      "MH-PASS-TYST-PARTNER",
-     "OH3-LAGRE",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PREFERENS",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Preferens, invit och utgång",
-     "text": "Syd öppnar 1♦ och visar klöver med 2♣. Nord har 10 hp och ger preferens med 2♦ – mer än minimum men ingen egen fit. Syd har 14 hp och inviterar med 2NT, och Nord med maximum för preferensen tar 3NT. Elva stick.",
-     "tip": "Preferens kan dölja 10 hp – öppnaren med extra frågar vidare med 2NT.",
-     "forAuction": "Pass Pass 1D Pass 1H Pass 2C Pass 2D Pass 2NT Pass 3NT Pass Pass Pass"
+     "title": "Sexkortsfärg och stopp",
+     "text": "Nord öppnar 1♣ och återbjuder 2♣ efter Syds 1♥ – sexkortsfärg och 12–14 hp. Syd har 9 hp, en svag hand, och passar. Åtta stick precis.",
+     "tip": "Öppnarens enkla återbud i egen färg = sexkortsfärg och minimum.",
+     "forAuction": "Pass 1C Pass 1H Pass 2C Pass Pass Pass"
     }
    },
-   "openingLead": "S3"
+   "openingLead": "S2"
   },
   {
    "id": "G7-16",

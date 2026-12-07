@@ -245,7 +245,9 @@
     const hisS = S.hisSuits(), mineS = ours.filter((t) => !hisS.includes(t) || S.mine.len[t][0] >= 4);
     const extra = {};
     if (s < 4 && hisS.includes(s)) {
-      extra.len = len(s, p.level >= gl - 1 ? Math.max(2, 8 - his.len[s][0]) : 2);
+      // Höjning av partnerns inkliv lovar trekortsstöd (NS; bokjämförelse B7-5)
+      const minR = S.theyOpened ? 3 : 2;
+      extra.len = len(s, p.level >= gl - 1 ? Math.max(minR, 8 - his.len[s][0]) : minR);
       if (S.side.twoOverOne && p.level >= gl - 1) extra.gf = true;
     } else if (s < 4 && ours.includes(s) && !hisS.includes(s)) extra.len = len(s, 6);
     const w = (r) => ({ id: r.id, shows: { ...r.shows, ...extra, len: { ...(r.shows.len || {}), ...(extra.len || {}) } } });

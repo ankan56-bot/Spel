@@ -134,3 +134,10 @@ Bokjämförelsen: 6 fler spärröppningar rätt (B10-1, B10-3, C9-3, C10-2, D11-
 - Svar på partnerns inkliv med sang: motorns NS-intervall behålls (1NT 8–10, 2NT 11–13).
 - 2♣: undantag för obalanserad hand med 19 hp och minst nio säkra stick (B.sureTricks).
 - Öppna: spärr i fjärde hand; inkliv på tvånivån (OSTÖRD kap 9 eller NS).
+
+## Logiska fel ur bok B och C (2026-12-07)
+- Stayman: 4M med 10–15 stp och 3M med 8–9 stp (OSTÖRD sida 20; tidigare krävdes 11 stp). 1NT–2♣–2♦–2M är invit 7–9 med 5–4 i högfärgerna, och öppnaren accepterar med 16–17.
+- Kravpass gäller inte när vår sida öppnade med spärr – utgången kan vara offerbud.
+- Naturligt inkliv även efter att motståndarna öppnat och svarat (MH-R-INKLIV).
+- Höjning av partnerns inkliv lovar trekortsstöd.
+- Fritt bud efter partnerns upplysningsdubbling när motståndaren bjuder (MH-UD-FRI, 7–12 hp, femkortsfärg).
