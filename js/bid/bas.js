@@ -73,6 +73,7 @@
     const t = h.top3(s);
     if (t >= 2) return true;
     if (S && S.unfav) return false;
+    if (h.has(s, "A") && h.has(s, "J")) return true; // ess + knekt räcker (beslut 2026-12-08)
     return t >= 1 && h.has(s, "J") && (h.has(s, "T") || h.has(s, "9"));
   }
   /** Säkra stick på egen hand: toppstick i följd från esset; med ess-kung-dam räknas hela färgen (den löper). */
