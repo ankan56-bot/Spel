@@ -75,5 +75,15 @@
     if (S && S.unfav) return false;
     return t >= 1 && h.has(s, "J") && (h.has(s, "T") || h.has(s, "9"));
   }
-  Object.assign(B, { goodSuit, GAMELVL, GOAL, K, MAJ, S_, cheapLvl, choose, controls, fixed, interpret, isSuit, len, lvl, openSuit, pickSuit, str });
+  /** Säkra stick på egen hand: toppstick i följd från esset; med ess-kung-dam räknas hela färgen (den löper). */
+  function sureTricks(h) {
+    let t = 0;
+    for (let s = 0; s < 4; s++) {
+      let k = 0;
+      for (const r of ["A", "K", "Q", "J", "T"]) { if (h.has(s, r)) k++; else break; }
+      t += k >= 3 ? Math.max(k, h.len[s]) : Math.min(k, h.len[s]);
+    }
+    return t;
+  }
+  Object.assign(B, { sureTricks, goodSuit, GAMELVL, GOAL, K, MAJ, S_, cheapLvl, choose, controls, fixed, interpret, isSuit, len, lvl, openSuit, pickSuit, str });
 })(typeof self !== "undefined" ? self : this);

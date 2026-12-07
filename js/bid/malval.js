@@ -160,6 +160,13 @@
       if (strain != null && strain < 4) {
         const fit = h.len[strain] + his.len[strain][0], l = S.cheapestLevel(strain);
         const firstBid = S.tl.filter((x) => x.seat === S.me).every((x) => x.call === "Pass") && !S.tl.some((x) => !x.we && /^(Redouble|XX)$/.test(x.call));
+        // Stark tvåfärgshand (minst 6–5 eller 5–5 med 11 kort) och 15+ hp: visa andra färgen på högst trenivån (beslut 2026-12-07, giv G16-5)
+        const myBids = S.tl.filter((x) => x.seat === S.me && isBid(x.call) && str(x.call) < 4).map((x) => str(x.call));
+        if (myBids.length && h.hp >= 15) {
+          const A = myBids[0];
+          const two = [3, 2, 1, 0].find((t) => t !== A && !myBids.includes(t) && !S.oppSuits.includes(t) && h.len[t] >= 5 && h.len[A] + h.len[t] >= 11 && S.cheapestLevel(t) && S.cheapestLevel(t) <= 3);
+          if (two != null) return R(S.cheapest(two), "STORD-KONKURRENS-TVAFARG", `stark tvåfärgshand (${h.len[A]}–${h.len[two]}) – visar andra färgen och konkurrerar.`);
+        }
         if (l && l <= (fit >= 9 ? 3 : 2) && !(firstBid && h.hp < 6)) return R(bid(l, strain), "STORD-KONKURRENS", (his.len[strain][0] >= 2 ? `${sum} – konkurrerar med ${fit} gemensamma trumf.` : `${sum} – konkurrerar med egen ${h.len[strain]}-kortsfärg.`));
       }
       return R("Pass", "STORD-PASS", `${sum} – inget mer att bjuda.`);

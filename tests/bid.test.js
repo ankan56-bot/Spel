@@ -124,3 +124,9 @@ assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N", "Alla").call, "2S", 
 assert.strictEqual(O.decide(H("K3 QT4 J92 98742"), ["1C", "Pass", "1H", "Pass", "2D", "Pass"], "N").call, "3C", "preferens 6–8 efter reverse");
 assert.strictEqual(O.decide(H("K3 KQ84 J92 A742"), ["1D", "Pass", "1H", "Pass", "2S", "Pass"], "N").call, "2NT", "2NT 9+ med håll efter reverse");
 console.log("bid.test.js: bra färg och reverse-svar ok");
+// Beslut 2026-12-07: stark tvåfärgshand konkurrerar med andra färgen, UD-svar i stödpoäng, 2♣ med 19 hp och nio säkra stick
+assert.strictEqual(O.decide(H("AKQT94 AQ953 3 J"), ["1S", "Pass", "Pass", "2D", "2S", "3D", "Pass", "Pass"], "N").call, "3H", "6–5 konkurrerar med andra färgen");
+assert.strictEqual(O.decide(H("A7 KQT74 KT3 962"), ["1C", "Double", "Pass"], "N").call, "4H", "UD-svar: 13 stp och femkortsfärg = utgång");
+assert.strictEqual(O.decide(H("AKQJT9 AKQ 32 32"), [], "N").call, "2C", "2♣ med 19 hp och nio säkra stick");
+assert.strictEqual(O.decide(H("AKQJ96 AKJ 32 32"), [], "N").call, "1S", "19 hp men bara åtta säkra stick: 1♠");
+console.log("bid.test.js: beslut 2026-12-07 ok");

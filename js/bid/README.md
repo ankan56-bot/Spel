@@ -127,3 +127,10 @@ Kravet "minst två av A/K/D" för spärr, svag tvåa och hoppinkliv är borttage
 eller knekt med tia eller nia. I ogynnsam zon (vi i zonen, motståndarna inte) krävs två topphonnörer – motorn tar därför emot zonen som valfritt fjärde argument till decide().
 Samtidigt: SH:s svar efter reverse enligt OSTÖRD sida 14 (preferens/ombud/stöd 6–8, 2NT/fjärde färg/utgång 9+), och utgångsstark öppnare spelar 5–2 i högfärg med kort sidofärg före sang.
 Bokjämförelsen: 6 fler spärröppningar rätt (B10-1, B10-3, C9-3, C10-2, D11-2, D11-8); A5-7/A5-8 skiljer (bok A lär inte ut svag tvåa).
+
+## Beslut 2026-12-07 (eftermiddag)
+- Stark tvåfärgshand (minst 11 kort i två färger, 15+ hp) visar andra färgen i konkurrens på högst trenivån (STORD-KONKURRENS-TVAFARG).
+- Svar på partnerns upplysningsdubbling räknas i stödpoäng (partnern lovar trekortsstöd): hopp till tvåläget 8–10 stp, till treläget 11–12 stp med femkortsfärg, utgång i högfärg 13–16 stp med femkortsfärg (MH-UD-UTG).
+- Svar på partnerns inkliv med sang: motorns NS-intervall behålls (1NT 8–10, 2NT 11–13).
+- 2♣: undantag för obalanserad hand med 19 hp och minst nio säkra stick (B.sureTricks).
+- Öppna: spärr i fjärde hand; inkliv på tvånivån (OSTÖRD kap 9 eller NS).

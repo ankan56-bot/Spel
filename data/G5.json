@@ -1681,35 +1681,39 @@
    "id": "G5-17",
    "section": "G:5",
    "board": 17,
-   "dealer": "E",
+   "dealer": "N",
    "vulnerability": "Ingen",
    "hands": {
     "N": {
-     "S": "T954",
-     "H": "K75",
-     "D": "QJ5",
-     "C": "J53"
+     "S": "KQ94",
+     "H": "JT72",
+     "D": "2",
+     "C": "A843"
     },
     "E": {
-     "S": "73",
-     "H": "T832",
-     "D": "KT87",
-     "C": "T84"
+     "S": "87",
+     "H": "83",
+     "D": "A7643",
+     "C": "KJ92"
     },
     "S": {
-     "S": "AKQJ82",
-     "H": "4",
-     "D": "4",
-     "C": "AKQ96"
+     "S": "AJT32",
+     "H": "K965",
+     "D": "KJT",
+     "C": "5"
     },
     "W": {
-     "S": "6",
-     "H": "AQJ96",
-     "D": "A9632",
-     "C": "72"
+     "S": "65",
+     "H": "AQ4",
+     "D": "Q985",
+     "C": "QT76"
     }
    },
    "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
     {
      "seat": "E",
      "call": "Pass"
@@ -1724,7 +1728,7 @@
     },
     {
      "seat": "N",
-     "call": "2S"
+     "call": "3S"
     },
     {
      "seat": "E",
@@ -1732,51 +1736,42 @@
     },
     {
      "seat": "S",
-     "call": "4S"
+     "call": "Pass"
     },
     {
      "seat": "W",
      "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "4S",
+    "contract": "3S",
     "declarer": "S",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2♠: enkelhöjning, 4+ stöd och 6–9 stödpoäng.\nSyd: 4♠: tillsammans 31–34 stp – utgång.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 3♠: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\n\nSlutkontrakt: 3♠ av Syd (Nord–Syd). 3♠ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Höjningar",
     "difficulty": "lätt",
-    "seed": 1048004,
+    "seed": 900552226,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 9,
     "rules": [
+     "O-PASS",
      "O-PASS",
      "O-1F",
      "MH-PASS",
-     "R1-ENKELHOJ",
+     "R1-DUBBELHOJ",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Enorm tvåfärgshand",
-     "text": "Syd har sex spader, fem klöver och 19 hp. Efter enkelhöjningen bjuder Syd 4♠ direkt. Elva stick.",
-     "tip": "Med två långa färger och fit kan du räkna med många stick.",
-     "forAuction": "Pass 1S Pass 2S Pass 4S Pass Pass Pass"
+     "title": "Dubbelhöjning – och avslag",
+     "text": "Syd öppnar 1♠ med 12 hp. Nord har fyra spader, 10 hp och singel ruter – 12 stödpoäng – och dubbelhöjer till 3♠ som invit. Syd har minimum och passar. Nio stick precis.",
+     "tip": "Dubbelhöjning = fyrkortsstöd och 10–12 stp. Med minimum passar öppnaren.",
+     "forAuction": "Pass Pass 1S Pass 3S Pass Pass Pass"
     }
    },
-   "openingLead": "C7"
+   "openingLead": "S6"
   },
   {
    "id": "G5-18",

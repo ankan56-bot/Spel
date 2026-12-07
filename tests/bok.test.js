@@ -58,7 +58,7 @@ console.log(`bok.test.js: ${TEORI.length} teoriexempel ur bok D stämmer`);
 // Sju övningar skiljer sig av systemskäl och ingår inte: 1a (fyrkortshögfärg), 2a (femkortshögfärg), 2h/2j (essfrågans skala),
 // 2 ex 1 (1♣ lovar fyra kort → Stenberg), 11j (3♥ invit med 16 stp enligt intervallet) och 5k (pass på 1♠ med trekortsstöd).
 // Del 3 (kapitel 8–10): tests/fixtures/bok-d-teori3.json. Utanför: inkliv 10–16/sexkort på tvåläget (8b, 8c – öppen fråga),
-// svar på inkliv och UD med NS-intervall (8h, 8i, 8 ex 1, 9g, 9 ex 3), 2♣ med 19 hp (10-5), Herbert (10 ex 6), slambedömning och essfrågans skala (10 ex 7).
+// svar på inkliv med NS-intervall (8h, 8i, 8 ex 1), 2♣ med 18 hp (10-5), Herbert (10 ex 6), slambedömning och essfrågans skala (10 ex 7).
 const T2 = require("./fixtures/bok-d-teori2.json").concat(require("./fixtures/bok-d-teori3.json"));
 for (const t of T2) {
   const r = O.decide({ S: t.hand[0], H: t.hand[1], D: t.hand[2], C: t.hand[3] }, t.calls, t.dealer || "N");
