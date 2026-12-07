@@ -75,7 +75,7 @@ T = {
 "6:1": ("Syd öppnar 1NT. Nord har fyra spader och frågar med 2♣. När Syd visar spader bjuder Nord 4♠.",
         "Väst spelar ut hjärterdam. Spelföraren maskar i spader, stjäl klöver på bordet och drar trumf. Elva stick."),
 "6:2": ("Öst öppnar 1NT och Väst inviterar med 2NT. Öst har bara 15 hp och passar.",
-        "Syd spelar ut hjärter. Nord vinner med esset och spelar tillbaka hjärter. Åtta stick för Öst."),
+        "Syd spelar ut hjärter. Nord vinner med esset och spelar tillbaka hjärter. Åtta stick för Öst. Bättre försvar hade straffat kontraktet: om Nord byter till spader i andra sticket blir Nords fem spader goda, eftersom Syd har spaderkung och ruteress som ingångar. Försvaret får då hjärteress, ruteress, spaderkung och tre spaderstick – sju stick för Öst, en straff."),
 "6:3": ("Syd öppnar 1NT. Nord har 11 hp, jämn hand och ingen fyrkorts högfärg och bjuder 3NT direkt.",
         "Väst spelar ut spader. Spelföraren lägger lågt från bordet, Öst lägger damen och Syd vinner med esset – då har han två spaderstick. Sedan drivs klöveresset ut. Nio stick precis."),
 "6:4": ("Väst öppnar 1NT. Öst frågar efter högfärg med 2♣, och Väst visar hjärter. Öst bjuder 4♥.",
