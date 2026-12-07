@@ -226,14 +226,8 @@
     $(".bid-panel").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
     $("#play-msg").textContent = "";
-    // efter "Avsluta handen" utan spel: möjlighet att ändå spela handen
-    if (!s.pl && !$("#replay-reveal") && Engine.finalContract(s.bids)) {
-      const b = document.createElement("button");
-      b.type = "button"; b.id = "replay-reveal"; b.className = "play-btn secondary";
-      b.textContent = "Spela handen";
-      b.onclick = () => { s.count >= 2 && Sync.send("replay"); stopPlay(); startPlay(true); };
-      $("#center-result").after(b);
-    }
+    // efter "Avsluta handen" utan spel: möjlighet att ändå spela given (knapp i verktygsraden)
+    { const rb = $("#replay-hand"); if (rb) { rb.textContent = s.pl ? "Spela om given" : "Spela given"; rb.classList.toggle("hidden", !(s.pl || Engine.finalContract(s.bids))); } }
     // poäng och fördelning för alla fyra i namnskyltarna
     ["N", "E", "S", "W"].forEach((seat, i) => {
       const plate = document.querySelector(".dummy." + POS[i] + " strong");
@@ -263,7 +257,7 @@
     if (!s.deal || !s.ended || s.pl || s.revealed) return;
     if (s.count >= 2 && fromRemote !== true) Sync.send("endhand");
     revealHands();
-    if (typeof showEngineNotes === "function") showEngineNotes(); // jämförelsen med facit visas först nu, när man valt att inte spela
+    if (typeof showB4Answer === "function") showB4Answer(); // rättningen visas först nu, när man valt att inte spela
     const deal = s.deal, live = () => s.deal === deal && s.revealed && !s.pl;
     const fc = Engine.finalContract(s.bids);
     let st = null;
@@ -327,7 +321,6 @@
     st.trick.forEach((c, i) => {
       const el = cardEl(c.suit, c.rank, "div");
       el.classList.add("trick-card");
-      if (i === 0) el.classList.add("lead"); // markerar vem som spelade ut
       el.style.zIndex = String(i + 1);
       if (c.seat === winner) { el.classList.add("winner"); el.style.zIndex = "9"; }
       $("#trick-grid " + cells[c.seat]).append(el);
@@ -355,12 +348,12 @@
 
     let msg = "";
     const ended = !!pl.ended && !st.done;
+    const rb = $("#replay-hand"); if (rb) { rb.textContent = "Spela om given"; rb.classList.toggle("hidden", !(st.done || ended)); }
     const endBtn = $("#end-deal"); if (endBtn) endBtn.classList.toggle("hidden", st.done || ended);
     if (st.done) {
       const over = decl - Engine.needed(st);
       msg = (over >= 0 ? "Kontraktet går hem" + (over ? " med " + over + " överstick" : "") : "Kontraktet går " + -over + " bet") + " (" + decl + " stick).";
     } else if (ended) msg = "Given avslutad i förtid.";
-    else if (!st.history.length && !st.trick.length && !pl.ended) msg = "Utspel: " + seatName[Engine.SEATS[st.turn]] + (controlled(st, st.turn) ? " – din tur." : ".");
     else if (st.pending) msg = seatName[Engine.SEATS[winner]] + " tar sticket. Tryck för att gå vidare.";
     else if (pl.thinking) msg = "Datorn tänker …";
     else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
@@ -370,8 +363,7 @@
     else if (ended) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), "given avslutad i förtid");
     const pr = $("#play-result");
     if (st.done || ended) {
-      pr.innerHTML = "<h2>Kommentar till spelet</h2><p class=\"book\"></p><p class=\"res\"></p><button type=\"button\" class=\"play-btn secondary replay-btn\">Spela om handen</button>";
-      pr.querySelector(".replay-btn").onclick = () => replayHand(false);
+      pr.innerHTML = "<h2>Kommentar till spelet</h2><p class=\"book\"></p><p class=\"res\"></p>";
       pr.querySelector(".res").textContent = ended ? "Given avslutad innan spelet var klart." : msg;
       const ans = (s.deal && s.deal.answer) || {};
       if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
@@ -729,7 +721,7 @@
     s.pl = null;
     stopDds();
     $("#end-deal").classList.add("hidden");
-    const rr = $("#replay-reveal"); if (rr) rr.remove();
+    const rh = $("#replay-hand"); if (rh) rh.classList.add("hidden");
     $("#play-result").classList.add("hidden");
     $("#lead-box").classList.add("hidden");
     $("#trick-area").classList.add("hidden");
@@ -753,6 +745,7 @@
   $("#claim-ok").onclick = () => acceptClaim(false);
   $("#claim-no").onclick = () => declineClaim(false);
   $("#end-deal").onclick = () => endDeal(false);
+  $("#replay-hand").onclick = () => replayHand(false);
   $("#end-hand").onclick = () => endHand(false);
   if (typeof Sync !== "undefined") {
     Sync.on("endplay", () => endDeal(true));
