@@ -98,4 +98,4 @@ Rättat (motorfel oberoende av system):
 - 20+ balanserad efter 1X–1NT: 3NT. Svar på 3-spärr: 4M med 16+ (14+ med dubbelton), 3NT efter lågfärgsspärr med 15+ och håll, ny högfärg 14+ krav.
 - Ingen konkurrens som första bud med under 6 hp (utom efter redubbelt); passad hand inviterar inte till sang i konkurrens; stopp i sang ovanpå partnerns färgbud ger inget.
 
-Systemskillnader (boken ≠ Jonas system) – inte ändrade, väntar på beslut: se rapporten i chatten 2026-12-07.
+Systemskillnader (boken ≠ Jonas system): beslut 2026-12-07 – systemet behålls, inga regler ändras efter boken. Bokjämförelsen används bara för att hitta motorfel.
