@@ -124,7 +124,7 @@ Rättat enligt OSTÖRD kap 9: ingen upplysningsdubbling med sexkorts lågfärg (
 
 ## Bra färg (beslut 2026-12-07)
 Kravet "minst två av A/K/D" för spärr, svag tvåa och hoppinkliv är borttaget. Ny regel (B.goodSuit i bas.js): minst en topphonnör plus en till,
-eller knekt med tia eller nia. I ogynnsam zon (vi i zonen, motståndarna inte) krävs två topphonnörer – motorn tar därför emot zonen som valfritt fjärde argument till decide().
+eller knekt med tia eller nia. Tillägg 2026-12-08: spärr på 4 kräver också bra färg (B.goodSuit); ess + knekt räcker också utan tia eller nia (kung + knekt kräver fortfarande tia eller nia). I ogynnsam zon (vi i zonen, motståndarna inte) krävs två topphonnörer – motorn tar därför emot zonen som valfritt fjärde argument till decide().
 Samtidigt: SH:s svar efter reverse enligt OSTÖRD sida 14 (preferens/ombud/stöd 6–8, 2NT/fjärde färg/utgång 9+), och utgångsstark öppnare spelar 5–2 i högfärg med kort sidofärg före sang.
 Bokjämförelsen: 6 fler spärröppningar rätt (B10-1, B10-3, C9-3, C10-2, D11-2, D11-8); A5-7/A5-8 skiljer (bok A lär inte ut svag tvåa).
 
