@@ -99,7 +99,7 @@
     if (comp && goal === "invite" && !S.paInvite && (strain == null || strain === 4) && S.tl.filter((x) => x.seat === S.me).every((x) => x.call === "Pass")) goal = "stop";
 
     // Beslut 2026-12-07: 3NT kräver minst 24 hp tillsammans efter partnerns visade minimum, även när mittvärdet av hans spann räcker
-    if (goal === "game" && (strain === 4 || strain == null) && E + Pmin < 24) goal = Tmax >= 24 && !S.paInvite ? "invite" : "stop";
+    if (goal === "game" && !must && (strain === 4 || strain == null) && E + Pmin < 24) goal = Tmax >= 24 && !S.paInvite ? "invite" : "stop";
     if (goal === "game") {
       if (strain != null) {
         // Beslut 2026-12-07: utgång i högfärg först, sedan sang och sist lågfärg (minst åtta gemensamma kort). Före lågfärgsutgång letas sang:

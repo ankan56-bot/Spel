@@ -1970,29 +1970,21 @@
     },
     {
      "seat": "S",
-     "call": "4H"
+     "call": "Pass"
     },
     {
      "seat": "W",
      "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "4H",
+    "contract": "3H",
     "declarer": "S",
-    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 2♦: inkliv, 12–17 hp och femkortsfärg (NS).\nNord: negativ dubbling – fyra spader, 8+ hp.\nSyd: 2♥: öppningsfärgen igen (kompletterad logik).\nNord: 3♥: tillsammans 21–29 stp – utgång möjlig men inte säker, invit.\nSyd: 4♥: tillsammans 22–28 hp, men inget håll – stöder hjärter i stället för sang.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 2♦: inkliv, 12–17 hp och femkortsfärg (NS).\nNord: negativ dubbling – fyra spader, 8+ hp.\nSyd: 2♥: öppningsfärgen igen (kompletterad logik).\nNord: 3♥: tillsammans 21–29 stp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Negativ dubbling",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1097392,
     "engine": "budmotor-2",
     "ddTricks": 9,
@@ -2005,17 +1997,16 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "STORD-PASS",
-     "MALVAL-UTAN-HALL-STOD",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
-     "STORD-PASS"
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
      "title": "Rätt auktion, fel kort",
      "text": "Syd öppnar 1♥ och Väst kliver in med 2♦. Nord dubblar negativt med fem spader. Syd återbjuder 2♥, och Nord inviterar med 3♥. Syd har 14 hp och accepterar inviten med 4♥. Den här gången går kontraktet en straff, dubbeldummy ger nio stick – korten sitter illa för Syd.",
      "tip": "En bra auktion kan misslyckas – 4♥ var rätt bud med 14 hp.",
      "forAuction": "1H 2D Double Pass 2H Pass 3H Pass 4H Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "DA"
   },
