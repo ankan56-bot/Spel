@@ -133,3 +133,14 @@ assert.strictEqual(O.decide(H("A7 KQT74 KT3 962"), ["1C", "Double", "Pass"], "N"
 assert.strictEqual(O.decide(H("AKQJT9 AKQ 32 32"), [], "N").call, "2C", "2♣ med 19 hp och nio säkra stick");
 assert.strictEqual(O.decide(H("AKQJ96 AKJ 32 32"), [], "N").call, "1S", "19 hp men bara åtta säkra stick: 1♠");
 console.log("bid.test.js: beslut 2026-12-07 ok");
+
+// Beslut 2026-12-07: utgång i högfärg före sang före lågfärg; fjärde färg = saknar håll; 2NT = håll i sista objudna färgen (E5-1, E6-10)
+{
+  const A = require("assert"), Ob = require("../js/bid/ostord.js"), Hh = (s) => { const [S, H, D, C] = s.split(" "); return { S, H, D, C }; };
+  const dec = (hand, calls, dealer) => Ob.decide(Hh(hand), calls, dealer).call;
+  A.strictEqual(dec("AQ543 AK87 87 Q8", ["1C", "Pass", "1S", "Pass", "2C", "Pass"], "N"), "2H", "E5-1: tredje färg i stället för 5♣");
+  A.strictEqual(dec("72 QT3 K3 AKJ643", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass"], "N"), "2NT", "E5-1: 2NT = håll i ruter");
+  A.strictEqual(dec("AQ543 AK87 87 Q8", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass", "2NT", "Pass"], "N"), "3NT", "E5-1: Syd bjuder 3NT");
+  A.strictEqual(dec("AK743 AK53 74 T4", ["1D", "Pass", "1S", "Pass", "2D", "Pass"], "S"), "2H", "E6-10: tredje färg i stället för 5♦");
+  console.log("bid.test.js: sang före lågfärg ok");
+}
