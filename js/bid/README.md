@@ -116,3 +116,8 @@ Rättat i motorn (fel mot det egna systemet): svar på upplysningsdubbling av sp
 överföring med sexkortsfärg räknar stp (8–9 invit, 10–15 utgång), OH accepterar 2NT-invit efter Stayman/överföring med 16–17 hp (inte medelvärde),
 essfråga i stället för blind lillslam med få nyckelkort, trumf = känd åttakortsfit efter essfråga utan fastställd trumf, 3NT över lågfärgsspärr kräver ingång (annars 5m).
 Systemskillnader som behålls: fyrkorts högfärg (1a, 2a), essfrågans skala (2h, 2j), 1♣ lovar fyra kort (Stenberg i stället för 3♣), krav på bra färg (två av A/K/D) för svag tvåa och spärr (11:2, 11:8).
+
+## Grundkurs B del 3 (2026-12-07)
+Inga nya givar (9:1 och 9:8 fanns redan och stämmer med det nya fotot). 54 övningshänder ur kapitel 8–10: 42 stämmer (tests/fixtures/bok-d-teori3.json).
+Rättat enligt OSTÖRD kap 9: ingen upplysningsdubbling med sexkorts lågfärg (kliv in i stället); efter partnerns UD bjuder jämn hand med håll och 13–16 hp 3NT direkt i stället för överbud.
+Öppen fråga: OSTÖRD kap 9 säger inkliv 10–16 hp och normalt sexkortsfärg på tvåläget; MOTHAND följer i dag NS (12–17, femkortsfärg).

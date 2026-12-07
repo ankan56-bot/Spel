@@ -16,8 +16,8 @@
     const others = (h) => [0, 1, 2, 3].filter((s) => s !== X).every((s) => h.len[s] >= 3);
     if (L === 1) return [
       K("MH-1NT", "1NT", (h) => h.balanced && h.hp >= 15 && h.hp <= 17 && h.stopper(X), { pts: [15, 17], bal: true, stop: X }, `1NT-inkliv: 15–17 hp med håll i ${NAME[X]} (NS).`),
-      // Med femkorts högfärg och 12–16 hp kliver man hellre in i färgen (NS: inkliv 12–17; bokjämförelse A11-1, B8-5, B8-7, C1-12)
-      K("MH-UD", "Double", (h) => (h.hp >= 12 && h.len[X] <= 2 && others(h) && ![2, 3].some((s) => s !== X && h.len[s] >= 5)) || h.hp >= 17, { pts: [12, 37], len: len(X, 0, 4), takeout: true },
+      // Med femkorts högfärg eller sexkorts lågfärg och 12–16 hp kliver man hellre in i färgen (OSTÖRD kap 9; bokjämförelse A11-1, B8-5, B8-7, C1-12, D teori 9b)
+      K("MH-UD", "Double", (h) => (h.hp >= 12 && h.len[X] <= 2 && others(h) && ![2, 3].some((s) => s !== X && h.len[s] >= 5) && ![0, 1].some((s) => s !== X && h.len[s] >= 6)) || h.hp >= 17, { pts: [12, 37], len: len(X, 0, 4), takeout: true },
         "Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS)."),
       K("MH-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 6 && h.top3(s) >= 2); if (!c.length) return null; const l = cheapLvl(S, c[0]); return l + 1 <= 3 ? bid(l + 1, c[0]) : null; },
         (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6) }), (h, S, c) => `${pretty(c)}: hoppinkliv, 6–10 hp och sexkortsfärg (NS).`, () => false),
@@ -44,6 +44,8 @@
     const X = str(oc);
     if (ours === "Double") return [
       K("MH-UD-STRAFFPASS", "Pass", (h) => h.len[X] >= 5 && h.hp >= 8 && h.top3(X) >= 1, { penalty: true, len: len(X, 5) }, "Pass: straff – lång och stark i öppningsfärgen (NS)."),
+      // Jämn hand med håll och 13–16 hp: 3NT direkt (OSTÖRD kap 9: NT 13–16 med håll; bokjämförelse D teori 9 ex 4)
+      K("MH-UD-3NT-JAMN", "3NT", (h) => h.hp >= 13 && h.hp <= 16 && h.balanced && h.stopper(X), { pts: [13, 16], stop: X, signoff: true }, "3NT: 13–16 hp, jämn hand med håll i öppningsfärgen."),
       K("MH-UD-OVERBUD", (h, S) => S.cheapest(X), (h) => h.hp >= 13, { pts: [13, 37], force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 13+ hp, krav (NS: 10+).`, (c) => isSuit(c) && str(c) === X),
       K("MH-UD-3NT", "3NT", (h) => h.hp >= 13 && h.stopper(X), { pts: [13, 37], stop: X }, "3NT: 13+ hp och håll i öppningsfärgen (NS)."),
       K("MH-UD-HOPP3", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 5); return c.length ? bid(3, c[0]) : null; }, (h) => h.hp >= 10 && h.hp <= 12,
