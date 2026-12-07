@@ -128,6 +128,8 @@ assert.strictEqual(O.decide(H("KJ9843 42 K95 J3"), [], "N").call, "2S", "svag tv
 assert.strictEqual(O.decide(H("KJ8643 42 K95 J3"), [], "N").call, "Pass", "KJ utan tia eller nia räknas inte som bra färg (beslut 2026-12-08)");
 assert.strictEqual(O.decide(H("AJ8643 42 K95 J3"), [], "N").call, "2S", "AJ räknas som bra färg även utan tia eller nia (beslut 2026-12-08)");
 assert.strictEqual(O.decide(H("AJ8643 42 K95 J3"), [], "N", "NS").call, "Pass", "ogynnsam zon kräver två topphonnörer även med AJ");
+assert.strictEqual(O.decide(H("KQJT9765 4 98 87"), [], "N").call, "4S", "4-spärr med bra åttakortsfärg (beslut 2026-12-08)");
+assert.strictEqual(O.decide(H("T9876543 4 K8 87"), [], "N").call, "Pass", "4-spärr kräver bra färg (beslut 2026-12-08)");
 assert.strictEqual(O.decide(H("J976532 K6 A7 64"), [], "N").call, "Pass", "ingen topphonnör – pass");
 assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N", "NS").call, "Pass", "ogynnsam zon kräver två topphonnörer");
 assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N", "Alla").call, "2S", "båda i zonen – inte ogynnsam");
