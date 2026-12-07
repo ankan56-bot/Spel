@@ -12,9 +12,9 @@
     // Undantag (beslut 2026-12-07): obalanserad hand med 19 hp och minst nio säkra stick öppnar också 2♣ (bokens AKQT973 3 AKQ4 8)
     K("O-2C", "2C", (h) => (h.balanced && h.hp >= 22) || (!h.balanced && h.hp >= 20) || (!h.balanced && h.hp === 19 && B.sureTricks(h) >= 9), { pts: [19, 37], gf: true, force: "R" },
       (h) => (h.balanced ? "2♣: 22+ hp och balanserad hand." : h.hp >= 20 ? "2♣: 20+ hp med obalanserad hand – utgångskrav." : "2♣: 19 hp men nio säkra stick på egen hand – utgångskrav.")),
-    K("O-4", (h) => { const s = [3, 2, 1, 0].find((s) => h.len[s] >= 8 || (h.len[s] === 7 && h.len.some((l, t) => t !== s && l >= 4))); return s == null ? null : bid(4, s); },
+    K("O-4", (h, S) => { const s = [3, 2, 1, 0].find((s) => (h.len[s] >= 8 || (h.len[s] === 7 && h.len.some((l, t) => t !== s && l >= 4))) && B.goodSuit(h, s, S)); return s == null ? null : bid(4, s); },
       (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 7) }),
-      (h, S, c) => `${pretty(c)}: spärr, 6–10 hp med åttakortsfärg eller 7–4.`, (c) => /^4[CDHS]$/.test(c)),
+      (h, S, c) => `${pretty(c)}: spärr, 6–10 hp med bra åttakortsfärg eller 7–4.`, (c) => /^4[CDHS]$/.test(c)),
     K("O-3", (h, S) => { const s = [3, 2, 1, 0].find((s) => h.len[s] === 7 && B.goodSuit(h, s, S)); return s == null ? null : bid(3, s); },
       (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 7, 7) }),
       (h, S, c) => `${pretty(c)}: spärr, 6–10 hp och bra sjukortsfärg.`, (c) => /^3[CDHS]$/.test(c)),
