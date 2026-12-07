@@ -60,7 +60,7 @@ Grund: Jonas regelbok OSTÖRD v14 / STÖRD v1. MOTHAND byggs på Nordisk Standar
 - Sang utan håll i motståndarnas färg bjuds inte i MÅLVAL: visa en fyrkortsfärg till (även utan 5–4), stöd partnern eller bjud deras färg för att fråga efter håll.
 - Stenbergs 2NT efter inkliv kräver inget håll (det är konventionellt).
 - Ingen essfråga med 8 hp mittemot 1♣–1♠–4♠ (slamspärren hp + partnerns minimum ≥ 28 räcker).
-- ÖPPEN FRÅGA: experten svarade 5♦ med tre nyckelkort (1430-skala). Systemdokumentet säger 5♣ = 0/3, 5♦ = 1/4. Motorn följer dokumentet tills Jonas bestämt.
+- BESLUTAT 2026-12-07 (Jonas): essfrågans svar i trumf är 5♣ = 0/4, 5♦ = 1/5, 5♥ = 2, 5♠ = 3 nyckelkort (fyra ess och trumfkungen). Skalan visar ingen trumfdam; storslam kräver att frågaren själv har den.
 
 ## Expertgranskning 2 (2026-12-06)
 - Svar på 1 i färg: med 11+ hp och en längre färg som måste bjudas på tvånivån bjuds den först (två-över-en), före en kortare fyrkortsfärg på ettnivån. Exempel 1♥–2♦ med ♠AKQ4 ♥J ♦AK8763 ♣92.

@@ -8,13 +8,13 @@
 
   /* =====================================================================
      Slammodul (profil EGEN, version 1 – essfrågan; kungfrågan läggs till senare)
-     Trumf: 5♣ 0/3, 5♦ 1/4, 5♥ 2 med trumfdam, 5♠ 2 utan. Sang: 5♣ 0/4, 5♦ 1, 5♥ 2, 5♠ 3.
+     Trumf (fem nyckelkort: fyra ess och trumfkungen): 5♣ 0/4, 5♦ 1/5, 5♥ 2, 5♠ 3. Sang: 5♣ 0/4, 5♦ 1, 5♥ 2, 5♠ 3 (beslut 2026-12-07).
      ===================================================================== */
   function answerAsk(h, S) {
     const tr = S.side.trump;
     if (tr != null && tr < 4) {
-      const kc = h.keycards(tr), q = h.has(tr, "Q");
-      const c = kc === 0 || kc === 3 ? "5C" : kc === 1 || kc === 4 ? "5D" : q ? "5H" : "5S";
+      const kc = h.keycards(tr);
+      const c = kc === 0 || kc === 4 ? "5C" : kc === 1 || kc === 5 ? "5D" : kc === 2 ? "5H" : "5S";
       return { call: c, id: "SLAM-SVAR", text: `${pretty(c)}: svar på essfrågan med ${NAME[tr]} som trumf.`, shows: { resp: c } };
     }
     const a = h.aces(), c = ["5C", "5D", "5H", "5S", "5C"][a];
@@ -25,7 +25,7 @@
     const fitT = [3, 2, 1, 0].find((s) => h.len[s] + S.his.len[s][0] >= 8);
     const tr = S.side.trump != null ? S.side.trump : fitT != null ? fitT : null, resp = S.side.resp, isT = tr != null && tr < 4;
     const own = isT ? h.keycards(tr) : h.aces();
-    const opts = isT ? { "5C": [0, 3], "5D": [1, 4], "5H": [2], "5S": [2] }[resp] : { "5C": [0, 4], "5D": [1], "5H": [2], "5S": [3] }[resp];
+    const opts = isT ? { "5C": [0, 4], "5D": [1, 5], "5H": [2], "5S": [3] }[resp] : { "5C": [0, 4], "5D": [1], "5H": [2], "5S": [3] }[resp];
     const total = isT ? 5 : 4;
     const fits = opts.filter((v) => own + v <= total);
     const pa = fits.length ? (S.his.pts[0] >= 10 ? Math.max(...fits) : Math.min(...fits)) : opts[0];
@@ -33,7 +33,7 @@
     const strain = isT ? tr : 4;
     const E = isT ? h.stp(tr, S.his.len[tr][0]) : h.hp;
     const Tmin = E + S.his.pts[0];
-    const haveQ = isT && (h.has(tr, "Q") || resp === "5H");
+    const haveQ = isT && h.has(tr, "Q"); // skalan visar ingen trumfdam: storslam kräver att vi själva har den
     const out = (c, txt) => ({ call: c, id: "SLAM-BESLUT", text: txt, shows: { slamEnd: true, signoff: true } });
     if (missing >= 2 || Tmin < 32) {
       const stop = isT ? bid(5, tr) : "5NT";

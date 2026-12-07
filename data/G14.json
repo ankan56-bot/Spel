@@ -646,11 +646,11 @@
     },
     {
      "seat": "E",
-     "call": "4H"
+     "call": "Pass"
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "5D"
     },
     {
      "seat": "W",
@@ -658,53 +658,44 @@
     },
     {
      "seat": "N",
-     "call": "Double"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "4H",
-    "declarer": "W",
-    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 2♥: hoppinkliv, 6–10 hp och sexkortsfärg (NS).\nNord: 3♥: överbud – kravstöd i ruter, 13+ stödpoäng.\nÖst: 4♥: tillsammans 27–32 stp – utgång.\nSyd: pass: kravpass – partnern måste dubbla eller bjuda.\nNord: dubbelt: straff – partnern har gjort kravpass och vi vill inte bjuda högre.\n\nSlutkontrakt: 4♥ av Väst (Öst–Väst). 4♥ går hem med 11 stick om alla spelar perfekt."
+    "contract": "5D",
+    "declarer": "S",
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 2♥: hoppinkliv, 6–10 hp och sexkortsfärg (NS).\nNord: 3♥: överbud – kravstöd i ruter, 13+ stödpoäng.\nSyd: 5♦: tillsammans 30–38 stp – utgång.\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). 5♦ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar efter inkliv",
     "difficulty": "medel",
     "seed": 1103879,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 12,
     "rules": [
      "O-PASS",
      "O-1F",
      "MH-HOPP",
      "STORD-A-OVERBUD",
+     "STORD-PASS",
      "MALVAL-UTGANG",
-     "STORD-G-KRAVPASS",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
-     "STORD-G-KRAVPASS-DBL",
-     "MALVAL-I-UTGANG",
-     "STORD-G-KRAVPASS",
-     "MALVAL-STOPP-PASS"
+     "STORD-PASS"
     ],
     "comment": {
      "title": "Överbud – och dubbling av deras utgång",
      "text": "Syd öppnar 1♦ och Väst hoppar till 2♥. Nord bjuder 3♥ – överbud i deras färg, kravstöd i ruter. Öst bjuder 4♥, och Nord dubblar för straff. Elva stick för Väst – den här gången gick det hem.",
      "tip": "Överbud i motståndarnas färg = kravstöd.",
      "forAuction": "Pass 1D 2H 3H 4H Pass Pass Double Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
-   "openingLead": "DT"
+   "openingLead": "HA"
   },
   {
    "id": "G14-8",

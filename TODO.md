@@ -28,4 +28,4 @@
 ## Budmotorn – beslut 2026-12-06
 - Vänta tills expertgranskningen är klar: inga fler genererade givar (behåll G1–G16, 320 st), inga fler spelkommentarer (5 exempel finns), inga speltips om spelarens egna kort (krav om det byggs: klart inom 5 s, bara med WebAssembly-DDS).
 - Ordning: testadress för budmotor-grenen → dela upp js/bid/ostord.js → expertgranskningar och MOTHAND → slå ihop budmotor med iPad/iPhone.
-- Öppen fråga: essfrågans skala (dokumentet 5♣ = 0/3, experten 1430).
+- Beslutat 2026-12-07: essfrågans skala i trumf är 5♣ = 0/4, 5♦ = 1/5, 5♥ = 2, 5♠ = 3 (fem nyckelkort: fyra ess och trumfkungen). Visar ingen trumfdam.

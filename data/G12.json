@@ -202,7 +202,7 @@
     },
     {
      "seat": "S",
-     "call": "5S"
+     "call": "5H"
     },
     {
      "seat": "W",
@@ -210,17 +210,25 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "5S"
     },
     {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "5S",
     "declarer": "S",
-    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 2♠: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♠: svar på essfrågan med spader som trumf.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 2♠: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♥: svar på essfrågan med spader som trumf.\nNord: 5♠: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -240,6 +248,8 @@
      "SLAM-SVAR",
      "MH-PASS-TYST-PARTNER",
      "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
@@ -247,7 +257,8 @@
      "text": "Syd öppnar 1NT och Nord överför till spader. Med sexkortsfärg och slamvärden frågar Nord efter ess. Svaret 5♠ råkar vara samma bud som ett slutbud, och det fattas för mycket för slam – Nord passar. Tolv stick.",
      "tip": "Efter överföring: 4NT = essfråga med partnerns färg som trumf.",
      "forAuction": "1NT Pass 2H Pass 2S Pass 4NT Pass 5S Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "D2"
   },
@@ -449,7 +460,7 @@
     },
     {
      "seat": "N",
-     "call": "5C"
+     "call": "5S"
     },
     {
      "seat": "E",
@@ -457,25 +468,17 @@
     },
     {
      "seat": "S",
-     "call": "5S"
+     "call": "Pass"
     },
     {
      "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "5S",
     "declarer": "N",
-    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 3♥: överföring – minst femkorts spader.\nNord: 3♠: fullföljer överföringen.\nSyd: 4NT: essfråga – sexkortsfärg och slamvärden.\nNord: 5♣: svar på essfrågan med spader som trumf.\nSyd: 5♠: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♠ av Nord (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 3♥: överföring – minst femkorts spader.\nNord: 3♠: fullföljer överföringen.\nSyd: 4NT: essfråga – sexkortsfärg och slamvärden.\nNord: 5♠: svar på essfrågan med spader som trumf.\n\nSlutkontrakt: 5♠ av Nord (Nord–Syd). 5♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -495,8 +498,6 @@
      "SLAM-SVAR",
      "MH-PASS-TYST-PARTNER",
      "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
@@ -504,7 +505,8 @@
      "text": "Nord öppnar 2NT och Syd överför till spader. Syd frågar efter ess, men svaret visar att två nyckelkort fattas. 5♠ blir slutbudet. Tolv stick.",
      "tip": "Två nyckelkort borta: stanna på femnivån.",
      "forAuction": "2NT Pass 3H Pass 3S Pass 4NT Pass 5C Pass 5S Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "HT"
   },
@@ -676,7 +678,7 @@
     },
     {
      "seat": "N",
-     "call": "5S"
+     "call": "5H"
     },
     {
      "seat": "E",
@@ -702,7 +704,7 @@
    "answer": {
     "contract": "6S",
     "declarer": "N",
-    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♥: överföring – minst femkorts spader.\nNord: 2♠: fullföljer överföringen.\nSyd: 4NT: essfråga – sexkortsfärg och slamvärden.\nNord: 5♠: svar på essfrågan med spader som trumf.\nSyd: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♥: överföring – minst femkorts spader.\nNord: 2♠: fullföljer överföringen.\nSyd: 4NT: essfråga – sexkortsfärg och slamvärden.\nNord: 5♥: svar på essfrågan med spader som trumf.\nSyd: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -731,7 +733,8 @@
      "text": "Nord öppnar 1NT och Syd överför till spader. Syd frågar efter ess, och svaret visar att alla finns. 6♠ – tolv stick precis!",
      "tip": "Essfrågan bekräftar att slam är säker.",
      "forAuction": "1NT Pass 2H Pass 2S Pass 4NT Pass 5S Pass 6S Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "D2"
   },
@@ -912,7 +915,7 @@
     },
     {
      "seat": "N",
-     "call": "5C"
+     "call": "5S"
     },
     {
      "seat": "E",
@@ -938,7 +941,7 @@
    "answer": {
     "contract": "6S",
     "declarer": "N",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nNord: 3♠: ingen kortfärg, 16+ stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 33–36 stp, slam kan finnas.\nNord: 5♣: svar på essfrågan med spader som trumf.\nSyd: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nNord: 3♠: ingen kortfärg, 16+ stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 33–36 stp, slam kan finnas.\nNord: 5♠: svar på essfrågan med spader som trumf.\nSyd: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -951,7 +954,7 @@
      "O-1F",
      "MH-PASS",
      "R1-STENBERG",
-     "MH-PASS-TYST-PARTNER",
+     "MH-R-PASS",
      "STEN-STARK",
      "MH-PASS-TYST-PARTNER",
      "SLAM-ESSFRAGA",
@@ -968,7 +971,8 @@
      "text": "Nord öppnar 1♠ och Syd visar stöd med Stenberg. Nord visar extra styrka. Syd frågar efter ess, och ett fattas. 6♠ – tolv stick precis!",
      "tip": "Ett ess borta och 32+: lillslam.",
      "forAuction": "Pass 1S Pass 2NT Pass 3S Pass 4NT Pass 5C Pass 6S Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "S3"
   },
@@ -1149,7 +1153,7 @@
     },
     {
      "seat": "S",
-     "call": "5C"
+     "call": "5S"
     },
     {
      "seat": "W",
@@ -1175,7 +1179,7 @@
    "answer": {
     "contract": "6S",
     "declarer": "S",
-    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 2♠: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♣: svar på essfrågan med spader som trumf.\nNord: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 2♠: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♠: svar på essfrågan med spader som trumf.\nNord: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -1205,7 +1209,8 @@
      "text": "Syd öppnar 1NT och Nord överför till spader. Nord frågar efter ess och får svar som visar att alla finns. 6♠ – tolv stick precis.",
      "tip": "Sexkortsfärg + slamvärden: överför, sedan essfråga.",
      "forAuction": "Pass 1NT Pass 2H Pass 2S Pass 4NT Pass 5C Pass 6S Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "HJ"
   },
@@ -1280,7 +1285,7 @@
     },
     {
      "seat": "N",
-     "call": "5D"
+     "call": "5C"
     },
     {
      "seat": "E",
@@ -1306,7 +1311,7 @@
    "answer": {
     "contract": "6H",
     "declarer": "S",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♥: fyrkortsstöd och 19–21 stödpoäng.\nSyd: 4NT: essfråga med hjärter som trumf – tillsammans 34–34 stp, slam om inte för många ess saknas.\nNord: 5♦: svar på essfrågan med hjärter som trumf.\nSyd: 6♥: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♥ av Syd (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♥: fyrkortsstöd och 19–21 stödpoäng.\nSyd: 4NT: essfråga med hjärter som trumf – tillsammans 34–34 stp, slam om inte för många ess saknas.\nNord: 5♣: svar på essfrågan med hjärter som trumf.\nSyd: 6♥: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♥ av Syd (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -1319,7 +1324,7 @@
      "O-1F",
      "MH-PASS",
      "R1-1OVER1",
-     "MH-PASS-TYST-PARTNER",
+     "MH-R-PASS",
      "OH3-HOJ4",
      "MH-PASS-TYST-PARTNER",
      "SLAM-ESSFRAGA",
@@ -1336,7 +1341,8 @@
      "text": "Nord hoppar till 4♥ efter Syds 1♥ – fyrkortsstöd och 19–21 stödpoäng. Syd har sexkortsfärg och singel spader och ser slam, men har själv bara ett nyckelkort. Därför frågar Syd med 4NT i stället för att bjuda slam direkt. 5♦ visar ett eller fyra – med Nords styrka är det fyra – och Syd bjuder 6♥. Tretton stick.",
      "tip": "Med slamvärden men få egna nyckelkort: fråga med 4NT innan du bjuder slam.",
      "forAuction": "Pass 1C Pass 1H Pass 4H Pass 4NT Pass 5D Pass 6H Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "H6"
   },
@@ -1765,7 +1771,7 @@
     },
     {
      "seat": "N",
-     "call": "5S"
+     "call": "5H"
     },
     {
      "seat": "E",
@@ -1791,7 +1797,7 @@
    "answer": {
     "contract": "6H",
     "declarer": "N",
-    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 4NT: essfråga – fit och slamvärden.\nNord: 5♠: svar på essfrågan med hjärter som trumf.\nSyd: 6♥: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 4NT: essfråga – fit och slamvärden.\nNord: 5♥: svar på essfrågan med hjärter som trumf.\nSyd: 6♥: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -1820,7 +1826,8 @@
      "text": "Nord öppnar 1NT och Syd frågar med Stayman. Nord visar hjärter. Syd frågar efter ess, och ett fattas. 6♥ – tolv stick precis.",
      "tip": "Stayman + essfråga = slam i högfärg.",
      "forAuction": "1NT Pass 2C Pass 2H Pass 4NT Pass 5S Pass 6H Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "H6"
   },
@@ -1895,7 +1902,7 @@
     },
     {
      "seat": "S",
-     "call": "5C"
+     "call": "5S"
     },
     {
      "seat": "W",
@@ -1903,7 +1910,7 @@
     },
     {
      "seat": "N",
-     "call": "5H"
+     "call": "6H"
     },
     {
      "seat": "E",
@@ -1919,9 +1926,9 @@
     }
    ],
    "answer": {
-    "contract": "5H",
+    "contract": "6H",
     "declarer": "S",
-    "explanation": "Syd: 2NT: 20–21 hp och balanserad hand.\nNord: 3♦: överföring – minst femkorts hjärter.\nSyd: 3♥: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♣: svar på essfrågan med hjärter som trumf.\nNord: 5♥: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♥ av Syd (Nord–Syd). 5♥ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: 2NT: 20–21 hp och balanserad hand.\nNord: 3♦: överföring – minst femkorts hjärter.\nSyd: 3♥: fullföljer överföringen.\nNord: 4NT: essfråga – sexkortsfärg och slamvärden.\nSyd: 5♠: svar på essfrågan med hjärter som trumf.\nNord: 6♥: kan inte stanna lägre.\n\nSlutkontrakt: 6♥ av Syd (Nord–Syd). 6♥ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -1951,7 +1958,8 @@
      "text": "Syd öppnar 2NT och Nord överför till hjärter. Nord frågar efter ess, men det fattas för mycket. 5♥ blir slutbudet. Tolv stick.",
      "tip": "Ingen skam i att stanna på femnivån.",
      "forAuction": "Pass 2NT Pass 3D Pass 3H Pass 4NT Pass 5C Pass 5H Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "DQ"
   },
@@ -2022,7 +2030,7 @@
     },
     {
      "seat": "N",
-     "call": "5S"
+     "call": "5H"
     },
     {
      "seat": "E",
@@ -2048,7 +2056,7 @@
    "answer": {
     "contract": "6C",
     "declarer": "S",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2♣: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 4♣: fyrkortsstöd, 19–21 stödpoäng.\nSyd: 4NT: essfråga med klöver som trumf – tillsammans 32–32 stp, slam om inte för många ess saknas.\nNord: 5♠: svar på essfrågan med klöver som trumf.\nSyd: 6♣: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♣ av Syd (Nord–Syd). 6♣ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2♣: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 4♣: fyrkortsstöd, 19–21 stödpoäng.\nSyd: 4NT: essfråga med klöver som trumf – tillsammans 32–32 stp, slam om inte för många ess saknas.\nNord: 5♥: svar på essfrågan med klöver som trumf.\nSyd: 6♣: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♣ av Syd (Nord–Syd). 6♣ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
@@ -2060,7 +2068,7 @@
      "O-1F",
      "MH-PASS",
      "R1-2OVER1",
-     "MH-PASS-TYST-PARTNER",
+     "MH-R-PASS",
      "OH4-2O1-HOPP",
      "MH-PASS-TYST-PARTNER",
      "SLAM-ESSFRAGA",
@@ -2077,7 +2085,8 @@
      "text": "Nord öppnar 1♥ och Syd svarar 2♣ – två-över-en. Nord hoppar till 4♣: fyrkortsstöd och 19–21 stödpoäng. Syd ser slam och frågar med 4NT. 5♠ visar två nyckelkort utan trumfdam – ett ess saknas – och Syd bjuder 6♣. Tolv stick.",
      "tip": "Hoppstöd efter två-över-en + egna värden = sök slam med 4NT.",
      "forAuction": "1H Pass 2C Pass 4C Pass 4NT Pass 5S Pass 6C Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "D3"
   },
