@@ -133,6 +133,10 @@ assert.strictEqual(O.decide(H("T9876543 4 K8 87"), [], "N").call, "Pass", "4-sp�
 assert.strictEqual(O.decide(H("J976532 K6 A7 64"), [], "N").call, "Pass", "ingen topphonnör – pass");
 assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N", "NS").call, "Pass", "ogynnsam zon kräver två topphonnörer");
 assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N", "Alla").call, "2S", "båda i zonen – inte ogynnsam");
+// Rättningar efter bokjämförelsen (beslut 2026-12-08): färgval i svar på dubbling, stark sexkortsfärg före upplysningsdubbling mot spärr
+assert.strictEqual(O.decide(H("A976 53 862 K984"), ["1D", "Double", "Pass"], "E", "NS").call, "2S", "hopp i fyrkortshögfärg före lågfärg (E8-2)");
+assert.strictEqual(O.decide(H("984 5 AKQJ74 KQ2"), ["Pass", "2H"], "W", "Ingen").call, "3D", "naturligt inkliv med stark sexkortsfärg i stället för dubbelt (E11-11)");
+assert.strictEqual(O.decide(H("AQ53 9754 84 853"), ["1C", "Double", "Pass"], "E", "NS").call, "1H", "fyra-fyra i högfärgerna: hjärter före spader (E8-9)");
 // SH efter reverse (OSTÖRD sida 14)
 assert.strictEqual(O.decide(H("K3 QT4 J92 98742"), ["1C", "Pass", "1H", "Pass", "2D", "Pass"], "N").call, "3C", "preferens 6–8 efter reverse");
 assert.strictEqual(O.decide(H("K3 KQ84 J92 A742"), ["1D", "Pass", "1H", "Pass", "2S", "Pass"], "N").call, "2NT", "2NT 9+ med håll efter reverse");
