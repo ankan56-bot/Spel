@@ -31,7 +31,7 @@ for (const [id, i, want, why] of CASES) {
   const f = JSON.parse(fs.readFileSync(path.join(__dirname, "../data", id.split("-")[0] + ".json"), "utf8"));
   const d = f.deals.find((x) => x.id === id), auc = d.auction.map((a) => a.call);
   if (auc[i] !== want) { console.error(`${id}[${i}]: facit är ${auc[i]}, inte ${want} – kontrollera testet`); fail++; continue; }
-  const r = O.decide(d.hands[d.auction[i].seat], auc.slice(0, i), d.dealer);
+  const r = O.decide(d.hands[d.auction[i].seat], auc.slice(0, i), d.dealer, d.vulnerability);
   if (r.call !== want) { console.error(`${id}[${i}]: motorn ${r.call} (${r.id}), bok ${want} – ${why}`); fail++; }
 }
 if (fail) { console.error(`bok.test.js: ${fail} fel`); process.exit(1); }

@@ -121,3 +121,9 @@ Systemskillnader som behålls: fyrkorts högfärg (1a, 2a), essfrågans skala (2
 Inga nya givar (9:1 och 9:8 fanns redan och stämmer med det nya fotot). 54 övningshänder ur kapitel 8–10: 42 stämmer (tests/fixtures/bok-d-teori3.json).
 Rättat enligt OSTÖRD kap 9: ingen upplysningsdubbling med sexkorts lågfärg (kliv in i stället); efter partnerns UD bjuder jämn hand med håll och 13–16 hp 3NT direkt i stället för överbud.
 Öppen fråga: OSTÖRD kap 9 säger inkliv 10–16 hp och normalt sexkortsfärg på tvåläget; MOTHAND följer i dag NS (12–17, femkortsfärg).
+
+## Bra färg (beslut 2026-12-07)
+Kravet "minst två av A/K/D" för spärr, svag tvåa och hoppinkliv är borttaget. Ny regel (B.goodSuit i bas.js): minst en topphonnör plus en till,
+eller knekt med tia eller nia. I ogynnsam zon (vi i zonen, motståndarna inte) krävs två topphonnörer – motorn tar därför emot zonen som valfritt fjärde argument till decide().
+Samtidigt: SH:s svar efter reverse enligt OSTÖRD sida 14 (preferens/ombud/stöd 6–8, 2NT/fjärde färg/utgång 9+), och utgångsstark öppnare spelar 5–2 i högfärg med kort sidofärg före sang.
+Bokjämförelsen: 6 fler spärröppningar rätt (B10-1, B10-3, C9-3, C10-2, D11-2, D11-8); A5-7/A5-8 skiljer (bok A lär inte ut svag tvåa).

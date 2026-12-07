@@ -452,52 +452,60 @@
    "id": "G16-5",
    "section": "G:16",
    "board": 5,
-   "dealer": "S",
+   "dealer": "N",
    "vulnerability": "NS",
    "hands": {
     "N": {
-     "S": "73",
-     "H": "AKQT53",
-     "D": "A73",
-     "C": "72"
+     "S": "AKQT94",
+     "H": "AQ953",
+     "D": "3",
+     "C": "J"
     },
     "E": {
-     "S": "AKQJ52",
-     "H": "92",
-     "D": "Q9",
-     "C": "J43"
+     "S": "2",
+     "H": "KJ6",
+     "D": "J987",
+     "C": "KQ642"
     },
     "S": {
-     "S": "T94",
-     "H": "876",
-     "D": "62",
-     "C": "AKT86"
+     "S": "J63",
+     "H": "872",
+     "D": "542",
+     "C": "T953"
     },
     "W": {
-     "S": "86",
-     "H": "J4",
-     "D": "KJT854",
-     "C": "Q95"
+     "S": "875",
+     "H": "T4",
+     "D": "AKQT6",
+     "C": "A87"
     }
    },
    "auction": [
     {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
      "seat": "N",
-     "call": "1H"
-    },
-    {
-     "seat": "E",
      "call": "1S"
     },
     {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "2D"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "3D"
+    },
+    {
      "seat": "S",
      "call": "Pass"
     },
@@ -507,59 +515,36 @@
     },
     {
      "seat": "N",
-     "call": "2H"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3H"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3H",
-    "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: Pass: inget obligatoriskt bud – passets betydelse följer av vad som inte bjöds.\nNord: 2♥: tillsammans 15–23 stp – konkurrerar med egen 6-kortsfärg.\nSyd: 3♥: tillsammans 21–28 stp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). 3♥ går hem med 11 stick om alla spelar perfekt."
+    "contract": "3D",
+    "declarer": "W",
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: Pass: 0–5 hp räcker inte för att svara.\nVäst: 2♦: inkliv, 12–17 hp och femkortsfärg (NS).\nNord: 2♠: tillsammans 20–28 stp – konkurrerar med egen 6-kortsfärg.\nÖst: 3♦: tillsammans 25–30 stp – konkurrerar med 9 gemensamma trumf.\nSyd: pass: tillsammans 14–21 stp – inget mer att bjuda.\n\nSlutkontrakt: 3♦ av Väst (Öst–Väst). 3♦ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Konkurrens om delkontrakt",
     "difficulty": "svår",
-    "seed": 1119341,
+    "seed": 901609930,
     "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
-     "O-PASS",
-     "O-PASS",
      "O-1F",
+     "MH-PASS",
+     "R1-PASS",
      "MH-INKLIV",
-     "STORD-A-PASS",
-     "MH-A-PASS",
      "STORD-KONKURRENS",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
+     "STORD-KONKURRENS",
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
-     "MH-PASS-TYST-PARTNER"
+     "STORD-PASS"
     ],
     "comment": {
-     "title": "Partnern tävlar högre",
-     "text": "Nord öppnar 1♥ och Öst kliver in med 1♠. Nord tävlar med 2♥, och Syd inviterar med 3♥. Nord passar. Elva stick.",
-     "tip": "Passa först – tävla sedan.",
-     "forAuction": "Pass Pass 1H 1S Pass Pass 2H Pass 3H Pass Pass Pass"
+     "title": "Motståndarna tar delkontraktet",
+     "text": "Nord öppnar 1♠ och Syd passar med 1 hp. Väst kliver in med 2♦ i balansläge, och Nord konkurrerar med sin sexkortsfärg, 2♠. Öst har stöd och bjuder 3♦, och Nord släpper. Väst tar elva stick.",
+     "tip": "Med fit och fördelning tävlar motståndarna också – vem som har flest trumf avgör ofta nivån.",
+     "forAuction": "1S Pass Pass 2D 2S 3D Pass Pass Pass"
     }
    },
    "openingLead": "SA"

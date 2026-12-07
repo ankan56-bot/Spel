@@ -34,7 +34,7 @@ function auction(d) {
     if (info.over) return { calls, log };
     const seat = info.turn;
     let r;
-    try { r = O.decide(d.hands[seat], calls, d.dealer); }
+    try { r = O.decide(d.hands[seat], calls, d.dealer, d.vulnerability); }
     catch (e) { return { calls, log, error: `${seat}: ${e.message}\n${e.stack.split("\n").slice(1, 3).join("\n")}` }; }
     if (!C.legal(calls, d.dealer, r.call)) return { calls, log, error: `${seat}: olagligt bud ${r.call} (${r.id})` };
     calls.push(r.call);

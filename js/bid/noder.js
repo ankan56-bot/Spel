@@ -14,14 +14,14 @@
     K("O-4", (h) => { const s = [3, 2, 1, 0].find((s) => h.len[s] >= 8 || (h.len[s] === 7 && h.len.some((l, t) => t !== s && l >= 4))); return s == null ? null : bid(4, s); },
       (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 7) }),
       (h, S, c) => `${pretty(c)}: spärr, 6–10 hp med åttakortsfärg eller 7–4.`, (c) => /^4[CDHS]$/.test(c)),
-    K("O-3", (h) => { const s = [3, 2, 1, 0].find((s) => h.len[s] === 7 && h.top3(s) >= 2); return s == null ? null : bid(3, s); },
+    K("O-3", (h, S) => { const s = [3, 2, 1, 0].find((s) => h.len[s] === 7 && B.goodSuit(h, s, S)); return s == null ? null : bid(3, s); },
       (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 7, 7) }),
-      (h, S, c) => `${pretty(c)}: spärr, 6–10 hp och sjukortsfärg med minst två av ess, kung, dam.`, (c) => /^3[CDHS]$/.test(c)),
-    K("O-SVAG2", (h) => {
-      const s = [3, 2, 1].find((s) => h.len[s] === 6 && h.top3(s) >= 2 && [2, 3].every((m) => m === s || h.len[m] < 4));
+      (h, S, c) => `${pretty(c)}: spärr, 6–10 hp och bra sjukortsfärg.`, (c) => /^3[CDHS]$/.test(c)),
+    K("O-SVAG2", (h, S) => {
+      const s = [3, 2, 1].find((s) => h.len[s] === 6 && B.goodSuit(h, s, S) && [2, 3].every((m) => m === s || h.len[m] < 4));
       return s == null ? null : bid(2, s);
     }, (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6, 6) }),
-      (h, S, c) => `${pretty(c)}: svag tvåa, 6–10 hp och exakt sexkortsfärg med minst två av ess, kung, dam.`, (c) => /^2[DHS]$/.test(c)),
+      (h, S, c) => `${pretty(c)}: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.`, (c) => /^2[DHS]$/.test(c)),
     K("O-1F", (h) => bid(1, openSuit(h)), (h) => h.hp >= 12 && h.hp <= 19,
       (c) => ({ pts: [12, 19], len: len(str(c), 4) }),
       (h, S, c) => `${pretty(c)}: 12–19 hp och minst fyrkortsfärg. ${h.len[str(c)] >= 5 ? "Längsta färgen (vid två lika långa femkortsfärger den högsta)." : (h.shape === "4441" ? "Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen." : "Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.")}`,
@@ -216,6 +216,28 @@
   /* =====================================================================
      Stark 2♣ med 2♦-väntbud och Herbertavslag (Nordisk Standard)
      ===================================================================== */
+  function REV_R(X, Y, Z) {
+    const shown = [X, Z].concat(Y == null ? [] : [Y]);
+    const fourth = Y == null ? null : [0, 1, 2, 3].find((t) => !shown.includes(t));
+    const ntStop = (h) => (fourth != null ? h.stopper(fourth) : [0, 1, 2, 3].filter((t) => !shown.includes(t)).every((t) => h.stopper(t)));
+    return [
+      // 9+ hp: utgångskrav (16 + 9 = 25)
+      K("REV-R-STOD-UTG", (h, S) => (Z >= 2 ? bid(4, Z) : fourth != null ? S.cheapest(fourth) : "3NT"), (h) => h.len[Z] >= 4 && h.stp(Z, 4) >= 9,
+        (c) => ({ pts: [9, 37], len: len(Z, 4), gf: true }), (h, S, c) => `${pretty(c)}: fyrkortsstöd i ${NAME[Z]} och minst 9 stp – utgång.`, (c) => Z >= 2 && c === bid(4, Z)),
+      K("REV-R-HOPP", (h, S) => (Y != null && h.len[Y] >= 6 ? (Y >= 2 ? bid(4, Y) : bid(3, Y)) : null), (h) => h.hp >= 9,
+        (c) => ({ pts: [9, 37], len: len(str(c), 6), gf: true }), (h, S, c) => `${pretty(c)}: egen sexkortsfärg och 9+ hp – utgångskrav.`, (c) => Y != null && c === (Y >= 2 ? bid(4, Y) : bid(3, Y))),
+      K("REV-R-2NT", "2NT", (h) => h.hp >= 9 && ntStop(h), { pts: [9, 37], gf: true }, "2NT: 9+ hp och håll – utgångskrav efter reverse."),
+      K("REV-R-4F", (h, S) => (fourth != null ? S.cheapest(fourth) : null), (h) => h.hp >= 9, { pts: [9, 37], gf: true }, "Fjärde färg: 9+ hp, utgångskrav efter reverse.", (c) => fourth != null && isBid(c) && str(c) === fourth && lvl(c) <= 3),
+      K("REV-R-3NT", "3NT", (h) => h.hp >= 9, { pts: [9, 37], signoff: true }, "3NT: 9+ hp – utgång efter reverse."),
+      // 6–8 hp: svaga fortsättningar, ej krav
+      K("REV-R-STOD", (h, S) => S.cheapest(Z), (h) => h.len[Z] >= 4, { pts: [6, 8], len: len(Z, 4) }, (h, S, c) => `${pretty(c)}: fyrkortsstöd och 6–8 stp – ej krav.`, (c) => c === bid(3, Z)),
+      K("REV-R-OMBUD", (h, S) => (Y != null && h.len[Y] >= 5 ? S.cheapest(Y) : null), () => true, (c) => ({ pts: [6, 8], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: femkortsfärg och 6–8 hp – ej krav.`, (c, S) => Y != null && c === S.cheapest(Y)),
+      K("REV-R-PREF", (h, S) => S.cheapest(X), (h) => h.len[X] >= 2, { pts: [6, 8], len: len(X, 2) }, (h, S, c) => `${pretty(c)}: preferens till öppningsfärgen, 6–8 hp – svagaste fortsättningen.`, (c, S) => c === S.cheapest(X)),
+      // Kompletterad logik: ingen tabellrad passar (t.ex. singel i öppningsfärgen efter 1NT-svar) – egen långa färg eller stöd på trekort
+      K("REV-R-KOMPL", (h, S) => { const c = [0, 1, 2, 3].filter((t) => !shown.includes(t) && h.len[t] >= 5); return c.length ? S.cheapest(c[0]) : S.cheapest(Z); }, () => true,
+        { pts: [6, 8] }, (h, S, c) => `${pretty(c)}: svag hand utan preferens – billigaste naturliga bud (kompletterad logik).`, (c) => isBid(c) && str(c) < 4 && lvl(c) <= 3),
+    ];
+  }
   const C2R = [
     K("2C-POS-HO", (h) => { const s = [3, 2].filter((s) => h.len[s] >= 5 && h.top3(s) >= 2); return s.length ? bid(2, pickSuit(h, s)) : null; }, (h) => h.hp >= 6,
       (c) => ({ pts: [6, 37], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: positivt svar, 6+ hp och bra femkortshögfärg.`, (c) => c === "2H" || c === "2S"),
@@ -286,6 +308,11 @@
         if (o1 === "2NT") return STEN(X);
         if (/^1[DHS]$/.test(o1)) return OH_1o1(X, str(o1));
         if (/^2[CDH]$/.test(o1) && str(o1) < X) return OH_2o1(X, str(o1));
+      }
+      // SH efter öppnarens reverse: 1x–1y/1NT–2z (z högre än x, ny färg) – OSTÖRD sida 14, "Reverse: separat regel"
+      if (n === 3 && /^1([DHS]|NT)$/.test(o[1]) && /^2[DHS]$/.test(o[2])) {
+        const Y = o[1] === "1NT" ? null : str(o[1]), Z = str(o[2]);
+        if (Z > X && Z !== Y) return REV_R(X, Y, Z);
       }
       return null;
     }

@@ -20,7 +20,7 @@ for (const f of fs.readdirSync(dir).filter((x) => /^[ABCD]\d+\.json$/.test(x)).s
     let sysBreak = false;
     for (let i = 0; i < auc.length; i++) {
       const seat = d.auction[i].seat, prefix = auc.slice(0, i), facit = auc[i];
-      let r; try { r = O.decide(d.hands[seat], prefix, d.dealer); } catch (e) { r = { call: "FEL", id: "KRASCH", text: e.message }; }
+      let r; try { r = O.decide(d.hands[seat], prefix, d.dealer, d.vulnerability); } catch (e) { r = { call: "FEL", id: "KRASCH", text: e.message }; }
       total++;
       if (r.call === facit) { same++; continue; }
       const ours = C.sideOf ? C.sideOf(seat) : null;

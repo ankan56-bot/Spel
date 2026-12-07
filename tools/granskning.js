@@ -21,7 +21,7 @@ function bidIt(d) {
   const calls = [], log = [];
   while (!C.auctionInfo(calls, d.dealer).over && calls.length < 60) {
     const seat = C.auctionInfo(calls, d.dealer).turn;
-    const r = O.decide(d.hands[seat], calls, d.dealer);
+    const r = O.decide(d.hands[seat], calls, d.dealer, d.vulnerability);
     calls.push(r.call); log.push({ seat, call: r.call, id: r.id, text: r.text, module: r.module });
   }
   return { calls, log };

@@ -14,7 +14,7 @@ for (const f of fs.readdirSync(dir).filter((x) => /^G\d+\.json$/.test(x))) {
     const first = d.auction.find((x) => x.call !== "Pass");
     assert.ok("NS".includes(first.seat), d.id + ": Nord–Syd ska öppna");
     const calls = [];
-    while (!C.auctionInfo(calls, d.dealer).over) calls.push(O.decide(d.hands[C.auctionInfo(calls, d.dealer).turn], calls, d.dealer).call);
+    while (!C.auctionInfo(calls, d.dealer).over) calls.push(O.decide(d.hands[C.auctionInfo(calls, d.dealer).turn], calls, d.dealer, d.vulnerability).call);
     assert.strictEqual(calls.join(" "), d.auction.map((x) => x.call).join(" "), d.id + ": facit avviker från budmotorn – kör tools/bjud-om.js");
   }
 }

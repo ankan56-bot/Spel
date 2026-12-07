@@ -22,6 +22,9 @@
     const tot = (s) => h.len[s] + his.len[s][0];
     const maj = fits.filter((s) => s >= 2).sort((a, b) => tot(b) - tot(a) || b - a);
     if (maj.length) return maj[0];
+    // Utgångsstyrka och egen femkorts högfärg som partnern gett preferens till (minst två kort) och en kort sidofärg: 5–2 i högfärg före sang
+    const pref52 = h.hp + his.pts[0] < 25 ? null : [3, 2].find((s) => h.len[s] >= 5 && his.len[s][0] >= 2 && h.len.some((l, t) => t !== s && l <= 1) && S.tl.some((x) => x.we && x.seat !== S.me && isBid(x.call) && str(x.call) === s));
+    if (pref52 != null) return pref52;
     const own6 = [3, 2].filter((s) => h.len[s] >= 6 && his.len[s][1] >= 2 && !S.hisSuits().some((t) => t !== s && t >= 2 && his.len[t][0] >= 5 && h.len[t] >= 3));
     if (own6.length) return own6[0];
     // Partnern har bjudit naturlig sang i ostörd budgivning: räkna med håll i de objudna färgerna

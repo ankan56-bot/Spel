@@ -2208,47 +2208,31 @@
    "vulnerability": "Alla",
    "hands": {
     "N": {
-     "S": "",
-     "H": "KJT843",
-     "D": "JT87",
-     "C": "Q43"
+     "S": "A73",
+     "H": "A963",
+     "D": "JT3",
+     "C": "K82"
     },
     "E": {
-     "S": "QT852",
-     "H": "6",
-     "D": "965",
-     "C": "A765"
+     "S": "962",
+     "H": "Q74",
+     "D": "76",
+     "C": "Q7653"
     },
     "S": {
-     "S": "AK9",
-     "H": "A72",
-     "D": "AK32",
-     "C": "J98"
+     "S": "KQ85",
+     "H": "J52",
+     "D": "A854",
+     "C": "A4"
     },
     "W": {
-     "S": "J7643",
-     "H": "Q95",
-     "D": "Q4",
-     "C": "KT2"
+     "S": "JT4",
+     "H": "KT8",
+     "D": "KQ92",
+     "C": "JT9"
     }
    },
    "auction": [
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "1D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
     {
      "seat": "N",
      "call": "1H"
@@ -2259,7 +2243,7 @@
     },
     {
      "seat": "S",
-     "call": "2NT"
+     "call": "1S"
     },
     {
      "seat": "W",
@@ -2267,7 +2251,7 @@
     },
     {
      "seat": "N",
-     "call": "4H"
+     "call": "1NT"
     },
     {
      "seat": "E",
@@ -2275,32 +2259,38 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "4H",
+    "contract": "3NT",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2NT: 18–19 hp och balanserad hand.\nNord: 4♥: tillsammans 28–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 3NT: tillsammans 26–28 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens återbud",
     "difficulty": "medel",
-    "seed": 1047772,
+    "seed": 900783934,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 9,
     "rules": [
-     "O-PASS",
-     "O-PASS",
      "O-1F",
      "MH-PASS",
      "R1-1OVER1",
      "MH-PASS-TYST-PARTNER",
-     "OH3-2NT",
+     "OH3-1NT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
@@ -2308,13 +2298,13 @@
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "18–19 jämn – och hjärterutgång",
-     "text": "Syd öppnar 1♦ och hoppar till 2NT efter Nords 1♥ – 18–19 hp och jämn hand. Nord har sex hjärter och bara 7 hp, men med sexkortsfärgen mittemot 18–19 räcker det till 4♥. Elva stick.",
-     "tip": "2NT-återbud = 18–19. Sexkortsfärg hos svararen: bjud utgång i färgen.",
-     "forAuction": "Pass Pass 1D Pass 1H Pass 2NT Pass 4H Pass Pass Pass"
+     "title": "Jämn minimihand – 1NT som återbud",
+     "text": "Nord öppnar 1♥ med 12 hp och jämn hand. Efter Syds 1♠ visar Nord 12–14 hp och jämn hand utan spaderstöd med 1NT. Syd har 14 hp och vet att paret har minst 26 – 3NT. Nio stick.",
+     "tip": "Öppnarens 1NT-återbud = 12–14 hp, jämn hand, inget stöd.",
+     "forAuction": "1H Pass 1S Pass 1NT Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "S2"
+   "openingLead": "C3"
   }
  ]
 }

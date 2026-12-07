@@ -116,12 +116,14 @@
   /* =====================================================================
      Huvudfunktion
      ===================================================================== */
-  /** Välj bud. rawHand = {S,H,D,C}, calls = bud från givaren, dealer = "N"/"E"/"S"/"W".
+  /** Välj bud. rawHand = {S,H,D,C}, calls = bud från givaren, dealer = "N"/"E"/"S"/"W", vul = zonen (valfri).
       Returnerar {call, id, text, module, status}. Alltid exakt ett lagligt bud. */
-  function decide(rawHand, calls, dealer) {
+  function decide(rawHand, calls, dealer, vul) {
     const h = hand(rawHand);
     const st = buildState(calls, dealer);
     const { S, opp, seq, side } = st;
+    // Zon (valfri): "Ingen", "NS", "ÖV" eller "Alla". Ogynnsam zon = vi i zonen, motståndarna inte.
+    if (vul) { const ns = S.me === "N" || S.me === "S"; const inz = (x) => vul === "Alla" || vul === x; S.unfav = inz(ns ? "NS" : "ÖV") && !inz(ns ? "ÖV" : "NS"); }
     const wrap = (r, module, status) => ({ ...r, module, status: status || r.status || "BOKREGEL" });
     const mod = S.theyOpened ? "MOTHAND" : S.interf ? "STORD" : "OSTORD";
     // Slammodulen

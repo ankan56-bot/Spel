@@ -66,5 +66,14 @@
   const isSuit = (c) => isBid(c) && str(c) < 4;
   const cheapLvl = (S, s) => S.cheapestLevel(s);
 
-  Object.assign(B, { GAMELVL, GOAL, K, MAJ, S_, cheapLvl, choose, controls, fixed, interpret, isSuit, len, lvl, openSuit, pickSuit, str });
+  /** Bra färg för spärröppning, svag tvåa och hoppinkliv: minst en topphonnör (A/K/D) plus en till,
+      eller knekt med tia eller nia (Nordisk Standard har inget honnörskrav; bokjämförelse B10, B11, C9, C10, D11).
+      I ogynnsam zon (vi i zonen, motståndarna inte) krävs två topphonnörer. */
+  function goodSuit(h, s, S) {
+    const t = h.top3(s);
+    if (t >= 2) return true;
+    if (S && S.unfav) return false;
+    return t >= 1 && h.has(s, "J") && (h.has(s, "T") || h.has(s, "9"));
+  }
+  Object.assign(B, { goodSuit, GAMELVL, GOAL, K, MAJ, S_, cheapLvl, choose, controls, fixed, interpret, isSuit, len, lvl, openSuit, pickSuit, str });
 })(typeof self !== "undefined" ? self : this);

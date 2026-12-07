@@ -33,7 +33,7 @@ function bid(d) {
   const calls = [], log = [];
   while (!C.auctionInfo(calls, d.dealer).over && calls.length < 60) {
     const seat = C.auctionInfo(calls, d.dealer).turn;
-    const r = O.decide(d.hands[seat], calls, d.dealer);
+    const r = O.decide(d.hands[seat], calls, d.dealer, d.vulnerability);
     calls.push(r.call); log.push({ seat, call: r.call, id: r.id, text: r.text });
   }
   return { calls, log };
@@ -143,6 +143,7 @@ function findReplacement(solver, ti, seen, startSeed, meta) {
   const theme = THEMES[ti];
   for (let seed = startSeed, t = 0; t < 3e6; seed++, t++) {
     const d = dealFromSeed(seed);
+    d.vulnerability = VUL[(meta.board - 1) % 16]; // zonen påverkar spärrbuden – samma zon som givens nummer ger
     const h = {}; for (const p of SEATS) h[p] = C.hand(d.hands[p]);
     if (!theme.pre(h)) continue;
     const { calls, log } = bid(d);

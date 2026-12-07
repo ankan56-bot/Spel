@@ -113,3 +113,14 @@ console.log("bid.test.js: granskning 2 gick igenom");
 expect("J64 J2 AQ93 K832", ["1S", "Pass", "2C", "Pass", "3C", "Pass"], "4S", "Granskning 2 giv 4: öppnarens klöverhöjning visar femkorts spader – 4♠ med trekortsstöd");
 expect("AKQ3 72 864 KQ75", ["1S", "Pass", "2C", "Pass"], "2NT", "Jämn hand med fyra spader höjer inte klövern (höjningen lovar fem spader)");
 console.log("bid.test.js: granskning 2 giv 4 gick igenom");
+
+// Bra färg för spärr/svag tvåa (beslut 2026-12-07): en topphonnör + en till, eller knekt med tia/nia; ogynnsam zon kräver två topphonnörer
+assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N").call, "2S", "svag tvåa med KJT");
+assert.strictEqual(O.decide(H("AJT8643 872 7 J6"), [], "N").call, "3S", "spärr med AJT");
+assert.strictEqual(O.decide(H("J976532 K6 A7 64"), [], "N").call, "Pass", "ingen topphonnör – pass");
+assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N", "NS").call, "Pass", "ogynnsam zon kräver två topphonnörer");
+assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N", "Alla").call, "2S", "båda i zonen – inte ogynnsam");
+// SH efter reverse (OSTÖRD sida 14)
+assert.strictEqual(O.decide(H("K3 QT4 J92 98742"), ["1C", "Pass", "1H", "Pass", "2D", "Pass"], "N").call, "3C", "preferens 6–8 efter reverse");
+assert.strictEqual(O.decide(H("K3 KQ84 J92 A742"), ["1D", "Pass", "1H", "Pass", "2S", "Pass"], "N").call, "2NT", "2NT 9+ med håll efter reverse");
+console.log("bid.test.js: bra färg och reverse-svar ok");

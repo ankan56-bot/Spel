@@ -8,38 +8,42 @@
    "id": "G8-1",
    "section": "G:8",
    "board": 1,
-   "dealer": "N",
+   "dealer": "W",
    "vulnerability": "Ingen",
    "hands": {
     "N": {
-     "S": "AJT965",
-     "H": "K8",
-     "D": "42",
-     "C": "Q75"
+     "S": "J2",
+     "H": "K2",
+     "D": "AKQ3",
+     "C": "KQT96"
     },
     "E": {
-     "S": "84",
-     "H": "T32",
-     "D": "T9763",
-     "C": "T82"
+     "S": "9",
+     "H": "QJ874",
+     "D": "97542",
+     "C": "43"
     },
     "S": {
-     "S": "Q",
-     "H": "QJ95",
-     "D": "AKQ85",
-     "C": "AJ4"
+     "S": "KQ543",
+     "H": "T65",
+     "D": "6",
+     "C": "AJ87"
     },
     "W": {
-     "S": "K732",
-     "H": "A764",
-     "D": "J",
-     "C": "K963"
+     "S": "AT876",
+     "H": "A93",
+     "D": "JT8",
+     "C": "52"
     }
    },
    "auction": [
     {
-     "seat": "N",
+     "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1C"
     },
     {
      "seat": "E",
@@ -47,7 +51,7 @@
     },
     {
      "seat": "S",
-     "call": "1D"
+     "call": "1S"
     },
     {
      "seat": "W",
@@ -55,7 +59,7 @@
     },
     {
      "seat": "N",
-     "call": "1S"
+     "call": "2D"
     },
     {
      "seat": "E",
@@ -71,7 +75,7 @@
     },
     {
      "seat": "N",
-     "call": "4S"
+     "call": "3NT"
     },
     {
      "seat": "E",
@@ -87,18 +91,17 @@
     }
    ],
    "answer": {
-    "contract": "4S",
+    "contract": "3NT",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 4♠: tillsammans 28–31 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nSyd: Fjärde färg: 9+ hp, utgångskrav efter reverse.\nNord: 3NT: tillsammans minst 27 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
     "difficulty": "svår",
-    "seed": 1055735,
+    "seed": 900742544,
     "engine": "budmotor-2",
-    "ddTricks": 10,
+    "ddTricks": 9,
     "rules": [
-     "O-PASS",
      "O-PASS",
      "O-1F",
      "MH-PASS",
@@ -106,19 +109,21 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
+     "REV-R-4F",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Reverse visar styrka – svararen tar utgång",
-     "text": "Syd öppnar 1♦ och bjuder sedan 2♥ efter Nords 1♠. Att bjuda en högre färg på tvånivån kallas reverse och lovar 16+ hp och längre ruter än hjärter. Nord vet att utgångspoängen finns och väljer 4♠. Tio stick precis.",
-     "tip": "Reverse = 16+ hp, första färgen längre än den andra.",
-     "forAuction": "Pass Pass 1D Pass 1S Pass 2H Pass 4S Pass Pass Pass"
+     "title": "Fjärde färg efter reverse",
+     "text": "Nord öppnar 1♣ och reverserar med 2♦ – 16+ hp och minst 5–4. Syd har 10 hp men inget hjärterhåll och kan därför inte bjuda 2NT. Syd bjuder fjärde färg, 2♥, som är utgångskrav. Nord har hjärterkung och bjuder 3NT. Nio stick.",
+     "tip": "Efter reverse: 9+ hp räcker till utgång. Utan håll i fjärde färgen bjuder du den.",
+     "forAuction": "Pass 1C Pass 1S Pass 2D Pass 2H Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "DT"
+   "openingLead": "H4"
   },
   {
    "id": "G8-2",
@@ -183,7 +188,7 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "2NT"
     },
     {
      "seat": "E",
@@ -191,17 +196,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 3NT: tillsammans 28–31 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nSyd: 3NT: tillsammans minst 25 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -217,16 +230,18 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
+     "REV-R-2NT",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Reverse och 3NT",
-     "text": "Syd öppnar 1♣ och reverserar med 2♦ efter Nords 1♥. Nord räknar: 16+ mittemot Nords värden räcker till utgång, och utan fit blir det 3NT. Tio stick.",
-     "tip": "Efter reverse räcker 9+ hp hos svararen för utgång.",
-     "forAuction": "Pass 1C Pass 1H Pass 2D Pass 3NT Pass Pass Pass"
+     "title": "2NT efter reverse är utgångskrav",
+     "text": "Syd öppnar 1♣ och reverserar med 2♦. Nord har 12 hp och håll i spader och bjuder 2NT – efter en reverse visar det 9+ hp och är utgångskrav. Syd bjuder 3NT. Tio stick.",
+     "tip": "Reverse 16+ och svarshanden 9+ = minst 25 – utgång.",
+     "forAuction": "Pass 1C Pass 1H Pass 2D Pass 2NT Pass 3NT Pass Pass Pass"
     }
    },
    "openingLead": "S8"
@@ -290,7 +305,7 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "2NT"
     },
     {
      "seat": "W",
@@ -298,17 +313,25 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 3NT: tillsammans 25–28 hp – utgång.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nNord: 3NT: tillsammans 27–28 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -323,16 +346,18 @@
      "MH-PASS-TYST-PARTNER",
      "OH4-REVERSE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
+     "REV-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-3NT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
      "title": "Reverse efter 1NT-svar",
-     "text": "Nord öppnar 1♥ och Syd svarar 1NT. Nord visar spader med 2♠ – en reverse som lovar 16+ hp. Syd har maximum för 1NT och bjuder 3NT. Tio stick.",
-     "tip": "Reverse fungerar även efter partnerns 1NT-svar.",
-     "forAuction": "1H Pass 1NT Pass 2S Pass 3NT Pass Pass Pass"
+     "text": "Nord öppnar 1♥ och reverserar med 2♠ efter Syds 1NT. Syd har 9 hp och håll i lågfärgerna och bjuder 2NT, som efter reverse är utgångskrav. Nord bjuder 3NT. Tio stick.",
+     "tip": "Efter reverse: 2NT = 9+ hp och håll, utgångskrav.",
+     "forAuction": "1H Pass 1NT Pass 2S Pass 2NT Pass 3NT Pass Pass Pass"
     }
    },
    "openingLead": "C4"
@@ -529,7 +554,7 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "2NT"
     },
     {
      "seat": "E",
@@ -537,17 +562,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 3NT: tillsammans 25–28 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nSyd: 3NT: tillsammans 25–27 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -565,6 +598,8 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
+     "REV-R-2NT",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
@@ -572,9 +607,9 @@
     ],
     "comment": {
      "title": "Reverse – och sang är bäst",
-     "text": "Syd öppnar 1♦ och reverserar med 2♥ efter Nords 1♠. Nord har ingen fit i Syds färger och bjuder 3NT. Tio stick.",
-     "tip": "Ingen fit och stopp i resten: 3NT.",
-     "forAuction": "Pass Pass Pass 1D Pass 1S Pass 2H Pass 3NT Pass Pass Pass"
+     "text": "Syd öppnar 1♦ och reverserar med 2♥ efter Nords 1♠. Nord har 9 hp, ingen fit i Syds färger men håll i klöver och bjuder 2NT – utgångskrav. Syd bjuder 3NT. Tio stick.",
+     "tip": "Med 9+ hp och håll i fjärde färgen: 2NT efter reverse.",
+     "forAuction": "Pass Pass Pass 1D Pass 1S Pass 2H Pass 2NT Pass 3NT Pass Pass Pass"
     }
    },
    "openingLead": "S4"
@@ -650,7 +685,7 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "2NT"
     },
     {
      "seat": "E",
@@ -658,17 +693,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 3NT: tillsammans 26–29 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nSyd: 3NT: tillsammans 26–28 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -686,16 +729,18 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
+     "REV-R-2NT",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Samma mönster – 3NT",
-     "text": "Syd öppnar 1♦ och visar hjärter med en reverse. Nord har stopp i klöver och värden nog och bjuder 3NT. Tio stick.",
-     "tip": "Reverse är rondkrav – svararen får inte passa.",
-     "forAuction": "Pass Pass Pass 1D Pass 1S Pass 2H Pass 3NT Pass Pass Pass"
+     "title": "Samma mönster – 2NT och 3NT",
+     "text": "Syd öppnar 1♦ och visar hjärter med en reverse. Nord har 10 hp och håll i klöver och bjuder 2NT. Syd tar 3NT. Tio stick.",
+     "tip": "2NT efter reverse lovar håll i den fjärde färgen.",
+     "forAuction": "Pass Pass Pass 1D Pass 1S Pass 2H Pass 2NT Pass 3NT Pass Pass Pass"
     }
    },
    "openingLead": "HT"
@@ -1000,7 +1045,7 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "2NT"
     },
     {
      "seat": "E",
@@ -1008,17 +1053,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 3NT: tillsammans 27–30 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nSyd: 3NT: tillsammans minst 26 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -1034,6 +1087,8 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
+     "REV-R-2NT",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
@@ -1041,9 +1096,9 @@
     ],
     "comment": {
      "title": "Reverse och 3NT",
-     "text": "Syd öppnar 1♣ och reverserar med 2♥ efter Nords 1♠. Nord har värden och stopp i ruter och bjuder 3NT. Tio stick.",
-     "tip": "Ett stopp i den fjärde färgen gör sangen säker.",
-     "forAuction": "Pass 1C Pass 1S Pass 2H Pass 3NT Pass Pass Pass"
+     "text": "Syd öppnar 1♣ och reverserar med 2♥ efter Nords 1♠. Nord har 11 hp och ess-dam i ruter och bjuder 2NT – utgångskrav. Syd bjuder 3NT. Tio stick.",
+     "tip": "Reverse + 9 hp = utgång. Med håll blir det sang.",
+     "forAuction": "Pass 1C Pass 1S Pass 2H Pass 2NT Pass 3NT Pass Pass Pass"
     }
    },
    "openingLead": "D6"
@@ -1115,7 +1170,7 @@
     },
     {
      "seat": "S",
-     "call": "2NT"
+     "call": "3C"
     },
     {
      "seat": "W",
@@ -1123,25 +1178,17 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3NT",
+    "contract": "3C",
     "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: tillsammans 23–26 hp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 24–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 3♣: svag hand utan preferens – billigaste naturliga bud (kompletterad logik).\n\nSlutkontrakt: 3♣ av Syd (Nord–Syd). 3♣ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -1158,18 +1205,16 @@
      "MH-PASS-TYST-PARTNER",
      "OH4-REVERSE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
+     "REV-R-KOMPL",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Invit i sang efter reverse",
-     "text": "Nord öppnar 1♥ och reverserar med 2♠ efter Syds 1NT. Syd har medelvärden och inviterar med 2NT. Nord har extra och tar 3NT. Nio stick precis.",
-     "tip": "2NT efter reverse = svag till medel hand, invit.",
-     "forAuction": "Pass Pass 1H Pass 1NT Pass 2S Pass 2NT Pass 3NT Pass Pass Pass"
+     "title": "Ingen preferens – visa egen färg",
+     "text": "Nord öppnar 1♥ och reverserar med 2♠ efter Syds 1NT. Syd har bara 7 hp och renons i hjärter, så ingen preferens är möjlig. Syd visar sin långa klöver med 3♣, och Nord passar. Nio stick.",
+     "tip": "Svag hand efter reverse: preferens om du kan, annars din egen långa färg.",
+     "forAuction": "Pass Pass 1H Pass 1NT Pass 2S Pass 3C Pass Pass Pass"
     }
    },
    "openingLead": "D6"
@@ -1241,7 +1286,7 @@
     },
     {
      "seat": "S",
-     "call": "3C"
+     "call": "3H"
     },
     {
      "seat": "W",
@@ -1257,9 +1302,9 @@
     }
    ],
    "answer": {
-    "contract": "3C",
-    "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 3♣: tillsammans 24–27 hp – egen sexkortsfärg.\n\nSlutkontrakt: 3♣ av Syd (Nord–Syd). 3♣ går hem med 11 stick om alla spelar perfekt."
+    "contract": "3H",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 3♥: preferens till öppningsfärgen, 6–8 hp – svagaste fortsättningen.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). 3♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -1276,19 +1321,19 @@
      "MH-PASS-TYST-PARTNER",
      "OH4-REVERSE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-EGEN6",
+     "REV-R-PREF",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Egen färg – och stopp",
-     "text": "Nord öppnar 1♥ och reverserar med 2♠ efter Syds 1NT. Syd har lång klöver och visar den med 3♣. Nord passar. Elva stick – det fanns mer, men budgivningen är logisk.",
-     "tip": "Ny färg på trenivån efter reverse visar långfärg.",
-     "forAuction": "Pass Pass 1H Pass 1NT Pass 2S Pass 3C Pass Pass Pass"
+     "title": "Preferens – den svagaste fortsättningen",
+     "text": "Nord öppnar 1♥ och reverserar med 2♠ efter Syds 1NT. Syd har 8 hp och två hjärter och ger preferens med 3♥ – det svagaste budet efter en reverse. Nord passar. Elva stick – korten låg väl, men 3♥ var rätt besked.",
+     "tip": "Billig preferens till öppningsfärgen = 6–8 hp, ej krav.",
+     "forAuction": "Pass Pass 1H Pass 1NT Pass 2S Pass 3H Pass Pass Pass"
     }
    },
-   "openingLead": "HJ"
+   "openingLead": "H4"
   },
   {
    "id": "G8-12",
@@ -1353,7 +1398,7 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "2NT"
     },
     {
      "seat": "W",
@@ -1361,17 +1406,25 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nSyd: 3NT: tillsammans 27–30 hp – utgång.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nNord: 3NT: tillsammans minst 25 hp – utgång.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -1387,16 +1440,18 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
+     "REV-R-2NT",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Reverse och 3NT direkt",
-     "text": "Nord öppnar 1♣ och reverserar med 2♦ efter Syds 1♥. Syd har värden för utgång och stopp i spader och bjuder 3NT. Tio stick.",
-     "tip": "Med utgångsvärden mittemot reverse: bjud utgången direkt.",
-     "forAuction": "Pass 1C Pass 1H Pass 2D Pass 3NT Pass Pass Pass"
+     "title": "2NT med håll i fjärde färgen",
+     "text": "Nord öppnar 1♣ och reverserar med 2♦ efter Syds 1♥. Syd har 11 hp och håll i spader och bjuder 2NT – utgångskrav. Nord bjuder 3NT. Tio stick.",
+     "tip": "Efter reverse: 2NT = 9+ hp och håll i fjärde färgen.",
+     "forAuction": "Pass 1C Pass 1H Pass 2D Pass 2NT Pass 3NT Pass Pass Pass"
     }
    },
    "openingLead": "S2"
@@ -1464,7 +1519,7 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "2S"
     },
     {
      "seat": "E",
@@ -1472,7 +1527,7 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "2NT"
     },
     {
      "seat": "W",
@@ -1480,24 +1535,32 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
-    "declarer": "N",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2NT: tillsammans 24–27 hp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 24–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 11 stick om alla spelar perfekt."
+    "declarer": "S",
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2♠: femkortsfärg och 6–8 hp – ej krav.\nSyd: 2NT: tillsammans 24–26 hp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 25–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
     "difficulty": "svår",
     "seed": 1060937,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 12,
     "rules": [
      "O-PASS",
      "O-1F",
@@ -1505,6 +1568,8 @@
      "R1-1OVER1",
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
+     "MH-PASS-TYST-PARTNER",
+     "REV-R-OMBUD",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
@@ -1514,13 +1579,13 @@
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Invit och accept efter reverse",
-     "text": "Syd öppnar 1♣ och reverserar med 2♥ efter Nords 1♠. Nord har ruterstopp men bara medelstyrka och inviterar med 2NT. Syd har extra och tar 3NT. Elva stick.",
-     "tip": "Öppnaren med 18+ accepterar inviten.",
-     "forAuction": "Pass 1C Pass 1S Pass 2H Pass 2NT Pass 3NT Pass Pass Pass"
+     "title": "Ombud, invit och accept",
+     "text": "Syd öppnar 1♣ och reverserar med 2♥ efter Nords 1♠. Nord har 8 hp och fem spader och bjuder om spadern – femkortsfärg och 6–8 hp, inte krav. Syd har 18 hp och inviterar med 2NT. Nord har maximum och tar 3NT. Tolv stick.",
+     "tip": "Ombud i egen färg efter reverse = femkortsfärg och 6–8 hp.",
+     "forAuction": "Pass 1C Pass 1S Pass 2H Pass 2S Pass 2NT Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "D2"
+   "openingLead": "D6"
   },
   {
    "id": "G8-14",
@@ -1585,7 +1650,23 @@
     },
     {
      "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
      "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
     },
     {
      "seat": "W",
@@ -1601,9 +1682,9 @@
     }
    ],
    "answer": {
-    "contract": "2NT",
-    "declarer": "S",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: tillsammans 24–27 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). 2NT går hem med 8 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nSyd: 2♠: femkortsfärg och 6–8 hp – ej krav.\nNord: 2NT: tillsammans 23–25 hp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 25–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Reverse",
@@ -1619,19 +1700,23 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
+     "REV-R-OMBUD",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Invit – och nej tack",
-     "text": "Nord öppnar 1♦ och reverserar med 2♥ efter Syds 1♠. Syd inviterar med 2NT. Nord har minimum för reverse och passar. Åtta stick precis.",
-     "tip": "Med 16 hp passar du inviten.",
-     "forAuction": "Pass 1D Pass 1S Pass 2H Pass 2NT Pass Pass Pass"
+     "title": "Invit och accept – men en straff",
+     "text": "Nord öppnar 1♦ och reverserar med 2♥ efter Syds 1♠. Syd har 8 hp och fem spader och bjuder om spadern. Nord inviterar med 2NT, och Syd med maximum tar 3NT. Åtta stick – en straff, korten satt illa.",
+     "tip": "Ombud i egen färg = femkortsfärg och 6–8 hp; med maximum accepterar du inviten.",
+     "forAuction": "Pass 1D Pass 1S Pass 2H Pass 2S Pass 2NT Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "C2"
+   "openingLead": "C4"
   },
   {
    "id": "G8-15",
@@ -1700,7 +1785,7 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "2H"
     },
     {
      "seat": "E",
@@ -1725,15 +1810,15 @@
    ],
    "answer": {
     "contract": "3NT",
-    "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2NT: tillsammans 22–25 hp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 25–27 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2♥: femkortsfärg och 6–8 hp – ej krav.\nSyd: 3NT: tillsammans 25–27 hp – utgång.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
     "difficulty": "svår",
     "seed": 1061027,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-PASS",
@@ -1743,7 +1828,7 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
+     "REV-R-OMBUD",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
@@ -1751,13 +1836,13 @@
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Invit och accept",
-     "text": "Syd öppnar 1♣ och reverserar med 2♦. Nord inviterar med 2NT och Syd, som har extra, bjuder 3NT. Nio stick precis.",
-     "tip": "Kolla stoppen innan du bjuder sang.",
-     "forAuction": "Pass Pass 1C Pass 1H Pass 2D Pass 2NT Pass 3NT Pass Pass Pass"
+     "title": "Ombud och 3NT",
+     "text": "Syd öppnar 1♣ och reverserar med 2♦ efter Nords 1♥. Nord har 6 hp och fem hjärter och bjuder om hjärtern. Syd har 19 hp och vet att paret har minst 25. Med bara två hjärter väljer Syd 3NT. Tio stick.",
+     "tip": "Femkortsfärg mittemot dubbelton är ingen fit – välj sang med jämn hand.",
+     "forAuction": "Pass Pass 1C Pass 1H Pass 2D Pass 2H Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "S4"
+   "openingLead": "S5"
   },
   {
    "id": "G8-16",
@@ -1822,7 +1907,7 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "3C"
     },
     {
      "seat": "E",
@@ -1838,16 +1923,16 @@
     }
    ],
    "answer": {
-    "contract": "2NT",
-    "declarer": "N",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2NT: tillsammans 22–25 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 9 stick om alla spelar perfekt."
+    "contract": "3C",
+    "declarer": "S",
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 3♣: preferens till öppningsfärgen, 6–8 hp – svagaste fortsättningen.\n\nSlutkontrakt: 3♣ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♣ en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Reverse",
     "difficulty": "svår",
     "seed": 1061124,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 8,
     "rules": [
      "O-PASS",
      "O-1F",
@@ -1856,19 +1941,19 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
+     "REV-R-PREF",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Reverse, invit, pass",
-     "text": "Syd öppnar 1♣ och reverserar med 2♦ efter Nords 1♥. Nord inviterar med 2NT, och Syd med minimum passar. Nio stick – rätt nivå.",
-     "tip": "Delkontrakt efter reverse är möjligt.",
-     "forAuction": "Pass 1C Pass 1H Pass 2D Pass 2NT Pass Pass Pass"
+     "title": "Preferens – och stopp",
+     "text": "Syd öppnar 1♣ och reverserar med 2♦ efter Nords 1♥. Nord har 6 hp och ger preferens till klöver med 3♣. Syd har 17 hp men vet att Nord är svag och passar. Åtta stick – en straff, med den här kortsittningen fanns inget bättre kontrakt.",
+     "tip": "Billig preferens efter reverse visar 6–8 hp och är inte krav.",
+     "forAuction": "Pass 1C Pass 1H Pass 2D Pass 3C Pass Pass Pass"
     }
    },
-   "openingLead": "S3"
+   "openingLead": "C4"
   },
   {
    "id": "G8-17",
@@ -1933,7 +2018,7 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "3D"
     },
     {
      "seat": "E",
@@ -1949,16 +2034,16 @@
     }
    ],
    "answer": {
-    "contract": "2NT",
-    "declarer": "N",
-    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2NT: tillsammans 22–25 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 9 stick om alla spelar perfekt."
+    "contract": "3D",
+    "declarer": "S",
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 3♦: preferens till öppningsfärgen, 6–8 hp – svagaste fortsättningen.\n\nSlutkontrakt: 3♦ av Syd (Nord–Syd). 3♦ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
     "difficulty": "svår",
     "seed": 1068222,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-1F",
@@ -1967,19 +2052,19 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
+     "REV-R-PREF",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Stopp i 2NT",
-     "text": "Syd öppnar 1♦ och reverserar med 2♥ efter Nords 1♠. Nord inviterar med 2NT, och Syd passar med minimum. Nio stick.",
-     "tip": "Reverse lovar inte utgång – den lovar en rond till.",
-     "forAuction": "Pass 1D Pass 1S Pass 2H Pass 2NT Pass Pass Pass"
+     "title": "Preferens och delkontrakt",
+     "text": "Syd öppnar 1♦ och reverserar med 2♥ efter Nords 1♠. Nord har 6 hp och ger preferens till ruter med 3♦. Syd har 16 hp, minimum för reverse, och passar. Tio stick.",
+     "tip": "Efter reverse: preferens till öppningsfärgen är svarshandens svagaste bud.",
+     "forAuction": "Pass 1D Pass 1S Pass 2H Pass 3D Pass Pass Pass"
     }
    },
-   "openingLead": "C2"
+   "openingLead": "SK"
   },
   {
    "id": "G8-18",
@@ -2040,7 +2125,7 @@
     },
     {
      "seat": "S",
-     "call": "2NT"
+     "call": "3D"
     },
     {
      "seat": "W",
@@ -2056,16 +2141,16 @@
     }
    ],
    "answer": {
-    "contract": "2NT",
-    "declarer": "S",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: tillsammans 22–25 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2NT en straff om alla spelar perfekt (7 stick)."
+    "contract": "3D",
+    "declarer": "N",
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 3♦: preferens till öppningsfärgen, 6–8 hp – svagaste fortsättningen.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♦ en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Reverse",
     "difficulty": "svår",
     "seed": 1076096,
     "engine": "budmotor-2",
-    "ddTricks": 7,
+    "ddTricks": 8,
     "rules": [
      "O-1F",
      "MH-PASS",
@@ -2073,19 +2158,19 @@
      "MH-PASS-TYST-PARTNER",
      "OH4-REVERSE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
+     "REV-R-PREF",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Invit avslagen – och otur",
-     "text": "Nord öppnar 1♦ och reverserar med 2♥ efter Syds 1NT. Syd inviterar med 2NT och Nord passar. Sju stick blev det – ett för lite med den här sitsen, men budgivningen är rätt.",
-     "tip": "Även rätt kontrakt kan gå bet.",
-     "forAuction": "1D Pass 1NT Pass 2H Pass 2NT Pass Pass Pass"
+     "title": "Svag preferens – och otur",
+     "text": "Nord öppnar 1♦ och reverserar med 2♥ efter Syds 1NT. Syd har 6 hp och ger preferens med 3♦. Nord passar med minimum. Åtta stick – en straff, korten satt illa för Nord–Syd.",
+     "tip": "Reverse + 6–8 hp räcker sällan till utgång – stanna i preferensen.",
+     "forAuction": "1D Pass 1NT Pass 2H Pass 3D Pass Pass Pass"
     }
    },
-   "openingLead": "S2"
+   "openingLead": "HJ"
   },
   {
    "id": "G8-19",
@@ -2154,7 +2239,7 @@
     },
     {
      "seat": "N",
-     "call": "3H"
+     "call": "2H"
     },
     {
      "seat": "E",
@@ -2162,7 +2247,7 @@
     },
     {
      "seat": "S",
-     "call": "4H"
+     "call": "3H"
     },
     {
      "seat": "W",
@@ -2170,17 +2255,25 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4H"
     },
     {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 3♥: tillsammans 24–27 stp – utgång möjlig men inte säker, invit.\nSyd: 4♥: tillsammans 26–28 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nNord: 2♥: femkortsfärg och 6–8 hp – ej krav.\nSyd: 3♥: tillsammans 24–26 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 27–28 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -2197,6 +2290,8 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
+     "REV-R-OMBUD",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
@@ -2205,10 +2300,10 @@
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Reverse och hjärterfit",
-     "text": "Syd öppnar 1♣ och reverserar med 2♦ efter Nords 1♥. Nord har femkorts hjärter och inviterar med 3♥. Syd har tre hjärter och extra och bjuder 4♥. Elva stick.",
-     "tip": "Svararen som återbjuder sin färg visar femkortsfärg.",
-     "forAuction": "Pass Pass 1C Pass 1H Pass 2D Pass 3H Pass 4H Pass Pass Pass"
+     "title": "Ombud, invit och utgång",
+     "text": "Syd öppnar 1♣ och reverserar med 2♦ efter Nords 1♥. Nord har 6 hp och sex hjärter och bjuder om hjärtern. Syd har tre hjärter – fit – och inviterar med 3♥. Med sexkortsfärgen accepterar Nord. Elva stick.",
+     "tip": "Fit i svarshandens färg efter reverse: invitera i den färgen.",
+     "forAuction": "Pass Pass 1C Pass 1H Pass 2D Pass 2H Pass 3H Pass 4H Pass Pass Pass"
     }
    },
    "openingLead": "S9"
@@ -2292,25 +2387,17 @@
     },
     {
      "seat": "N",
-     "call": "4H"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "4H",
+    "contract": "3H",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nSyd: 3♥: tillsammans 24–27 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 25–27 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: stigande budgivning (reverse), 16+ hp och minst 5–4 – rondkrav.\nSyd: 3♥: fyrkortsstöd och 6–8 stp – ej krav.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -2328,18 +2415,16 @@
      "MH-PASS-TYST-PARTNER",
      "OH3-REVERSE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
+     "REV-R-STOD",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Fit i reversefärgen – men en straff",
-     "text": "Nord öppnar 1♣ och reverserar med 2♥ efter Syds 1♠. Syd har fyra hjärter och inviterar med 3♥. Nord accepterar. Nio stick blev det – en straff, Öst–Väst hade rätt kort.",
-     "tip": "Fyra kort i partnerns andra färg = fit.",
-     "forAuction": "Pass Pass Pass 1C Pass 1S Pass 2H Pass 3H Pass 4H Pass Pass Pass"
+     "title": "Fit i reversefärgen – men svag hand",
+     "text": "Nord öppnar 1♣ och reverserar med 2♥ efter Syds 1♠. Syd har fyra hjärter men bara 6 hp och höjer till 3♥ – inte krav. Nord har 16 hp, minimum, och passar. Nio stick precis.",
+     "tip": "Höjning av reversefärgen = fyrkortsstöd och 6–8 stp. Med 9+ bjuder du utgång.",
+     "forAuction": "Pass Pass Pass 1C Pass 1S Pass 2H Pass 3H Pass Pass Pass"
     }
    },
    "openingLead": "SJ"
