@@ -1,0 +1,172 @@
+/* Budmotorn – MOTHAND: när motståndarna har öppnat (Nordisk Standard), samt konkurrens om delkontrakt.
+   Del av budmotorn; laddas före js/bid/ostord.js (se README). Delarna delar objektet BidDelar (js/bid/delar.js). */
+(function (root) {
+  const C = typeof module !== "undefined" && module.exports ? require("./core.js") : root.BidCore;
+  const { STRAINS, SYM, NAME, hand, parseCall, bid, rankOf, isBid, pretty, sideOf, nextSeat, partnerOf, auctionInfo, unknown, narrow, legal } = C;
+  const B = typeof module !== "undefined" && module.exports ? require("./delar.js") : (root.BidDelar = root.BidDelar || {});
+  const { lvl, str, K, pickSuit, len, isSuit, cheapLvl } = B;
+  const NT = (...a) => B.NT(...a);
+
+  /* =====================================================================
+     MOTHAND – motståndarna har öppnat (första version enligt Nordisk Standard)
+     ===================================================================== */
+  function mhDirect(oc) {
+    const X = isSuit(oc) ? str(oc) : null, L = isBid(oc) ? lvl(oc) : 0;
+    if (X == null || (oc === "2C")) return [K("MH-PASS-STARK", "Pass", () => true, {}, "Pass: motståndarna har öppnat starkt eller i sang.")];
+    const others = (h) => [0, 1, 2, 3].filter((s) => s !== X).every((s) => h.len[s] >= 3);
+    if (L === 1) return [
+      K("MH-1NT", "1NT", (h) => h.balanced && h.hp >= 15 && h.hp <= 17 && h.stopper(X), { pts: [15, 17], bal: true, stop: X }, `1NT-inkliv: 15–17 hp med håll i ${NAME[X]} (NS).`),
+      // Med femkorts högfärg eller sexkorts lågfärg och 12–16 hp kliver man hellre in i färgen (OSTÖRD kap 9; bokjämförelse A11-1, B8-5, B8-7, C1-12, D teori 9b)
+      // Beslut 2026-12-07: 12+ hp och minst tre kort i varje objuden färg ger aldrig pass (E11-1: 3-4-3-3 över 1♠); därför får öppningsfärgen vara trekortsfärg
+      K("MH-UD", "Double", (h) => (h.hp >= 12 && h.len[X] <= 3 && others(h) && ![2, 3].some((s) => s !== X && h.len[s] >= 5) && ![0, 1].some((s) => s !== X && h.len[s] >= 6)) || h.hp >= 17, { pts: [12, 37], len: len(X, 0, 4), takeout: true },
+        "Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS)."),
+      K("MH-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 6 && B.goodSuit(h, s, S)); if (!c.length) return null; const l = cheapLvl(S, c[0]); return l + 1 <= 3 ? bid(l + 1, c[0]) : null; },
+        (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6) }), (h, S, c) => `${pretty(c)}: hoppinkliv, 6–10 hp och sexkortsfärg (NS).`, () => false),
+      K("MH-INKLIV", (h, S) => {
+        const c = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= 5 && cheapLvl(S, s) <= 2 && (h.hp >= 12 || (cheapLvl(S, s) === 1 && s >= 2 && h.hp >= 10 && h.top3(s) >= 2)));
+        return c.length ? S.cheapest(pickSuit(h, c)) : null;
+      }, (h) => h.hp <= 17 && h.hp >= 10, (c) => ({ pts: lvl(c) === 1 && str(c) >= 2 ? [10, 17] : [12, 17], len: len(str(c), 5) }),
+        (h, S, c) => `${pretty(c)}: inkliv, ${lvl(c) === 1 && str(c) >= 2 ? "10+" : "12–17"} hp och femkortsfärg (NS).`, (c) => isSuit(c) && lvl(c) <= 2),
+      K("MH-PASS", "Pass", () => true, { pts: [0, 16] }, "Pass."),
+    ];
+    return [
+      // Balanserad 16–18 med håll bjuder 2NT före upplysningsdubbling även med 17+ (bokjämförelse D11-2)
+      K("MH-SP-2NT", "2NT", (h) => L === 2 && h.balanced && h.hp >= 16 && h.hp <= 18 && h.stopper(X), { pts: [16, 18], bal: true, stop: X }, "2NT: 16–18 hp, balanserad med håll (NS)."),
+      K("MH-SP-UD", "Double", (h) => (h.hp >= 13 && h.len[X] <= 2 && others(h)) || h.hp >= 17, { pts: [13, 37], takeout: true, len: len(X, 0, 4) }, "Dubbelt: upplysning mot spärröppning (NS)."),
+      // Inkliv på fyrnivån i högfärg över en spärr: sexkortsfärg och 15+ hp (kompletterad logik, bokjämförelse B11-7)
+      K("MH-SP-4M", (h, S) => { const c = [3, 2].filter((s) => s !== X && h.len[s] >= 6 && cheapLvl(S, s) === 4); return c.length ? bid(4, c[0]) : null; },
+        (h) => h.hp >= 15, (c) => ({ pts: [15, 37], len: len(str(c), 6), signoff: true }), (h, S, c) => `${pretty(c)}: sexkortsfärg och 15+ hp – utgång över spärren.`, () => false),
+      K("MH-SP-INKLIV", (h, S) => { const c = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= (cheapLvl(S, s) >= 3 ? 6 : 5) && cheapLvl(S, s) <= 3); return c.length ? S.cheapest(pickSuit(h, c)) : null; },
+        (h, S) => h.hp >= 12 && h.hp <= 17, (c) => ({ pts: [12, 17], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: naturligt inkliv.`, (c) => isSuit(c) && lvl(c) <= 3),
+      K("MH-PASS", "Pass", () => true, {}, "Pass."),
+    ];
+  }
+  function mhAdv(oc, ours) {
+    const X = str(oc);
+    if (ours === "Double") return [
+      K("MH-UD-STRAFFPASS", "Pass", (h) => h.len[X] >= 5 && h.hp >= 8 && h.top3(X) >= 1, { penalty: true, len: len(X, 5) }, "Pass: straff – lång och stark i öppningsfärgen (NS)."),
+      // Jämn hand med håll och 13–16 hp: 3NT direkt (OSTÖRD kap 9: NT 13–16 med håll; bokjämförelse D teori 9 ex 4)
+      K("MH-UD-3NT-JAMN", "3NT", (h) => h.hp >= 13 && h.hp <= 16 && h.balanced && h.stopper(X), { pts: [13, 16], stop: X, signoff: true }, "3NT: 13–16 hp, jämn hand med håll i öppningsfärgen."),
+      // Utgång i högfärg med femkortsfärg och 13–16 stp (partnern lovar trekortsstöd; beslut 2026-12-07: räkna stödpoäng, bokens 9g)
+      K("MH-UD-UTG", (h, S) => { const c = [3, 2].filter((s) => s !== X && h.len[s] >= 5 && h.stp(s, 3) >= 13 && h.stp(s, 3) <= 16); return c.length ? bid(4, c[0]) : null; }, () => true,
+        (c) => ({ pts: [11, 16], len: len(str(c), 5), signoff: true }), (h, S, c) => `${pretty(c)}: femkortsfärg och 13–16 stödpoäng – utgång.`, (c) => /^4[HS]$/.test(c)),
+      K("MH-UD-OVERBUD", (h, S) => S.cheapest(X), (h) => h.hp >= 13, { pts: [13, 37], force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 13+ hp, krav (NS: 10+).`, (c) => isSuit(c) && str(c) === X),
+      K("MH-UD-3NT", "3NT", (h) => h.hp >= 13 && h.stopper(X), { pts: [13, 37], stop: X }, "3NT: 13+ hp och håll i öppningsfärgen (NS)."),
+      K("MH-UD-HOPP3", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 5 && h.stp(s, 3) >= 11 && h.stp(s, 3) <= 12); return c.length ? bid(3, c[0]) : null; }, (h) => h.hp >= 8 && h.hp <= 12,
+        (c) => ({ pts: [10, 12], len: len(str(c), 5), invite: true }), (h, S, c) => `${pretty(c)}: 11–12 stp och femkortsfärg, invit.`, (c) => isSuit(c) && lvl(c) === 3),
+      K("MH-UD-2NT", "2NT", (h) => h.hp >= 10 && h.hp <= 12 && h.stopper(X), { pts: [10, 12], stop: X, invite: true }, "2NT: 10–12 hp och håll (NS)."),
+      K("MH-UD-OVERBUD2", (h, S) => S.cheapest(X), (h) => h.hp >= 10, { pts: [10, 37], force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 10+ hp, krav (NS).`, () => false),
+      K("MH-UD-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 4 && h.stp(s, 3) >= 8 && h.stp(s, 3) <= 10); if (!c.length) return null; const s = pickSuit(h, c) ?? c[0]; const l = cheapLvl(S, s); return l + 1 <= 3 ? bid(l + 1, s) : null; },
+        (h) => h.hp >= 6 && h.hp <= 9, (c) => ({ pts: [6, 9], len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: hopp – 8–10 stp och fyrkortsfärg.`, () => false),
+      K("MH-UD-1NT", "1NT", (h) => h.hp >= 6 && h.hp <= 9 && h.stopper(X), { pts: [6, 9], stop: X }, "1NT: 6–9 hp och håll i öppningsfärgen (NS)."),
+      K("MH-UD-FARG", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X).sort((a, b) => h.len[b] - h.len[a] || b - a); return S.cheapest(c[0]); }, () => true,
+        (c) => ({ pts: [0, 9], len: len(str(c), 3) }), (h, S, c) => `${pretty(c)}: lägsta nivå, 0–7 hp (NS) – längsta objudna färgen.`, (c) => isSuit(c) && str(c) !== X),
+    ];
+    if (ours === "1NT") return NT(1, 15, 17, false).R;
+    if (!isSuit(ours)) return null;
+    const Y = str(ours), jump = lvl(ours) > (rankOf(1, Y) > rankOf(lvl(oc), X) ? 1 : 2);
+    if (jump) return null;
+    return [
+      // Efter inkliv i lågfärg: balanserad hand med håll bjuder hellre sang (siktar på 3NT) än överbud (bokjämförelse A11-3, A11-8, B7-6)
+      K("MH-A-OVERBUD", (h, S) => S.cheapest(X), (h) => h.hp >= 10 && h.len[Y] >= 3 && !(Y < 2 && h.balanced && h.stopper(X) && h.hp <= 13), { pts: [10, 37], len: len(Y, 3), force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 10+ hp och trekortsstöd (NS).`, (c) => isSuit(c) && str(c) === X),
+      K("MH-A-3NT", "3NT", (h) => h.hp >= 14 && h.balanced && h.stopper(X), { pts: [14, 37], stop: X, signoff: true }, "3NT: 14+ hp, balanserad med bra håll (NS)."),
+      K("MH-A-2NT", "2NT", (h) => h.hp >= 11 && h.hp <= 13 && h.balanced && h.stopper(X), { pts: [11, 13], stop: X, invite: true }, "2NT: 11–13 hp, balanserad med håll (NS)."),
+      // Femkorts högfärg på ettnivån visas före 1NT (bokjämförelse D10-2; NS: ny färg 8+ och femkortsfärg)
+      K("MH-A-NY1M", (h, S) => { const c = [3, 2].filter((s) => s !== X && s !== Y && h.len[s] >= 5 && cheapLvl(S, s) === 1); return c.length ? bid(1, c[0]) : null; },
+        (h) => h.hp >= 8 && h.hp <= 10, (c) => ({ pts: [8, 37], len: len(str(c), 5), force: "R" }), (h, S, c) => `${pretty(c)}: ny färg, femkortsfärg – rondkrav (NS).`, () => false),
+      K("MH-A-1NT", "1NT", (h) => h.hp >= 8 && h.hp <= 10 && h.balanced && h.stopper(X), { pts: [8, 10], stop: X }, "1NT: 8–10 hp, balanserad med håll (NS)."),
+      K("MH-A-HOJ3", (h, S) => { const l = cheapLvl(S, Y); return l + 2 <= 4 ? bid(l + 2, Y) : null; }, (h) => h.len[Y] >= 5 && h.hp >= 6 && h.hp <= 9, { pts: [6, 9], len: len(Y, 5) },
+        (h, S, c) => `${pretty(c)}: trippelhöjning, 6–9 hp och femkortsstöd (NS).`, () => false),
+      K("MH-A-HOJ2", (h, S) => { const l = cheapLvl(S, Y); return l + 1 <= 4 ? bid(l + 1, Y) : null; }, (h) => h.len[Y] === 4 && h.hp >= 6 && h.hp <= 9, { pts: [6, 9], len: len(Y, 4) },
+        (h, S, c) => `${pretty(c)}: dubbelhöjning, 6–9 hp och fyrkortsstöd (NS).`, () => false),
+      K("MH-A-HOJ1", (h, S) => S.cheapest(Y), (h) => h.len[Y] >= 3 && h.hp >= 6 && h.hp <= 9, { pts: [6, 9], len: len(Y, 3) },
+        (h, S, c) => `${pretty(c)}: enkelhöjning, 6–9 hp och trekortsstöd (NS).`, (c) => isSuit(c) && str(c) === Y),
+      K("MH-A-HOPPNY", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && s !== Y && h.len[s] >= 6 && h.top3(s) >= 2); if (!c.length) return null; const l = cheapLvl(S, c[0]); return l + 1 <= 3 ? bid(l + 1, c[0]) : null; },
+        (h) => h.hp >= 14, (c) => ({ pts: [14, 37], len: len(str(c), 6), gf: true }), (h, S, c) => `${pretty(c)}: hopp i ny färg – 14+ hp och bra sexkortsfärg, utgångskrav (NS).`, () => false),
+      K("MH-A-NY", (h, S) => { const c = [0, 1, 2, 3].filter((s) => s !== X && s !== Y && h.len[s] >= 5 && cheapLvl(S, s) <= 2 && h.hp >= (cheapLvl(S, s) === 2 ? 10 : 8)); return c.length ? S.cheapest(pickSuit(h, c)) : null; },
+        () => true, (c) => ({ pts: [8, 37], len: len(str(c), 5), force: "R" }), (h, S, c) => `${pretty(c)}: ny färg, femkortsfärg – rondkrav (NS).`, (c) => isSuit(c) && str(c) !== X && str(c) !== Y && lvl(c) <= 2),
+      K("MH-A-PASS", "Pass", () => true, {}, "Pass."),
+    ];
+  }
+  /** Svar på partnerns upplysningsdubbling av en svag tvåa eller spärr (partnern har 13+ hp).
+      Pass är bara straff med lång och stark trumf (STÖRD 30.4); annars måste svarshanden bjuda (bokjämförelse D11-1, D11-7). */
+  function mhAdvSp(oc) {
+    const X = str(oc);
+    const majors = (h, S, min) => [3, 2].filter((s) => s !== X && h.len[s] >= min && cheapLvl(S, s) <= 4).sort((a, b) => h.len[b] - h.len[a] || b - a);
+    const gameM = (h, S) => majors(h, S, 4).find((s) => h.stp(s, 3) >= (h.len[s] >= 5 ? 11 : 12));
+    return [
+      K("MH-SPUD-STRAFFPASS", "Pass", (h) => h.hp >= 8 && ((h.len[X] >= 5 && h.top3(X) >= 1) || (h.len[X] >= 4 && h.top3(X) >= 2)), { penalty: true, len: len(X, 4) },
+        `Pass: straff – lång och stark i ${NAME[X]} (STÖRD 30.4).`),
+      K("MH-SPUD-4M", (h, S) => { const s = gameM(h, S); return s != null ? bid(4, s) : null; }, () => true,
+        (c) => ({ pts: [9, 37], len: len(str(c), 4), signoff: true }), (h, S, c) => `${pretty(c)}: utgång – partnern har minst 13 hp och stöd, och handen räcker till ${h.stp(str(c), 3)} stödpoäng.`, () => false),
+      K("MH-SPUD-3NT", "3NT", (h, S) => h.hp >= 11 && h.stopper(X) && S.ok("3NT"), { pts: [11, 37], stop: X, signoff: true }, `3NT: 11+ hp och håll i ${NAME[X]}.`),
+      K("MH-SPUD-OVERBUD", (h, S) => S.cheapest(X), (h) => h.hp >= 13, { pts: [13, 37], force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 13+ hp, krav, söker rätt utgång.`, () => false),
+      K("MH-SPUD-HOPP", (h, S) => { const c = majors(h, S, 4).filter((s) => cheapLvl(S, s) === 2); return c.length ? bid(3, c[0]) : null; }, (h) => h.hp >= 8 && h.hp <= 10,
+        (c) => ({ pts: [8, 10], len: len(str(c), 4), invite: true }), (h, S, c) => `${pretty(c)}: hopp – 8–10 hp och fyrkortsfärg, invit.`, () => false),
+      K("MH-SPUD-FARG", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X).sort((a, b) => h.len[b] - h.len[a] || b - a); return S.cheapest(c[0]); }, () => true,
+        (c) => ({ pts: [0, 10], len: len(str(c), 3) }), (h, S, c) => `${pretty(c)}: lägsta nivå i längsta objudna färgen – partnern har bett mig bjuda.`, (c) => isSuit(c) && str(c) !== X),
+    ];
+  }
+  /** Naturligt inkliv efter att motståndarna öppnat och svarat (partnern har passat): samma krav som direkt inkliv,
+      men bara i objudna färger och utan upplysningsdubbling (bokjämförelse B8-8, B10-6, C9-2). */
+  function mhAfterResp(oc, rc) {
+    const opp = [str(oc)].concat(isSuit(rc) ? [str(rc)] : []);
+    const pick = (h, S) => {
+      const c = [3, 2, 1, 0].filter((s) => !opp.includes(s) && h.len[s] >= 5 && cheapLvl(S, s) <= 2 && (cheapLvl(S, s) === 1 ? h.hp >= 12 || (s >= 2 && h.hp >= 10 && h.top3(s) >= 2) : h.hp >= 12 && h.len[s] >= 5));
+      if (!c.length) return null;
+      c.sort((a, b) => h.len[b] - h.len[a] || b - a);
+      return S.cheapest(c[0]);
+    };
+    return [
+      K("MH-R-INKLIV", pick, (h) => h.hp <= 17, (c) => ({ pts: [10, 17], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: inkliv efter motståndarnas svar – femkortsfärg och 12–17 hp (NS).`,
+        (c) => isSuit(c) && !opp.includes(str(c)) && lvl(c) <= 2),
+      K("MH-R-PASS", "Pass", () => true, {}, "Pass."),
+    ];
+  }
+  function mothandNode(S) {
+    const tl = S.tl, n = tl.length, oc = tl[0].call;
+    if (n === 1) return mhDirect(oc);
+    if (n === 3 && tl[1].call === "Pass" && tl[2].call === "Pass") return mhDirect(oc);
+    if (n === 3 && tl[1].call === "Pass" && isBid(tl[2].call) && isSuit(oc) && lvl(oc) === 1 && lvl(tl[2].call) <= 2) return mhAfterResp(oc, tl[2].call);
+    const ours = tl.filter((x) => x.we && x.call !== "Pass"), theirsActs = tl.filter((x) => !x.we && x.call !== "Pass");
+    // Efter vårt 1NT-inkliv gäller samma system som efter 1NT-öppning (NS), så länge motståndarna inte bjuder igen
+    if (ours.length >= 2 && ours[0].call === "1NT" && theirsActs.length === 1) {
+      const node = B.ostordNode({ ...S, our: ours.map((x) => x.call) });
+      if (node) return node;
+    }
+    if (ours.length === 1 && theirsActs.length === 1 && ours[0].seat !== S.me && tl[n - 1].call === "Pass" && tl[n - 2] === ours[0] && isSuit(oc) && lvl(oc) === 1)
+      return mhAdv(oc, ours[0].call);
+    if (ours.length === 1 && ours[0].call === "Double" && theirsActs.length === 1 && ours[0].seat !== S.me && tl[n - 1].call === "Pass" && tl[n - 2] === ours[0] && isSuit(oc) && lvl(oc) >= 2 && oc !== "2C")
+      return mhAdvSp(oc);
+    // Partnerns upplysningsdubbling och motståndarna bjuder igen: fritt bud med femkortsfärg och 7+ hp (pass visar svag hand; bokjämförelse B8-1, B10-4)
+    if (ours.length === 1 && ours[0].call === "Double" && theirsActs.length === 2 && ours[0].seat !== S.me && tl[n - 2] === ours[0] && isBid(tl[n - 1].call) && isSuit(oc)) {
+      const opp = theirsActs.filter((x) => isSuit(x.call)).map((x) => str(x.call));
+      const pick = (h, S) => { const c = [3, 2, 1, 0].filter((s) => !opp.includes(s) && h.len[s] >= 5 && S.cheapestLevel(s) && S.cheapestLevel(s) <= 3); return c.length ? S.cheapest(c.sort((a, b) => h.len[b] - h.len[a] || b - a)[0]) : null; };
+      return [
+        K("MH-UD-FRI", pick, (h) => h.hp >= 7 && h.hp <= 12, (c) => ({ pts: [7, 12], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: fritt bud efter partnerns upplysningsdubbling – femkortsfärg och 7–12 hp.`,
+          (c) => isSuit(c) && !opp.includes(str(c)) && lvl(c) <= 3),
+      ];
+    }
+    return null;
+  }
+
+  /** Konkurrensläge i MÅLVAL: kravpass och straffdubbling (familj G och M). */
+  function competitive(h, S) {
+    if (!S.theirs) return null;
+    const ts = S.last.strain;
+    const R = (call, id, why, shows) => ({ call, id, text: `${pretty(call)}: ${why}`, shows: shows || {}, status: "MÅLVAL" });
+    const ourGame = S.side.gameReached || S.side.gf;
+    if (ourGame && !S.theyOpened) {
+      if (S.paForcingPass) {
+        if (S.ok("Double")) return R("Double", "STORD-G-KRAVPASS-DBL", "straff – partnern har gjort kravpass och vi vill inte bjuda högre.", { penalty: true });
+      } else if (S.ok("Double") && (ts === 4 || h.len[ts] >= 3)) {
+        return R("Double", "STORD-G-STRAFF", "straff – motståndarna har bjudit över vår utgång.", { penalty: true });
+      } else return R("Pass", "STORD-G-KRAVPASS", "kravpass – partnern måste dubbla eller bjuda.", { forcingPass: true });
+    }
+    if (S.side.penalty && ts < 4 && h.len[ts] >= 4 && S.ok("Double")) return R("Double", "STORD-M-STRAFF", "straff – vi har visat straffintresse och har fyra kort i deras färg.", { penalty: true });
+    return null;
+  }
+
+
+  Object.assign(B, { competitive, mhAdv, mhAdvSp, mhDirect, mothandNode });
+})(typeof self !== "undefined" ? self : this);

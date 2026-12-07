@@ -1,0 +1,1070 @@
+{
+ "section": "E4",
+ "source": "Plus-boken",
+ "deals": [
+  {
+   "id": "E4-1",
+   "section": "E:4",
+   "board": 1,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "5",
+     "H": "QT86432",
+     "D": "A94",
+     "C": "AK"
+    },
+    "E": {
+     "S": "7",
+     "H": "AJ7",
+     "D": "J653",
+     "C": "Q9763"
+    },
+    "S": {
+     "S": "AQJ42",
+     "H": "9",
+     "D": "T82",
+     "C": "J842"
+    },
+    "W": {
+     "S": "KT9863",
+     "H": "K5",
+     "D": "KQ7",
+     "C": "T5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S7",
+   "answer": {
+    "contract": "2H",
+    "declarer": "N",
+    "explanation": "Nord har en trevlig hand, men den räcker inte till mer än 2H i andra budronden. Med 8 hp och dålig anpassning har Syd ett självklart pass på 2H.",
+    "play": "Öst leder sin singelton i spader. Försöker spelföraren maska i spader i första sticket kan försvaret straffa kontraktet; han bör i stället ta spaderess i första sticket och ge sig på trumfen. Bäst är att släppa hjärternian runt, men den här gången sitter hjärterknekten fel, så försvaret får tre trumfstick och två ruterstick."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 41
+   },
+   "bookResult": "="
+  },
+  {
+   "id": "E4-2",
+   "section": "E:4",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "E": {
+     "S": "6",
+     "H": "JT8",
+     "D": "763",
+     "C": "AJ7632"
+    },
+    "S": {
+     "S": "QT7",
+     "H": "AQ63",
+     "D": "AJ942",
+     "C": "8"
+    },
+    "W": {
+     "S": "K853",
+     "H": "K972",
+     "D": "K8",
+     "C": "954"
+    },
+    "N": {
+     "S": "AJ942",
+     "H": "54",
+     "D": "QT5",
+     "C": "KQT"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HJ",
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd bör återbjuda 2S eftersom han har trekortsstöd i spader och en singelton. Nord, som har femkorts spader och egen öppningshand, bjuder utgång.",
+    "play": "Öst leder hjärterknekt, vilket indikerar att hjärterkungen sitter fel, så spelföraren kan lika gärna ta för bordets ess. Därefter ger han sig på trumfen och spelar spaderdam från bordet; oavsett om Väst täcker damen eller inte kan Västs kung maskas ut. När trumfen är utdragen provar han rutermasken. Försvaret kommer in och tar klöveress och hjärterkung, vilket ger jämn hemgång."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 41
+   },
+   "bookResult": "="
+  },
+  {
+   "id": "E4-3",
+   "section": "E:4",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "T8",
+     "H": "KJT53",
+     "D": "AQJ5",
+     "C": "72"
+    },
+    "E": {
+     "S": "Q52",
+     "H": "9872",
+     "D": "K84",
+     "C": "965"
+    },
+    "S": {
+     "S": "AJ6",
+     "H": "Q6",
+     "D": "T92",
+     "C": "AKJ43"
+    },
+    "W": {
+     "S": "K9743",
+     "H": "A4",
+     "D": "763",
+     "C": "QT8"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S3",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord överför till hjärter och visar sedan sin sidofärg med 3D, som är utgångskrav. Syd har inte stöd i någon av färgerna och bjuder 3NT.",
+    "play": "Väst leder spadertre. Redan första sticket är viktigt: spelföraren ska begära spaderåtta från bordet och sticka Östs spaderdam med esset, vilket ger garanterat två stick i spader. Sedan gäller det att godspela rätt färg; det finns maskar att slå i både ruter och klöver, men det korrekta är att godspela hjärtern. Så länge färgen sitter sämst 4-2 i försvaret är hemgången klar när spelföraren tvingat ut hjärteresset."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 42
+   },
+   "bookResult": "="
+  },
+  {
+   "id": "E4-4",
+   "section": "E:4",
+   "board": 4,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "E": {
+     "S": "K62",
+     "H": "Q962",
+     "D": "AT9",
+     "C": "T83"
+    },
+    "S": {
+     "S": "QT973",
+     "H": "75",
+     "D": "KQ63",
+     "C": "AQ"
+    },
+    "W": {
+     "S": "A84",
+     "H": "JT8",
+     "D": "J84",
+     "C": "KJ97"
+    },
+    "N": {
+     "S": "J5",
+     "H": "AK43",
+     "D": "752",
+     "C": "6542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HJ",
+   "answer": {
+    "contract": "2S",
+    "declarer": "S",
+    "explanation": "När Syd återbjuder 2D ska Nord preferera och bjuda 2S. Det visar två eller tre kort i spader och 6-10 hp.",
+    "play": "Väst leder hjärterknekt. Spelföraren bör vinna utspelet och spela en ruter mot handens styrka, och det gäller att göra det redan i andra sticket. En av handens ruterhonnörer vinner sticket, och därefter spelar spelföraren en trumf som försvaret vinner. Senare kommer spelföraren in igen och kan utnyttja bordets andra hjärteringång till att spela en ny ruter mot handen. Med perfekt spelföring går kontraktet hem med ett övertrick."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 42
+   },
+   "bookResult": "+1"
+  },
+  {
+   "id": "E4-5",
+   "section": "E:4",
+   "board": 5,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "E": {
+     "S": "5",
+     "H": "AKJ84",
+     "D": "Q982",
+     "C": "Q72"
+    },
+    "S": {
+     "S": "KQ9842",
+     "H": "Q3",
+     "D": "AJ4",
+     "C": "63"
+    },
+    "W": {
+     "S": "T6",
+     "H": "T962",
+     "D": "765",
+     "C": "JT54"
+    },
+    "N": {
+     "S": "AJ73",
+     "H": "75",
+     "D": "KT3",
+     "C": "AK98"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "1H"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HT",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Syd har ett självklart inkliv efter Östs hjärteröppning. Med 16 stp bjuder Nord 4S.",
+    "play": "Väst leder hjärtertio. Utgången är aldrig i fara, eftersom spelföraren har sex trumfstick och A-K i båda lågfärgerna. När trumfen dragits gäller det att gissa vem av motståndarna som har ruterdamen för att klara ett övertrick. Eftersom Öst öppnat budgivningen är det rimligt att maska över Öst och ta 11 stick."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 43
+   },
+   "bookResult": "="
+  },
+  {
+   "id": "E4-6",
+   "section": "E:4",
+   "board": 6,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "853",
+     "H": "3",
+     "D": "AT752",
+     "C": "A842"
+    },
+    "E": {
+     "S": "JT97",
+     "H": "K762",
+     "D": "KJ",
+     "C": "QT5"
+    },
+    "S": {
+     "S": "AK64",
+     "H": "AJ4",
+     "D": "63",
+     "C": "J963"
+    },
+    "W": {
+     "S": "Q2",
+     "H": "QT985",
+     "D": "Q984",
+     "C": "K7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H9",
+   "answer": {
+    "contract": "2S",
+    "declarer": "S",
+    "explanation": "Med en singelton bör Nord välja att höja till 2S i stället för att svara 1NT.",
+    "play": "Väst leder hjärternio, och Öst spelar hjärterkung i första sticket eftersom Väst troligen har Q-T-9 i hjärter. Spelföraren vinner med hjärteress och stjäl direkt en hjärter på bordet. Bäst är sedan att spela en liten ruter och öppna för en ruterstöld på handen, och senare kan han stjäla ytterligare en hjärter på bordet. Ruteress och en ny ruter följer; sakar Öst får Syd en ruterstöld på handen, och stjäl Öst kan Syd saka en klöver och få tre trumfstick på handen."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 43
+   },
+   "bookResult": "="
+  },
+  {
+   "id": "E4-7",
+   "section": "E:4",
+   "board": 7,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "E": {
+     "S": "5",
+     "H": "T972",
+     "D": "KT964",
+     "C": "QJT"
+    },
+    "S": {
+     "S": "A92",
+     "H": "AJ86",
+     "D": "A8",
+     "C": "K652"
+    },
+    "W": {
+     "S": "K74",
+     "H": "53",
+     "D": "QJ73",
+     "C": "A973"
+    },
+    "N": {
+     "S": "QJT863",
+     "H": "KQ4",
+     "D": "52",
+     "C": "84"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CQ",
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord öppnar med en svag tvåöppning i spader och Syd är stark nog för att prova utgång.",
+    "play": "Öst leder klöverdam. Spelförarens bästa chans är att maska i spader. Spelar försvaret korrekt går utgången straff: efter två klöverstick ska de vända i ruter och godspela ett stick i den färgen, och senare ger spaderkungen och ett ruterstick straffen. Missar försvaret att godspela rutern kan en av handens ruterhackor sakas på bordets fjärde hjärter."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 44
+   },
+   "bookResult": "-1"
+  },
+  {
+   "id": "E4-8",
+   "section": "E:4",
+   "board": 8,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KJ",
+     "H": "32",
+     "D": "KJT73",
+     "C": "AT63"
+    },
+    "E": {
+     "S": "Q765",
+     "H": "KQ95",
+     "D": "98",
+     "C": "Q74"
+    },
+    "S": {
+     "S": "A4",
+     "H": "T87",
+     "D": "AQ654",
+     "C": "852"
+    },
+    "W": {
+     "S": "T9832",
+     "H": "AJ64",
+     "D": "2",
+     "C": "KJ9"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "3D",
+    "declarer": "N",
+    "explanation": "Syd berättar om 11-12 stp med sitt hopp till 3D. Nord har minimum och passar.",
+    "play": "Öst leder hjärterkung. Det är enkelt att spela hem 3D, eftersom allt försvaret kan få är två hjärter- och två klöverstick. Den här gången är det faktiskt Öst-Väst som kan göra det högsta kontraktet, eftersom både 3S och 3H går hem, men ingen av dem kommer in i budgivningen."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 44
+   },
+   "bookResult": "="
+  },
+  {
+   "id": "E4-9",
+   "section": "E:4",
+   "board": 9,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "KT842",
+     "H": "5",
+     "D": "J873",
+     "C": "KT6"
+    },
+    "E": {
+     "S": "953",
+     "H": "Q42",
+     "D": "AKT2",
+     "C": "842"
+    },
+    "S": {
+     "S": "QJ7",
+     "H": "AK983",
+     "D": "6",
+     "C": "QJ53"
+    },
+    "W": {
+     "S": "A6",
+     "H": "JT76",
+     "D": "Q954",
+     "C": "A97"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DA",
+   "answer": {
+    "contract": "2S",
+    "declarer": "N",
+    "explanation": "Med trekortsstöd i spader och en singelton är öppningshandens 2S ett bättre bud än alternativet 2C.",
+    "play": "Öst leder ruteress. Försvaret kan skifta till spader i andra sticket, men spelföraren hinner stjäla en ruter på bordet och kan saka en ruter på hjärterkungen. Allt försvaret då får är ett spader-, två ruter- och ett klöverstick. Missar försvaret att vända i trumf kan spelföraren tänkas klara hemgången med två övertrick."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 45
+   },
+   "bookResult": "+1"
+  },
+  {
+   "id": "E4-10",
+   "section": "E:4",
+   "board": 10,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "E": {
+     "S": "QT93",
+     "H": "J9",
+     "D": "K974",
+     "C": "876"
+    },
+    "S": {
+     "S": "A42",
+     "H": "KQ863",
+     "D": "Q6",
+     "C": "A54"
+    },
+    "W": {
+     "S": "J87",
+     "H": "T5",
+     "D": "A832",
+     "C": "QJT3"
+    },
+    "N": {
+     "S": "K65",
+     "H": "A742",
+     "D": "JT5",
+     "C": "K92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CQ",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd öppnar med 1NT, och efter högfärgsfrågan 2C hittar Syd-Nord sin hjärteranpassning.",
+    "play": "Väst leder klöverdam. Rätt spelföring är att vinna utspelet och direkt dra ut trumfen. Sedan ger sig spelföraren på rutern för att godspela ett stick i den färgen, och på bordets höga ruter kan han saka en förlorare från handen och klara hemgången."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 45
+   },
+   "bookResult": "="
+  },
+  {
+   "id": "E4-11",
+   "section": "E:4",
+   "board": 11,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "E": {
+     "S": "63",
+     "H": "AJ53",
+     "D": "K63",
+     "C": "K963"
+    },
+    "S": {
+     "S": "JT854",
+     "H": "72",
+     "D": "QT752",
+     "C": "8"
+    },
+    "W": {
+     "S": "A972",
+     "H": "T96",
+     "D": "94",
+     "C": "AJT2"
+    },
+    "N": {
+     "S": "KQ",
+     "H": "KQ84",
+     "D": "AJ8",
+     "C": "Q754"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S6",
+   "answer": {
+    "contract": "2S",
+    "declarer": "N",
+    "explanation": "Syd har en obalanserad hand och föredrar att spela 2S framför 1NT. Även om Nord bara har en dubbelton i spader är 2S ofta ett bättre kontrakt än 1NT.",
+    "play": "Öst har ett svårt utspel och spelar ut spadersex. Som vanligt i delkontrakt är det svårbedömt exakt hur spelet går: spelföraren har fyra förlorare, men eftersom trumfen sitter 4-2 hos motståndarna kan det bli svårt att klara mer än åtta stick. Väst kan till exempel vända i ruter efter att ha vunnit första sticket med spaderess, och får då så småningom en ruterstöld."
+   },
+   "flags": {
+    "rotatedToNS": true,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 46
+   },
+   "bookResult": "="
+  },
+  {
+   "id": "E4-12",
+   "section": "E:4",
+   "board": 12,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "4",
+     "H": "AJ6",
+     "D": "Q942",
+     "C": "AK942"
+    },
+    "E": {
+     "S": "J863",
+     "H": "Q87",
+     "D": "653",
+     "C": "QT5"
+    },
+    "S": {
+     "S": "KQT",
+     "H": "K942",
+     "D": "AJT",
+     "C": "873"
+    },
+    "W": {
+     "S": "A9752",
+     "H": "T53",
+     "D": "K87",
+     "C": "J6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord gör en enkelhöjning med trekortsstöd i hjärter och en singelton. Syd bjuder 3NT eftersom han bara har fyrkorts hjärter och dessutom fina håll i de objudna färgerna. Med trekortsstöd passar Nord; hade Nord haft fyrkortsstöd i hjärter hade han korrigerat till 4H.",
+    "play": "Väst leder spadertvå. Öst sätter i spaderknekten i första sticket, och spelföraren bör vinna med kungen och på så sätt dölja spaderdamen. Det finns olika sätt att spela; ett är att direkt godspela stick i ruter genom att spela A-J. Inne på ruterkung fortsätter Väst troligen i spader, och kontraktet går jämnt hem."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "Plus-boken (BridgePlus – Nya Bridgeskolan)",
+    "page": 46
+   },
+   "bookResult": "="
+  }
+ ]
+}

@@ -1,0 +1,2480 @@
+{
+ "section": "G10",
+ "source": "Budmotorn (generator)",
+ "engine": "budmotor-2",
+ "theme": "Stark 2♣ och Herbert",
+ "deals": [
+  {
+   "id": "G10-1",
+   "section": "G:10",
+   "board": 1,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AQ",
+     "H": "A953",
+     "D": "AKJ74",
+     "C": "QT"
+    },
+    "E": {
+     "S": "T7643",
+     "H": "KT8",
+     "D": "63",
+     "C": "973"
+    },
+    "S": {
+     "S": "K9",
+     "H": "QJ74",
+     "D": "Q95",
+     "C": "K654"
+    },
+    "W": {
+     "S": "J852",
+     "H": "62",
+     "D": "T82",
+     "C": "AJ82"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 3♦: femkortsfärg – utgångskrav.\nSyd: 3♥: 6+ hp och fyrkortshögfärg.\nNord: 3NT: tillsammans 20–25 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1071418,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-HO4",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stark 2♣ och väntbud",
+     "text": "Nord öppnar 2♣ – 20+ hp och utgångskrav. Syd svarar 2♦, ett väntbud som inte säger något om styrkan. Nord visar ruter, Syd visar en fyrkortshögfärg och positiva värden, och Nord avslutar i 3NT. Tio stick.",
+     "tip": "2♣ = utgångskrav. 2♦ = väntbud.",
+     "forAuction": "Pass 2C Pass 2D Pass 3D Pass 3H Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S3"
+  },
+  {
+   "id": "G10-2",
+   "section": "G:10",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AQJ",
+     "H": "KJ8542",
+     "D": "",
+     "C": "T853"
+    },
+    "E": {
+     "S": "T985",
+     "H": "973",
+     "D": "J64",
+     "C": "J62"
+    },
+    "S": {
+     "S": "K632",
+     "H": "AQ6",
+     "D": "AKQ75",
+     "C": "A"
+    },
+    "W": {
+     "S": "74",
+     "H": "T",
+     "D": "T9832",
+     "C": "KQ974"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6H",
+    "declarer": "N",
+    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 3♦: femkortsfärg – utgångskrav.\nNord: 3♥: 6+ hp och fyrkortshögfärg.\nSyd: 3♠: ny färg, krav – tillsammans 22–27 hp, söker rätt utgång.\nNord: 6♥: tillsammans minst 34 stp – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1071486,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-HO4",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-KRAV-NY-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stark 2♣ – fit och lillslam",
+     "text": "Syd öppnar 2♣ och visar ruter. Nord visar hjärter med 3♥, och Syd visar spader för att höra mer. Nord har sex hjärter och vet att Syd har stora värden – med fit och minst 34 stödpoäng bjuder Nord 6♥. Tretton stick.",
+     "tip": "Efter 2♣: positiva svar och nya färger hjälper att hitta fit för slam.",
+     "forAuction": "2C Pass 2D Pass 3D Pass 3H Pass 3S Pass 6H Pass Pass Pass"
+    }
+   },
+   "openingLead": "ST"
+  },
+  {
+   "id": "G10-3",
+   "section": "G:10",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "KQJ7",
+     "H": "KJ72",
+     "D": "T5",
+     "C": "J63"
+    },
+    "E": {
+     "S": "953",
+     "H": "T86",
+     "D": "K962",
+     "C": "T87"
+    },
+    "S": {
+     "S": "A862",
+     "H": "AQ5",
+     "D": "AQ43",
+     "C": "AQ"
+    },
+    "W": {
+     "S": "T4",
+     "H": "943",
+     "D": "J87",
+     "C": "K9542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "S",
+    "explanation": "Syd: 2♣: 22+ hp och balanserad hand.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 2NT: 22–24 hp och balanserad hand.\nNord: 3♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 3♠: fyra spader, inte fyra hjärter.\nNord: 4NT: essfråga – fit och slamvärden.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1071541,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "2♣ och 2NT – Stayman och slam",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn med 2NT. Nord frågar med Stayman, Syd visar spader, och Nord frågar efter ess. Inga ess saknas, så Nord bjuder 6♠. Tretton stick.",
+     "tip": "Efter 2♣–2♦–2NT gäller samma system som efter 2NT-öppning.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 3C Pass 3S Pass 4NT Pass 5D Pass 6S Pass Pass Pass"
+    }
+   },
+   "openingLead": "ST"
+  },
+  {
+   "id": "G10-4",
+   "section": "G:10",
+   "board": 4,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q9432",
+     "H": "J6",
+     "D": "T92",
+     "C": "K73"
+    },
+    "E": {
+     "S": "T765",
+     "H": "KQ972",
+     "D": "Q3",
+     "C": "Q8"
+    },
+    "S": {
+     "S": "AK",
+     "H": "A4",
+     "D": "AKJ654",
+     "C": "A64"
+    },
+    "W": {
+     "S": "J8",
+     "H": "T853",
+     "D": "87",
+     "C": "JT952"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 3♦: femkortsfärg – utgångskrav.\nNord: 3♠: 6+ hp och fyrkortshögfärg.\nSyd: 3NT: tillsammans minst 29 hp – utgång.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1071607,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-HO4",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Ruter och spader – 3NT",
+     "text": "Syd öppnar 2♣, visar ruter, och Nord visar fyra spader. Ingen fit, och Syd bjuder 3NT. Tolv stick.",
+     "tip": "Ny högfärg från svararen efter 2♣ lovar 6+ hp.",
+     "forAuction": "2C Pass 2D Pass 3D Pass 3S Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "HT"
+  },
+  {
+   "id": "G10-5",
+   "section": "G:10",
+   "board": 5,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AK2",
+     "H": "Q87",
+     "D": "AQ",
+     "C": "AKQJ7"
+    },
+    "E": {
+     "S": "Q753",
+     "H": "T92",
+     "D": "98642",
+     "C": "4"
+    },
+    "S": {
+     "S": "J986",
+     "H": "643",
+     "D": "KT3",
+     "C": "932"
+    },
+    "W": {
+     "S": "T4",
+     "H": "AKJ5",
+     "D": "J75",
+     "C": "T865"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2♣: 22+ hp och balanserad hand.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 3NT: 25–27 hp och balanserad hand.\nSyd: 4♣: Stayman.\nNord: 4♦: ingen fyrkortshögfärg.\nSyd: 4NT: ingen fit – slutbud.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1071682,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "2C3NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "2C3NT-ST-4D",
+     "MH-PASS-TYST-PARTNER",
+     "2C3NT-ST-4NT",
+     "MH-PASS-TYST-PARTNER",
+     "2C3NT-SLUT-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stayman på fyrnivån – och stopp i 4NT",
+     "text": "Nord öppnar 2♣ och visar 25–27 jämn med 3NT. Syd har 4–6 hp och en fyrkortshögfärg och frågar med 4♣. Svaret 4♦ visar ingen högfärg, och Syd stannar i 4NT. Tio stick precis.",
+     "tip": "Efter 2♣–2♦–3NT: 4♣ Stayman, 4♦/4♥ överföringar.",
+     "forAuction": "Pass Pass 2C Pass 2D Pass 3NT Pass 4C Pass 4D Pass 4NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "HT"
+  },
+  {
+   "id": "G10-6",
+   "section": "G:10",
+   "board": 6,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AKQJ6",
+     "H": "KQ62",
+     "D": "AQT",
+     "C": "K"
+    },
+    "E": {
+     "S": "5",
+     "H": "753",
+     "D": "K9743",
+     "C": "J543"
+    },
+    "S": {
+     "S": "987432",
+     "H": "T9",
+     "D": "8",
+     "C": "AQ76"
+    },
+    "W": {
+     "S": "T",
+     "H": "AJ84",
+     "D": "J652",
+     "C": "T982"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "N",
+    "explanation": "Nord: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 2♠: femkortsfärg – utgångskrav.\nSyd: 3♠: 6+ hp och minst trekortsstöd.\nNord: 4NT: essfråga med spader som trumf – tillsammans minst 32 stp, slam kan finnas.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1071742,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-STOD3",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-ESSFRAGA",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Fit, essfråga och lillslam",
+     "text": "Nord öppnar 2♣ och visar spader. Syd har trekortsstöd och 6+ hp och höjer till 3♠. Nord frågar efter ess, och svaret visar att bara ett fattas. 6♠ – tolv stick precis!",
+     "tip": "3 i partnerns högfärg efter 2♣ = minst trekortsstöd och 6+ hp.",
+     "forAuction": "Pass 2C Pass 2D Pass 2S Pass 3S Pass 4NT Pass 5D Pass 6S Pass Pass Pass"
+    }
+   },
+   "openingLead": "H3"
+  },
+  {
+   "id": "G10-7",
+   "section": "G:10",
+   "board": 7,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AKT3",
+     "H": "AQ64",
+     "D": "AQJ96",
+     "C": ""
+    },
+    "E": {
+     "S": "Q842",
+     "H": "82",
+     "D": "K82",
+     "C": "J872"
+    },
+    "S": {
+     "S": "J75",
+     "H": "JT7",
+     "D": "T74",
+     "C": "AK54"
+    },
+    "W": {
+     "S": "96",
+     "H": "K953",
+     "D": "53",
+     "C": "QT963"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 3♦: femkortsfärg – utgångskrav.\nSyd: 3NT: 6+ hp och jämn hand.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1071828,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Jämn hand mittemot – 3NT",
+     "text": "Nord öppnar 2♣ och visar ruter. Syd har jämn hand med 6+ hp och bjuder 3NT. Elva stick.",
+     "tip": "3NT från svararen = 6+ hp och jämn hand.",
+     "forAuction": "Pass 2C Pass 2D Pass 3D Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H5"
+  },
+  {
+   "id": "G10-8",
+   "section": "G:10",
+   "board": 8,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AQ987",
+     "H": "AKQ3",
+     "D": "J6",
+     "C": "KJ"
+    },
+    "E": {
+     "S": "T5",
+     "H": "JT4",
+     "D": "QT754",
+     "C": "T83"
+    },
+    "S": {
+     "S": "K4",
+     "H": "986",
+     "D": "K832",
+     "C": "Q962"
+    },
+    "W": {
+     "S": "J632",
+     "H": "752",
+     "D": "A9",
+     "C": "A754"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 2♠: femkortsfärg – utgångskrav.\nSyd: 3NT: 6+ hp och jämn hand.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1071982,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-I-UTGANG",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Spader – och sang",
+     "text": "Nord öppnar 2♣ och visar spader. Syd har jämn hand och positiva värden men inte trekortsstöd, och bjuder 3NT. Tio stick.",
+     "tip": "Utan stöd och med jämn hand: 3NT.",
+     "forAuction": "Pass 2C Pass 2D Pass 2S Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H2"
+  },
+  {
+   "id": "G10-9",
+   "section": "G:10",
+   "board": 9,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "QJ9763",
+     "H": "T74",
+     "D": "2",
+     "C": "JT9"
+    },
+    "E": {
+     "S": "T82",
+     "H": "QJ92",
+     "D": "T98",
+     "C": "542"
+    },
+    "S": {
+     "S": "K",
+     "H": "K653",
+     "D": "AKQJ",
+     "C": "AK86"
+    },
+    "W": {
+     "S": "A54",
+     "H": "A8",
+     "D": "76543",
+     "C": "Q73"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 3♣: femkortsfärg – utgångskrav.\nNord: 3♦: Herbertavslag – 0–5 hp, säger inget om färgen.\nSyd: 3♥: ny färg, krav – tillsammans 23–28 hp, söker rätt utgång.\nNord: 4♠: tillsammans minst 26 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072170,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-HERBERT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-KRAV-NY-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Herbert – och sedan egen färg",
+     "text": "Syd öppnar 2♣ och visar klöver. Nord har bara 4 hp och säger det med Herbertavslaget 3♦. Syd visar hjärter, och Nord med sex spader väljer 4♠ – färgen räcker som trumf mittemot en så stark hand. Tio stick precis.",
+     "tip": "Herbertavslaget säger bara 'svag' – egen lång färg visas sedan.",
+     "forAuction": "Pass 2C Pass 2D Pass 3C Pass 3D Pass 3H Pass 4S Pass Pass Pass"
+    }
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G10-10",
+   "section": "G:10",
+   "board": 10,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "J8632",
+     "H": "53",
+     "D": "Q983",
+     "C": "Q7"
+    },
+    "E": {
+     "S": "K954",
+     "H": "64",
+     "D": "KJ4",
+     "C": "J643"
+    },
+    "S": {
+     "S": "7",
+     "H": "AKQJ97",
+     "D": "A5",
+     "C": "AK85"
+    },
+    "W": {
+     "S": "AQT",
+     "H": "T82",
+     "D": "T762",
+     "C": "T92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 2♥: femkortsfärg – utgångskrav.\nNord: 2♠: Herbertavslag – 0–5 hp, säger inget om färgen.\nSyd: 4♥: tillsammans 24–29 stp – utgång.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072176,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-HERBERT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Herbert och utgång",
+     "text": "Syd öppnar 2♣ och visar hjärter. Nord bjuder 2♠ – Herbertavslag med 0–5 hp. Syd har så mycket att 4♥ ändå är rätt. Elva stick.",
+     "tip": "Herbertbudet säger inget om spader – bara att handen är svag.",
+     "forAuction": "Pass Pass Pass 2C Pass 2D Pass 2H Pass 2S Pass 4H Pass Pass Pass"
+    }
+   },
+   "openingLead": "H2"
+  },
+  {
+   "id": "G10-11",
+   "section": "G:10",
+   "board": 11,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KQ87",
+     "H": "542",
+     "D": "97",
+     "C": "QJ62"
+    },
+    "E": {
+     "S": "9632",
+     "H": "A87",
+     "D": "843",
+     "C": "987"
+    },
+    "S": {
+     "S": "AT",
+     "H": "KT63",
+     "D": "AKQ",
+     "C": "AK43"
+    },
+    "W": {
+     "S": "J54",
+     "H": "QJ9",
+     "D": "JT652",
+     "C": "T5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 2♣: 22+ hp och balanserad hand.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 2NT: 22–24 hp och balanserad hand.\nNord: 3♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 3♥: fyra hjärter (kan också ha fyra spader).\nNord: 3NT: utgångsstyrka utan fit.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072228,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stayman efter 2♣–2NT",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn. Nord frågar med Stayman och får hjärter. Nord har spader och bjuder 3NT – öppnaren rättar om den också har spader. Elva stick.",
+     "tip": "3NT efter Stayman = utgång, ingen fit i den visade färgen.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 3C Pass 3H Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "D2"
+  },
+  {
+   "id": "G10-12",
+   "section": "G:10",
+   "board": 12,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "62",
+     "H": "AQJ52",
+     "D": "83",
+     "C": "J943"
+    },
+    "E": {
+     "S": "JT83",
+     "H": "T9",
+     "D": "T96",
+     "C": "Q752"
+    },
+    "S": {
+     "S": "AKQ75",
+     "H": "K73",
+     "D": "K52",
+     "C": "AK"
+    },
+    "W": {
+     "S": "94",
+     "H": "864",
+     "D": "AQJ74",
+     "C": "T86"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2♣: 22+ hp och balanserad hand.\nNord: 2♥: positivt svar, 6+ hp och bra femkortshögfärg.\nSyd: 4♥: tillsammans 29–34 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072332,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-POS-HO",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "playComment": {
+     "title": "Kasta förlorarna på spadern",
+     "text": "Träkarlen har ♠AKQ75 och Nord bara två spader. När trumfen är dragen kastar Nord två ruterförlorare på spadersticken. Försvarets enda chans är ruterutspel genom träkarlens kung mot Västs ess-dam – då tar de två stick direkt. Med spaderutspel blir det bara ett.",
+     "tip": "Räkna stick att kasta förlorare på innan du rör den farliga färgen.",
+     "forAuction": "Pass Pass Pass 2C Pass 2H Pass 4H Pass Pass Pass",
+     "forPlay": "♠J ♠Q ♠4 ♠2 ♥3 ♥4 ♥J ♥9 ♠6 ♠3 ♠K ♠9 ♠5 ♣10 ♥2 ♠8 ♥Q ♥10 ♥7 ♥6 ♣3 ♣2 ♣A ♣6 ♣K ♣8 ♣4 ♣5 ♠A ♥8 ♥A ♠10 ♣9 ♣7 ♥K ♦4 ♠7 ♦7 ♦8 ♦10 ♦2 ♦J ♦3 ♦6 ♦A ♥5 ♦9 ♦5 ♣J ♣Q ♦K ♦Q"
+    },
+    "comment": {
+     "title": "Positivt svar i hjärter",
+     "text": "Syd öppnar 2♣ och Nord svarar direkt 2♥ – 6+ hp och bra femkortsfärg. Syd har stöd och bjuder 4♥. Elva stick.",
+     "tip": "2♥/2♠ direkt på 2♣ = positivt svar med bra färg.",
+     "forAuction": "Pass Pass Pass 2C Pass 2H Pass 4H Pass Pass Pass"
+    }
+   },
+   "openingLead": "SJ"
+  },
+  {
+   "id": "G10-13",
+   "section": "G:10",
+   "board": 13,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "T75",
+     "H": "Q92",
+     "D": "Q62",
+     "C": "AQ86"
+    },
+    "E": {
+     "S": "86",
+     "H": "8",
+     "D": "T9753",
+     "C": "KT974"
+    },
+    "S": {
+     "S": "AKQ2",
+     "H": "A763",
+     "D": "AKJ",
+     "C": "J5"
+    },
+    "W": {
+     "S": "J943",
+     "H": "KJT54",
+     "D": "84",
+     "C": "32"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 2♣: 22+ hp och balanserad hand.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 2NT: 22–24 hp och balanserad hand.\nNord: 6NT: tillsammans minst 32 hp.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6NT en straff om alla spelar perfekt (11 stick)."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072521,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "NT-6NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "6NT som går en straff",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn. Nord har nog för att lägga ihop till 32+ och bjuder 6NT. Elva stick blev det – en straff, kortsittningen var elak.",
+     "tip": "32 hp räcker oftast – men inte alltid.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 6NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "HT"
+  },
+  {
+   "id": "G10-14",
+   "section": "G:10",
+   "board": 14,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "Q96",
+     "H": "94",
+     "D": "T742",
+     "C": "T863"
+    },
+    "E": {
+     "S": "K4",
+     "H": "T865",
+     "D": "Q865",
+     "C": "Q54"
+    },
+    "S": {
+     "S": "AJ7",
+     "H": "AKQ3",
+     "D": "K93",
+     "C": "AJ7"
+    },
+    "W": {
+     "S": "T8532",
+     "H": "J72",
+     "D": "AJ",
+     "C": "K92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2♣: 22+ hp och balanserad hand.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 2NT: 22–24 hp och balanserad hand.\nNord: 3NT: svararen får inte passa efter 2♣–2♦–2NT.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072614,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "NT-TVINGAD-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Krav till utgång – och otur",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn. Nord har nästan inget men får inte passa och bjuder 3NT. Åtta stick – en straff, men budgivningen är rätt.",
+     "tip": "2♣–2♦–2NT är krav – svararen bjuder 3NT med 2+ hp.",
+     "forAuction": "Pass Pass Pass 2C Pass 2D Pass 2NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S2"
+  },
+  {
+   "id": "G10-15",
+   "section": "G:10",
+   "board": 15,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AKQ8642",
+     "H": "J6",
+     "D": "AK",
+     "C": "K4"
+    },
+    "E": {
+     "S": "9",
+     "H": "QT873",
+     "D": "J743",
+     "C": "A73"
+    },
+    "S": {
+     "S": "JT7",
+     "H": "54",
+     "D": "T8",
+     "C": "QJT865"
+    },
+    "W": {
+     "S": "53",
+     "H": "AK92",
+     "D": "Q9652",
+     "C": "92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 2♠: femkortsfärg – utgångskrav.\nSyd: 2NT: Herbertavslag – 0–5 hp, säger inget om färgen.\nNord: 4♠: tillsammans 23–28 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072672,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "2C-HERBERT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Herbert och spaderutgång",
+     "text": "Nord öppnar 2♣ och visar spader. Syd bjuder 2NT – Herbertavslag. Nord har nog för utgång och bjuder 4♠. Tio stick precis.",
+     "tip": "Efter 2♠ är Herbertbudet 2NT.",
+     "forAuction": "2C Pass 2D Pass 2S Pass 2NT Pass 4S Pass Pass Pass"
+    }
+   },
+   "openingLead": "H3"
+  },
+  {
+   "id": "G10-16",
+   "section": "G:10",
+   "board": 16,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AKQ7",
+     "H": "AK73",
+     "D": "AJ5",
+     "C": "A8"
+    },
+    "E": {
+     "S": "4",
+     "H": "QJ962",
+     "D": "743",
+     "C": "Q974"
+    },
+    "S": {
+     "S": "T9632",
+     "H": "T8",
+     "D": "KQ2",
+     "C": "KJ3"
+    },
+    "W": {
+     "S": "J85",
+     "H": "54",
+     "D": "T986",
+     "C": "T652"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2♣: 22+ hp och balanserad hand.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 3NT: 25–27 hp och balanserad hand.\nSyd: 6NT: tillsammans minst 32 hp.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072699,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "2C3NT-6NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "25–27 mittemot 7+ – 6NT",
+     "text": "Nord öppnar 2♣ och visar 25–27 jämn med 3NT. Syd räknar: med 7+ hp blir det minst 32 tillsammans, och bjuder 6NT. Tretton stick.",
+     "tip": "Räkna: partnerns minimum + ditt = slam?",
+     "forAuction": "Pass Pass Pass 2C Pass 2D Pass 3NT Pass 6NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G10-17",
+   "section": "G:10",
+   "board": 17,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AK5",
+     "H": "AK3",
+     "D": "K42",
+     "C": "AK74"
+    },
+    "E": {
+     "S": "J8762",
+     "H": "85",
+     "D": "QJ",
+     "C": "QJ98"
+    },
+    "S": {
+     "S": "T9",
+     "H": "Q742",
+     "D": "T986",
+     "C": "653"
+    },
+    "W": {
+     "S": "Q43",
+     "H": "JT96",
+     "D": "A753",
+     "C": "T2"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 2♣: 22+ hp och balanserad hand.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 2NT: 22–24 hp och balanserad hand.\nSyd: 3♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 3♦: ingen fyrkortshögfärg.\nSyd: 3NT: utgångsstyrka utan fit.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072718,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stayman utan fit – 3NT",
+     "text": "Nord öppnar 2♣ och visar 22–24 jämn. Syd frågar med Stayman, Nord svarar 3♦ – ingen högfärg. Syd bjuder 3NT. Nio stick precis.",
+     "tip": "3♦ på Stayman = ingen fyrkortshögfärg.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 3C Pass 3D Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S2"
+  },
+  {
+   "id": "G10-18",
+   "section": "G:10",
+   "board": 18,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "T5",
+     "H": "AQ985",
+     "D": "85",
+     "C": "8653"
+    },
+    "E": {
+     "S": "Q3",
+     "H": "64",
+     "D": "KT964",
+     "C": "JT97"
+    },
+    "S": {
+     "S": "AKJ842",
+     "H": "KJ3",
+     "D": "AQ",
+     "C": "AK"
+    },
+    "W": {
+     "S": "976",
+     "H": "T72",
+     "D": "J732",
+     "C": "Q42"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6H",
+    "declarer": "N",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♥: positivt svar, 6+ hp och bra femkortshögfärg.\nSyd: 6♥: tillsammans 33–38 stp – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072832,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-POS-HO",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Positivt svar – direkt lillslam",
+     "text": "Syd öppnar 2♣ och Nord svarar 2♥ med bra femkortsfärg. Syd har så mycket styrka och stöd att 6♥ blir slutbudet. Tretton stick!",
+     "tip": "Positivt svar mittemot 2♣ öppnar för slam.",
+     "forAuction": "Pass Pass Pass 2C Pass 2H Pass 6H Pass Pass Pass"
+    }
+   },
+   "openingLead": "CJ"
+  },
+  {
+   "id": "G10-19",
+   "section": "G:10",
+   "board": 19,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "A97",
+     "H": "AJ",
+     "D": "AK63",
+     "C": "KQJ2"
+    },
+    "E": {
+     "S": "K52",
+     "H": "T876",
+     "D": "52",
+     "C": "9853"
+    },
+    "S": {
+     "S": "JT86",
+     "H": "K94",
+     "D": "Q84",
+     "C": "A64"
+    },
+    "W": {
+     "S": "Q43",
+     "H": "Q532",
+     "D": "JT97",
+     "C": "T7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 2♣: 22+ hp och balanserad hand.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 2NT: 22–24 hp och balanserad hand.\nSyd: 3♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 3♦: ingen fyrkortshögfärg.\nSyd: 6NT: tillsammans minst 32 hp.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1072885,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-6NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stayman och sedan 6NT",
+     "text": "Nord öppnar 2♣ och visar 22–24 jämn. Syd frågar med Stayman, Nord svarar 3♦. Syd har nog för slam och bjuder 6NT. Tolv stick precis.",
+     "tip": "Med 10+ mittemot 22–24: tänk slam.",
+     "forAuction": "Pass 2C Pass 2D Pass 2NT Pass 3C Pass 3D Pass 6NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H7"
+  },
+  {
+   "id": "G10-20",
+   "section": "G:10",
+   "board": 20,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "QJ74",
+     "H": "K74",
+     "D": "32",
+     "C": "T962"
+    },
+    "E": {
+     "S": "K862",
+     "H": "Q65",
+     "D": "A765",
+     "C": "J8"
+    },
+    "S": {
+     "S": "A3",
+     "H": "AJ2",
+     "D": "KQJ",
+     "C": "AKQ73"
+    },
+    "W": {
+     "S": "T95",
+     "H": "T983",
+     "D": "T984",
+     "C": "54"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 2♣: 22+ hp och balanserad hand.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 2NT: 22–24 hp och balanserad hand.\nNord: 3♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 3♦: ingen fyrkortshögfärg.\nNord: 3NT: utgångsstyrka utan fit.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stark 2♣ och Herbert",
+    "difficulty": "svår",
+    "seed": 1073250,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-2C",
+     "MH-PASS-STARK",
+     "2C-2D",
+     "MH-PASS-TYST-PARTNER",
+     "2C-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stayman – ingen fit, 3NT",
+     "text": "Syd öppnar 2♣ och visar 22–24 jämn. Nord frågar med Stayman och Syd svarar 3♦. Nord bjuder 3NT. Tolv stick.",
+     "tip": "Stayman hittar fit – eller visar att sang är bäst.",
+     "forAuction": "2C Pass 2D Pass 2NT Pass 3C Pass 3D Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "HT"
+  }
+ ]
+}

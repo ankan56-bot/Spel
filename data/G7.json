@@ -1,0 +1,2275 @@
+{
+ "section": "G7",
+ "source": "Budmotorn (generator)",
+ "engine": "budmotor-2",
+ "theme": "Öppnarens återbud",
+ "deals": [
+  {
+   "id": "G7-1",
+   "section": "G:7",
+   "board": 1,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "J",
+     "H": "AQT8653",
+     "D": "AJ642",
+     "C": ""
+    },
+    "E": {
+     "S": "53",
+     "H": "74",
+     "D": "KQ83",
+     "C": "Q7643"
+    },
+    "S": {
+     "S": "AQT64",
+     "H": "K",
+     "D": "975",
+     "C": "AT85"
+    },
+    "W": {
+     "S": "K9872",
+     "H": "J92",
+     "D": "T",
+     "C": "KJ92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: sexkortsfärg, 12–14 hp.\nSyd: 3♣: ny färg, krav – tillsammans 25–27 hp, söker rätt utgång.\nNord: 3♥: tillsammans minst 23 stp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 25–27 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "svår",
+    "seed": 900636165,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-KRAV-NY-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Sexkortsfärg först – sedan söker svararen utgång",
+     "text": "Nord öppnar 1♥ med sex hjärter och fem ruter. Efter Syds 1♠ visar Nord sexkortsfärgen med 2♥. Syd har 13 hp och bjuder 3♣ – ny färg, krav – för att hitta rätt utgång. Nord har ingen klöver att visa och upprepar hjärter, och Syd med håll i klöver och ruter avslutar i 3NT. Tio stick.",
+     "tip": "Ny färg från svararen efter öppnarens återbud är krav – öppnaren beskriver vidare.",
+     "forAuction": "Pass 1H Pass 1S Pass 2H Pass 3C Pass 3H Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S2"
+  },
+  {
+   "id": "G7-2",
+   "section": "G:7",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AKQT84",
+     "H": "5",
+     "D": "AK32",
+     "C": "63"
+    },
+    "E": {
+     "S": "9762",
+     "H": "T74",
+     "D": "J4",
+     "C": "AQ85"
+    },
+    "S": {
+     "S": "3",
+     "H": "AQJ932",
+     "D": "Q96",
+     "C": "K74"
+    },
+    "W": {
+     "S": "J5",
+     "H": "K86",
+     "D": "T875",
+     "C": "JT92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: sexkortsfärg, 12–14 hp.\nNord: 4♠: tillsammans 31–33 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047540,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Sexkortsfärgen återbjuds – partnern tar över",
+     "text": "Syd öppnar 1♥ med sex hjärter och 12 hp. Nord svarar 1♠, och Syd visar sexkortsfärgen med 2♥. Nord har sex starka spader och 16 hp och bjuder 4♠ direkt. Tolv stick.",
+     "tip": "Återbud i egen färg = sexkortsfärg och minimum.",
+     "forAuction": "1H Pass 1S Pass 2H Pass 4S Pass Pass Pass"
+    }
+   },
+   "openingLead": "DJ"
+  },
+  {
+   "id": "G7-3",
+   "section": "G:7",
+   "board": 3,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AT942",
+     "H": "KQ65",
+     "D": "64",
+     "C": "98"
+    },
+    "E": {
+     "S": "76",
+     "H": "974",
+     "D": "A973",
+     "C": "A543"
+    },
+    "S": {
+     "S": "KQJ8",
+     "H": "J",
+     "D": "QT5",
+     "C": "KJT62"
+    },
+    "W": {
+     "S": "53",
+     "H": "AT832",
+     "D": "KJ82",
+     "C": "Q7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♠: fyrkortsstöd och 12–15 stödpoäng.\nNord: 3♠: tillsammans 24–27 stp – utgång möjlig men inte säker, invit.\nSyd: 4♠: tillsammans 26–26 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick)."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "svår",
+    "seed": 1047554,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-HOJ2",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stöd, invit – och accept med minimum",
+     "text": "Syd öppnar 1♣ och Nord svarar 1♠. Syd höjer till 2♠ med fyrkortsstöd. Nord har 9 hp och bra fördelning och inviterar. Syd har singel hjärter och accepterar. Kontraktet går en straff med den här kortsittningen, men budgivningen är rimlig.",
+     "tip": "Kortfärg mittemot partnerns fit gör att du accepterar en invit.",
+     "forAuction": "Pass Pass 1C Pass 1S Pass 2S Pass 3S Pass 4S Pass Pass Pass"
+    }
+   },
+   "openingLead": "S7"
+  },
+  {
+   "id": "G7-4",
+   "section": "G:7",
+   "board": 4,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "K74",
+     "H": "Q86",
+     "D": "AT6",
+     "C": "KQ92"
+    },
+    "E": {
+     "S": "AQ86",
+     "H": "KT75",
+     "D": "92",
+     "C": "JT3"
+    },
+    "S": {
+     "S": "932",
+     "H": "AJ4",
+     "D": "QJ8543",
+     "C": "A"
+    },
+    "W": {
+     "S": "JT5",
+     "H": "932",
+     "D": "K7",
+     "C": "87654"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nSyd: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 2NT: tillsammans 24–26 hp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 25–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "svår",
+    "seed": 1047569,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-1NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Minimum i sang – invit och accept",
+     "text": "Nord öppnar 1♣ och visar jämn minimumhand med 1NT efter Syds 1♦. Syd har sex ruter och 12 hp och inviterar med 2NT. Nord har 14 hp – toppen av intervallet – och tar 3NT. Tolv stick, ruterfärgen löpte.",
+     "tip": "1NT-återbud = 12–14. Med 14 accepterar du inviten.",
+     "forAuction": "Pass 1C Pass 1D Pass 1NT Pass 2NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S8"
+  },
+  {
+   "id": "G7-5",
+   "section": "G:7",
+   "board": 5,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "Q85",
+     "H": "AKQ984",
+     "D": "QJ9",
+     "C": "6"
+    },
+    "E": {
+     "S": "T",
+     "H": "T52",
+     "D": "8752",
+     "C": "KJ987"
+    },
+    "S": {
+     "S": "K9432",
+     "H": "76",
+     "D": "A63",
+     "C": "AQ3"
+    },
+    "W": {
+     "S": "AJ76",
+     "H": "J3",
+     "D": "KT4",
+     "C": "T542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: sexkortsfärg, 12–14 hp.\nSyd: 4♥: tillsammans 25–27 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 900667279,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Utgång direkt mittemot sexkortsfärg",
+     "text": "Nord öppnar 1♥ och visar sexkortsfärg med 2♥ efter Syds 1♠. Syd har 13 hp och dubbelton hjärter – åtta trumf tillsammans. Med 13+ som svarshand finns utgång, och Syd bjuder 4♥ direkt i stället för att invitera. Elva stick.",
+     "tip": "Svarshandens andra bud: 6–10 svag, 11–12 invit, 13+ utgång.",
+     "forAuction": "Pass 1H Pass 1S Pass 2H Pass 4H Pass Pass Pass"
+    }
+   },
+   "openingLead": "ST"
+  },
+  {
+   "id": "G7-6",
+   "section": "G:7",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "85",
+     "H": "J962",
+     "D": "AKJ8",
+     "C": "532"
+    },
+    "E": {
+     "S": "AJ762",
+     "H": "AQT5",
+     "D": "654",
+     "C": "9"
+    },
+    "S": {
+     "S": "KT4",
+     "H": "K8",
+     "D": "QT73",
+     "C": "AQ74"
+    },
+    "W": {
+     "S": "Q93",
+     "H": "743",
+     "D": "92",
+     "C": "KJT86"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2D",
+    "declarer": "N",
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: fyrkortsstöd och 12–15 stödpoäng.\n\nSlutkontrakt: 2♦ av Nord (Nord–Syd). 2♦ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047573,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-HOJ2",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Stöd i partnerns lågfärg",
+     "text": "Syd öppnar 1♣ och Nord svarar 1♦. Syd har fyra ruter och höjer till 2♦. Nord har bara 9 hp och passar. Nio stick.",
+     "tip": "Höjning av partnerns färg = fyrkortsstöd, minimum.",
+     "forAuction": "1C Pass 1D Pass 2D Pass Pass Pass"
+    }
+   },
+   "openingLead": "C9"
+  },
+  {
+   "id": "G7-7",
+   "section": "G:7",
+   "board": 7,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "KT9",
+     "H": "Q643",
+     "D": "KT4",
+     "C": "874"
+    },
+    "E": {
+     "S": "QJ85",
+     "H": "2",
+     "D": "AJ875",
+     "C": "QJ3"
+    },
+    "S": {
+     "S": "A72",
+     "H": "J95",
+     "D": "932",
+     "C": "AK96"
+    },
+    "W": {
+     "S": "643",
+     "H": "AKT87",
+     "D": "Q6",
+     "C": "T52"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "1NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1NT: 12–14 hp och balanserad hand utan stöd.\n\nSlutkontrakt: 1NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 1NT en straff om alla spelar perfekt (6 stick)."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047589,
+    "engine": "budmotor-2",
+    "ddTricks": 6,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-1NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "1NT med minimum – och otur",
+     "text": "Syd öppnar 1♣ och Nord svarar 1♥. Syd har jämn hand utan stöd och bjuder 1NT. Nord har 8 hp och passar. Sex stick blev det – ett för lite, Öst–Väst har sina honnörer rätt placerade.",
+     "tip": "Ibland går rätt kontrakt bet – det är normalt.",
+     "forAuction": "Pass Pass Pass 1C Pass 1H Pass 1NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H7"
+  },
+  {
+   "id": "G7-8",
+   "section": "G:7",
+   "board": 8,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KJ76",
+     "H": "J62",
+     "D": "JT982",
+     "C": "2"
+    },
+    "E": {
+     "S": "A54",
+     "H": "K974",
+     "D": "4",
+     "C": "QJ984"
+    },
+    "S": {
+     "S": "9",
+     "H": "8",
+     "D": "AKQ63",
+     "C": "AKT653"
+    },
+    "W": {
+     "S": "QT832",
+     "H": "AQT53",
+     "D": "75",
+     "C": "7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5D",
+    "declarer": "N",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 4♦: fyrkortsstöd och 19–21 stödpoäng.\nNord: 5♦: tillsammans 28–28 stp – utgång.\n\nSlutkontrakt: 5♦ av Nord (Nord–Syd). 5♦ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047607,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-HOJ4",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Hoppstöd med enorm tvåfärgshand",
+     "text": "Syd öppnar 1♣ med sex klöver och fem ruter. Nord svarar 1♦. Syd hoppar till 4♦ och visar fyrkortsstöd och stor styrka. Nord har bara 6 hp och bjuder 5♦. Elva stick precis!",
+     "tip": "Hoppstöd till fyranivån = 19–21 stödpoäng.",
+     "forAuction": "Pass Pass 1C Pass 1D Pass 4D Pass 5D Pass Pass Pass"
+    }
+   },
+   "openingLead": "CQ"
+  },
+  {
+   "id": "G7-9",
+   "section": "G:7",
+   "board": 9,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "Q85",
+     "H": "76",
+     "D": "Q94",
+     "C": "AKQJ3"
+    },
+    "E": {
+     "S": "43",
+     "H": "A98",
+     "D": "KJT6",
+     "C": "9854"
+    },
+    "S": {
+     "S": "A9762",
+     "H": "KQ4",
+     "D": "A832",
+     "C": "2"
+    },
+    "W": {
+     "S": "KJT",
+     "H": "JT532",
+     "D": "75",
+     "C": "T76"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 3NT: tillsammans 25–27 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 900698383,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-1NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "1NT-återbud – och svararen tar utgång",
+     "text": "Nord öppnar 1♣ och visar jämn minimumhand med 1NT efter Syds 1♠. Syd har 13 hp och räknar: 12–14 + 13 = minst 25. Ingen fit i spader, så Syd bjuder 3NT direkt. Tio stick.",
+     "tip": "Öppnarens 1NT-återbud = 12–14. Med 13+ hos svararen räcker det till utgång.",
+     "forAuction": "1C Pass 1S Pass 1NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "DT"
+  },
+  {
+   "id": "G7-10",
+   "section": "G:7",
+   "board": 10,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "KJ965",
+     "H": "872",
+     "D": "Q",
+     "C": "J764"
+    },
+    "E": {
+     "S": "Q32",
+     "H": "AT5",
+     "D": "9653",
+     "C": "K83"
+    },
+    "S": {
+     "S": "AT87",
+     "H": "KJ6",
+     "D": "AKJ82",
+     "C": "9"
+    },
+    "W": {
+     "S": "4",
+     "H": "Q943",
+     "D": "T74",
+     "C": "AQT52"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♠: fyrkortsstöd och 16–18 stödpoäng (invit).\nNord: 4♠: tillsammans 26–28 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047652,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-HOJ3",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Hoppstöd och utgång",
+     "text": "Syd öppnar 1♦ med 16 hp och Nord svarar 1♠. Syd har fyra spader och hoppar till 3♠ – invit. Nord har femkortsfärg och accepterar. Elva stick.",
+     "tip": "Hopp till 3 i partnerns färg = 16–18 stödpoäng, invit.",
+     "forAuction": "1D Pass 1S Pass 3S Pass 4S Pass Pass Pass"
+    }
+   },
+   "openingLead": "C3"
+  },
+  {
+   "id": "G7-11",
+   "section": "G:7",
+   "board": 11,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KQT4",
+     "H": "QJ9",
+     "D": "87532",
+     "C": "4"
+    },
+    "E": {
+     "S": "A83",
+     "H": "54",
+     "D": "KQT4",
+     "C": "7653"
+    },
+    "S": {
+     "S": "92",
+     "H": "AKT87",
+     "D": "A6",
+     "C": "AJT2"
+    },
+    "W": {
+     "S": "J765",
+     "H": "632",
+     "D": "J9",
+     "C": "KQ98"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: tvåfärgshand, 12–17 hp.\nNord: 2♥: tillsammans 22–27 stp – billigaste bud i fitfärgen.\nSyd: 2NT: tillsammans 22–27 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). 2NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "svår",
+    "seed": 1047653,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-LAGRE",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-FIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Svag hand ger preferens",
+     "text": "Syd öppnar 1♥ och visar klöver med 2♣. Nord har bara 8 hp – en svag hand – och ger preferens till hjärter med 2♥. Syd har 17 hp och inviterar med 2NT, men Nord har minimum och passar. Nio stick. Med 8 hp kan Nord inte veta att 4♥ (tio stick) går.",
+     "tip": "Svarshandens andra bud: med 6–10 hp ger du preferens – invit kräver 11–12.",
+     "forAuction": "Pass Pass 1H Pass 1S Pass 2C Pass 2H Pass 2NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S6"
+  },
+  {
+   "id": "G7-12",
+   "section": "G:7",
+   "board": 12,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "Q952",
+     "H": "K8",
+     "D": "J32",
+     "C": "AKJ7"
+    },
+    "E": {
+     "S": "KT743",
+     "H": "JT6",
+     "D": "975",
+     "C": "Q5"
+    },
+    "S": {
+     "S": "",
+     "H": "AQ9732",
+     "D": "AQT8",
+     "C": "T63"
+    },
+    "W": {
+     "S": "AJ86",
+     "H": "54",
+     "D": "K64",
+     "C": "9842"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♥: sexkortsfärg, 12–14 hp.\nNord: 4♥: tillsammans 26–28 stp – utgång.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047667,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Sexkortsfärg och renons – partnern bjuder utgång",
+     "text": "Syd öppnar 1♥ med sex hjärter och renons i spader. Nord svarar 1♠ och Syd återbjuder 2♥. Nord har 14 hp och dubbelton hjärter och bjuder 4♥. Tolv stick.",
+     "tip": "Med 13+ hp mittemot öppning: hitta en utgång.",
+     "forAuction": "Pass 1H Pass 1S Pass 2H Pass 4H Pass Pass Pass"
+    }
+   },
+   "openingLead": "H5"
+  },
+  {
+   "id": "G7-13",
+   "section": "G:7",
+   "board": 13,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q",
+     "H": "AJT",
+     "D": "KQT85",
+     "C": "KQT8"
+    },
+    "E": {
+     "S": "K832",
+     "H": "K7543",
+     "D": "4",
+     "C": "A94"
+    },
+    "S": {
+     "S": "AJ97",
+     "H": "Q986",
+     "D": "J76",
+     "C": "72"
+    },
+    "W": {
+     "S": "T654",
+     "H": "2",
+     "D": "A932",
+     "C": "J653"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2D",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: tvåfärgshand, 12–17 hp.\nSyd: 2♦: tillsammans 20–25 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\n\nSlutkontrakt: 2♦ av Nord (Nord–Syd). 2♦ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047680,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-LAGRE",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-PREFERENS",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Preferens till den längre färgen",
+     "text": "Nord öppnar 1♦ och visar klöver med 2♣. Syd har 8 hp och tre ruter men bara två klöver, och ger därför preferens till 2♦ – där har paret flest kort. Nord har 17 hp men vet att Syd är svag och passar. Tio stick. 3NT hade gått precis, men det kunde Nord inte räkna med.",
+     "tip": "Preferens: välj den av partnerns färger där ni har flest kort tillsammans.",
+     "forAuction": "Pass Pass Pass 1D Pass 1H Pass 2C Pass 2D Pass Pass Pass"
+    }
+   },
+   "openingLead": "S3"
+  },
+  {
+   "id": "G7-14",
+   "section": "G:7",
+   "board": 14,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "3",
+     "H": "AJ742",
+     "D": "AJ5",
+     "C": "KJ86"
+    },
+    "E": {
+     "S": "T9874",
+     "H": "T953",
+     "D": "KQ4",
+     "C": "3"
+    },
+    "S": {
+     "S": "J6",
+     "H": "KQ",
+     "D": "763",
+     "C": "AQ9542"
+    },
+    "W": {
+     "S": "AKQ52",
+     "H": "86",
+     "D": "T982",
+     "C": "T7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5C",
+    "declarer": "S",
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: sexkortsfärg, 12–14 hp.\nNord: 5♣: tillsammans 30–32 stp – utgång.\n\nSlutkontrakt: 5♣ av Syd (Nord–Syd). 5♣ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047685,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "playComment": {
+     "title": "Spela fram hjärterfärgen",
+     "text": "Efter ♠A byter Väst till hjärter. Syd tar ♥Q, drar trumf och spelar ♥K, sedan ♥J och ♥A. Öst har fyra hjärter, så efter fyra ronder är Nords sista hjärter god, och på hjärtersticken kastar Syd sina ruterförlorare. Spaderförloraren stjäls i Nord. Tolv stick – bara ♠A går förlorat.",
+     "tip": "Spela de höga korten i den korta handen först (♥K och ♥Q) så att färgen inte blir blockerad.",
+     "forAuction": "1C Pass 1H Pass 2C Pass 5C Pass Pass Pass",
+     "forPlay": "♠A ♠3 ♠10 ♠6 ♥8 ♥2 ♥9 ♥Q ♣2 ♣7 ♣K ♣3 ♣J ♠9 ♣4 ♣10 ♦A ♦4 ♦3 ♦2 ♣6 ♠8 ♣5 ♥6 ♥4 ♥3 ♥K ♠2 ♠J ♠Q ♣8 ♠4 ♥J ♥5 ♦7 ♠5 ♥A ♥10 ♦6 ♠K ♦5 ♦Q ♣9 ♦8 ♣Q ♦10 ♥7 ♠7 ♣A ♦9 ♦J ♦K"
+    },
+    "comment": {
+     "title": "Lång klöver och utgång i lågfärg",
+     "text": "Syd öppnar 1♣ med sex klöver. Nord svarar 1♥ och Syd återbjuder 2♣. Nord har klöverstöd, 14 hp och singel spader – 3NT är riskabelt, så Nord bjuder 5♣. Tolv stick.",
+     "tip": "Singel i en färg talar emot 3NT.",
+     "forAuction": "1C Pass 1H Pass 2C Pass 5C Pass Pass Pass"
+    }
+   },
+   "openingLead": "SA"
+  },
+  {
+   "id": "G7-15",
+   "section": "G:7",
+   "board": 15,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "863",
+     "H": "K9",
+     "D": "A6",
+     "C": "AKT972"
+    },
+    "E": {
+     "S": "KJ752",
+     "H": "AQ64",
+     "D": "432",
+     "C": "4"
+    },
+    "S": {
+     "S": "QT",
+     "H": "T8752",
+     "D": "KQJ5",
+     "C": "J5"
+    },
+    "W": {
+     "S": "A94",
+     "H": "J3",
+     "D": "T987",
+     "C": "Q863"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2C",
+    "declarer": "N",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: sexkortsfärg, 12–14 hp.\n\nSlutkontrakt: 2♣ av Nord (Nord–Syd). 2♣ går hem med 8 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 900745057,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-R-PASS",
+     "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Sexkortsfärg och stopp",
+     "text": "Nord öppnar 1♣ och återbjuder 2♣ efter Syds 1♥ – sexkortsfärg och 12–14 hp. Syd har 9 hp, en svag hand, och passar. Åtta stick precis.",
+     "tip": "Öppnarens enkla återbud i egen färg = sexkortsfärg och minimum.",
+     "forAuction": "Pass 1C Pass 1H Pass 2C Pass Pass Pass"
+    }
+   },
+   "openingLead": "S2"
+  },
+  {
+   "id": "G7-16",
+   "section": "G:7",
+   "board": 16,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AKQ2",
+     "H": "AT52",
+     "D": "A642",
+     "C": "8"
+    },
+    "E": {
+     "S": "8643",
+     "H": "K8",
+     "D": "973",
+     "C": "KQ54"
+    },
+    "S": {
+     "S": "75",
+     "H": "Q97643",
+     "D": "KT",
+     "C": "J62"
+    },
+    "W": {
+     "S": "JT9",
+     "H": "J",
+     "D": "QJ85",
+     "C": "AT973"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♥: fyrkortsstöd och 19–21 stödpoäng.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047727,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-HOJ4",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-I-UTGANG",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Hoppstöd till utgång",
+     "text": "Nord öppnar 1♦ med 17 hp och Syd svarar 1♥. Nord har fyra hjärter och singel klöver – med stödpoäng räcker det till 4♥ direkt. Elva stick.",
+     "tip": "Öppnaren med 19–21 stödpoäng hoppar till utgång.",
+     "forAuction": "Pass Pass 1D Pass 1H Pass 4H Pass Pass Pass"
+    }
+   },
+   "openingLead": "SJ"
+  },
+  {
+   "id": "G7-17",
+   "section": "G:7",
+   "board": 17,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "3",
+     "H": "KQT3",
+     "D": "AKT4",
+     "C": "Q973"
+    },
+    "E": {
+     "S": "AT984",
+     "H": "AJ6",
+     "D": "95",
+     "C": "JT4"
+    },
+    "S": {
+     "S": "KJ765",
+     "H": "5",
+     "D": "Q732",
+     "C": "K62"
+    },
+    "W": {
+     "S": "Q2",
+     "H": "98742",
+     "D": "J86",
+     "C": "A85"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 2♣: tillsammans 21–23 hp – preferens till partnerns färg.\nNord: 2NT: tillsammans 20–25 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 8 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "svår",
+    "seed": 1047740,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-1NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PREFERENS",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Invit i sang som stannar",
+     "text": "Nord öppnar 1♣ och visar minimum med 1NT. Syd ger preferens med 2♣. Nord inviterar med 2NT, och Syd med bara 9 hp passar. Åtta stick precis.",
+     "tip": "Med minimum avslår du inviten.",
+     "forAuction": "Pass Pass 1C Pass 1S Pass 1NT Pass 2C Pass 2NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S9"
+  },
+  {
+   "id": "G7-18",
+   "section": "G:7",
+   "board": 18,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "7",
+     "H": "KQT876",
+     "D": "QJT",
+     "C": "A73"
+    },
+    "E": {
+     "S": "AKQJ",
+     "H": "J3",
+     "D": "982",
+     "C": "T964"
+    },
+    "S": {
+     "S": "9843",
+     "H": "A5",
+     "D": "A654",
+     "C": "QJ5"
+    },
+    "W": {
+     "S": "T652",
+     "H": "942",
+     "D": "K73",
+     "C": "K82"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: sexkortsfärg, 12–14 hp.\nSyd: 3♥: tillsammans 23–25 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 26–27 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "svår",
+    "seed": 1047763,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Invit och accept",
+     "text": "Nord öppnar 1♥ och visar sexkortsfärg med 2♥. Syd har 11 hp och dubbelton hjärter – åtta trumf – och inviterar med 3♥. Nord har singel spader och bra hjärter, räknar 26–27 stödpoäng tillsammans och accepterar. Elva stick.",
+     "tip": "11–12 hp som svarshand: invitera i tre i partnerns färg.",
+     "forAuction": "Pass 1H Pass 1S Pass 2H Pass 3H Pass 4H Pass Pass Pass"
+    }
+   },
+   "openingLead": "SA"
+  },
+  {
+   "id": "G7-19",
+   "section": "G:7",
+   "board": 19,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "K63",
+     "H": "AJ875",
+     "D": "KQ4",
+     "C": "54"
+    },
+    "E": {
+     "S": "942",
+     "H": "T962",
+     "D": "9",
+     "C": "KJ982"
+    },
+    "S": {
+     "S": "QJT5",
+     "H": "Q",
+     "D": "AJ62",
+     "C": "AT73"
+    },
+    "W": {
+     "S": "A87",
+     "H": "K43",
+     "D": "T8753",
+     "C": "Q6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1♠: ny färg på entricksnivån, 12–17 hp och minst fyra kort.\nNord: 3NT: tillsammans 25–30 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 1047771,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-NYFARG1",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Utgång i sang direkt",
+     "text": "Syd öppnar 1♣ och visar spader efter Nords 1♥. Nord har 13 hp och stopp i alla färger och bjuder 3NT. Tio stick.",
+     "tip": "Med 13+ hp och stopp: 3NT.",
+     "forAuction": "1C Pass 1H Pass 1S Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "C2"
+  },
+  {
+   "id": "G7-20",
+   "section": "G:7",
+   "board": 20,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "A73",
+     "H": "A963",
+     "D": "JT3",
+     "C": "K82"
+    },
+    "E": {
+     "S": "962",
+     "H": "Q74",
+     "D": "76",
+     "C": "Q7653"
+    },
+    "S": {
+     "S": "KQ85",
+     "H": "J52",
+     "D": "A854",
+     "C": "A4"
+    },
+    "W": {
+     "S": "JT4",
+     "H": "KT8",
+     "D": "KQ92",
+     "C": "JT9"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 3NT: tillsammans 26–28 hp – utgång.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Öppnarens återbud",
+    "difficulty": "medel",
+    "seed": 900783934,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-PASS-TYST-PARTNER",
+     "OH3-1NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Jämn minimihand – 1NT som återbud",
+     "text": "Nord öppnar 1♥ med 12 hp och jämn hand. Efter Syds 1♠ visar Nord 12–14 hp och jämn hand utan spaderstöd med 1NT. Syd har 14 hp och vet att paret har minst 26 – 3NT. Nio stick.",
+     "tip": "Öppnarens 1NT-återbud = 12–14 hp, jämn hand, inget stöd.",
+     "forAuction": "1H Pass 1S Pass 1NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "C3"
+  }
+ ]
+}

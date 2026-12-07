@@ -51,19 +51,11 @@
     return fallback.solve(msg.hands, msg.trump, msg.trick, msg.turn);
   }
 
-  /* ---------- Ärlig dator eller dator som ser alla kort ----------
-     Ärlig (standard): datorn ser bara sin hand, träkarlen och spelade kort, slumpar de dolda händerna och
-     väljer det kort som fungerar bäst i snitt (js/single-dummy.js). Kräver DDS – med den gamla JS-lösaren
-     blir det dubbeldummy. "Ser alla kort": lösarens optimala kort med full kännedom om given. */
-  const AI_KEY = "spel-ai";
-  let aiMode = "honest";
-  try { aiMode = localStorage.getItem(AI_KEY) || "honest"; } catch (e) {}
-  function drawAi() {
-    const b = $("#ai-mode");
-    if (!b) return;
-    b.textContent = aiMode === "honest" ? "Datorn: ser bara sina kort" : "Datorn: ser alla kort";
-    b.title = aiMode === "honest" ? "Datorn gissar de dolda händerna, som en människa. Tryck för att låta den se alla kort." : "Datorn ser alla fyra händer. Tryck för att låta den spela som en människa.";
-  }
+  /* ---------- Ärlig dator ----------
+     Datorn spelar alltid ärligt: den ser bara sin hand, träkarlen och spelade kort, slumpar de dolda händerna
+     utifrån budgivningen (budmotorn) och väljer det kort som fungerar bäst i snitt (js/single-dummy.js).
+     Bara om lösaren inte kan startas (ingen DDS) används dubbeldummy som nödlösning. */
+  try { localStorage.removeItem("spel-ai"); } catch (e) {}
   const snapshot = (st) => ({ hands: st.hands, trump: st.trump, level: st.level, declarer: st.declarer, dummy: st.dummy, turn: st.turn, trick: st.trick, history: st.history, tricks: st.tricks });
   function seedFor(st) {
     let h = 2166136261;
@@ -72,7 +64,7 @@
   }
   // De kort datorn anser bäst i ställningen (bland dem väljer bokens regler)
   async function bestCards(st) {
-    if (aiMode === "honest" && !playWorker.broken) {
+    if (!playWorker.broken) {
       try {
         const r = await playWorker.ask({ kind: "single", st: snapshot(st), opts: { seed: seedFor(st), budget: 1200, min: 6, max: 32, bids: s.bids } });
         if (r.cards && r.cards.length) return r.cards;
@@ -343,6 +335,14 @@
       pr.querySelector(".res").textContent = ended ? "Given avslutad innan spelet var klart." : msg;
       const ans = (s.deal && s.deal.answer) || {};
       if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
+      const pc = s.deal && s.deal.meta && s.deal.meta.playComment;
+      if (pc && !ans.play) {
+        const b = pr.querySelector(".book"); b.replaceChildren(); b.classList.add("pc");
+        const add = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; e.textContent = txt; b.append(e); };
+        if (!pl.facit) add("span", "pc-note", "Kommentaren gäller facits kontrakt, " + ans.contract + " av " + seatName[ans.declarer] + ".");
+        add("span", "cm-title", pc.title); add("span", "cm-text", pc.text);
+        if (pc.tip) add("span", "cm-tip", "Tips: " + pc.tip);
+      }
       pr.classList.remove("hidden");
       ddsReady().then((ok) => { if (ok) startDds(pl); });
     }
@@ -699,12 +699,6 @@
   document.addEventListener("click", (e) => {
     if (s.pl && s.pl.st.pending && s.pl.skip && e.target.closest("#trick-area")) s.pl.skip();
   });
-  drawAi();
-  if ($("#ai-mode")) $("#ai-mode").onclick = () => {
-    aiMode = aiMode === "honest" ? "dd" : "honest";
-    try { localStorage.setItem(AI_KEY, aiMode); } catch (e) {}
-    drawAi();
-  };
   $("#play").onclick = () => startPlay(false);
   $("#claim-ok").onclick = () => acceptClaim(false);
   $("#claim-no").onclick = () => declineClaim(false);
@@ -762,6 +756,15 @@
   })();
 
   window.replay = () => { if (s.pl && !s.pl.ended && !s.pl.st.done) { render(); advance(); } };
+  // Dubbeldummy-stick för ett kontrakt (bara med DDS – annars null). Används av jämförelsen med facit.
+  window.ddContractTricks = async (call, declarer) => {
+    try {
+      if (!(await ddsReady())) return null;
+      const st = Engine.newPlay({ hands: s.deal.hands, contract: call, declarer });
+      const ns = await ddsAsk({ hands: st.hands, trump: st.trump, turn: st.turn });
+      return "NS".includes(declarer) ? ns : 13 - ns;
+    } catch (e) { return null; }
+  };
   window.startPlay = startPlay;
   window.stopPlay = stopPlay;
   window.revealHands = revealHands;

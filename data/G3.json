@@ -1,0 +1,1873 @@
+{
+ "section": "G3",
+ "source": "Budmotorn (generator)",
+ "engine": "budmotor-2",
+ "theme": "1NT – invit och utgång",
+ "deals": [
+  {
+   "id": "G3-1",
+   "section": "G:3",
+   "board": 1,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KQ2",
+     "H": "T7",
+     "D": "AQT",
+     "C": "AK653"
+    },
+    "E": {
+     "S": "954",
+     "H": "J853",
+     "D": "73",
+     "C": "JT72"
+    },
+    "S": {
+     "S": "A3",
+     "H": "KQ6",
+     "D": "KJ865",
+     "C": "Q94"
+    },
+    "W": {
+     "S": "JT876",
+     "H": "A942",
+     "D": "942",
+     "C": "8"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 6NT: tillsammans minst 32 hp.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "svår",
+    "seed": 1015884,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-6NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Räkna ihop – 33 hp räcker till lillslam",
+     "text": "Syd öppnar 1NT med 15–17 hp och Nord har 18 hp och jämn hand. Även om Syd har minimum blir det minst 33 hp tillsammans, och 32 räcker till lillslam i sang. Nord hoppar direkt till 6NT. Tolv stick precis.",
+     "tip": "1NT + 17 hp eller mer = 6NT direkt.",
+     "forAuction": "1NT Pass 6NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "SJ"
+  },
+  {
+   "id": "G3-2",
+   "section": "G:3",
+   "board": 2,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "K87",
+     "H": "AK53",
+     "D": "QT5",
+     "C": "K63"
+    },
+    "E": {
+     "S": "T64",
+     "H": "862",
+     "D": "9842",
+     "C": "872"
+    },
+    "S": {
+     "S": "QJ3",
+     "H": "T4",
+     "D": "AK763",
+     "C": "AQ9"
+    },
+    "W": {
+     "S": "A952",
+     "H": "QJ97",
+     "D": "J",
+     "C": "JT54"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1015949,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "4NT – fråga partnern om maximum",
+     "text": "Syd har exakt 16 hp. Tillsammans med Nords 15–17 blir det 31–33 – slam är möjlig men inte säker. Syd bjuder 4NT, en kvantitativ invit: bjud 6NT med maximum. Nord har 15 hp, minimum, och passar. Tolv stick hade gått hem, men med minimum är pass rätt.",
+     "tip": "Direkt 4NT efter 1NT är inte essfråga utan en slaminvit.",
+     "forAuction": "1NT Pass 4NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "ST"
+  },
+  {
+   "id": "G3-3",
+   "section": "G:3",
+   "board": 3,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AJ753",
+     "H": "KT3",
+     "D": "KJ8",
+     "C": "K8"
+    },
+    "E": {
+     "S": "9642",
+     "H": "Q652",
+     "D": "Q6",
+     "C": "QJ6"
+    },
+    "S": {
+     "S": "KQ",
+     "H": "84",
+     "D": "T7543",
+     "C": "AT72"
+    },
+    "W": {
+     "S": "T8",
+     "H": "AJ97",
+     "D": "A92",
+     "C": "9543"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2NT: invit, 8–9 hp utan fyrkortshögfärg.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1016119,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "8–9 hp: invitera med 2NT",
+     "text": "Syd har 9 hp, jämn hand och ingen fyrkortshögfärg. Mittemot 15–17 kan det bli 25 – eller inte. Syd inviterar med 2NT och Nord, med 15 hp, passar. Nio stick – ett övertrick.",
+     "tip": "2NT direkt på 1NT = 8–9 hp och invit.",
+     "forAuction": "Pass Pass Pass 1NT Pass 2NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S4"
+  },
+  {
+   "id": "G3-4",
+   "section": "G:3",
+   "board": 4,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "KQJT",
+     "H": "J865",
+     "D": "AJ6",
+     "C": "A7"
+    },
+    "E": {
+     "S": "A954",
+     "H": "9",
+     "D": "KQ4",
+     "C": "T9632"
+    },
+    "S": {
+     "S": "632",
+     "H": "A43",
+     "D": "873",
+     "C": "KQ85"
+    },
+    "W": {
+     "S": "87",
+     "H": "KQT72",
+     "D": "T952",
+     "C": "J4"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2NT: invit, 8–9 hp utan fyrkortshögfärg.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1016179,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Invit och avslag",
+     "text": "Nord öppnar 1NT med 16 hp. Syd har 9 hp och inviterar med 2NT. Nord har inte maximum och passar. Nio stick.",
+     "tip": "Med 16 hp: tänk efter – med bra mellankort kan du acceptera.",
+     "forAuction": "Pass Pass 1NT Pass 2NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "C2"
+  },
+  {
+   "id": "G3-5",
+   "section": "G:3",
+   "board": 5,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "KQJ4",
+     "H": "765",
+     "D": "A5",
+     "C": "AJ63"
+    },
+    "E": {
+     "S": "T2",
+     "H": "QJ984",
+     "D": "T987",
+     "C": "K2"
+    },
+    "S": {
+     "S": "97",
+     "H": "AT",
+     "D": "KQ432",
+     "C": "QT87"
+    },
+    "W": {
+     "S": "A8653",
+     "H": "K32",
+     "D": "J6",
+     "C": "954"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 3NT: tillsammans minst 25 hp – slutbud.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1016261,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "11 hp – bjud utgång direkt",
+     "text": "Syd har 11 hp, och 15 + 11 = 26 räcker till 3NT. Syd bjuder 3NT direkt. Med den här kortsittningen blir det åtta stick – Öst–Väst hade hjärter- och spaderhonnörerna rätt placerade – men budgivningen är rätt.",
+     "tip": "10–15 hp utan högfärg mittemot 1NT: bjud 3NT.",
+     "forAuction": "Pass 1NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G3-6",
+   "section": "G:3",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "QJ83",
+     "H": "K96",
+     "D": "A7",
+     "C": "AKT6"
+    },
+    "E": {
+     "S": "K54",
+     "H": "J754",
+     "D": "9865",
+     "C": "Q3"
+    },
+    "S": {
+     "S": "A72",
+     "H": "82",
+     "D": "KJ42",
+     "C": "J875"
+    },
+    "W": {
+     "S": "T96",
+     "H": "AQT3",
+     "D": "QT3",
+     "C": "942"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2NT: invit, 8–9 hp utan fyrkortshögfärg.\nNord: 3NT: tillsammans 25–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1016280,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Maximum tackar ja",
+     "text": "Syd har 9 hp och inviterar med 2NT. Nord har 17 hp, maximum, och bjuder 3NT. Tio stick.",
+     "tip": "17 hp + invit = utgång.",
+     "forAuction": "Pass Pass 1NT Pass 2NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H5"
+  },
+  {
+   "id": "G3-7",
+   "section": "G:3",
+   "board": 7,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "JT9",
+     "H": "K32",
+     "D": "Q753",
+     "C": "A84"
+    },
+    "E": {
+     "S": "K42",
+     "H": "J76",
+     "D": "AT96",
+     "C": "QJ9"
+    },
+    "S": {
+     "S": "A53",
+     "H": "AT954",
+     "D": "KJ2",
+     "C": "K6"
+    },
+    "W": {
+     "S": "Q876",
+     "H": "Q8",
+     "D": "84",
+     "C": "T7532"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3NT: tillsammans minst 25 hp – slutbud.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1016365,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Femkortshögfärg i 1NT – och 3NT som slutbud",
+     "text": "Syd har fem hjärter men balanserad hand med 15 hp och öppnar 1NT. Nord har 10 hp och jämn hand och bjuder 3NT direkt. Nio stick precis.",
+     "tip": "1NT-öppningen har företräde även med femkortshögfärg.",
+     "forAuction": "Pass Pass 1NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "C2"
+  },
+  {
+   "id": "G3-8",
+   "section": "G:3",
+   "board": 8,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A8764",
+     "H": "AJ6",
+     "D": "AT8",
+     "C": "A4"
+    },
+    "E": {
+     "S": "KJ93",
+     "H": "QT",
+     "D": "Q92",
+     "C": "J973"
+    },
+    "S": {
+     "S": "QT5",
+     "H": "843",
+     "D": "K4",
+     "C": "KT852"
+    },
+    "W": {
+     "S": "2",
+     "H": "K9752",
+     "D": "J7653",
+     "C": "Q6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2NT: invit, 8–9 hp utan fyrkortshögfärg.\nNord: 3NT: tillsammans 25–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1016526,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Femkortsfärg och 17 hp – acceptera",
+     "text": "Nord har 17 hp, maximum. Syd inviterar med 2NT med 8 hp och klöverlängd. Nord accepterar med 3NT. Nio stick precis – Syds klöver gav sticken.",
+     "tip": "Maximum: acceptera inviten, även om partnern bara har 8 hp.",
+     "forAuction": "1NT Pass 2NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S9"
+  },
+  {
+   "id": "G3-9",
+   "section": "G:3",
+   "board": 9,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQJ9",
+     "H": "AT",
+     "D": "A853",
+     "C": "962"
+    },
+    "E": {
+     "S": "T72",
+     "H": "KJ872",
+     "D": "QT7",
+     "C": "Q7"
+    },
+    "S": {
+     "S": "K4",
+     "H": "Q65",
+     "D": "KJ94",
+     "C": "AK83"
+    },
+    "W": {
+     "S": "8653",
+     "H": "943",
+     "D": "62",
+     "C": "JT54"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1017063,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Kvantitativ invit – och nej tack",
+     "text": "Syd har exakt 16 hp och bjuder 4NT som slaminvit. Nord har 15 hp, minimum, och passar. Tolv stick hade gått, men utan maximum är pass systemets svar.",
+     "tip": "Kvantitativ 4NT: 15 passar, 17 bjuder 6NT.",
+     "forAuction": "1NT Pass 4NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H2"
+  },
+  {
+   "id": "G3-10",
+   "section": "G:3",
+   "board": 10,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AT3",
+     "H": "AJ7",
+     "D": "AJ7",
+     "C": "QJ52"
+    },
+    "E": {
+     "S": "K952",
+     "H": "T842",
+     "D": "86",
+     "C": "T73"
+    },
+    "S": {
+     "S": "Q76",
+     "H": "Q95",
+     "D": "KQ932",
+     "C": "AK"
+    },
+    "W": {
+     "S": "J84",
+     "H": "K63",
+     "D": "T54",
+     "C": "9864"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "svår",
+    "seed": 1020586,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Maximum – då blir det slam",
+     "text": "Syd har 16 hp och bjuder 4NT. Nord har 17 hp, maximum, och bjuder 6NT. Tretton stick!",
+     "tip": "Kvantitativ invit + maximum = lillslam.",
+     "forAuction": "Pass 1NT Pass 4NT Pass 6NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "S5"
+  },
+  {
+   "id": "G3-11",
+   "section": "G:3",
+   "board": 11,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "9",
+     "H": "863",
+     "D": "K73",
+     "C": "AQT842"
+    },
+    "E": {
+     "S": "872",
+     "H": "QJ54",
+     "D": "J82",
+     "C": "KJ9"
+    },
+    "S": {
+     "S": "AQJ6",
+     "H": "AKT2",
+     "D": "Q96",
+     "C": "76"
+    },
+    "W": {
+     "S": "KT543",
+     "H": "97",
+     "D": "AT54",
+     "C": "53"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3C",
+    "declarer": "N",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♣: invit med bra sexkorts klöver.\n\nSlutkontrakt: 3♣ av Nord (Nord–Syd). 3♣ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1021833,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-3LAG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Bra sexkortslågfärg – invitera på trenivån",
+     "text": "Nord har sex bra klöver och 9 hp. Med 3♣ visar Nord en lång lågfärg och invit: öppnaren kan bjuda 3NT med stöd i klöver. Syd har bara två små klöver och passar. Tio stick i 3♣.",
+     "tip": "3♣/3♦ på 1NT = bra sexkortsfärg och invit.",
+     "forAuction": "Pass Pass 1NT Pass 3C Pass Pass Pass"
+    }
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G3-12",
+   "section": "G:3",
+   "board": 12,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "",
+     "H": "KQ9",
+     "D": "AKQT98742",
+     "C": "K"
+    },
+    "E": {
+     "S": "87642",
+     "H": "T874",
+     "D": "5",
+     "C": "872"
+    },
+    "S": {
+     "S": "AT3",
+     "H": "A653",
+     "D": "J6",
+     "C": "AQT6"
+    },
+    "W": {
+     "S": "KQJ95",
+     "H": "J2",
+     "D": "3",
+     "C": "J9543"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3NT: tillsammans minst 25 hp – slutbud.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1023490,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Nio ruter – men sang är vägen",
+     "text": "Nord har en lång rutermaskin och 17 hp, men också en renons i spader. Med sådan fördelning hoppar motorn inte direkt till 6NT, utan bjuder 3NT. Tretton stick med perfekt spel visar att det fanns mer att hämta – här kan man som spelare fundera på slam med en bättre metod.",
+     "tip": "Direkt 6NT kräver en jämn hand – med renons får man tänka om.",
+     "forAuction": "1NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "SK"
+  },
+  {
+   "id": "G3-13",
+   "section": "G:3",
+   "board": 13,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q75",
+     "H": "AK9",
+     "D": "Q62",
+     "C": "A976"
+    },
+    "E": {
+     "S": "K963",
+     "H": "Q42",
+     "D": "AT974",
+     "C": "T"
+    },
+    "S": {
+     "S": "J42",
+     "H": "85",
+     "D": "J5",
+     "C": "KQJ854"
+    },
+    "W": {
+     "S": "AT8",
+     "H": "JT763",
+     "D": "K83",
+     "C": "32"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3C",
+    "declarer": "S",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 3♣: invit med bra sexkorts klöver.\n\nSlutkontrakt: 3♣ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♣ en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1025877,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-3LAG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Klöverinvit – och partnern avslår",
+     "text": "Syd har sex bra klöver och 8 hp och inviterar med 3♣. Nord har 15 hp och passar. Kontraktet går en straff med den här kortsittningen, men budgivningen är riktig.",
+     "tip": "Öppnaren passar 3♣/3♦ med minimum.",
+     "forAuction": "Pass Pass 1NT Pass 3C Pass Pass Pass"
+    }
+   },
+   "openingLead": "HJ"
+  },
+  {
+   "id": "G3-14",
+   "section": "G:3",
+   "board": 14,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A83",
+     "H": "4",
+     "D": "KQT98643",
+     "C": "5"
+    },
+    "E": {
+     "S": "T952",
+     "H": "Q763",
+     "D": "J",
+     "C": "K983"
+    },
+    "S": {
+     "S": "KQJ",
+     "H": "AJT92",
+     "D": "A2",
+     "C": "T74"
+    },
+    "W": {
+     "S": "764",
+     "H": "K85",
+     "D": "75",
+     "C": "AQJ62"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3D",
+    "declarer": "N",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♦: invit med bra sexkorts ruter.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). 3♦ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1030753,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-3LAG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Lång ruter – invit på trenivån",
+     "text": "Nord har åtta ruter och 9 hp. Med 3♦ visar Nord en bra lång lågfärg och invit. Syd har bara 15 hp och passar. Tolv stick! Längden gjorde mer än poängen visade.",
+     "tip": "Med en mycket lång färg kan handen vara värd mer än poängen.",
+     "forAuction": "1NT Pass 3D Pass Pass Pass"
+    }
+   },
+   "openingLead": "C8"
+  },
+  {
+   "id": "G3-15",
+   "section": "G:3",
+   "board": 15,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "T97",
+     "H": "J",
+     "D": "KQT953",
+     "C": "Q54"
+    },
+    "E": {
+     "S": "62",
+     "H": "KQ872",
+     "D": "762",
+     "C": "AT2"
+    },
+    "S": {
+     "S": "A53",
+     "H": "A43",
+     "D": "A4",
+     "C": "K9873"
+    },
+    "W": {
+     "S": "KQJ84",
+     "H": "T965",
+     "D": "J8",
+     "C": "J6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3D",
+    "declarer": "N",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♦: invit med bra sexkorts ruter.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). 3♦ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1042243,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-3LAG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Ruterinvit och avslag",
+     "text": "Nord har sex ruter och 8 hp och inviterar med 3♦. Syd har 15 hp och passar. Nio stick precis.",
+     "tip": "Lågfärgsinvit: öppnaren behöver maximum och stöd för att gå vidare.",
+     "forAuction": "Pass 1NT Pass 3D Pass Pass Pass"
+    }
+   },
+   "openingLead": "HK"
+  },
+  {
+   "id": "G3-16",
+   "section": "G:3",
+   "board": 16,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQ8",
+     "H": "KT2",
+     "D": "AKQ2",
+     "C": "K63"
+    },
+    "E": {
+     "S": "JT942",
+     "H": "74",
+     "D": "T854",
+     "C": "94"
+    },
+    "S": {
+     "S": "K63",
+     "H": "AQ9",
+     "D": "96",
+     "C": "AQ752"
+    },
+    "W": {
+     "S": "75",
+     "H": "J8653",
+     "D": "J73",
+     "C": "JT8"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 6NT: tillsammans minst 32 hp.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "svår",
+    "seed": 1055658,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-6NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "2NT + 15 hp = slam",
+     "text": "Nord öppnar 2NT med 20–21 hp. Syd har 15 hp och kan räkna med minst 35 hp tillsammans. Syd bjuder 6NT direkt. Tretton stick.",
+     "tip": "Mittemot 2NT räcker 12 hp för 6NT.",
+     "forAuction": "2NT Pass 6NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "SJ"
+  },
+  {
+   "id": "G3-17",
+   "section": "G:3",
+   "board": 17,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A54",
+     "H": "AK",
+     "D": "K854",
+     "C": "QT64"
+    },
+    "E": {
+     "S": "7632",
+     "H": "QT962",
+     "D": "6",
+     "C": "A72"
+    },
+    "S": {
+     "S": "KJ8",
+     "H": "J85",
+     "D": "AQJ3",
+     "C": "KJ3"
+    },
+    "W": {
+     "S": "QT9",
+     "H": "743",
+     "D": "T972",
+     "C": "985"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6NT en straff om alla spelar perfekt (11 stick)."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "svår",
+    "seed": 1078970,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Kvantitativ invit och accept",
+     "text": "Syd har 16 hp och bjuder 4NT. Nord har 16 hp och en bra hand med fem kontrollpoäng och accepterar med 6NT. Elva stick – slammen går en straff med den här kortsittningen, men tanken var rätt.",
+     "tip": "Med 16 hp och goda kontroller (ess och kungar) kan du acceptera.",
+     "forAuction": "1NT Pass 4NT Pass 6NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H9"
+  },
+  {
+   "id": "G3-18",
+   "section": "G:3",
+   "board": 18,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "K92",
+     "H": "AK",
+     "D": "AT843",
+     "C": "AK6"
+    },
+    "E": {
+     "S": "8764",
+     "H": "T9865",
+     "D": "6",
+     "C": "JT9"
+    },
+    "S": {
+     "S": "AJT",
+     "H": "QJ2",
+     "D": "KQ95",
+     "C": "Q74"
+    },
+    "W": {
+     "S": "Q53",
+     "H": "743",
+     "D": "J72",
+     "C": "8532"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 6NT: tillsammans minst 32 hp.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "svår",
+    "seed": 1182605,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-6NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Lillslam mittemot 2NT",
+     "text": "Nord öppnar 2NT. Syd har 15 hp och vet att paret har minst 35 hp. 6NT direkt – tretton stick.",
+     "tip": "Räkna partnerns minimum plus dina poäng.",
+     "forAuction": "Pass 2NT Pass 6NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "HT"
+  },
+  {
+   "id": "G3-19",
+   "section": "G:3",
+   "board": 19,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "A2",
+     "H": "T3",
+     "D": "AKQT",
+     "C": "AT532"
+    },
+    "E": {
+     "S": "QJT6",
+     "H": "J82",
+     "D": "J64",
+     "C": "987"
+    },
+    "S": {
+     "S": "K74",
+     "H": "AK9",
+     "D": "852",
+     "C": "KQJ4"
+    },
+    "W": {
+     "S": "9853",
+     "H": "Q7654",
+     "D": "973",
+     "C": "6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 6NT: tillsammans minst 32 hp.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "svår",
+    "seed": 900361439,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-6NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "17 + 16 = 33 – direkt 6NT",
+     "text": "Syd öppnar 1NT med 16 hp. Nord har 17 hp och jämn hand och räknar: minst 32 tillsammans. Ingen anledning att leta högfärg – 6NT direkt. Tretton stick.",
+     "tip": "Mittemot 1NT: 17+ hp och jämn hand = 6NT.",
+     "forAuction": "Pass 1NT Pass 6NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H4"
+  },
+  {
+   "id": "G3-20",
+   "section": "G:3",
+   "board": 20,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AK8",
+     "H": "A2",
+     "D": "AJ72",
+     "C": "J853"
+    },
+    "E": {
+     "S": "Q763",
+     "H": "J9765",
+     "D": "Q98",
+     "C": "6"
+    },
+    "S": {
+     "S": "JT9",
+     "H": "T",
+     "D": "KT5",
+     "C": "KQT942"
+    },
+    "W": {
+     "S": "542",
+     "H": "KQ843",
+     "D": "643",
+     "C": "A7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 3♣: invit med bra sexkorts klöver.\nNord: 3NT: tillsammans 25–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "1NT – invit och utgång",
+    "difficulty": "lätt",
+    "seed": 1897958,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-3LAG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Klöverinvit – sang före lågfärg",
+     "text": "Nord öppnar 1NT och Syd inviterar med 3♣ – bra sexkorts klöver. Nord har maximum och accepterar, och då är 3NT utgången, inte 5♣. Med den här kortsittningen blir det åtta stick, en straff – men 3NT är rätt kontrakt oftast.",
+     "tip": "Efter lågfärgsinvit accepterar öppnaren med 3NT – nio stick är lättare än elva.",
+     "forAuction": "Pass 1NT Pass 3C Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H5"
+  }
+ ]
+}
