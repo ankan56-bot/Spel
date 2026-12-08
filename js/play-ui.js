@@ -409,6 +409,14 @@
       const hand = s.deal.hands[Engine.SEATS[first.seat]];
       const book = pl.facit && s.deal.openingLead ? Engine.parseCard(s.deal.openingLead) : null;
       advice = PlayRules.leadAdvice(Engine.parseHand(hand), st.trump, s.bids, first.seat, book);
+      // Försvarsfällor: bara de utspel som slår kontraktet är rätt (datorns vanliga utspel är det inte)
+      const fv = s.deal.meta && s.deal.meta.forsvar;
+      if (fv) {
+        const ks = fv.allKillers.map((n) => Engine.parseCard(n));
+        const nat = Engine.parseCard(fv.killer.card);
+        advice = [{ suit: nat.suit, rank: nat.rank, why: fv.killer.why + " – slår kontraktet" }];
+        if ((first.suit !== nat.suit || first.rank !== nat.rank) && ks.some((c) => c.suit === first.suit && c.rank === first.rank)) advice.push({ suit: first.suit, rank: first.rank, why: "slår också kontraktet" });
+      }
     } catch (e) { advice = []; }
     if (!advice.length) { box.classList.add("hidden"); return; }
     const grade = PlayRules.leadGrade(first, advice);

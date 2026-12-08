@@ -79,17 +79,46 @@ function ddTricks(solver, d, ct) {
   return "NS".includes(ct.declarer) ? ns : 13 - ns;
 }
 
+/** Bästa antal stick för en sida (N/S eller Ö/V) i varje trumffärg, med den av sidans två spelförare som ger flest. Index 0–4 = ♣ ♦ ♥ ♠ NT. */
+function sideTricks(solver, hands, side) {
+  const res = [];
+  for (let strain = 0; strain < 5; strain++) {
+    let best = 0;
+    for (const decl of side === "NS" ? ["N", "S"] : ["E", "W"]) {
+      const st = E.newPlay({ hands, contract: "1" + ["C", "D", "H", "S", "NT"][strain], declarer: decl });
+      const ns = solver.solve(st.hands, st.trump, [], st.turn).value;
+      best = Math.max(best, side === "NS" ? ns : 13 - ns);
+    }
+    res.push(best);
+  }
+  return res;
+}
+const gameNeed = (strain) => (strain === 4 ? 9 : strain >= 2 ? 10 : 11);
+const isGame = (ct) => (ct.strain === 4 ? ct.level >= 3 : ct.strain >= 2 ? ct.level >= 4 : ct.level >= 5);
+/** Hash av Nord–Syds händer, för att inte lägga in samma giv två gånger. */
+const handKey = (hands) => ["N", "S"].map((p) => SU.split("").map((s) => hands[p][s]).join(".")).join("|");
+function existingKeys() {
+  const keys = new Set();
+  for (const f of fs.readdirSync(path.join(__dirname, "../data")).filter((x) => /^G\d+\.json$/.test(x)))
+    for (const d of JSON.parse(fs.readFileSync(path.join(__dirname, "../data", f), "utf8")).deals) keys.add(handKey(d.hands));
+  return keys;
+}
+
 function generate(solver) {
   const files = [];
+  const usedHands = existingKeys();
   THEMES.forEach((theme, ti) => {
     if (ONLY && !ONLY.split(",").map(Number).includes(ti + 1)) return;
+    const N = theme.n || PER; // nya teman har n = 40 och qc = true (extra kvalitetskontroll med dubbeldummy)
     const want = {}; let given = 0;
     const cls = Object.entries(theme.mix);
-    cls.forEach(([k, v], i) => { want[k] = i === cls.length - 1 ? PER - given : Math.round(PER * v); given += want[k]; });
-    const got = { strong: 0, even: 0, ew: 0 }, deals = [], seen = new Map();
-    let down = 0, tries = 0;
-    for (let seed = SEED0 * 1000003 + ti * 7919; deals.length < PER && tries < 3e6; seed++, tries++) {
+    cls.forEach(([k, v], i) => { want[k] = i === cls.length - 1 ? N - given : Math.round(N * v); given += want[k]; });
+    const got = { strong: 0, even: 0, ew: 0 }, deals = [], seen = new Map(), byContract = new Map();
+    let down = 0, tries = 0, ewDecl = 0, missed = 0, rejected = {};
+    const rej = (why) => { rejected[why] = (rejected[why] || 0) + 1; };
+    for (let seed = SEED0 * 1000003 + ti * 7919; deals.length < N && tries < 3e6; seed++, tries++) {
       const d = dealFromSeed(seed);
+      d.vulnerability = VUL[deals.length % 16]; // samma zon som givens nummer ger (spärrbuden beror på zonen)
       const h = {}; for (const p of SEATS) h[p] = C.hand(d.hands[p]);
       let k = klass(h.N.hp + h.S.hp);
       if (!want[k] || got[k] >= want[k]) {
@@ -106,17 +135,37 @@ function generate(solver) {
       const ct = C.contract(calls, d.dealer);
       if (!ct) continue;
       const key = calls.filter((c) => c !== "Pass").join(" ");
-      if ((seen.get(key) || 0) >= 2) continue; // högst två givar med samma budsekvens per tema
+      if ((seen.get(key) || 0) >= (theme.maxSame || (theme.qc ? 3 : 2))) continue; // högst två (nya teman: tre) givar med samma budsekvens per tema
       if (ct.strain < 4) { // minst sju gemensamma trumf i slutkontraktet
         const dh = C.hand(d.hands[ct.declarer]), ph = C.hand(d.hands[C.partnerOf(ct.declarer)]);
         if (dh.len[ct.strain] + ph.len[ct.strain] < 7) continue;
+      }
+      if (theme.qc) {
+        if (usedHands.has(handKey(d.hands))) { rej("samma händer som en annan giv"); continue; }
+        const ew = !NS({ seat: ct.declarer });
+        if (ew && (!theme.comp || ewDecl >= Math.floor(N * 0.1))) { rej("Öst–Väst spelar"); continue; } // Nord–Syd ska spela minst 90 %
+        if ((byContract.get(ct.call) || 0) >= Math.ceil(N * (theme.capShare || 0.45))) { rej("samma kontrakt för ofta"); continue; }
       }
       const tricks = ddTricks(solver, d, ct);
       const short = ct.level + 6 - tricks;
       if (short >= 2) continue; // motorn eller kortsittningen fel för en lärorik giv
       if (theme.mustMake && short > 0) continue;
-      if (short === 1 && down >= Math.floor(PER * 0.15)) continue; // högst 15 % otursgivar
+      if (short === 1 && down >= Math.floor(N * (theme.qc ? 0.2 : 0.15))) continue; // högst 15 % (nya teman 20 %) otursgivar
+      let miss = false;
+      if (theme.qc) {
+        if (-short >= 2) { rej("två överstick eller fler (för lågt kontrakt)"); continue; }
+        // Missad utgång eller slam: kontraktet är lägre än vad sidan klarar med dubbeldummy i någon trumffärg
+        const side = NS({ seat: ct.declarer }) ? "NS" : "EW", tt = sideTricks(solver, d.hands, side);
+        const gameMissed = !isGame(ct) && ct.level < 6 && tt.some((v, s) => v >= gameNeed(s));
+        const slamMissed = ct.level < 6 && tt.some((v) => v >= 12);
+        if (gameMissed || slamMissed) {
+          if (missed >= Math.floor(N * 0.05)) { rej("missad utgång eller slam"); continue; } // högst 5 % där facit är försiktigare än dubbeldummy
+          miss = true;
+        }
+      }
       if (short === 1) down++;
+      if (miss) missed++;
+      if (theme.qc) { usedHands.add(handKey(d.hands)); byContract.set(ct.call, (byContract.get(ct.call) || 0) + 1); if (!NS({ seat: ct.declarer })) ewDecl++; }
       seen.set(key, (seen.get(key) || 0) + 1);
       got[k]++;
       const n = deals.length + 1;
@@ -125,7 +174,7 @@ function generate(solver) {
     const file = { section: `G${ti + 1}`, source: "Budmotorn (generator)", engine: ENGINE, theme: theme.name, deals };
     fs.writeFileSync(path.join(__dirname, `../data/G${ti + 1}.json`), JSON.stringify(file, null, 1) + "\n");
     const diff = deals.reduce((a, x) => ((a[x.meta.difficulty] = (a[x.meta.difficulty] || 0) + 1), a), {});
-    console.log(`G${ti + 1} ${theme.name}: ${deals.length} givar (${tries} försök) – NS-styrka ${JSON.stringify(got)}, svårighet ${JSON.stringify(diff)}, otur ${down}`);
+    console.log(`G${ti + 1} ${theme.name}: ${deals.length} givar (${tries} försök) – NS-styrka ${JSON.stringify(got)}, svårighet ${JSON.stringify(diff)}, otur ${down}` + (theme.qc ? `, Ö/V spelar ${ewDecl}, försiktigare än DD ${missed}, bortsorterade ${JSON.stringify(rejected)}` : ""));
     files.push({ name: theme.name, n: deals.length });
   });
   return files;

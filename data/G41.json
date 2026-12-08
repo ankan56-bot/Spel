@@ -1,0 +1,4598 @@
+{
+ "section": "G41",
+ "source": "Budmotorn (generator)",
+ "engine": "budmotor-2",
+ "theme": "Stayman – invit och utgång med fit",
+ "deals": [
+  {
+   "id": "G41-1",
+   "section": "G:41",
+   "board": 1,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A9762",
+     "H": "AQ",
+     "D": "K95",
+     "C": "Q62"
+    },
+    "E": {
+     "S": "Q43",
+     "H": "4",
+     "D": "AJ874",
+     "C": "A953"
+    },
+    "S": {
+     "S": "KJT5",
+     "H": "KJT865",
+     "D": "T6",
+     "C": "K"
+    },
+    "W": {
+     "S": "8",
+     "H": "9732",
+     "D": "Q32",
+     "C": "JT874"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♠: fyra spader, inte fyra hjärter.\nSyd: 4♠: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1316888,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN-54",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H4"
+  },
+  {
+   "id": "G41-2",
+   "section": "G:41",
+   "board": 2,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "J4",
+     "H": "AK87",
+     "D": "JT972",
+     "C": "82"
+    },
+    "E": {
+     "S": "AT5",
+     "H": "2",
+     "D": "8543",
+     "C": "J9653"
+    },
+    "S": {
+     "S": "832",
+     "H": "QT543",
+     "D": "AQ",
+     "C": "AKQ"
+    },
+    "W": {
+     "S": "KQ976",
+     "H": "J96",
+     "D": "K6",
+     "C": "T74"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 4♥: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1317826,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "SK"
+  },
+  {
+   "id": "G41-3",
+   "section": "G:41",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "T532",
+     "H": "AKQ9",
+     "D": "T",
+     "C": "J973"
+    },
+    "E": {
+     "S": "984",
+     "H": "J5",
+     "D": "K9874",
+     "C": "A86"
+    },
+    "S": {
+     "S": "AQ76",
+     "H": "7432",
+     "D": "AQ",
+     "C": "KQT"
+    },
+    "W": {
+     "S": "KJ",
+     "H": "T86",
+     "D": "J6532",
+     "C": "542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 4♥: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1317922,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H6"
+  },
+  {
+   "id": "G41-4",
+   "section": "G:41",
+   "board": 4,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "652",
+     "H": "Q872",
+     "D": "AK83",
+     "C": "86"
+    },
+    "E": {
+     "S": "AK9",
+     "H": "T3",
+     "D": "975",
+     "C": "QT952"
+    },
+    "S": {
+     "S": "J3",
+     "H": "AK96",
+     "D": "QJT4",
+     "C": "AJ3"
+    },
+    "W": {
+     "S": "QT874",
+     "H": "J54",
+     "D": "62",
+     "C": "K74"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 4♥: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1318019,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S4"
+  },
+  {
+   "id": "G41-5",
+   "section": "G:41",
+   "board": 5,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "T95",
+     "H": "QJ96",
+     "D": "AQ6",
+     "C": "T73"
+    },
+    "E": {
+     "S": "Q4",
+     "H": "KT43",
+     "D": "J92",
+     "C": "Q642"
+    },
+    "S": {
+     "S": "KJ2",
+     "H": "A82",
+     "D": "T54",
+     "C": "AKJ8"
+    },
+    "W": {
+     "S": "A8763",
+     "H": "75",
+     "D": "K873",
+     "C": "95"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 2NT: invit utan fit.\nSyd: 3NT: accepterar inviten.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1318060,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S3"
+  },
+  {
+   "id": "G41-6",
+   "section": "G:41",
+   "board": 6,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "J983",
+     "H": "QJ2",
+     "D": "J",
+     "C": "AT832"
+    },
+    "E": {
+     "S": "A65",
+     "H": "9873",
+     "D": "KQT97",
+     "C": "J"
+    },
+    "S": {
+     "S": "K7",
+     "H": "A54",
+     "D": "A8653",
+     "C": "KQ6"
+    },
+    "W": {
+     "S": "QT42",
+     "H": "KT6",
+     "D": "42",
+     "C": "9754"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 2NT: invit utan fit.\nSyd: 3NT: accepterar inviten.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1318542,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S4"
+  },
+  {
+   "id": "G41-7",
+   "section": "G:41",
+   "board": 7,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "T73",
+     "H": "AKQ",
+     "D": "A9872",
+     "C": "A7"
+    },
+    "E": {
+     "S": "AKJ62",
+     "H": "864",
+     "D": "J",
+     "C": "QT53"
+    },
+    "S": {
+     "S": "84",
+     "H": "JT53",
+     "D": "K65",
+     "C": "KJ92"
+    },
+    "W": {
+     "S": "Q95",
+     "H": "972",
+     "D": "QT43",
+     "C": "864"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♦: ingen fyrkortshögfärg.\nSyd: 2NT: invit utan fit.\nNord: 3NT: accepterar inviten.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1319070,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "SA"
+  },
+  {
+   "id": "G41-8",
+   "section": "G:41",
+   "board": 8,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "Q2",
+     "H": "AQT7",
+     "D": "AJ5",
+     "C": "K863"
+    },
+    "E": {
+     "S": "J97",
+     "H": "J953",
+     "D": "Q",
+     "C": "AJ972"
+    },
+    "S": {
+     "S": "8654",
+     "H": "K4",
+     "D": "KT762",
+     "C": "QT"
+    },
+    "W": {
+     "S": "AKT3",
+     "H": "862",
+     "D": "9843",
+     "C": "54"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 2NT: invit utan fit.\nNord: 3NT: accepterar inviten.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1319662,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C2"
+  },
+  {
+   "id": "G41-9",
+   "section": "G:41",
+   "board": 9,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AT96",
+     "H": "AK3",
+     "D": "QT5",
+     "C": "QJ9"
+    },
+    "E": {
+     "S": "K82",
+     "H": "J84",
+     "D": "A962",
+     "C": "T82"
+    },
+    "S": {
+     "S": "Q43",
+     "H": "Q975",
+     "D": "J73",
+     "C": "A75"
+    },
+    "W": {
+     "S": "J75",
+     "H": "T62",
+     "D": "K84",
+     "C": "K643"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♠: fyra spader, inte fyra hjärter.\nSyd: 2NT: invit utan fit.\nNord: 3NT: accepterar inviten.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1320501,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D6"
+  },
+  {
+   "id": "G41-10",
+   "section": "G:41",
+   "board": 10,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "JT96",
+     "H": "K64",
+     "D": "AQ85",
+     "C": "AJ"
+    },
+    "E": {
+     "S": "854",
+     "H": "QJT97",
+     "D": "974",
+     "C": "Q8"
+    },
+    "S": {
+     "S": "AQ73",
+     "H": "853",
+     "D": "6",
+     "C": "K9753"
+    },
+    "W": {
+     "S": "K2",
+     "H": "A2",
+     "D": "KJT32",
+     "C": "T642"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♠: fyra spader, inte fyra hjärter.\nSyd: 4♠: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1320981,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G41-11",
+   "section": "G:41",
+   "board": 11,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "Q83",
+     "H": "K985",
+     "D": "A74",
+     "C": "876"
+    },
+    "E": {
+     "S": "JT6",
+     "H": "A4",
+     "D": "QJ63",
+     "C": "K953"
+    },
+    "S": {
+     "S": "A72",
+     "H": "QJT62",
+     "D": "K92",
+     "C": "AJ"
+    },
+    "W": {
+     "S": "K954",
+     "H": "73",
+     "D": "T85",
+     "C": "QT42"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 3♥: fyrkortsfit och invit.\nSyd: Accepterar inviten.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1321523,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC-M",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H7"
+  },
+  {
+   "id": "G41-12",
+   "section": "G:41",
+   "board": 12,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "T9",
+     "H": "QT95",
+     "D": "AKJ7",
+     "C": "AQ5"
+    },
+    "E": {
+     "S": "K65",
+     "H": "J86",
+     "D": "Q853",
+     "C": "K87"
+    },
+    "S": {
+     "S": "Q843",
+     "H": "AK2",
+     "D": "T964",
+     "C": "42"
+    },
+    "W": {
+     "S": "AJ72",
+     "H": "743",
+     "D": "2",
+     "C": "JT963"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 2NT: invit utan fit.\nNord: 3NT: accepterar inviten.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1321698,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D5"
+  },
+  {
+   "id": "G41-13",
+   "section": "G:41",
+   "board": 13,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "KQ63",
+     "H": "532",
+     "D": "KJ9",
+     "C": "AQ8"
+    },
+    "E": {
+     "S": "52",
+     "H": "KT7",
+     "D": "AQ72",
+     "C": "9432"
+    },
+    "S": {
+     "S": "A974",
+     "H": "AJ84",
+     "D": "853",
+     "C": "JT"
+    },
+    "W": {
+     "S": "JT8",
+     "H": "Q96",
+     "D": "T64",
+     "C": "K765"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♠: fyra spader, inte fyra hjärter.\nSyd: 4♠: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick)."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1323656,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S5"
+  },
+  {
+   "id": "G41-14",
+   "section": "G:41",
+   "board": 14,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "J87",
+     "H": "AKQ3",
+     "D": "KQ9",
+     "C": "Q95"
+    },
+    "E": {
+     "S": "AT4",
+     "H": "J98",
+     "D": "J8",
+     "C": "A7432"
+    },
+    "S": {
+     "S": "9532",
+     "H": "752",
+     "D": "A753",
+     "C": "KJ"
+    },
+    "W": {
+     "S": "KQ6",
+     "H": "T64",
+     "D": "T642",
+     "C": "T86"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 2NT: invit utan fit.\nNord: 3NT: accepterar inviten.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1324539,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C2"
+  },
+  {
+   "id": "G41-15",
+   "section": "G:41",
+   "board": 15,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "J972",
+     "H": "AQ8",
+     "D": "J8",
+     "C": "KT95"
+    },
+    "E": {
+     "S": "53",
+     "H": "K732",
+     "D": "KQT9",
+     "C": "J86"
+    },
+    "S": {
+     "S": "AK64",
+     "H": "T954",
+     "D": "A6",
+     "C": "AQ2"
+    },
+    "W": {
+     "S": "QT8",
+     "H": "J6",
+     "D": "75432",
+     "C": "743"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 3NT: utgångsstyrka utan fit.\nSyd: 4♠: partnern har visat fyra spader – vi har spaderfit.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1326683,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-SPADER",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-I-UTGANG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D2"
+  },
+  {
+   "id": "G41-16",
+   "section": "G:41",
+   "board": 16,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "K7",
+     "H": "AQ74",
+     "D": "Q84",
+     "C": "AT83"
+    },
+    "E": {
+     "S": "Q9852",
+     "H": "96",
+     "D": "AJT7",
+     "C": "K6"
+    },
+    "S": {
+     "S": "A64",
+     "H": "KJT2",
+     "D": "965",
+     "C": "J92"
+    },
+    "W": {
+     "S": "JT3",
+     "H": "853",
+     "D": "K32",
+     "C": "Q754"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3H",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 3♥: fyrkortsfit och invit.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1326922,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H9"
+  },
+  {
+   "id": "G41-17",
+   "section": "G:41",
+   "board": 17,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AK97",
+     "H": "AJ85",
+     "D": "K5",
+     "C": "763"
+    },
+    "E": {
+     "S": "652",
+     "H": "K64",
+     "D": "QJ76",
+     "C": "QT9"
+    },
+    "S": {
+     "S": "QT83",
+     "H": "Q7",
+     "D": "AT93",
+     "C": "K82"
+    },
+    "W": {
+     "S": "J4",
+     "H": "T932",
+     "D": "842",
+     "C": "AJ54"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 3NT: utgångsstyrka utan fit.\nNord: 4♠: partnern har visat fyra spader – vi har spaderfit.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick)."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1329336,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-SPADER",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-I-UTGANG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DQ"
+  },
+  {
+   "id": "G41-18",
+   "section": "G:41",
+   "board": 18,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "K543",
+     "H": "AK9",
+     "D": "AJ94",
+     "C": "97"
+    },
+    "E": {
+     "S": "JT98",
+     "H": "QT8",
+     "D": "753",
+     "C": "A42"
+    },
+    "S": {
+     "S": "A762",
+     "H": "J75",
+     "D": "T8",
+     "C": "K853"
+    },
+    "W": {
+     "S": "Q",
+     "H": "6432",
+     "D": "KQ62",
+     "C": "QJT6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3S",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♠: fyra spader, inte fyra hjärter.\nSyd: 3♠: fyrkortsfit och invit.\n\nSlutkontrakt: 3♠ av Nord (Nord–Syd). 3♠ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1330226,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H8"
+  },
+  {
+   "id": "G41-19",
+   "section": "G:41",
+   "board": 19,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "A843",
+     "H": "KJ43",
+     "D": "A97",
+     "C": "KQ"
+    },
+    "E": {
+     "S": "K2",
+     "H": "T76",
+     "D": "JT852",
+     "C": "T74"
+    },
+    "S": {
+     "S": "QT97",
+     "H": "Q82",
+     "D": "KQ3",
+     "C": "J92"
+    },
+    "W": {
+     "S": "J65",
+     "H": "A95",
+     "D": "64",
+     "C": "A8653"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 3NT: utgångsstyrka utan fit.\nNord: 4♠: partnern har visat fyra spader – vi har spaderfit.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1331456,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-SPADER",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DJ"
+  },
+  {
+   "id": "G41-20",
+   "section": "G:41",
+   "board": 20,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "983",
+     "H": "9752",
+     "D": "Q3",
+     "C": "AQ52"
+    },
+    "E": {
+     "S": "AJ54",
+     "H": "JT4",
+     "D": "T65",
+     "C": "873"
+    },
+    "S": {
+     "S": "KT76",
+     "H": "KQ6",
+     "D": "A42",
+     "C": "KJ9"
+    },
+    "W": {
+     "S": "Q2",
+     "H": "A83",
+     "D": "KJ987",
+     "C": "T64"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♠: fyra spader, inte fyra hjärter.\nNord: 2NT: invit utan fit.\nSyd: 3NT: accepterar inviten.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1331697,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D7"
+  },
+  {
+   "id": "G41-21",
+   "section": "G:41",
+   "board": 21,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "Q982",
+     "H": "AQ8",
+     "D": "T4",
+     "C": "T763"
+    },
+    "E": {
+     "S": "543",
+     "H": "JT54",
+     "D": "KJ92",
+     "C": "J8"
+    },
+    "S": {
+     "S": "KT76",
+     "H": "K732",
+     "D": "AQ6",
+     "C": "KQ"
+    },
+    "W": {
+     "S": "AJ",
+     "H": "96",
+     "D": "8753",
+     "C": "A9542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 2NT: invit utan fit.\nSyd: 4♠: partnern har visat fyra spader – vi har spaderfit.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1332953,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-SPADER",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D5"
+  },
+  {
+   "id": "G41-22",
+   "section": "G:41",
+   "board": 22,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "JT954",
+     "H": "KT765",
+     "D": "A7",
+     "C": "K"
+    },
+    "E": {
+     "S": "K63",
+     "H": "QJ3",
+     "D": "53",
+     "C": "98764"
+    },
+    "S": {
+     "S": "A72",
+     "H": "A9",
+     "D": "KQT4",
+     "C": "Q532"
+    },
+    "W": {
+     "S": "Q8",
+     "H": "842",
+     "D": "J9862",
+     "C": "AJT"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 3♠: femkortsfärg och utgångskrav.\nSyd: 4♠: trekortsstöd till partnerns femkortsfärg.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1333520,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN-54",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-5HO-UK",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-STOD5",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G41-23",
+   "section": "G:41",
+   "board": 23,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "K64",
+     "H": "9854",
+     "D": "Q92",
+     "C": "A73"
+    },
+    "E": {
+     "S": "A8",
+     "H": "T62",
+     "D": "AJT8",
+     "C": "Q985"
+    },
+    "S": {
+     "S": "QJ953",
+     "H": "AK",
+     "D": "K63",
+     "C": "KT2"
+    },
+    "W": {
+     "S": "T72",
+     "H": "QJ73",
+     "D": "754",
+     "C": "J64"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♠: fyra spader, inte fyra hjärter.\nNord: 2NT: invit utan fit.\nSyd: 3NT: accepterar inviten.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1334267,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H7"
+  },
+  {
+   "id": "G41-24",
+   "section": "G:41",
+   "board": 24,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AK54",
+     "H": "A76",
+     "D": "KT",
+     "C": "K765"
+    },
+    "E": {
+     "S": "T32",
+     "H": "QT853",
+     "D": "75",
+     "C": "Q83"
+    },
+    "S": {
+     "S": "J976",
+     "H": "94",
+     "D": "AQ82",
+     "C": "JT9"
+    },
+    "W": {
+     "S": "Q8",
+     "H": "KJ2",
+     "D": "J9643",
+     "C": "A42"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♠: fyra spader, inte fyra hjärter.\nSyd: 3♠: fyrkortsfit och invit.\nNord: Accepterar inviten.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1338777,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC-M",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S2"
+  },
+  {
+   "id": "G41-25",
+   "section": "G:41",
+   "board": 25,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AT2",
+     "H": "JT9",
+     "D": "AT9",
+     "C": "AK98"
+    },
+    "E": {
+     "S": "654",
+     "H": "72",
+     "D": "8743",
+     "C": "Q763"
+    },
+    "S": {
+     "S": "KQ87",
+     "H": "KQ854",
+     "D": "Q2",
+     "C": "T5"
+    },
+    "W": {
+     "S": "J93",
+     "H": "A63",
+     "D": "KJ65",
+     "C": "J42"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♦: ingen fyrkortshögfärg.\nSyd: 3♥: femkortsfärg och utgångskrav.\nNord: 4♥: trekortsstöd till partnerns femkortsfärg.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1339053,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN-54",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-5HO-UK",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-STOD5",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S3"
+  },
+  {
+   "id": "G41-26",
+   "section": "G:41",
+   "board": 26,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AJ98",
+     "H": "QJ42",
+     "D": "95",
+     "C": "AKQ"
+    },
+    "E": {
+     "S": "T73",
+     "H": "KT653",
+     "D": "KT2",
+     "C": "92"
+    },
+    "S": {
+     "S": "KQ54",
+     "H": "A",
+     "D": "AQJ87",
+     "C": "874"
+    },
+    "W": {
+     "S": "62",
+     "H": "987",
+     "D": "643",
+     "C": "JT653"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 3NT: utgångsstyrka utan fit.\nNord: 4♠: partnern har visat fyra spader – vi har spaderfit.\nSyd: 6♠: tillsammans 33–35 stp – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1345071,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-SPADER",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-LILLSLAM",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S3"
+  },
+  {
+   "id": "G41-27",
+   "section": "G:41",
+   "board": 27,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KJ7",
+     "H": "K932",
+     "D": "82",
+     "C": "J763"
+    },
+    "E": {
+     "S": "QT82",
+     "H": "QJ",
+     "D": "AT3",
+     "C": "Q852"
+    },
+    "S": {
+     "S": "A93",
+     "H": "A865",
+     "D": "J954",
+     "C": "AK"
+    },
+    "W": {
+     "S": "654",
+     "H": "T74",
+     "D": "KQ76",
+     "C": "T94"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 3♥: fyrkortsfit och invit.\nSyd: Accepterar inviten.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1346814,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC-M",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DK"
+  },
+  {
+   "id": "G41-28",
+   "section": "G:41",
+   "board": 28,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "QJ83",
+     "H": "854",
+     "D": "K76",
+     "C": "K84"
+    },
+    "E": {
+     "S": "54",
+     "H": "QJ3",
+     "D": "QJ42",
+     "C": "A532"
+    },
+    "S": {
+     "S": "AKT92",
+     "H": "A6",
+     "D": "A85",
+     "C": "QT9"
+    },
+    "W": {
+     "S": "76",
+     "H": "KT972",
+     "D": "T93",
+     "C": "J76"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♠: fyra spader, inte fyra hjärter.\nNord: 3♠: fyrkortsfit och invit.\nSyd: Accepterar inviten.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1352648,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC-M",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S7"
+  },
+  {
+   "id": "G41-29",
+   "section": "G:41",
+   "board": 29,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q9763",
+     "H": "A876",
+     "D": "8",
+     "C": "AT9"
+    },
+    "E": {
+     "S": "KJ852",
+     "H": "J3",
+     "D": "QT743",
+     "C": "2"
+    },
+    "S": {
+     "S": "AT4",
+     "H": "KQ",
+     "D": "A52",
+     "C": "KJ743"
+    },
+    "W": {
+     "S": "",
+     "H": "T9542",
+     "D": "KJ96",
+     "C": "Q865"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 3♠: femkortsfärg och utgångskrav.\nSyd: 4♠: trekortsstöd till partnerns femkortsfärg.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1359752,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN-54",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-5HO-UK",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-STOD5",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C2"
+  },
+  {
+   "id": "G41-30",
+   "section": "G:41",
+   "board": 30,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KT93",
+     "H": "Q9853",
+     "D": "6",
+     "C": "KQ9"
+    },
+    "E": {
+     "S": "7652",
+     "H": "K76",
+     "D": "84",
+     "C": "T652"
+    },
+    "S": {
+     "S": "Q4",
+     "H": "AT4",
+     "D": "AQT53",
+     "C": "A73"
+    },
+    "W": {
+     "S": "AJ8",
+     "H": "J2",
+     "D": "KJ972",
+     "C": "J84"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 3♥: femkortsfärg och utgångskrav.\nSyd: 4♥: trekortsstöd till partnerns femkortsfärg.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1361595,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN-54",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-5HO-UK",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-STOD5",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C5"
+  },
+  {
+   "id": "G41-31",
+   "section": "G:41",
+   "board": 31,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AKJ65",
+     "H": "Q874",
+     "D": "J82",
+     "C": "3"
+    },
+    "E": {
+     "S": "987",
+     "H": "T93",
+     "D": "K75",
+     "C": "T862"
+    },
+    "S": {
+     "S": "QT2",
+     "H": "A2",
+     "D": "Q63",
+     "C": "AKQ95"
+    },
+    "W": {
+     "S": "43",
+     "H": "KJ65",
+     "D": "AT94",
+     "C": "J74"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 3♠: femkortsfärg och utgångskrav.\nSyd: 4♠: trekortsstöd till partnerns femkortsfärg.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1362973,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN-54",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-5HO-UK",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-STOD5",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S7"
+  },
+  {
+   "id": "G41-32",
+   "section": "G:41",
+   "board": 32,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "A73",
+     "H": "QJ32",
+     "D": "JT7",
+     "C": "832"
+    },
+    "E": {
+     "S": "T84",
+     "H": "954",
+     "D": "Q9863",
+     "C": "KQ"
+    },
+    "S": {
+     "S": "KQ5",
+     "H": "KT87",
+     "D": "K42",
+     "C": "AT6"
+    },
+    "W": {
+     "S": "J962",
+     "H": "A6",
+     "D": "A5",
+     "C": "J9754"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3H",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 3♥: fyrkortsfit och invit.\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1363395,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C4"
+  },
+  {
+   "id": "G41-33",
+   "section": "G:41",
+   "board": 33,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "T95",
+     "H": "AKQT4",
+     "D": "K65",
+     "C": "K3"
+    },
+    "E": {
+     "S": "Q8763",
+     "H": "J76",
+     "D": "73",
+     "C": "A84"
+    },
+    "S": {
+     "S": "J2",
+     "H": "9532",
+     "D": "A94",
+     "C": "QJ92"
+    },
+    "W": {
+     "S": "AK4",
+     "H": "8",
+     "D": "QJT82",
+     "C": "T765"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 3♥: fyrkortsfit och invit.\nNord: Accepterar inviten.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1717907,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-ACC-M",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S3"
+  },
+  {
+   "id": "G41-34",
+   "section": "G:41",
+   "board": 34,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AKQ4",
+     "H": "JT943",
+     "D": "AT9",
+     "C": "2"
+    },
+    "E": {
+     "S": "J7",
+     "H": "52",
+     "D": "K7543",
+     "C": "JT96"
+    },
+    "S": {
+     "S": "852",
+     "H": "AQ7",
+     "D": "QJ",
+     "C": "AQ843"
+    },
+    "W": {
+     "S": "T963",
+     "H": "K86",
+     "D": "862",
+     "C": "K75"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 3♥: femkortsfärg och utgångskrav.\nSyd: 4♥: trekortsstöd till partnerns femkortsfärg.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1721435,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN-54",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-NEJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-5HO-UK",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-STOD5",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CJ"
+  },
+  {
+   "id": "G41-35",
+   "section": "G:41",
+   "board": 35,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "Q754",
+     "H": "A974",
+     "D": "QJ7",
+     "C": "AQ"
+    },
+    "E": {
+     "S": "A62",
+     "H": "T82",
+     "D": "A53",
+     "C": "7542"
+    },
+    "S": {
+     "S": "JT98",
+     "H": "J63",
+     "D": "K9",
+     "C": "KJT8"
+    },
+    "W": {
+     "S": "K3",
+     "H": "KQ5",
+     "D": "T8642",
+     "C": "963"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3S",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 2NT: invit utan fit.\nNord: 3♠: partnern har visat fyra spader – vi har spaderfit.\n\nSlutkontrakt: 3♠ av Nord (Nord–Syd). 3♠ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1723933,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-SPADER",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C4"
+  },
+  {
+   "id": "G41-36",
+   "section": "G:41",
+   "board": 36,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AQ98",
+     "H": "Q3",
+     "D": "KT43",
+     "C": "A95"
+    },
+    "E": {
+     "S": "J7",
+     "H": "7542",
+     "D": "AJ",
+     "C": "KQT76"
+    },
+    "S": {
+     "S": "KT62",
+     "H": "A9",
+     "D": "652",
+     "C": "J842"
+    },
+    "W": {
+     "S": "543",
+     "H": "KJT86",
+     "D": "Q987",
+     "C": "3"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3S",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♠: fyra spader, inte fyra hjärter.\nSyd: 3♠: fyrkortsfit och invit.\n\nSlutkontrakt: 3♠ av Nord (Nord–Syd). 3♠ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1729566,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CK"
+  },
+  {
+   "id": "G41-37",
+   "section": "G:41",
+   "board": 37,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "T654",
+     "H": "KQT4",
+     "D": "K42",
+     "C": "65"
+    },
+    "E": {
+     "S": "A932",
+     "H": "75",
+     "D": "JT86",
+     "C": "J83"
+    },
+    "S": {
+     "S": "KJ",
+     "H": "AJ82",
+     "D": "A95",
+     "C": "QT97"
+    },
+    "W": {
+     "S": "Q87",
+     "H": "963",
+     "D": "Q73",
+     "C": "AK42"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3H",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 3♥: fyrkortsfit och invit.\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1737469,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CA"
+  },
+  {
+   "id": "G41-38",
+   "section": "G:41",
+   "board": 38,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQ85",
+     "H": "6543",
+     "D": "KJ2",
+     "C": "AJ"
+    },
+    "E": {
+     "S": "72",
+     "H": "AJ8",
+     "D": "A85",
+     "C": "Q9865"
+    },
+    "S": {
+     "S": "K643",
+     "H": "T9",
+     "D": "Q94",
+     "C": "KT74"
+    },
+    "W": {
+     "S": "JT9",
+     "H": "KQ72",
+     "D": "T763",
+     "C": "32"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3S",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg.\nNord: 2♥: fyra hjärter (kan också ha fyra spader).\nSyd: 2NT: invit utan fit.\nNord: 3♠: partnern har visat fyra spader – vi har spaderfit.\n\nSlutkontrakt: 3♠ av Nord (Nord–Syd). 3♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1741100,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-SPADER",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S7"
+  },
+  {
+   "id": "G41-39",
+   "section": "G:41",
+   "board": 39,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "KJT6",
+     "H": "9",
+     "D": "A632",
+     "C": "JT85"
+    },
+    "E": {
+     "S": "4",
+     "H": "KT872",
+     "D": "T874",
+     "C": "Q76"
+    },
+    "S": {
+     "S": "A972",
+     "H": "Q643",
+     "D": "KQ5",
+     "C": "A3"
+    },
+    "W": {
+     "S": "Q853",
+     "H": "AJ5",
+     "D": "J9",
+     "C": "K942"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♥: fyra hjärter (kan också ha fyra spader).\nNord: 2NT: invit utan fit.\nSyd: 3♠: partnern har visat fyra spader – vi har spaderfit.\nNord: 4♠: tillsammans 26–28 stp – utgång.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "svår",
+    "seed": 1768710,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-HJ",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-2NT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-SPADER",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C4"
+  },
+  {
+   "id": "G41-40",
+   "section": "G:41",
+   "board": 40,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KQ72",
+     "H": "QJ64",
+     "D": "42",
+     "C": "742"
+    },
+    "E": {
+     "S": "T9",
+     "H": "T873",
+     "D": "A83",
+     "C": "KQ65"
+    },
+    "S": {
+     "S": "AJ53",
+     "H": "AK5",
+     "D": "KT96",
+     "C": "98"
+    },
+    "W": {
+     "S": "864",
+     "H": "92",
+     "D": "QJ75",
+     "C": "AJT3"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3S",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♠: fyra spader, inte fyra hjärter.\nNord: 3♠: fyrkortsfit och invit.\n\nSlutkontrakt: 3♠ av Syd (Nord–Syd). 3♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Stayman – invit och utgång med fit",
+    "difficulty": "medel",
+    "seed": 1773690,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-STAYMAN",
+     "MH-PASS-TYST-PARTNER",
+     "NT-ST-SP",
+     "MH-PASS-TYST-PARTNER",
+     "ST-R-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "ST-O-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DQ"
+  }
+ ]
+}

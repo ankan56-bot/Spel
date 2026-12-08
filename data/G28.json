@@ -1,0 +1,3543 @@
+{
+ "section": "G28",
+ "source": "Budmotorn (generator)",
+ "engine": "budmotor-2",
+ "theme": "Svag tvåa – svar",
+ "deals": [
+  {
+   "id": "G28-1",
+   "section": "G:28",
+   "board": 1,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KQ",
+     "H": "K976",
+     "D": "K8632",
+     "C": "Q8"
+    },
+    "E": {
+     "S": "A832",
+     "H": "T",
+     "D": "JT5",
+     "C": "KT432"
+    },
+    "S": {
+     "S": "T",
+     "H": "AQJ842",
+     "D": "Q7",
+     "C": "J976"
+    },
+    "W": {
+     "S": "J97654",
+     "H": "53",
+     "D": "A94",
+     "C": "A5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 4♥: minst dubbeltonstöd och 17+ stödpoäng – slutbud.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1214026,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H5"
+  },
+  {
+   "id": "G28-2",
+   "section": "G:28",
+   "board": 2,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AQT865",
+     "H": "T2",
+     "D": "7",
+     "C": "JT42"
+    },
+    "E": {
+     "S": "432",
+     "H": "A975",
+     "D": "K8",
+     "C": "8753"
+    },
+    "S": {
+     "S": "KJ97",
+     "H": "Q64",
+     "D": "A42",
+     "C": "KQ9"
+    },
+    "W": {
+     "S": "",
+     "H": "KJ83",
+     "D": "QJT9653",
+     "C": "A6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 4♠: minst dubbeltonstöd och 17+ stödpoäng – slutbud.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1214539,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S2"
+  },
+  {
+   "id": "G28-3",
+   "section": "G:28",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "K864",
+     "H": "J643",
+     "D": "84",
+     "C": "AK6"
+    },
+    "E": {
+     "S": "JT",
+     "H": "AK952",
+     "D": "QJ2",
+     "C": "Q98"
+    },
+    "S": {
+     "S": "AQ9532",
+     "H": "8",
+     "D": "A75",
+     "C": "T32"
+    },
+    "W": {
+     "S": "7",
+     "H": "QT7",
+     "D": "KT963",
+     "C": "J754"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♠: invit, minst dubbeltonstöd och 14–16 stödpoäng.\nSyd: Accepterar inviten med 8–10 hp.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1215520,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D9"
+  },
+  {
+   "id": "G28-4",
+   "section": "G:28",
+   "board": 4,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "K6",
+     "H": "AJ74",
+     "D": "AJ84",
+     "C": "J42"
+    },
+    "E": {
+     "S": "QT8542",
+     "H": "",
+     "D": "76",
+     "C": "AT986"
+    },
+    "S": {
+     "S": "",
+     "H": "KQ9653",
+     "D": "QT52",
+     "C": "Q53"
+    },
+    "W": {
+     "S": "AJ973",
+     "H": "T82",
+     "D": "K93",
+     "C": "K7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 4♥: minst dubbeltonstöd och 17+ stödpoäng – slutbud.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1215581,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H2"
+  },
+  {
+   "id": "G28-5",
+   "section": "G:28",
+   "board": 5,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "Q3",
+     "H": "J873",
+     "D": "K9864",
+     "C": "AK"
+    },
+    "E": {
+     "S": "A982",
+     "H": "5",
+     "D": "AQJ72",
+     "C": "Q53"
+    },
+    "S": {
+     "S": "K54",
+     "H": "AQT964",
+     "D": "T53",
+     "C": "4"
+    },
+    "W": {
+     "S": "JT76",
+     "H": "K2",
+     "D": "",
+     "C": "JT98762"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 4♥: minst dubbeltonstöd och 17+ stödpoäng – slutbud.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1216786,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CJ"
+  },
+  {
+   "id": "G28-6",
+   "section": "G:28",
+   "board": 6,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AK6",
+     "H": "J",
+     "D": "KT9643",
+     "C": "AT7"
+    },
+    "E": {
+     "S": "J873",
+     "H": "A82",
+     "D": "J7",
+     "C": "KJ62"
+    },
+    "S": {
+     "S": "Q4",
+     "H": "KQT974",
+     "D": "5",
+     "C": "Q943"
+    },
+    "W": {
+     "S": "T952",
+     "H": "653",
+     "D": "AQ82",
+     "C": "85"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3H",
+    "declarer": "S",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♦: sexkortsfärg och 15+ hp – rondkrav.\nSyd: Bjuder om hjärter utan stöd.\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). 3♥ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1217294,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-NYFARG",
+     "MH-PASS-TYST-PARTNER",
+     "W2-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H3"
+  },
+  {
+   "id": "G28-7",
+   "section": "G:28",
+   "board": 7,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "43",
+     "H": "KJ9852",
+     "D": "QJ8",
+     "C": "62"
+    },
+    "E": {
+     "S": "QT",
+     "H": "Q",
+     "D": "AKT73",
+     "C": "QT984"
+    },
+    "S": {
+     "S": "AK876",
+     "H": "A63",
+     "D": "962",
+     "C": "J5"
+    },
+    "W": {
+     "S": "J952",
+     "H": "T74",
+     "D": "54",
+     "C": "AK73"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3H",
+    "declarer": "N",
+    "explanation": "Nord: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3♥: invit, minst dubbeltonstöd och 14–16 stödpoäng.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♥ en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1217377,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DA"
+  },
+  {
+   "id": "G28-8",
+   "section": "G:28",
+   "board": 8,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "Q92",
+     "H": "K5",
+     "D": "KJT963",
+     "C": "85"
+    },
+    "E": {
+     "S": "KJ4",
+     "H": "AT73",
+     "D": "84",
+     "C": "J732"
+    },
+    "S": {
+     "S": "A863",
+     "H": "J82",
+     "D": "A5",
+     "C": "KQ94"
+    },
+    "W": {
+     "S": "T75",
+     "H": "Q964",
+     "D": "Q72",
+     "C": "AT6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3♦: invit, minst dubbeltonstöd och 14–16 stödpoäng.\nNord: Accepterar inviten med 8–10 hp.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1217892,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H7"
+  },
+  {
+   "id": "G28-9",
+   "section": "G:28",
+   "board": 9,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQJ952",
+     "H": "4",
+     "D": "54",
+     "C": "J986"
+    },
+    "E": {
+     "S": "K84",
+     "H": "JT83",
+     "D": "JT63",
+     "C": "AT"
+    },
+    "S": {
+     "S": "T6",
+     "H": "AQ96",
+     "D": "A92",
+     "C": "KQ74"
+    },
+    "W": {
+     "S": "73",
+     "H": "K752",
+     "D": "KQ87",
+     "C": "532"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3♠: invit, minst dubbeltonstöd och 14–16 stödpoäng.\nNord: Accepterar inviten med 8–10 hp.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1218628,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HJ"
+  },
+  {
+   "id": "G28-10",
+   "section": "G:28",
+   "board": 10,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "85",
+     "H": "873",
+     "D": "QJT872",
+     "C": "A3"
+    },
+    "E": {
+     "S": "T64",
+     "H": "AJT",
+     "D": "K65",
+     "C": "K764"
+    },
+    "S": {
+     "S": "KJ3",
+     "H": "KQ5",
+     "D": "A43",
+     "C": "JT52"
+    },
+    "W": {
+     "S": "AQ972",
+     "H": "9642",
+     "D": "9",
+     "C": "Q98"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3D",
+    "declarer": "N",
+    "explanation": "Nord: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3♦: invit, minst dubbeltonstöd och 14–16 stödpoäng.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). 3♦ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1219222,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C6"
+  },
+  {
+   "id": "G28-11",
+   "section": "G:28",
+   "board": 11,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KJ9842",
+     "H": "K5",
+     "D": "87",
+     "C": "J98"
+    },
+    "E": {
+     "S": "53",
+     "H": "6",
+     "D": "JT965",
+     "C": "AQT76"
+    },
+    "S": {
+     "S": "A7",
+     "H": "AJ9743",
+     "D": "KQ3",
+     "C": "43"
+    },
+    "W": {
+     "S": "QT6",
+     "H": "QT82",
+     "D": "A42",
+     "C": "K52"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3♠: invit, minst dubbeltonstöd och 14–16 stödpoäng.\nNord: Accepterar inviten med 8–10 hp.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick)."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1219280,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H6"
+  },
+  {
+   "id": "G28-12",
+   "section": "G:28",
+   "board": 12,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "QJ653",
+     "H": "JT5",
+     "D": "QT",
+     "C": "AK2"
+    },
+    "E": {
+     "S": "K97",
+     "H": "A643",
+     "D": "K2",
+     "C": "J986"
+    },
+    "S": {
+     "S": "T8",
+     "H": "KQ9872",
+     "D": "J73",
+     "C": "T7"
+    },
+    "W": {
+     "S": "A42",
+     "H": "",
+     "D": "A98654",
+     "C": "Q543"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3H",
+    "declarer": "S",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♥: invit, minst dubbeltonstöd och 14–16 stödpoäng.\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♥ en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1220036,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C4"
+  },
+  {
+   "id": "G28-13",
+   "section": "G:28",
+   "board": 13,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AQ",
+     "H": "K63",
+     "D": "8762",
+     "C": "AT94"
+    },
+    "E": {
+     "S": "J96",
+     "H": "87",
+     "D": "KQ54",
+     "C": "KQ62"
+    },
+    "S": {
+     "S": "T54",
+     "H": "QJT954",
+     "D": "A",
+     "C": "J83"
+    },
+    "W": {
+     "S": "K8732",
+     "H": "A2",
+     "D": "JT93",
+     "C": "75"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♥: invit, minst dubbeltonstöd och 14–16 stödpoäng.\nSyd: Accepterar inviten med 8–10 hp.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1220371,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DJ"
+  },
+  {
+   "id": "G28-14",
+   "section": "G:28",
+   "board": 14,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AKT765",
+     "H": "A87",
+     "D": "63",
+     "C": "J4"
+    },
+    "E": {
+     "S": "842",
+     "H": "4",
+     "D": "A972",
+     "C": "K7632"
+    },
+    "S": {
+     "S": "Q93",
+     "H": "KJT652",
+     "D": "85",
+     "C": "A9"
+    },
+    "W": {
+     "S": "J",
+     "H": "Q93",
+     "D": "KQJT4",
+     "C": "QT85"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♥: invit, minst dubbeltonstöd och 14–16 stödpoäng.\nSyd: Accepterar inviten med 8–10 hp.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1220780,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "SJ"
+  },
+  {
+   "id": "G28-15",
+   "section": "G:28",
+   "board": 15,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "73",
+     "H": "K964",
+     "D": "AQJ82",
+     "C": "T8"
+    },
+    "E": {
+     "S": "QJ84",
+     "H": "85",
+     "D": "K3",
+     "C": "AJ943"
+    },
+    "S": {
+     "S": "K",
+     "H": "AQJT73",
+     "D": "954",
+     "C": "652"
+    },
+    "W": {
+     "S": "AT9652",
+     "H": "2",
+     "D": "T76",
+     "C": "KQ7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♥: invit, minst dubbeltonstöd och 14–16 stödpoäng.\nSyd: Accepterar inviten med 8–10 hp.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1221482,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CK"
+  },
+  {
+   "id": "G28-16",
+   "section": "G:28",
+   "board": 16,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "A98",
+     "H": "AJ96",
+     "D": "A953",
+     "C": "75"
+    },
+    "E": {
+     "S": "K73",
+     "H": "T432",
+     "D": "KQ",
+     "C": "AT62"
+    },
+    "S": {
+     "S": "QJT642",
+     "H": "",
+     "D": "8762",
+     "C": "K98"
+    },
+    "W": {
+     "S": "5",
+     "H": "KQ875",
+     "D": "JT4",
+     "C": "QJ43"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3S",
+    "declarer": "S",
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♠: invit, minst dubbeltonstöd och 14–16 stödpoäng.\n\nSlutkontrakt: 3♠ av Syd (Nord–Syd). 3♠ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1222529,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HK"
+  },
+  {
+   "id": "G28-17",
+   "section": "G:28",
+   "board": 17,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "J2",
+     "H": "A9765",
+     "D": "AJT",
+     "C": "QJ6"
+    },
+    "E": {
+     "S": "A6",
+     "H": "QJT82",
+     "D": "654",
+     "C": "873"
+    },
+    "S": {
+     "S": "Q54",
+     "H": "K4",
+     "D": "KQ9832",
+     "C": "42"
+    },
+    "W": {
+     "S": "KT9873",
+     "H": "3",
+     "D": "7",
+     "C": "AKT95"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♦: invit, minst dubbeltonstöd och 14–16 stödpoäng.\nSyd: Accepterar inviten med 8–10 hp.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1222586,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S9"
+  },
+  {
+   "id": "G28-18",
+   "section": "G:28",
+   "board": 18,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "JT2",
+     "H": "742",
+     "D": "AQT974",
+     "C": "Q"
+    },
+    "E": {
+     "S": "4",
+     "H": "QT65",
+     "D": "J2",
+     "C": "976542"
+    },
+    "S": {
+     "S": "AK853",
+     "H": "KJ8",
+     "D": "853",
+     "C": "K8"
+    },
+    "W": {
+     "S": "Q976",
+     "H": "A93",
+     "D": "K6",
+     "C": "AJT3"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Nord: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3♦: invit, minst dubbeltonstöd och 14–16 stödpoäng.\nNord: Accepterar inviten med 8–10 hp.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1222616,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-ACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C4"
+  },
+  {
+   "id": "G28-19",
+   "section": "G:28",
+   "board": 19,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "J52",
+     "H": "T6",
+     "D": "KQ9763",
+     "C": "T4"
+    },
+    "E": {
+     "S": "A7",
+     "H": "J75",
+     "D": "J854",
+     "C": "Q976"
+    },
+    "S": {
+     "S": "KQ3",
+     "H": "AK4",
+     "D": "AT2",
+     "C": "A832"
+    },
+    "W": {
+     "S": "T9864",
+     "H": "Q9832",
+     "D": "",
+     "C": "KJ5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1222781,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "ST"
+  },
+  {
+   "id": "G28-20",
+   "section": "G:28",
+   "board": 20,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "T53",
+     "H": "T",
+     "D": "AKJ854",
+     "C": "752"
+    },
+    "E": {
+     "S": "KQ92",
+     "H": "J6",
+     "D": "93",
+     "C": "KT843"
+    },
+    "S": {
+     "S": "AJ764",
+     "H": "AK532",
+     "D": "T",
+     "C": "AQ"
+    },
+    "W": {
+     "S": "8",
+     "H": "Q9874",
+     "D": "Q762",
+     "C": "J96"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1222845,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H4"
+  },
+  {
+   "id": "G28-21",
+   "section": "G:28",
+   "board": 21,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "5",
+     "H": "T97",
+     "D": "AQJ532",
+     "C": "642"
+    },
+    "E": {
+     "S": "84",
+     "H": "AQ542",
+     "D": "8",
+     "C": "QT985"
+    },
+    "S": {
+     "S": "AQJ32",
+     "H": "K86",
+     "D": "K96",
+     "C": "J3"
+    },
+    "W": {
+     "S": "KT976",
+     "H": "J3",
+     "D": "T74",
+     "C": "AK7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3D",
+    "declarer": "N",
+    "explanation": "Nord: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3♦: invit, minst dubbeltonstöd och 14–16 stödpoäng.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). 3♦ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1225646,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C9"
+  },
+  {
+   "id": "G28-22",
+   "section": "G:28",
+   "board": 22,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "T2",
+     "H": "75",
+     "D": "AKQ43",
+     "C": "AJ62"
+    },
+    "E": {
+     "S": "6",
+     "H": "AT4",
+     "D": "8765",
+     "C": "KQT73"
+    },
+    "S": {
+     "S": "KQ9874",
+     "H": "Q98",
+     "D": "9",
+     "C": "985"
+    },
+    "W": {
+     "S": "AJ53",
+     "H": "KJ632",
+     "D": "JT2",
+     "C": "4"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3S",
+    "declarer": "S",
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♠: invit, minst dubbeltonstöd och 14–16 stödpoäng.\n\nSlutkontrakt: 3♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♠ en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1226733,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C4"
+  },
+  {
+   "id": "G28-23",
+   "section": "G:28",
+   "board": 23,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "T4",
+     "H": "65",
+     "D": "KJT754",
+     "C": "KT3"
+    },
+    "E": {
+     "S": "QJ3",
+     "H": "JT82",
+     "D": "83",
+     "C": "AJ95"
+    },
+    "S": {
+     "S": "AK75",
+     "H": "AQ4",
+     "D": "A96",
+     "C": "Q64"
+    },
+    "W": {
+     "S": "9862",
+     "H": "K973",
+     "D": "Q2",
+     "C": "872"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1226959,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S6"
+  },
+  {
+   "id": "G28-24",
+   "section": "G:28",
+   "board": 24,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AQT962",
+     "H": "J9",
+     "D": "J53",
+     "C": "T9"
+    },
+    "E": {
+     "S": "K8",
+     "H": "6542",
+     "D": "AT",
+     "C": "QJ763"
+    },
+    "S": {
+     "S": "J43",
+     "H": "AK87",
+     "D": "Q87",
+     "C": "AK2"
+    },
+    "W": {
+     "S": "75",
+     "H": "QT3",
+     "D": "K9642",
+     "C": "854"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 4♠: minst dubbeltonstöd och 17+ stödpoäng – slutbud.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1227450,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CQ"
+  },
+  {
+   "id": "G28-25",
+   "section": "G:28",
+   "board": 25,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQJT82",
+     "H": "65",
+     "D": "J74",
+     "C": "J9"
+    },
+    "E": {
+     "S": "43",
+     "H": "JT93",
+     "D": "Q9",
+     "C": "T7642"
+    },
+    "S": {
+     "S": "K95",
+     "H": "K872",
+     "D": "AK63",
+     "C": "K3"
+    },
+    "W": {
+     "S": "76",
+     "H": "AQ4",
+     "D": "T852",
+     "C": "AQ85"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 4♠: minst dubbeltonstöd och 17+ stödpoäng – slutbud.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick)."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1229399,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HJ"
+  },
+  {
+   "id": "G28-26",
+   "section": "G:28",
+   "board": 26,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "A65",
+     "H": "AKJ2",
+     "D": "T6",
+     "C": "KJT6"
+    },
+    "E": {
+     "S": "KQ3",
+     "H": "Q643",
+     "D": "J9",
+     "C": "A982"
+    },
+    "S": {
+     "S": "72",
+     "H": "87",
+     "D": "AQ7543",
+     "C": "543"
+    },
+    "W": {
+     "S": "JT984",
+     "H": "T95",
+     "D": "K82",
+     "C": "Q7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3D",
+    "declarer": "S",
+    "explanation": "Syd: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♦: invit, minst dubbeltonstöd och 14–16 stödpoäng.\n\nSlutkontrakt: 3♦ av Syd (Nord–Syd). 3♦ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1231635,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "SJ"
+  },
+  {
+   "id": "G28-27",
+   "section": "G:28",
+   "board": 27,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "73",
+     "H": "AT97",
+     "D": "KQ3",
+     "C": "KQ63"
+    },
+    "E": {
+     "S": "A",
+     "H": "KJ8543",
+     "D": "J7",
+     "C": "A854"
+    },
+    "S": {
+     "S": "KQJT96",
+     "H": "62",
+     "D": "T9642",
+     "C": ""
+    },
+    "W": {
+     "S": "8542",
+     "H": "Q",
+     "D": "A85",
+     "C": "JT972"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3S",
+    "declarer": "S",
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♠: invit, minst dubbeltonstöd och 14–16 stödpoäng.\n\nSlutkontrakt: 3♠ av Syd (Nord–Syd). 3♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1233049,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G28-28",
+   "section": "G:28",
+   "board": 28,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AKT64",
+     "H": "J98",
+     "D": "K7",
+     "C": "J42"
+    },
+    "E": {
+     "S": "8",
+     "H": "AT64",
+     "D": "T953",
+     "C": "AQ93"
+    },
+    "S": {
+     "S": "932",
+     "H": "KQ7532",
+     "D": "Q84",
+     "C": "7"
+    },
+    "W": {
+     "S": "QJ75",
+     "H": "",
+     "D": "AJ62",
+     "C": "KT865"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3H",
+    "declarer": "S",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♥: invit, minst dubbeltonstöd och 14–16 stödpoäng.\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♥ en straff om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1234762,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "W2-AVSLAG",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "SQ"
+  },
+  {
+   "id": "G28-29",
+   "section": "G:28",
+   "board": 29,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "2",
+     "H": "Q983",
+     "D": "AKQ2",
+     "C": "AKT3"
+    },
+    "E": {
+     "S": "Q7",
+     "H": "742",
+     "D": "9854",
+     "C": "J864"
+    },
+    "S": {
+     "S": "AJT963",
+     "H": "T6",
+     "D": "T76",
+     "C": "Q5"
+    },
+    "W": {
+     "S": "K854",
+     "H": "AKJ5",
+     "D": "J3",
+     "C": "972"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1239508,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D5"
+  },
+  {
+   "id": "G28-30",
+   "section": "G:28",
+   "board": 30,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AQJ954",
+     "H": "72",
+     "D": "J843",
+     "C": "4"
+    },
+    "E": {
+     "S": "K6",
+     "H": "T96",
+     "D": "KT",
+     "C": "KJT963"
+    },
+    "S": {
+     "S": "8",
+     "H": "AKQ543",
+     "D": "A5",
+     "C": "AQ52"
+    },
+    "W": {
+     "S": "T732",
+     "H": "J8",
+     "D": "Q9762",
+     "C": "87"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1241872,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D2"
+  },
+  {
+   "id": "G28-31",
+   "section": "G:28",
+   "board": 31,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AQJT98",
+     "H": "92",
+     "D": "T9",
+     "C": "J97"
+    },
+    "E": {
+     "S": "75",
+     "H": "AJ6543",
+     "D": "K643",
+     "C": "8"
+    },
+    "S": {
+     "S": "4",
+     "H": "KQ8",
+     "D": "AQ52",
+     "C": "AK632"
+    },
+    "W": {
+     "S": "K632",
+     "H": "T7",
+     "D": "J87",
+     "C": "QT54"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1250940,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C5"
+  },
+  {
+   "id": "G28-32",
+   "section": "G:28",
+   "board": 32,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQ72",
+     "H": "AQ4",
+     "D": "KQ",
+     "C": "AKJT"
+    },
+    "E": {
+     "S": "54",
+     "H": "KJ93",
+     "D": "52",
+     "C": "98432"
+    },
+    "S": {
+     "S": "KJ9863",
+     "H": "8",
+     "D": "964",
+     "C": "Q75"
+    },
+    "W": {
+     "S": "T",
+     "H": "T7652",
+     "D": "AJT873",
+     "C": "6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6S",
+    "declarer": "S",
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 4NT: essfråga – slam är möjlig.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "svår",
+    "seed": 1254760,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C6"
+  },
+  {
+   "id": "G28-33",
+   "section": "G:28",
+   "board": 33,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "K",
+     "H": "AQT873",
+     "D": "AK4",
+     "C": "J85"
+    },
+    "E": {
+     "S": "A9875",
+     "H": "J42",
+     "D": "987",
+     "C": "97"
+    },
+    "S": {
+     "S": "QT2",
+     "H": "5",
+     "D": "QJT632",
+     "C": "KT4"
+    },
+    "W": {
+     "S": "J643",
+     "H": "K96",
+     "D": "5",
+     "C": "AQ632"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 2♥: sexkortsfärg och 15+ hp – rondkrav.\nSyd: Bjuder om ruter utan stöd.\nNord: 3♥: tillsammans 25–29 stp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 24–27 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "svår",
+    "seed": 1263727,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-NYFARG",
+     "MH-PASS-TYST-PARTNER",
+     "W2-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C2"
+  },
+  {
+   "id": "G28-34",
+   "section": "G:28",
+   "board": 34,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AK4",
+     "H": "J",
+     "D": "K82",
+     "C": "AKQT95"
+    },
+    "E": {
+     "S": "QT2",
+     "H": "76",
+     "D": "A7654",
+     "C": "876"
+    },
+    "S": {
+     "S": "J65",
+     "H": "AQT432",
+     "D": "T3",
+     "C": "32"
+    },
+    "W": {
+     "S": "9873",
+     "H": "K985",
+     "D": "QJ9",
+     "C": "J4"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1301996,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D4"
+  },
+  {
+   "id": "G28-35",
+   "section": "G:28",
+   "board": 35,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "6",
+     "H": "KJT953",
+     "D": "A652",
+     "C": "J7"
+    },
+    "E": {
+     "S": "9854",
+     "H": "64",
+     "D": "QJ7",
+     "C": "Q432"
+    },
+    "S": {
+     "S": "AQJ2",
+     "H": "8",
+     "D": "K4",
+     "C": "AK9865"
+    },
+    "W": {
+     "S": "KT73",
+     "H": "AQ72",
+     "D": "T983",
+     "C": "T"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1308035,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DT"
+  },
+  {
+   "id": "G28-36",
+   "section": "G:28",
+   "board": 36,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AQ8",
+     "H": "K7",
+     "D": "AQ32",
+     "C": "AK76"
+    },
+    "E": {
+     "S": "T6",
+     "H": "A95",
+     "D": "64",
+     "C": "QT8543"
+    },
+    "S": {
+     "S": "KJ9743",
+     "H": "T42",
+     "D": "J75",
+     "C": "J"
+    },
+    "W": {
+     "S": "52",
+     "H": "QJ863",
+     "D": "KT98",
+     "C": "92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5S",
+    "declarer": "S",
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 4NT: essfråga – slam är möjlig.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1311227,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-SLAM",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G28-37",
+   "section": "G:28",
+   "board": 37,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "8",
+     "H": "KQT764",
+     "D": "AQT2",
+     "C": "AT"
+    },
+    "E": {
+     "S": "JT7",
+     "H": "J8",
+     "D": "J9753",
+     "C": "K43"
+    },
+    "S": {
+     "S": "KQ9643",
+     "H": "A92",
+     "D": "6",
+     "C": "987"
+    },
+    "W": {
+     "S": "A52",
+     "H": "53",
+     "D": "K84",
+     "C": "QJ652"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 3♥: sexkortsfärg och 15+ hp – rondkrav.\nSyd: Stöd i hjärter med minst tre kort.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "medel",
+    "seed": 1620453,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-NYFARG",
+     "MH-PASS-TYST-PARTNER",
+     "W2-STOD-NY",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "SJ"
+  },
+  {
+   "id": "G28-38",
+   "section": "G:28",
+   "board": 38,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "64",
+     "H": "AK8765",
+     "D": "T872",
+     "C": "2"
+    },
+    "E": {
+     "S": "QT873",
+     "H": "QJ932",
+     "D": "J5",
+     "C": "8"
+    },
+    "S": {
+     "S": "AKJ2",
+     "H": "T",
+     "D": "AKQ",
+     "C": "QJT74"
+    },
+    "W": {
+     "S": "95",
+     "H": "4",
+     "D": "9643",
+     "C": "AK9653"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: 2♥: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 3NT: 17+ hp och håll i de tre andra färgerna.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "lätt",
+    "seed": 1621022,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C5"
+  },
+  {
+   "id": "G28-39",
+   "section": "G:28",
+   "board": 39,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "54",
+     "H": "A",
+     "D": "KQ7542",
+     "C": "J932"
+    },
+    "E": {
+     "S": "J63",
+     "H": "98532",
+     "D": "AT6",
+     "C": "K6"
+    },
+    "S": {
+     "S": "AQT872",
+     "H": "KJT",
+     "D": "J",
+     "C": "AT5"
+    },
+    "W": {
+     "S": "K9",
+     "H": "Q764",
+     "D": "983",
+     "C": "Q874"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Nord: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nSyd: 2♠: sexkortsfärg och 15+ hp – rondkrav.\nNord: Bjuder om ruter utan stöd.\nSyd: 3♠: tillsammans 23–27 stp – utgång möjlig men inte säker, invit.\nNord: 4♠: tillsammans 28–31 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "svår",
+    "seed": 1627680,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-NYFARG",
+     "MH-PASS-TYST-PARTNER",
+     "W2-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H6"
+  },
+  {
+   "id": "G28-40",
+   "section": "G:28",
+   "board": 40,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AQJT82",
+     "H": "QJ",
+     "D": "KJ",
+     "C": "K63"
+    },
+    "E": {
+     "S": "K975",
+     "H": "9643",
+     "D": "T7",
+     "C": "JT2"
+    },
+    "S": {
+     "S": "4",
+     "H": "KT7",
+     "D": "AQ9532",
+     "C": "984"
+    },
+    "W": {
+     "S": "63",
+     "H": "A852",
+     "D": "864",
+     "C": "AQ75"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 2♦: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 2♠: sexkortsfärg och 15+ hp – rondkrav.\nSyd: Bjuder om ruter utan stöd.\nNord: 3♠: tillsammans 25–29 stp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 25–28 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Svag tvåa – svar",
+    "difficulty": "svår",
+    "seed": 1648986,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-SVAG2",
+     "MH-PASS",
+     "W2-NYFARG",
+     "MH-PASS-TYST-PARTNER",
+     "W2-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H5"
+  }
+ ]
+}
