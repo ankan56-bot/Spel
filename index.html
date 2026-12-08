@@ -196,9 +196,10 @@ html{scroll-behavior:auto!important}.wrap{min-height:100svh}
 .card.illegal,.rchip.illegal{filter:brightness(.93) saturate(.85);cursor:default;pointer-events:none}
 .play-mode .seat-hand{--w:min(84px,calc((100cqw - 64px)/8.6),8.6dvh)}.card:disabled{color:var(--ink)}.card.red:disabled{color:var(--card-red)}.rchip:disabled{color:#171a1f}.rchip.red:disabled{color:#c8202f}
 @media(hover:hover){.card:hover{transform:none}button.card.playable:hover{transform:translateY(-8px);z-index:3}}
-/* Vems tur: gul ram som blinkar i tre sekunder och sedan lyser stadigt */
+/* Vems tur: gul ram som blinkar i 1,5 sekunder och sedan lyser stadigt. Försvinner direkt (ingen tona ut) när kortet lagts eller budet getts. */
 @keyframes turnBlink{0%,100%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35)}50%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42)}}
-.dummy.active strong{animation:turnBlink .75s ease-in-out 4}
+.dummy.active strong{animation:turnBlink .75s ease-in-out 2}
+.dummy:not(.active) strong{transition:none}
 @keyframes bidFlash{0%{box-shadow:0 0 0 0 rgba(255,224,102,0)}30%{box-shadow:0 0 0 5px #ffe066,0 0 30px rgba(255,224,102,.9)}100%{box-shadow:0 0 0 0 rgba(255,224,102,0)}}
 .bidflash{animation:bidFlash 1.3s ease-out both;animation-delay:var(--d,0ms)}
 /* Lyft kort: första trycket lyfter, andra lägger */
