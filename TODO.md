@@ -19,6 +19,7 @@
 - [ ] Mer struktur: flytta CSS till en egen fil och budmotorn till en egen modul.
 - [ ] Träna försvarsspel med en spelare (datorn spelar partnern).
 - [ ] Utspelsövning: be spelaren välja utspel och jämför med facit.
+- [ ] **Tävling mot en annan person (idé 2026-12-08):** 6 givar, var och en bjuder och spelar mot datorn inom 24 timmar (inte samtidigt). Resultat per giv jämförs som duplikat, omräknat till IMP, och ger en vinnare; efteråt kan man se den andres budgivning och utspel. Vinster och förluster räknas över tid. Kräver en liten databas (Firebase Spark, gratis, tänkt) för utmaningar, resultat och historik. Att bestämma: namn eller inloggning, lås så att en påbörjad giv inte kan göras om, fast slumpfrö för datorn så att båda möter samma motståndare, vad som gäller om bara en hinner spela.
 
 - [x] Spela försvar: givarna vrids så att datorn spelar kontraktet (`js/deal-rotate.js`).
 
