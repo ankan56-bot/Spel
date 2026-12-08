@@ -302,8 +302,11 @@
       role.textContent = seat === st.declarer ? "Spelförare" : seat === st.dummy ? "Träkarl" : "";
       if (seat & 1) strong.append(badge, role, name); else strong.append(name, badge, role);
     }
-    if (st.done || pl.ended) revealHands();
-    else {
+    if (st.done || pl.ended) {
+      revealHands();
+      // Budrättningen (facit) visas när given är slut – spelad klart, avslutad i förtid eller godtagen – på samma sätt som efter "Avsluta handen".
+      if (!pl.answerShown) { pl.answerShown = true; if (typeof showB4Answer === "function") showB4Answer(); }
+    } else {
       ["#east-hand", "#west-hand"].forEach((q) => $(q).classList.remove("mini-hand"));
       fillFan($("#north-hand"), st, 0);
       fillFan($("#south-hand"), st, 2);
@@ -360,7 +363,19 @@
     else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
     $("#play-msg").textContent = st.done || ended ? "" : msg;
     if (st.done) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), playedOutcome(decl - Engine.needed(st)));
-    else if (ended) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), "given avslutad i förtid");
+    else if (ended) {
+      setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), "given avslutad i förtid", pl.bestText == null ? "Räknar …" : pl.bestText);
+      // Som efter "Avsluta handen": vad kontraktet ger med bästa spel (dubbeldummy från given som den delades)
+      if (!pl.bestAsked) {
+        pl.bestAsked = true;
+        const id = pl.id;
+        window.ddContractTricks(st.level + (st.trump < 0 ? "NT" : SUITCH[st.trump]), Engine.SEATS[st.declarer]).then((tr) => {
+          if (!alive(id)) return;
+          pl.bestText = tr == null ? "" : "med bästa spel: " + outcome(tr - Engine.needed(st));
+          if (pl.ended && !st.done) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), "given avslutad i förtid", pl.bestText);
+        });
+      }
+    }
     const pr = $("#play-result");
     if (st.done || ended) {
       pr.innerHTML = "<h2>Kommentar till spelet</h2><p class=\"book\"></p><p class=\"res\"></p>";
