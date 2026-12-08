@@ -96,8 +96,8 @@
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Efter tre naturliga bud kräver Syd genom att bjuda tredje färg. Nord saknar trumfstöd i Syds färger men har ruterhåll och bjuder därför sang, och Syd höjer till 3NT.",
-    "play": "Öst leder spaderknekt. Spelföraren får inte maska i spader i första sticket, för då kommer Väst in på spaderkung och spelar ruter genom kungen, och försvaret tar sex stick. I stället ska han ta med spaderess och köra sina sex klöverstick; sakar Väst en hjärter blir det två övertrick."
+    "explanation": "Efter tre naturliga bud kräver Syd genom att bjuda tredje färg. Nord saknar trumfstöd i Syds färger men har ruterhåll och bjuder därför sang, varpå Syd höjer till 3NT.",
+    "play": "Öst spelar ut spaderknekt. Spelföraren får inte maska i spader i första sticket, för då kommer Väst in på spaderkung och spelar ruter genom kungen, och försvaret tar sex stick. I stället ska spaderesset tas och sex klöverstick köras; sakar Väst en hjärter blir det två övertrick."
    },
    "flags": {
     "rotatedToNS": false,
@@ -204,8 +204,8 @@
    "answer": {
     "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord har öppningsstyrka men vet inte vilket kontrakt som ska spelas. För att få mer information bjuder han fjärde färg 2C, som är utgångskrav, och Syd prefererar till hjärter och visar normalt två kort i färgen.",
-    "play": "Öst spelar ut klöverdam. Spelföraren bör släppa första klövern, eller ta med esset och spela en klöver, så att han får en stöld på den korta trumfhanden. Försvaret får då bara ett stick i vardera klöver, ruter och hjärter."
+    "explanation": "Nord har öppningsstyrka men vet inte vilket kontrakt som ska spelas. För att få mer information bjuder Nord fjärde färg 2C, som är utgångskrav, och Syd prefererar till hjärter och visar normalt två kort i färgen.",
+    "play": "Öst spelar ut klöverdam. Spelföraren bör släppa första klövern, eller ta med esset och spela en klöver, så att en stöld på den korta trumfhanden blir möjlig. Försvaret får då bara ett stick vardera i klöver, ruter och hjärter."
    },
    "flags": {
     "rotatedToNS": true,
@@ -304,8 +304,8 @@
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nords 3D är utgångskrav. Syd har ett bra håll i den objudna hjärterfärgen, så 3NT är det naturliga budet.",
-    "play": "Väst leder hjärterdam. Spelföraren vinner på handen och kan godspela fyra klöverstick, men måste göra det rätt: han går in på bordet i spader i andra sticket och spelar klöver till damen. Har Väst klöveresset kan han inte fortsätta i hjärter utan att ge Syd ett gratisstick, och när klöverdamen vinner godspelar spelföraren rutern och säkrar hemgången."
+    "explanation": "3D från Nord är utgångskrav. Eftersom Syd har bra håll i den objudna hjärterfärgen är 3NT det naturliga budet.",
+    "play": "Väst spelar ut hjärterdam. Spelföraren vinner på handen och kan godspela fyra klöverstick, men det måste göras rätt: genom att gå in på bordet i spader i andra sticket och spela klöver till damen. Har Väst klöveresset kan fortsättning i hjärter inte ske utan att ge Syd ett gratisstick, och när klöverdamen vinner godspelas rutern och hemgången säkras."
    },
    "flags": {
     "rotatedToNS": false,
@@ -428,8 +428,8 @@
    "answer": {
     "contract": "6S",
     "declarer": "S",
-    "explanation": "Syd kräver utgång med fjärde färg 2D. Nords hopp till 3S visar trekortsstöd och 15-17 hp, och Syd ser den fina anpassningen och kontrollerar essen med 4NT. När Nord har två ess bjuder Syd lillslam.",
-    "play": "Väst leder ruteress. Spelföraren ska inte få några problem med hemgången, och det säkraste är att stjäla en ruter på den korta trumfhanden."
+    "explanation": "Syd kräver utgång med fjärde färg 2D. Hoppet till 3S från Nord visar trekortsstöd och 15-17 hp. Syd ser den fina anpassningen, kontrollerar essen med 4NT och bjuder lillslam när Nord visar två ess.",
+    "play": "Väst spelar ut ruteress. Hemgången ger inga problem för spelföraren, och det säkraste är att stjäla en ruter på den korta trumfhanden."
    },
    "flags": {
     "rotatedToNS": true,
@@ -536,8 +536,8 @@
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Syd svarar två-över-en men får problem när Nord bjuder om sin hjärterfärg. Lösningen är att kräva med 2S, som normalt visar fyrkortsfärg men ibland, som här, kan bjudas med bara tre kort. 3D kan Syd inte bjuda eftersom det inte är krav.",
-    "play": "Öst har ett svårt utspel och väljer spadertio. Spelföraren maskar i spader i första sticket, Väst kommer in på kungen och vänder bäst i klöver. Öst får på sin kung, men därefter kan försvaret bara ta ruteress."
+    "explanation": "Syd svarar två-över-en men får problem när Nord bjuder om hjärterfärgen. Lösningen är att kräva med 2S, som normalt visar fyrkortsfärg men ibland, som här, kan bjudas med bara tre kort. 3D kan Syd inte bjuda eftersom det inte är krav.",
+    "play": "Öst har ett svårt utspel och väljer spadertio. Spelföraren maskar i spader i första sticket, Väst kommer in på kungen och vänder bäst i klöver. Öst får på kungen, men därefter kan försvaret bara ta ruteress."
    },
    "flags": {
     "rotatedToNS": false,
@@ -612,8 +612,8 @@
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Väst hoppar in med spärrbudet 3S, som visar en hygglig sjukortsfärg och en svag hand. Nord har spaderhåll och egen öppningshand och bjuder 3NT, som ofta är ett spelbart kontrakt.",
-    "play": "Öst spelar ut spadertre. Spelföraren har åtta säkra stick och kan ordna ett övertrick genom att behandla klövern rätt: han lägger ner klöveress, och när Väst visar renons kan han maska ut Östs klöverknekt, vilket ger tio stick."
+    "explanation": "Spärrbudet 3S från Väst visar en hygglig sjukortsfärg och en svag hand. Nord har spaderhåll och egen öppningshand och bjuder 3NT, ofta ett spelbart kontrakt.",
+    "play": "Öst spelar ut spadertre. Spelföraren har åtta säkra stick och kan ordna ett övertrick genom att behandla klövern rätt: klöveresset läggs ner, och när Väst visar renons kan Östs klöverknekt maskas ut, vilket ger tio stick."
    },
    "flags": {
     "rotatedToNS": true,
@@ -700,8 +700,8 @@
    "answer": {
     "contract": "2H",
     "declarer": "N",
-    "explanation": "Nord visar en minimihand med minst sexkorts hjärter och ingen har något att tillägga.",
-    "play": "Öst leder klöverknekt. Det är lätt hänt att Syd-Nord får ett övertrick, men med perfekt försvar kan Öst-Väst ta fem stick och hålla kontraktet till jämn hemgång. Väst ska vinna första sticket med klöverkung, oavsett om spelföraren begär damen från bordet, och sedan vända i hjärter för att förhindra en klöverstöld på bordet. Spelföraren maskar i trumf, men när Öst vinner med kungen och spelar mer hjärter får spelföraren nöja sig med åtta stick."
+    "explanation": "Nord visar en minimihand med minst sexkorts hjärter, och ingen annan har något att tillägga.",
+    "play": "Öst spelar ut klöverknekt. Det är lätt hänt att Syd-Nord får ett övertrick, men med perfekt försvar kan Öst-Väst ta fem stick och hålla kontraktet till jämn hemgång. Väst ska vinna första sticket med klöverkung, oavsett om spelföraren begär damen från bordet, och sedan vända i hjärter för att förhindra en klöverstöld på bordet. Spelföraren maskar i trumf, men när Öst vinner med kungen och spelar mer hjärter blir det bara åtta stick."
    },
    "flags": {
     "rotatedToNS": true,
@@ -780,8 +780,8 @@
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord kliver in med 2C, som normalt visar öppningsstyrka och minst sexkortsfärg. Syd har hela 14 hp och spaderhåll och bjuder 3NT.",
-    "play": "Väst leder spadertio. Syd måste spela rätt i första sticket: efter Västs öppning och utspel är det klart att han har A-J-T i spader, så spelföraren begär spaderdam från bordet. Därefter följer klöverknekt, som spelföraren släpper. Vinner Väst med damen är spaderkungen skyddad; kommer Öst in på klöverdam kan han spela spader och kontraktet går straff."
+    "explanation": "Inklivet 2C från Nord visar normalt öppningsstyrka och minst sexkortsfärg. Syd har hela 14 hp och spaderhåll och bjuder 3NT.",
+    "play": "Väst spelar ut spadertio. Spelföraren måste spela rätt i första sticket: efter Västs öppning och utspel är det klart att Väst har A-J-T i spader, så spaderdam begärs från bordet. Därefter följer klöverknekt, som släpps. Vinner Väst med damen är spaderkungen skyddad; kommer Öst in på klöverdam kan en spader spelas och kontraktet går straff."
    },
    "flags": {
     "rotatedToNS": false,
@@ -888,8 +888,8 @@
    "answer": {
     "contract": "4S",
     "declarer": "N",
-    "explanation": "Syd överför till spader och visar sedan sin klöverfärg och kräver samtidigt utgång. Nord berättar om spaderstöd och Syd höjer till utgång.",
-    "play": "Öst leder hjärterkung. Spelföraren vinner på handen, spelar A-K i ruter och sakar en hjärter från bordet, och först därefter spelas trumf. Spadernian släpps runt till Västs ess och försvaret kan ta ett hjärterstick. Oavsett vad försvaret sedan spelar kan spelföraren maska två gånger i spader och klara ett övertrick."
+    "explanation": "Syd överför till spader och visar sedan klöverfärgen och kräver samtidigt utgång. Nord berättar om spaderstöd, och Syd höjer till utgång.",
+    "play": "Öst spelar ut hjärterkung. Spelföraren vinner på handen, spelar A-K i ruter och sakar en hjärter från bordet, och först därefter spelas trumf. Spadernian släpps runt till Västs ess, och försvaret kan ta ett hjärterstick. Oavsett vad försvaret sedan spelar kan spader maskas två gånger, så ett övertrick klaras."
    },
    "flags": {
     "rotatedToNS": false,
@@ -988,8 +988,8 @@
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord har inget bra bud i andra budronden: 3D är inte krav och sang utan håll i hjärter är inte aktuellt. Lösningen är tredje färg, som här bygger på en bra trekortsfärg, och med bra hjärterhåll bjuder Syd 3NT.",
-    "play": "Väst leder klöverdam. Spelföraren kan räkna nio stick: fem i ruter, två i klöver och ett i vardera högfärgen. Bäst är att vinna utspelet på bordet och spela en liten ruter mot handens dam. Lägger Öst en hacka vinner damen, och spelföraren tvingar ut ruterkungen; hemgången är klar även om Nord haft damen, och som det sitter blir det ett övertrick."
+    "explanation": "Nord har inget bra bud i andra budronden: 3D är inte krav, och sang utan håll i hjärter är inte aktuellt. Lösningen är tredje färg, som här bygger på en bra trekortsfärg, och med bra hjärterhåll bjuder Syd 3NT.",
+    "play": "Väst spelar ut klöverdam. Spelföraren kan räkna nio stick: fem i ruter, två i klöver och ett i vardera högfärgen. Bäst är att vinna utspelet på bordet och spela en liten ruter mot handens dam. Lägger Öst en hacka vinner damen, och ruterkungen tvingas ut; hemgången är klar även om Nord haft damen, och som det sitter blir det ett övertrick."
    },
    "flags": {
     "rotatedToNS": true,
@@ -1096,8 +1096,8 @@
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord ska bjuda 2S, som är fjärde färg. Det är utgångskrav och ber om mer information från Syd, som den här gången har dubbelhåll i spader och bjuder 2NT.",
-    "play": "Väst leder spadertio. Spelföraren vinner första sticket på handen och ska godspela ruter. Eftersom det är farligt att släppa in Öst, som kan spela spader genom spelförarens honnör, spelar han ruter till kungen och sedan ruterknekt; även om Väst haft damen är hemgången klar. Som det sitter blir det ett övertrick."
+    "explanation": "Fjärde färg, 2S, ska bjudas av Nord. Budet är utgångskrav och ber Syd om mer information; Syd har den här gången dubbelhåll i spader och bjuder 2NT.",
+    "play": "Väst spelar ut spadertio. Spelföraren vinner första sticket på handen och ska godspela ruter. Eftersom det är farligt att släppa in Öst, som kan spela spader genom spelförarens honnör, spelas ruter till kungen och sedan ruterknekt; även om Väst haft damen är hemgången klar. Som det sitter blir det ett övertrick."
    },
    "flags": {
     "rotatedToNS": false,
@@ -1204,8 +1204,8 @@
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Syds 2H är tredje färg och visar minst invitstyrka. Nord har spaderhåll och bjuder 2NT, som Syd höjer till utgång.",
-    "play": "Öst spelar ut spaderdam. Spelföraren har problem med kommunikationen, men det finns en spelföring som garanterat ger nio stick: han vinner utspelet med bordets ess, spelar ruterkung och tar över den med handens ess. Sedan spelar han ruterdam och mer ruter, vilket ger fem ruterstick och fyra toppstick i de svarta färgerna."
+    "explanation": "Tredje färg, 2H, från Syd visar minst invitstyrka. Nord har spaderhåll och bjuder 2NT, och Syd höjer till utgång.",
+    "play": "Öst spelar ut spaderdam. Kommunikationen är ett problem för spelföraren, men det finns en spelföring som garanterat ger nio stick: utspelet vinns med bordets ess, ruterkung spelas och tas över med handens ess. Sedan spelas ruterdam och mer ruter, vilket ger fem ruterstick och fyra toppstick i svarta färger."
    },
    "flags": {
     "rotatedToNS": true,
