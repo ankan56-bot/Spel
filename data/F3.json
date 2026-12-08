@@ -1,0 +1,1006 @@
+{
+ "section": "F3",
+ "source": "Budmotorn och double dummy (försvarsgenerator)",
+ "theme": "Utspel mot färgutgång",
+ "deals": [
+  {
+   "id": "F3-1",
+   "section": "F:3",
+   "board": 1,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KQT76",
+     "H": "AK",
+     "D": "54",
+     "C": "QT83"
+    },
+    "E": {
+     "S": "AJ43",
+     "H": "86432",
+     "D": "A6",
+     "C": "J2"
+    },
+    "S": {
+     "S": "9852",
+     "H": "Q",
+     "D": "T7",
+     "C": "AK9765"
+    },
+    "W": {
+     "S": "",
+     "H": "JT975",
+     "D": "KQJ9832",
+     "C": "4"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 3♠: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nNord: 4♠: tillsammans 27–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick).",
+    "play": "Öst spelar ut mot 4S av Nord.\nDet vanliga utspelet ♥2 (drag, drag – 5:e högsta) låter kontraktet gå hem på exakt 10 stick, även om försvaret sedan spelar rätt.\nUtspelet ♦A (esset – spela inte ut under esset mot trumf) slår kontraktet en straff om försvaret spelar rätt resten av given. Nord–Syd har bjudit spader, men inte ruter.\nÄven ♦6 slår kontraktet.\nLärdom: titta på vad motståndarna inte har bjudit innan du väljer färg – det naturliga utspelet är inte alltid det bästa."
+   },
+   "meta": {
+    "theme": "Utspel mot färgutgång",
+    "seed": 7001222,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-DUBBELHOJ",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "forsvar": {
+     "leader": "E",
+     "computer": {
+      "card": "H2",
+      "why": "drag, drag – 5:e högsta",
+      "declTricks": 10
+     },
+     "killer": {
+      "card": "DA",
+      "why": "esset – spela inte ut under esset mot trumf",
+      "declTricks": 9,
+      "tag": "objuden färg"
+     },
+     "allKillers": [
+      "D6",
+      "DA",
+      "SA"
+     ],
+     "need": 10
+    },
+    "difficulty": "svår"
+   },
+   "openingLead": "DA"
+  },
+  {
+   "id": "F3-2",
+   "section": "F:3",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "KQ32",
+     "H": "AQ3",
+     "D": "AQ85",
+     "C": "Q6"
+    },
+    "E": {
+     "S": "94",
+     "H": "KT2",
+     "D": "KT974",
+     "C": "J54"
+    },
+    "S": {
+     "S": "AJT76",
+     "H": "J6",
+     "D": "J63",
+     "C": "983"
+    },
+    "W": {
+     "S": "85",
+     "H": "98754",
+     "D": "2",
+     "C": "AKT72"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nSyd: 2♠: enkelhöjning, 4+ stöd och 6–9 stödpoäng.\nNord: 4♠: tillsammans 26–29 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick).",
+    "play": "Öst spelar ut mot 4S av Nord.\nDet vanliga utspelet ♠9 (trumf – i brist på bättre, dubbelton – högsta) låter kontraktet gå hem på exakt 10 stick, även om försvaret sedan spelar rätt.\nUtspelet ♣4 (3:e högsta (drag)) slår kontraktet en straff om försvaret spelar rätt resten av given. Nord–Syd har bjudit spader, men inte klöver.\nÄven ♣5 och ♣J slår kontraktet.\nLärdom: titta på vad motståndarna inte har bjudit innan du väljer färg – det naturliga utspelet är inte alltid det bästa."
+   },
+   "meta": {
+    "theme": "Utspel mot färgutgång",
+    "seed": 7001230,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-ENKELHOJ",
+     "MH-R-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "forsvar": {
+     "leader": "E",
+     "computer": {
+      "card": "S9",
+      "why": "trumf – i brist på bättre, dubbelton – högsta",
+      "declTricks": 10
+     },
+     "killer": {
+      "card": "C4",
+      "why": "3:e högsta (drag)",
+      "declTricks": 9,
+      "tag": "objuden färg"
+     },
+     "allKillers": [
+      "C5",
+      "C4",
+      "CJ"
+     ],
+     "need": 10
+    },
+    "difficulty": "svår"
+   },
+   "openingLead": "C4"
+  },
+  {
+   "id": "F3-3",
+   "section": "F:3",
+   "board": 3,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "KT7",
+     "H": "K4",
+     "D": "7543",
+     "C": "AK43"
+    },
+    "E": {
+     "S": "J6",
+     "H": "QJT83",
+     "D": "AJ",
+     "C": "J975"
+    },
+    "S": {
+     "S": "AQ843",
+     "H": "A",
+     "D": "Q96",
+     "C": "QT82"
+    },
+    "W": {
+     "S": "952",
+     "H": "97652",
+     "D": "KT82",
+     "C": "6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "5C",
+    "declarer": "N",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 5♣: tillsammans 28–30 stp – utgång.\n\nSlutkontrakt: 5♣ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♣ en straff om alla spelar perfekt (10 stick).",
+    "play": "Öst spelar ut mot 5C av Nord.\nDet vanliga utspelet ♥Q (sekvens, sekvens – högsta) låter kontraktet gå hem på exakt 11 stick, även om försvaret sedan spelar rätt.\nUtspelet ♦A (esset – spela inte ut under esset mot trumf) slår kontraktet en straff om försvaret spelar rätt resten av given. Nord–Syd har bjudit klöver och spader, men inte ruter.\nLärdom: titta på vad motståndarna inte har bjudit innan du väljer färg – det naturliga utspelet är inte alltid det bästa."
+   },
+   "meta": {
+    "theme": "Utspel mot färgutgång",
+    "seed": 7001953,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-R-PASS",
+     "OH3-1NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "forsvar": {
+     "leader": "E",
+     "computer": {
+      "card": "HQ",
+      "why": "sekvens, sekvens – högsta",
+      "declTricks": 11
+     },
+     "killer": {
+      "card": "DA",
+      "why": "esset – spela inte ut under esset mot trumf",
+      "declTricks": 10,
+      "tag": "objuden färg"
+     },
+     "allKillers": [
+      "DA"
+     ],
+     "need": 11
+    },
+    "difficulty": "svår"
+   },
+   "openingLead": "DA"
+  },
+  {
+   "id": "F3-4",
+   "section": "F:3",
+   "board": 4,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q5",
+     "H": "QJ8654",
+     "D": "85",
+     "C": "AT4"
+    },
+    "E": {
+     "S": "3",
+     "H": "KT32",
+     "D": "Q974",
+     "C": "Q853"
+    },
+    "S": {
+     "S": "KJ6",
+     "H": "A7",
+     "D": "A632",
+     "C": "KJ62"
+    },
+    "W": {
+     "S": "AT98742",
+     "H": "9",
+     "D": "KJT",
+     "C": "97"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♦: överföring – minst femkorts hjärter.\nSyd: 2♥: fullföljer överföringen.\nNord: 4♥: sexkortsfärg och utgångsstyrka – slutbud.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick).",
+    "play": "Väst spelar ut mot 4H av Syd.\nDet vanliga utspelet ♣9 (dubbelton – för stöld, dubbelton – högsta) låter kontraktet gå hem på exakt 10 stick, även om försvaret sedan spelar rätt.\nUtspelet ♠A (esset – spela inte ut under esset mot trumf) slår kontraktet en straff om försvaret spelar rätt resten av given. Nord–Syd har bjudit ruter och hjärter, men inte spader.\nLärdom: titta på vad motståndarna inte har bjudit innan du väljer färg – det naturliga utspelet är inte alltid det bästa."
+   },
+   "meta": {
+    "theme": "Utspel mot färgutgång",
+    "seed": 7002429,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-OVERFORING",
+     "MH-PASS-TYST-PARTNER",
+     "NT-FULLFOLJ",
+     "MH-PASS-TYST-PARTNER",
+     "TRF-R-4M",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "forsvar": {
+     "leader": "W",
+     "computer": {
+      "card": "C9",
+      "why": "dubbelton – för stöld, dubbelton – högsta",
+      "declTricks": 10
+     },
+     "killer": {
+      "card": "SA",
+      "why": "esset – spela inte ut under esset mot trumf",
+      "declTricks": 9,
+      "tag": "objuden färg"
+     },
+     "allKillers": [
+      "SA",
+      "DJ",
+      "DT",
+      "DK"
+     ],
+     "need": 10
+    },
+    "difficulty": "svår"
+   },
+   "openingLead": "SA"
+  },
+  {
+   "id": "F3-5",
+   "section": "F:3",
+   "board": 5,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AKJT972",
+     "H": "7",
+     "D": "K",
+     "C": "K642"
+    },
+    "E": {
+     "S": "",
+     "H": "Q8642",
+     "D": "AT862",
+     "C": "AQJ"
+    },
+    "S": {
+     "S": "64",
+     "H": "AKT93",
+     "D": "7543",
+     "C": "87"
+    },
+    "W": {
+     "S": "Q853",
+     "H": "J5",
+     "D": "QJ9",
+     "C": "T953"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "2H"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 2♥: inkliv, 12–17 hp och femkortsfärg (NS).\nSyd: Pass: inget obligatoriskt bud – passets betydelse följer av vad som inte bjöds.\nNord: 2♠: tillsammans 18–26 stp – konkurrerar med egen 7-kortsfärg.\nSyd: 3♠: tillsammans 19–27 stp – utgång möjlig men inte säker, invit.\nNord: 4♠: tillsammans 26–30 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick).",
+    "play": "Öst spelar ut mot 4S av Nord.\nDet vanliga utspelet ♥2 (drag, drag – 5:e högsta) låter kontraktet gå hem på exakt 10 stick, även om försvaret sedan spelar rätt.\nUtspelet ♦A (esset – spela inte ut under esset mot trumf) slår kontraktet en straff om försvaret spelar rätt resten av given. Nord–Syd har bjudit spader, men inte ruter.\nLärdom: titta på vad motståndarna inte har bjudit innan du väljer färg – det naturliga utspelet är inte alltid det bästa."
+   },
+   "meta": {
+    "theme": "Utspel mot färgutgång",
+    "seed": 7002637,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-1F",
+     "MH-INKLIV",
+     "STORD-A-PASS",
+     "MH-A-PASS",
+     "STORD-KONKURRENS",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "STORD-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "STORD-PASS"
+    ],
+    "forsvar": {
+     "leader": "E",
+     "computer": {
+      "card": "H2",
+      "why": "drag, drag – 5:e högsta",
+      "declTricks": 10
+     },
+     "killer": {
+      "card": "DA",
+      "why": "esset – spela inte ut under esset mot trumf",
+      "declTricks": 9,
+      "tag": "objuden färg"
+     },
+     "allKillers": [
+      "DA"
+     ],
+     "need": 10
+    },
+    "difficulty": "svår"
+   },
+   "openingLead": "DA"
+  },
+  {
+   "id": "F3-6",
+   "section": "F:3",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AKQJ",
+     "H": "K75",
+     "D": "J765",
+     "C": "J6"
+    },
+    "E": {
+     "S": "842",
+     "H": "QJ42",
+     "D": "KQ2",
+     "C": "Q83"
+    },
+    "S": {
+     "S": "9765",
+     "H": "A983",
+     "D": "A84",
+     "C": "A7"
+    },
+    "W": {
+     "S": "T3",
+     "H": "T6",
+     "D": "T93",
+     "C": "KT9542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♠: fyrkortsstöd och 12–15 stödpoäng.\nNord: 4♠: tillsammans 28–31 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick).",
+    "play": "Öst spelar ut mot 4S av Nord.\nDet vanliga utspelet ♦K (kort sekvens, kort sekvens – högsta) låter kontraktet gå hem på exakt 10 stick, även om försvaret sedan spelar rätt.\nUtspelet ♣3 (3:e högsta (drag)) slår kontraktet en straff om försvaret spelar rätt resten av given. Nord–Syd har bjudit hjärter och spader, men inte klöver.\nÄven ♣8 och ♣Q slår kontraktet.\nLärdom: titta på vad motståndarna inte har bjudit innan du väljer färg – det naturliga utspelet är inte alltid det bästa."
+   },
+   "meta": {
+    "theme": "Utspel mot färgutgång",
+    "seed": 7003115,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-R-PASS",
+     "OH3-HOJ2",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "forsvar": {
+     "leader": "E",
+     "computer": {
+      "card": "DK",
+      "why": "kort sekvens, kort sekvens – högsta",
+      "declTricks": 10
+     },
+     "killer": {
+      "card": "C3",
+      "why": "3:e högsta (drag)",
+      "declTricks": 9,
+      "tag": "objuden färg"
+     },
+     "allKillers": [
+      "C3",
+      "C8",
+      "CQ"
+     ],
+     "need": 10
+    },
+    "difficulty": "svår"
+   },
+   "openingLead": "C3"
+  },
+  {
+   "id": "F3-7",
+   "section": "F:3",
+   "board": 7,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AKQJT9",
+     "H": "",
+     "D": "QJ753",
+     "C": "97"
+    },
+    "E": {
+     "S": "8752",
+     "H": "T985",
+     "D": "KT6",
+     "C": "54"
+    },
+    "S": {
+     "S": "6",
+     "H": "AKJ7",
+     "D": "942",
+     "C": "KQJ63"
+    },
+    "W": {
+     "S": "43",
+     "H": "Q6432",
+     "D": "A8",
+     "C": "AT82"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1NT: 12–14 hp och balanserad hand utan stöd.\nNord: 4♠: tillsammans 29–31 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick).",
+    "play": "Öst spelar ut mot 4S av Nord.\nDet vanliga utspelet ♥10 (sekvens, sekvens – högsta) låter kontraktet gå hem på exakt 10 stick, även om försvaret sedan spelar rätt.\nUtspelet ♦6 (3:e högsta (drag)) slår kontraktet en straff om försvaret spelar rätt resten av given. Nord–Syd har bjudit klöver och spader, men inte ruter.\nÄven ♦10 slår kontraktet.\nLärdom: titta på vad motståndarna inte har bjudit innan du väljer färg – det naturliga utspelet är inte alltid det bästa."
+   },
+   "meta": {
+    "theme": "Utspel mot färgutgång",
+    "seed": 7003229,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-1F",
+     "MH-PASS",
+     "R1-1OVER1",
+     "MH-R-PASS",
+     "OH3-1NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "forsvar": {
+     "leader": "E",
+     "computer": {
+      "card": "HT",
+      "why": "sekvens, sekvens – högsta",
+      "declTricks": 10
+     },
+     "killer": {
+      "card": "D6",
+      "why": "3:e högsta (drag)",
+      "declTricks": 9,
+      "tag": "objuden färg"
+     },
+     "allKillers": [
+      "D6",
+      "C5",
+      "C4",
+      "DT"
+     ],
+     "need": 10
+    },
+    "difficulty": "svår"
+   },
+   "openingLead": "D6"
+  },
+  {
+   "id": "F3-8",
+   "section": "F:3",
+   "board": 8,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "87642",
+     "H": "K6",
+     "D": "KQ",
+     "C": "QJ86"
+    },
+    "E": {
+     "S": "3",
+     "H": "J852",
+     "D": "754",
+     "C": "K7543"
+    },
+    "S": {
+     "S": "AQJ5",
+     "H": "AQT4",
+     "D": "A93",
+     "C": "T9"
+    },
+    "W": {
+     "S": "KT9",
+     "H": "973",
+     "D": "JT862",
+     "C": "A2"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 3♠: superaccept – 16–17 hp och fyrkortsstöd.\nNord: 4♠: tillsammans 30–31 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick).",
+    "play": "Väst spelar ut mot 4S av Syd.\nDet vanliga utspelet ♦J (sekvens, sekvens – högsta) låter kontraktet gå hem på exakt 10 stick, även om försvaret sedan spelar rätt.\nUtspelet ♣A (esset – spela inte ut under esset mot trumf) slår kontraktet en straff om försvaret spelar rätt resten av given. Nord–Syd har bjudit hjärter och spader, men inte klöver.\nLärdom: titta på vad motståndarna inte har bjudit innan du väljer färg – det naturliga utspelet är inte alltid det bästa."
+   },
+   "meta": {
+    "theme": "Utspel mot färgutgång",
+    "seed": 7003808,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-OVERFORING",
+     "MH-PASS-TYST-PARTNER",
+     "NT-SUPERACC",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "forsvar": {
+     "leader": "W",
+     "computer": {
+      "card": "DJ",
+      "why": "sekvens, sekvens – högsta",
+      "declTricks": 10
+     },
+     "killer": {
+      "card": "CA",
+      "why": "esset – spela inte ut under esset mot trumf",
+      "declTricks": 9,
+      "tag": "objuden färg"
+     },
+     "allKillers": [
+      "CA"
+     ],
+     "need": 10
+    },
+    "difficulty": "svår"
+   },
+   "openingLead": "CA"
+  }
+ ]
+}

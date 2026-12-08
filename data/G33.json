@@ -1,0 +1,3718 @@
+{
+ "section": "G33",
+ "source": "Budmotorn (generator)",
+ "engine": "budmotor-2",
+ "theme": "Kvantitativ 4NT",
+ "deals": [
+  {
+   "id": "G33-1",
+   "section": "G:33",
+   "board": 1,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A2",
+     "H": "QJ43",
+     "D": "AKT",
+     "C": "Q763"
+    },
+    "E": {
+     "S": "T874",
+     "H": "652",
+     "D": "762",
+     "C": "JT9"
+    },
+    "S": {
+     "S": "QJ5",
+     "H": "K7",
+     "D": "QJ53",
+     "C": "AK52"
+    },
+    "W": {
+     "S": "K963",
+     "H": "AT98",
+     "D": "984",
+     "C": "84"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1359455,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CJ"
+  },
+  {
+   "id": "G33-2",
+   "section": "G:33",
+   "board": 2,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AKJ",
+     "H": "Q62",
+     "D": "AQ4",
+     "C": "T632"
+    },
+    "E": {
+     "S": "87542",
+     "H": "T54",
+     "D": "T83",
+     "C": "Q8"
+    },
+    "S": {
+     "S": "63",
+     "H": "AKJ",
+     "D": "KJ6",
+     "C": "AJ954"
+    },
+    "W": {
+     "S": "QT9",
+     "H": "9873",
+     "D": "9752",
+     "C": "K7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1365829,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H7"
+  },
+  {
+   "id": "G33-3",
+   "section": "G:33",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AQ2",
+     "H": "JT8",
+     "D": "AKQT7",
+     "C": "43"
+    },
+    "E": {
+     "S": "875",
+     "H": "932",
+     "D": "32",
+     "C": "KQ872"
+    },
+    "S": {
+     "S": "K3",
+     "H": "AK76",
+     "D": "J84",
+     "C": "AJ95"
+    },
+    "W": {
+     "S": "JT964",
+     "H": "Q54",
+     "D": "965",
+     "C": "T6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1374647,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "SJ"
+  },
+  {
+   "id": "G33-4",
+   "section": "G:33",
+   "board": 4,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AT3",
+     "H": "982",
+     "D": "KQJ6",
+     "C": "AK3"
+    },
+    "E": {
+     "S": "864",
+     "H": "JT763",
+     "D": "T932",
+     "C": "T"
+    },
+    "S": {
+     "S": "K92",
+     "H": "AK5",
+     "D": "A85",
+     "C": "Q542"
+    },
+    "W": {
+     "S": "QJ75",
+     "H": "Q4",
+     "D": "74",
+     "C": "J9876"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1375249,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HJ"
+  },
+  {
+   "id": "G33-5",
+   "section": "G:33",
+   "board": 5,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "K83",
+     "H": "A2",
+     "D": "A75",
+     "C": "KQ852"
+    },
+    "E": {
+     "S": "J7542",
+     "H": "J98",
+     "D": "863",
+     "C": "J3"
+    },
+    "S": {
+     "S": "AQT6",
+     "H": "K63",
+     "D": "KT2",
+     "C": "A94"
+    },
+    "W": {
+     "S": "9",
+     "H": "QT754",
+     "D": "QJ94",
+     "C": "T76"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1378357,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DQ"
+  },
+  {
+   "id": "G33-6",
+   "section": "G:33",
+   "board": 6,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "K64",
+     "H": "T2",
+     "D": "A642",
+     "C": "AT84"
+    },
+    "E": {
+     "S": "QT752",
+     "H": "J7",
+     "D": "T853",
+     "C": "J5"
+    },
+    "S": {
+     "S": "AJ8",
+     "H": "AKQ83",
+     "D": "KQ",
+     "C": "Q73"
+    },
+    "W": {
+     "S": "93",
+     "H": "9654",
+     "D": "J97",
+     "C": "K962"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2NT: 20–21 hp och balanserad hand.\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1381045,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H5"
+  },
+  {
+   "id": "G33-7",
+   "section": "G:33",
+   "board": 7,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AK8",
+     "H": "KJ7",
+     "D": "AKT4",
+     "C": "QJT"
+    },
+    "E": {
+     "S": "QJ75",
+     "H": "9532",
+     "D": "82",
+     "C": "865"
+    },
+    "S": {
+     "S": "T92",
+     "H": "Q84",
+     "D": "Q65",
+     "C": "AK74"
+    },
+    "W": {
+     "S": "643",
+     "H": "AT6",
+     "D": "J973",
+     "C": "932"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1393333,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S7"
+  },
+  {
+   "id": "G33-8",
+   "section": "G:33",
+   "board": 8,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AJ53",
+     "H": "AJT",
+     "D": "QJ6",
+     "C": "AK2"
+    },
+    "E": {
+     "S": "K964",
+     "H": "KQ853",
+     "D": "54",
+     "C": "87"
+    },
+    "S": {
+     "S": "Q87",
+     "H": "64",
+     "D": "AK87",
+     "C": "QT64"
+    },
+    "W": {
+     "S": "T2",
+     "H": "972",
+     "D": "T932",
+     "C": "J953"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1403696,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H3"
+  },
+  {
+   "id": "G33-9",
+   "section": "G:33",
+   "board": 9,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "Q8",
+     "H": "K93",
+     "D": "AQ96",
+     "C": "AJ54"
+    },
+    "E": {
+     "S": "KJ94",
+     "H": "QT852",
+     "D": "T32",
+     "C": "3"
+    },
+    "S": {
+     "S": "A653",
+     "H": "AJ",
+     "D": "KJ85",
+     "C": "QT2"
+    },
+    "W": {
+     "S": "T72",
+     "H": "764",
+     "D": "74",
+     "C": "K9876"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Syd (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1432286,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C6"
+  },
+  {
+   "id": "G33-10",
+   "section": "G:33",
+   "board": 10,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q82",
+     "H": "KQ",
+     "D": "A9742",
+     "C": "AJ5"
+    },
+    "E": {
+     "S": "J65",
+     "H": "652",
+     "D": "QJT8",
+     "C": "K83"
+    },
+    "S": {
+     "S": "AK74",
+     "H": "AT7",
+     "D": "K65",
+     "C": "QT7"
+    },
+    "W": {
+     "S": "T93",
+     "H": "J9843",
+     "D": "3",
+     "C": "9642"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6NT en straff om alla spelar perfekt (11 stick)."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1439780,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "ST"
+  },
+  {
+   "id": "G33-11",
+   "section": "G:33",
+   "board": 11,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AQT5",
+     "H": "AKJ5",
+     "D": "A74",
+     "C": "K7"
+    },
+    "E": {
+     "S": "J83",
+     "H": "QT84",
+     "D": "852",
+     "C": "852"
+    },
+    "S": {
+     "S": "764",
+     "H": "63",
+     "D": "KJT9",
+     "C": "AQJ9"
+    },
+    "W": {
+     "S": "K92",
+     "H": "972",
+     "D": "Q63",
+     "C": "T643"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1479482,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H8"
+  },
+  {
+   "id": "G33-12",
+   "section": "G:33",
+   "board": 12,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "KT974",
+     "H": "AJ8",
+     "D": "AK",
+     "C": "AQ3"
+    },
+    "E": {
+     "S": "Q853",
+     "H": "9732",
+     "D": "T",
+     "C": "JT72"
+    },
+    "S": {
+     "S": "A2",
+     "H": "KQ5",
+     "D": "Q8532",
+     "C": "854"
+    },
+    "W": {
+     "S": "J6",
+     "H": "T64",
+     "D": "J9764",
+     "C": "K96"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1491062,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S5"
+  },
+  {
+   "id": "G33-13",
+   "section": "G:33",
+   "board": 13,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AKJ4",
+     "H": "Q8",
+     "D": "9875",
+     "C": "AQ6"
+    },
+    "E": {
+     "S": "76",
+     "H": "K9542",
+     "D": "Q63",
+     "C": "T87"
+    },
+    "S": {
+     "S": "Q93",
+     "H": "A63",
+     "D": "AK42",
+     "C": "K95"
+    },
+    "W": {
+     "S": "T852",
+     "H": "JT7",
+     "D": "JT",
+     "C": "J432"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1499208,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H2"
+  },
+  {
+   "id": "G33-14",
+   "section": "G:33",
+   "board": 14,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "Q752",
+     "H": "A4",
+     "D": "AQ6",
+     "C": "AKQT"
+    },
+    "E": {
+     "S": "9864",
+     "H": "QJT75",
+     "D": "875",
+     "C": "2"
+    },
+    "S": {
+     "S": "AKJ",
+     "H": "K82",
+     "D": "43",
+     "C": "97653"
+    },
+    "W": {
+     "S": "T3",
+     "H": "963",
+     "D": "KJT92",
+     "C": "J84"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1500881,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G33-15",
+   "section": "G:33",
+   "board": 15,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "KJ543",
+     "H": "K85",
+     "D": "AK",
+     "C": "AK8"
+    },
+    "E": {
+     "S": "T87",
+     "H": "A93",
+     "D": "Q753",
+     "C": "T95"
+    },
+    "S": {
+     "S": "AQ6",
+     "H": "QJ2",
+     "D": "JT982",
+     "C": "J6"
+    },
+    "W": {
+     "S": "92",
+     "H": "T764",
+     "D": "64",
+     "C": "Q7432"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1509448,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D5"
+  },
+  {
+   "id": "G33-16",
+   "section": "G:33",
+   "board": 16,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "KQT8",
+     "H": "AT43",
+     "D": "A63",
+     "C": "KJ"
+    },
+    "E": {
+     "S": "764",
+     "H": "J962",
+     "D": "Q8",
+     "C": "A876"
+    },
+    "S": {
+     "S": "AJ9",
+     "H": "KQ8",
+     "D": "KJ2",
+     "C": "QT92"
+    },
+    "W": {
+     "S": "532",
+     "H": "75",
+     "D": "T9754",
+     "C": "543"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1528999,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H6"
+  },
+  {
+   "id": "G33-17",
+   "section": "G:33",
+   "board": 17,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AQ6",
+     "H": "75",
+     "D": "KQJ84",
+     "C": "A97"
+    },
+    "E": {
+     "S": "J9",
+     "H": "A964",
+     "D": "532",
+     "C": "J865"
+    },
+    "S": {
+     "S": "K852",
+     "H": "QJ82",
+     "D": "A96",
+     "C": "KQ"
+    },
+    "W": {
+     "S": "T743",
+     "H": "KT3",
+     "D": "T7",
+     "C": "T432"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Syd (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1532323,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S4"
+  },
+  {
+   "id": "G33-18",
+   "section": "G:33",
+   "board": 18,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AQ",
+     "H": "K53",
+     "D": "A875",
+     "C": "K962"
+    },
+    "E": {
+     "S": "JT943",
+     "H": "98",
+     "D": "T6",
+     "C": "J854"
+    },
+    "S": {
+     "S": "K872",
+     "H": "AJT2",
+     "D": "KJ3",
+     "C": "AT"
+    },
+    "W": {
+     "S": "65",
+     "H": "Q764",
+     "D": "Q942",
+     "C": "Q73"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1554889,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H6"
+  },
+  {
+   "id": "G33-19",
+   "section": "G:33",
+   "board": 19,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "QT7",
+     "H": "Q8",
+     "D": "AQ54",
+     "C": "AQ97"
+    },
+    "E": {
+     "S": "K9",
+     "H": "9654",
+     "D": "T863",
+     "C": "T86"
+    },
+    "S": {
+     "S": "AJ432",
+     "H": "A72",
+     "D": "K9",
+     "C": "KJ3"
+    },
+    "W": {
+     "S": "865",
+     "H": "KJT3",
+     "D": "J72",
+     "C": "542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1578203,
+    "engine": "budmotor-2",
+    "ddTricks": 13,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "HT"
+  },
+  {
+   "id": "G33-20",
+   "section": "G:33",
+   "board": 20,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "QJ",
+     "H": "AK5",
+     "D": "Q86",
+     "C": "KJ754"
+    },
+    "E": {
+     "S": "KT74",
+     "H": "T432",
+     "D": "KT4",
+     "C": "82"
+    },
+    "S": {
+     "S": "A52",
+     "H": "J6",
+     "D": "A95",
+     "C": "AQT96"
+    },
+    "W": {
+     "S": "9863",
+     "H": "Q987",
+     "D": "J732",
+     "C": "3"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Syd (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1586947,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S6"
+  },
+  {
+   "id": "G33-21",
+   "section": "G:33",
+   "board": 21,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AT87",
+     "H": "KJ2",
+     "D": "KJ6",
+     "C": "QJT"
+    },
+    "E": {
+     "S": "4",
+     "H": "QT976",
+     "D": "AQ7",
+     "C": "9832"
+    },
+    "S": {
+     "S": "KQ5",
+     "H": "A85",
+     "D": "T954",
+     "C": "AK4"
+    },
+    "W": {
+     "S": "J9632",
+     "H": "43",
+     "D": "832",
+     "C": "765"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1592993,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H9"
+  },
+  {
+   "id": "G33-22",
+   "section": "G:33",
+   "board": 22,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "JT6",
+     "H": "A97",
+     "D": "AQ763",
+     "C": "85"
+    },
+    "E": {
+     "S": "98753",
+     "H": "Q4",
+     "D": "9",
+     "C": "JT742"
+    },
+    "S": {
+     "S": "AK",
+     "H": "KJ6",
+     "D": "KJ4",
+     "C": "AQ963"
+    },
+    "W": {
+     "S": "Q42",
+     "H": "T8532",
+     "D": "T852",
+     "C": "K"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 2NT: 20–21 hp och balanserad hand.\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1627771,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H2"
+  },
+  {
+   "id": "G33-23",
+   "section": "G:33",
+   "board": 23,
+   "dealer": "N",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "QJT76",
+     "H": "J5",
+     "D": "AKQ",
+     "C": "Q93"
+    },
+    "E": {
+     "S": "53",
+     "H": "AT843",
+     "D": "964",
+     "C": "JT5"
+    },
+    "S": {
+     "S": "AK9",
+     "H": "Q96",
+     "D": "T853",
+     "C": "AK2"
+    },
+    "W": {
+     "S": "842",
+     "H": "K72",
+     "D": "J72",
+     "C": "8764"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1632584,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H3"
+  },
+  {
+   "id": "G33-24",
+   "section": "G:33",
+   "board": 24,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AKJ2",
+     "H": "KJ85",
+     "D": "862",
+     "C": "K5"
+    },
+    "E": {
+     "S": "Q96",
+     "H": "T963",
+     "D": "954",
+     "C": "Q87"
+    },
+    "S": {
+     "S": "75",
+     "H": "AQ7",
+     "D": "AQT3",
+     "C": "A932"
+    },
+    "W": {
+     "S": "T843",
+     "H": "42",
+     "D": "KJ7",
+     "C": "JT64"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1657146,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H6"
+  },
+  {
+   "id": "G33-25",
+   "section": "G:33",
+   "board": 25,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "Q42",
+     "H": "Q9",
+     "D": "AJ5",
+     "C": "AQJ97"
+    },
+    "E": {
+     "S": "963",
+     "H": "8752",
+     "D": "Q987",
+     "C": "T6"
+    },
+    "S": {
+     "S": "AJ85",
+     "H": "AKJT",
+     "D": "T63",
+     "C": "K5"
+    },
+    "W": {
+     "S": "KT7",
+     "H": "643",
+     "D": "K42",
+     "C": "8432"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1658247,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "C3"
+  },
+  {
+   "id": "G33-26",
+   "section": "G:33",
+   "board": 26,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "A72",
+     "H": "J65",
+     "D": "AQ32",
+     "C": "T75"
+    },
+    "E": {
+     "S": "JT63",
+     "H": "83",
+     "D": "T95",
+     "C": "K842"
+    },
+    "S": {
+     "S": "KQ84",
+     "H": "AQ2",
+     "D": "K74",
+     "C": "AQJ"
+    },
+    "W": {
+     "S": "95",
+     "H": "KT974",
+     "D": "J86",
+     "C": "963"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2NT: 20–21 hp och balanserad hand.\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1662055,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H9"
+  },
+  {
+   "id": "G33-27",
+   "section": "G:33",
+   "board": 27,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "K53",
+     "H": "T5",
+     "D": "AT92",
+     "C": "A983"
+    },
+    "E": {
+     "S": "T4",
+     "H": "J632",
+     "D": "K87",
+     "C": "JT72"
+    },
+    "S": {
+     "S": "QJ97",
+     "H": "AKQ",
+     "D": "QJ",
+     "C": "KQ54"
+    },
+    "W": {
+     "S": "A862",
+     "H": "9874",
+     "D": "6543",
+     "C": "6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2NT: 20–21 hp och balanserad hand.\nNord: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Syd (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1663310,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S6"
+  },
+  {
+   "id": "G33-28",
+   "section": "G:33",
+   "board": 28,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "T97",
+     "H": "T3",
+     "D": "KQ2",
+     "C": "KQJ42"
+    },
+    "E": {
+     "S": "J5",
+     "H": "9842",
+     "D": "8653",
+     "C": "873"
+    },
+    "S": {
+     "S": "AKQ6",
+     "H": "KJ76",
+     "D": "A7",
+     "C": "A65"
+    },
+    "W": {
+     "S": "8432",
+     "H": "AQ5",
+     "D": "JT94",
+     "C": "T9"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 2NT: 20–21 hp och balanserad hand.\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1667240,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "DJ"
+  },
+  {
+   "id": "G33-29",
+   "section": "G:33",
+   "board": 29,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AK986",
+     "H": "AKT",
+     "D": "93",
+     "C": "AQT"
+    },
+    "E": {
+     "S": "JT4",
+     "H": "J974",
+     "D": "84",
+     "C": "J975"
+    },
+    "S": {
+     "S": "Q73",
+     "H": "Q52",
+     "D": "KJT2",
+     "C": "K84"
+    },
+    "W": {
+     "S": "52",
+     "H": "863",
+     "D": "AQ765",
+     "C": "632"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1675000,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H7"
+  },
+  {
+   "id": "G33-30",
+   "section": "G:33",
+   "board": 30,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "752",
+     "H": "K2",
+     "D": "A87",
+     "C": "A9865"
+    },
+    "E": {
+     "S": "QT6",
+     "H": "7543",
+     "D": "KJ964",
+     "C": "3"
+    },
+    "S": {
+     "S": "AK8",
+     "H": "AJ9",
+     "D": "Q52",
+     "C": "KQJ4"
+    },
+    "W": {
+     "S": "J943",
+     "H": "QT86",
+     "D": "T3",
+     "C": "T72"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2NT: 20–21 hp och balanserad hand.\nNord: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Syd (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1685068,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S4"
+  },
+  {
+   "id": "G33-31",
+   "section": "G:33",
+   "board": 31,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AK64",
+     "H": "AK85",
+     "D": "K4",
+     "C": "K95"
+    },
+    "E": {
+     "S": "T982",
+     "H": "Q72",
+     "D": "A5",
+     "C": "JT87"
+    },
+    "S": {
+     "S": "QJ5",
+     "H": "JT6",
+     "D": "QJ83",
+     "C": "A32"
+    },
+    "W": {
+     "S": "73",
+     "H": "943",
+     "D": "T9762",
+     "C": "Q64"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1690550,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "ST"
+  },
+  {
+   "id": "G33-32",
+   "section": "G:33",
+   "board": 32,
+   "dealer": "N",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "JT5",
+     "H": "Q92",
+     "D": "52",
+     "C": "AKJ65"
+    },
+    "E": {
+     "S": "983",
+     "H": "J6",
+     "D": "QJT76",
+     "C": "T73"
+    },
+    "S": {
+     "S": "AKQ64",
+     "H": "AK7",
+     "D": "K8",
+     "C": "Q82"
+    },
+    "W": {
+     "S": "72",
+     "H": "T8543",
+     "D": "A943",
+     "C": "94"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2NT: 20–21 hp och balanserad hand.\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1705984,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H3"
+  },
+  {
+   "id": "G33-33",
+   "section": "G:33",
+   "board": 33,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "863",
+     "H": "AT8",
+     "D": "A764",
+     "C": "K85"
+    },
+    "E": {
+     "S": "J2",
+     "H": "J96",
+     "D": "T982",
+     "C": "T764"
+    },
+    "S": {
+     "S": "AK5",
+     "H": "K53",
+     "D": "KQJ5",
+     "C": "AJ9"
+    },
+    "W": {
+     "S": "QT974",
+     "H": "Q742",
+     "D": "3",
+     "C": "Q32"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 2NT: 20–21 hp och balanserad hand.\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6NT en straff om alla spelar perfekt (11 stick)."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1706327,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S9"
+  },
+  {
+   "id": "G33-34",
+   "section": "G:33",
+   "board": 34,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "QJ",
+     "H": "A942",
+     "D": "AKT",
+     "C": "AK86"
+    },
+    "E": {
+     "S": "T9854",
+     "H": "Q87",
+     "D": "J743",
+     "C": "9"
+    },
+    "S": {
+     "S": "AK6",
+     "H": "KT3",
+     "D": "9862",
+     "C": "J42"
+    },
+    "W": {
+     "S": "732",
+     "H": "J65",
+     "D": "Q5",
+     "C": "QT753"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1707235,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "ST"
+  },
+  {
+   "id": "G33-35",
+   "section": "G:33",
+   "board": 35,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "K743",
+     "H": "AJ74",
+     "D": "AK",
+     "C": "KQ6"
+    },
+    "E": {
+     "S": "QJT5",
+     "H": "K962",
+     "D": "Q8765",
+     "C": ""
+    },
+    "S": {
+     "S": "A82",
+     "H": "Q53",
+     "D": "J3",
+     "C": "A8432"
+    },
+    "W": {
+     "S": "96",
+     "H": "T8",
+     "D": "T942",
+     "C": "JT975"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1712814,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "D5"
+  },
+  {
+   "id": "G33-36",
+   "section": "G:33",
+   "board": 36,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AK",
+     "H": "AQ8",
+     "D": "JT4",
+     "C": "AK753"
+    },
+    "E": {
+     "S": "QJ972",
+     "H": "KJT94",
+     "D": "982",
+     "C": ""
+    },
+    "S": {
+     "S": "654",
+     "H": "73",
+     "D": "AKQ73",
+     "C": "Q62"
+    },
+    "W": {
+     "S": "T83",
+     "H": "652",
+     "D": "65",
+     "C": "JT984"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\nNord: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Nord (Nord–Syd). 6NT går hem med 12 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1721602,
+    "engine": "budmotor-2",
+    "ddTricks": 12,
+    "rules": [
+     "O-PASS",
+     "O-PASS",
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "SQ"
+  },
+  {
+   "id": "G33-37",
+   "section": "G:33",
+   "board": 37,
+   "dealer": "N",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AK75",
+     "H": "J754",
+     "D": "KJ4",
+     "C": "K4"
+    },
+    "E": {
+     "S": "9432",
+     "H": "983",
+     "D": "752",
+     "C": "863"
+    },
+    "S": {
+     "S": "QJ6",
+     "H": "Q6",
+     "D": "A63",
+     "C": "AQJT5"
+    },
+    "W": {
+     "S": "T8",
+     "H": "AKT2",
+     "D": "QT98",
+     "C": "972"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1732557,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S9"
+  },
+  {
+   "id": "G33-38",
+   "section": "G:33",
+   "board": 38,
+   "dealer": "E",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "J87",
+     "H": "876",
+     "D": "AKJ73",
+     "C": "AK"
+    },
+    "E": {
+     "S": "32",
+     "H": "T52",
+     "D": "T982",
+     "C": "7653"
+    },
+    "S": {
+     "S": "KT54",
+     "H": "AK9",
+     "D": "Q6",
+     "C": "QJ82"
+    },
+    "W": {
+     "S": "AQ96",
+     "H": "QJ43",
+     "D": "54",
+     "C": "T94"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Syd (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1782126,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "S9"
+  },
+  {
+   "id": "G33-39",
+   "section": "G:33",
+   "board": 39,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q53",
+     "H": "Q53",
+     "D": "AKQ5",
+     "C": "QJ2"
+    },
+    "E": {
+     "S": "J974",
+     "H": "J72",
+     "D": "76",
+     "C": "9863"
+    },
+    "S": {
+     "S": "AK6",
+     "H": "AT8",
+     "D": "JT943",
+     "C": "A4"
+    },
+    "W": {
+     "S": "T82",
+     "H": "K964",
+     "D": "82",
+     "C": "KT75"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 4NT: kvantitativ invit till 6NT.\nSyd: 6NT: accepterar den kvantitativa inviten.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6NT en straff om alla spelar perfekt (11 stick)."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1785811,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-JA",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "H6"
+  },
+  {
+   "id": "G33-40",
+   "section": "G:33",
+   "board": 40,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "A9",
+     "H": "AQJ7",
+     "D": "J97",
+     "C": "AKJ2"
+    },
+    "E": {
+     "S": "764",
+     "H": "98543",
+     "D": "3",
+     "C": "T985"
+    },
+    "S": {
+     "S": "J32",
+     "H": "KT",
+     "D": "AK652",
+     "C": "643"
+    },
+    "W": {
+     "S": "KQT85",
+     "H": "62",
+     "D": "QT84",
+     "C": "Q7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4NT",
+    "declarer": "N",
+    "explanation": "Nord: 2NT: 20–21 hp och balanserad hand.\nSyd: 4NT: kvantitativ invit till 6NT.\n\nSlutkontrakt: 4NT av Nord (Nord–Syd). 4NT går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Kvantitativ 4NT",
+    "difficulty": "svår",
+    "seed": 1786005,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-PASS",
+     "O-2NT",
+     "MH-PASS-STARK",
+     "NT-4NT-KVANT",
+     "MH-PASS-TYST-PARTNER",
+     "KVANT-NEJ",
+     "MH-PASS-TYST-PARTNER"
+    ]
+   },
+   "openingLead": "CT"
+  }
+ ]
+}
