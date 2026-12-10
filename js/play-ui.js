@@ -131,6 +131,25 @@
     b.classList.add("lift");
     const m = $("#play-msg"); if (m) m.textContent = "Tryck igen på kortet för att lägga det.";
   }
+  /* ---------- Mjuka rörelser: korten glider till sina nya platser i stället för att hoppa (FLIP) ---------- */
+  const HAND_SEL = "#north-hand,#south-hand,#east-hand,#west-hand";
+  function snapCards() {
+    const m = new Map();
+    document.querySelectorAll(HAND_SEL).forEach((root) => root.querySelectorAll(".card,.rchip").forEach((el) => {
+      m.set(root.id + "|" + el.getAttribute("aria-label"), el.getBoundingClientRect());
+    }));
+    return m;
+  }
+  function glideCards(before) {
+    if (!before || !before.size || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.querySelectorAll(HAND_SEL).forEach((root) => root.querySelectorAll(".card,.rchip").forEach((el) => {
+      const r0 = before.get(root.id + "|" + el.getAttribute("aria-label"));
+      if (!r0) return;
+      const r1 = el.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+      el.animate([{ translate: dx + "px " + dy + "px" }, { translate: "0 0" }], { duration: 280, easing: "cubic-bezier(.2,.7,.3,1)" });
+    }));
+  }
   function fillFan(root, st, seat) {
     root.replaceChildren();
     const hand = st.hands[seat];
@@ -275,7 +294,7 @@
         if (live()) setCenter(head, "");
       }
     }
-    // tabellen "Bästa möjliga teoretiska kontrakt" (bara med DDS – den gamla lösaren tar minuter)
+    // tabellen "Bästa möjliga kontrakt" (bara med DDS – den gamla lösaren tar minuter)
     if (!live()) return;
     if (live() && await ddsReady()) startDds({ st: st || { declarer: -1, trump: null } }, live);
   }
@@ -293,6 +312,7 @@
     for (let seat = 0; seat < 4; seat++) {
       const node = document.querySelector(".dummy." + POS[seat]);
       node.classList.toggle("active", st.turn === seat);
+      node.classList.toggle("bot", controllerOf(st, seat) === null);
       const strong = node.querySelector("strong");
       strong.replaceChildren();
       const name = document.createElement("span"), badge = document.createElement("span"), role = document.createElement("span");
@@ -302,6 +322,7 @@
       role.textContent = seat === st.declarer ? "Spelförare" : seat === st.dummy ? "Träkarl" : "";
       if (seat & 1) strong.append(badge, role, name); else strong.append(name, badge, role);
     }
+    const before = snapCards();
     if (st.done || pl.ended) {
       revealHands();
       // Budrättningen (facit) visas när given är slut – spelad klart, avslutad i förtid eller godtagen – på samma sätt som efter "Avsluta handen".
@@ -313,6 +334,7 @@
       fillSide($("#east-hand"), st, 1);
       fillSide($("#west-hand"), st, 3);
       $(".center-board").classList.toggle("wide-sides", visible(st, 1) || visible(st, 3));
+      glideCards(before);
     }
 
     // stickyta
@@ -358,9 +380,7 @@
       msg = (over >= 0 ? "Kontraktet går hem" + (over ? " med " + over + " överstick" : "") : "Kontraktet går " + -over + " bet") + " (" + decl + " stick).";
     } else if (ended) msg = "Given avslutad i förtid.";
     else if (st.pending) msg = seatName[Engine.SEATS[winner]] + " tar sticket. Tryck för att gå vidare.";
-    else if (pl.thinking) msg = "Datorn tänker …";
-    else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
-    else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
+    // Ingen text om vems tur det är – den gula ramen visar det.
     $("#play-msg").textContent = st.done || ended ? "" : msg;
     if (st.done) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), playedOutcome(decl - Engine.needed(st)));
     else if (ended) {
@@ -420,11 +440,19 @@
     } catch (e) { advice = []; }
     if (!advice.length) { box.classList.add("hidden"); return; }
     const grade = PlayRules.leadGrade(first, advice);
-    const verdict = { ok: "Rätt", warn: "Rätt färg, fel kort", bad: "Fel" }[grade];
+    // Rätt: bara grönt kort och varför (ingen "Bästa"-rad). Fel: rött kort, sedan rätt kort och varför.
+    const same = (a) => a.suit === first.suit && a.rank === first.rank;
+    const hit = advice.find(same);
+    const seatLbl = seatName[Engine.SEATS[first.seat]];
     box.classList.remove("ok", "warn", "bad");
-    box.innerHTML = '<div class="c-head"><span>Utspel</span><span>' + verdict + "</span></div>" +
-      '<div class="lead-row"><span class="lbl">' + seatName[Engine.SEATS[first.seat]] + '</span><span class="lead-chip ' + grade + '">' + cardHtml(first) + "</span></div>" +
-      advice.map((a, i) => '<div class="lead-row"><span class="lbl">' + (i ? "eller" : "Bästa") + '</span><span class="lead-chip">' + cardHtml(a) + '</span><span class="why">' + a.why + "</span></div>").join("");
+    if (grade === "ok") {
+      box.innerHTML = '<div class="c-head"><span>Utspel</span><span class="lead-verdict ok">Rätt</span></div>' +
+        '<div class="lead-row"><span class="lbl">' + seatLbl + '</span><span class="lead-chip ok">' + cardHtml(first) + '</span><span class="why">' + ((hit || advice[0]).why || "") + "</span></div>";
+    } else {
+      box.innerHTML = '<div class="c-head"><span>Utspel</span><span class="lead-verdict bad">' + (grade === "warn" ? "Rätt färg, fel kort" : "Fel") + "</span></div>" +
+        '<div class="lead-row"><span class="lbl">' + seatLbl + '</span><span class="lead-chip bad">' + cardHtml(first) + "</span></div>" +
+        advice.map((a, i) => '<div class="lead-row"><span class="lbl">' + (i ? "eller" : "Rätt kort") + '</span><span class="lead-chip ok">' + cardHtml(a) + '</span><span class="why">' + a.why + "</span></div>").join("");
+    }
     box.classList.remove("hidden");
   }
 
@@ -459,7 +487,7 @@
   const glyphHtml = (d) => '<span class="' + (d === "H" || d === "D" ? "red" : "") + '">' + DEN_GLYPH[d] + "</span>";
   function drawDds(pl, done, total) {
     const box = $("#dds-box"), played = pl.st;
-    let html = "<h2>Bästa möjliga teoretiska kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
+    let html = "<h2>Bästa möjliga kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
     for (const seat of ["N", "E", "S", "W"].map((r) => IDX[localSeat(r)])) {
       html += "<tr><th>" + seatName[Engine.SEATS[seat]][0] + "</th>";
       for (const d of DEN) {

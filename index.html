@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="sv">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06251e"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Bridge"><link rel="apple-touch-icon" href="./assets/icon-180.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#06251e"><link rel="manifest" href="./manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Bridge"><link rel="apple-touch-icon" href="./assets/icon-180.png">
 <title>Spel · Bridge</title>
 <style>
 :root{color-scheme:dark;--bg:#06251e;--panel:#10372d;--panel2:#0b3027;--line:#205444;--cream:#f4efdc;--muted:#a1b9ad;--green:#17624d;--gold:#a18a3d;--red:#e65b61}
@@ -196,9 +196,19 @@ html{scroll-behavior:auto!important}.wrap{min-height:100svh}
 .card.illegal,.rchip.illegal{filter:brightness(.93) saturate(.85);cursor:default;pointer-events:none}
 .play-mode .seat-hand{--w:min(84px,calc((100cqw - 64px)/8.6),8.6dvh)}.card:disabled{color:var(--ink)}.card.red:disabled{color:var(--card-red)}.rchip:disabled{color:#171a1f}.rchip.red:disabled{color:#c8202f}
 @media(hover:hover){.card:hover{transform:none}button.card.playable:hover{transform:translateY(-8px);z-index:3}}
-/* Vems tur: gul ram som blinkar i 1,5 sekunder och sedan lyser stadigt. Försvinner direkt (ingen tona ut) när kortet lagts eller budet getts. */
+/* Vems tur: gul ram som blinkar i 2 sekunder. Sista blinkningen tonas ner mjukt och sedan är ramen borta.
+   Datorn (Buddie) blinkar tills den har lagt kortet/budet, även om det tar mer än 2 sekunder.
+   Ramen försvinner direkt när kortet lagts eller budet getts. */
 @keyframes turnBlink{0%,100%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35)}50%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42)}}
-.dummy.active strong{animation:turnBlink .75s ease-in-out 2}
+@keyframes turnBlink2s{0%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(210,180,90,.16);border-color:var(--brass)}
+14%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42)}
+28%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(210,180,90,.16)}
+42%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42)}
+56%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(210,180,90,.16)}
+70%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42);border-color:var(--brass)}
+100%{box-shadow:0 0 0 0 rgba(255,224,102,0),0 0 0 rgba(255,224,102,0);background:transparent;border-color:transparent}}
+.dummy.active strong{animation:turnBlink2s 2s ease-in-out 1 forwards}
+.dummy.active.bot strong{animation:turnBlink .75s ease-in-out infinite}
 .dummy:not(.active) strong{transition:none}
 @keyframes bidFlash{0%{box-shadow:0 0 0 0 rgba(255,224,102,0)}30%{box-shadow:0 0 0 5px #ffe066,0 0 30px rgba(255,224,102,.9)}100%{box-shadow:0 0 0 0 rgba(255,224,102,0)}}
 .bidflash{animation:bidFlash 1.3s ease-out both;animation-delay:var(--d,0ms)}
@@ -276,6 +286,12 @@ button.card.lift,button.card.lift:hover{transform:translateY(-30px);z-index:6;bo
 .grp .topic{display:flex;align-items:center;gap:8px;width:100%;margin:0;border-radius:0;border-left:0;border-right:0;border-bottom:0;padding:11px 18px 11px 30px;font-size:.95rem}
 .th-foot{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#04170f;border-top:2px solid var(--brass);padding:12px 20px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:16px}.th-foot #start{min-width:220px;font-size:1.2rem;padding:14px 26px}.th-foot #start:disabled{opacity:.45;cursor:not-allowed}.th-foot .theme-sum{font-size:1.05rem}
 @media(max-width:700px){.th-foot{flex-wrap:wrap;gap:8px}.th-foot #start{flex:1;min-width:0}.th-foot .theme-sum{flex:1 0 100%;text-align:center;font-size:.9rem}}
+/* Tryckrespons: alla knappar ger synlig återkoppling direkt vid tryck */
+button{touch-action:manipulation;transition:transform .08s ease,filter .08s ease}button:not(.card):active:not(:disabled){transform:scale(.96);filter:brightness(1.25)}
+html,body{touch-action:manipulation}
+#start.busy{opacity:1!important;cursor:progress!important;animation:busyPulse 1s ease-in-out infinite}@keyframes busyPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+.play-result .book:empty{display:none}
+.lead-verdict.ok{color:#5fd28f}.lead-verdict.bad{color:#ff7b86}
 </style></head>
 <body>
 <section id="home" class="wrap">
@@ -319,21 +335,22 @@ const Full=(function(){
 })();
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
-<script src="./js/engine.js?v=2026-12-07k"></script>
-<script src="./js/dds.js?v=2026-12-07k"></script>
-<script src="./js/sync.js?v=2026-12-07k"></script>
-<script src="./js/qr.js?v=2026-12-07k"></script>
-<script src="./js/deal-rotate.js?v=2026-12-07k"></script>
-<script src="./js/play-rules.js?v=2026-12-07k"></script>
-<script src="./js/bid/core.js?v=2026-12-07k"></script>
-<script src="./js/bid/delar.js?v=2026-12-07k"></script>
-<script src="./js/bid/bas.js?v=2026-12-07k"></script>
-<script src="./js/bid/noder.js?v=2026-12-07k"></script>
-<script src="./js/bid/slam.js?v=2026-12-07k"></script>
-<script src="./js/bid/malval.js?v=2026-12-07k"></script>
-<script src="./js/bid/stord.js?v=2026-12-07k"></script>
-<script src="./js/bid/mothand.js?v=2026-12-07k"></script>
-<script src="./js/bid/ostord.js?v=2026-12-07k"></script>
+<script>/* Ingen zoom vid dubbeltryck eller nypning (iPad) */(function(){let last=0;document.addEventListener("touchend",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select"))return;const now=Date.now();if(now-last<350){e.preventDefault();if(t&&t.click&&t.closest&&t.closest("button,.card"))t.closest("button,.card").click()}last=now},{passive:false});["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false})})();</script>
+<script src="./js/engine.js?v=2026-12-10a"></script>
+<script src="./js/dds.js?v=2026-12-10a"></script>
+<script src="./js/sync.js?v=2026-12-10a"></script>
+<script src="./js/qr.js?v=2026-12-10a"></script>
+<script src="./js/deal-rotate.js?v=2026-12-10a"></script>
+<script src="./js/play-rules.js?v=2026-12-10a"></script>
+<script src="./js/bid/core.js?v=2026-12-10a"></script>
+<script src="./js/bid/delar.js?v=2026-12-10a"></script>
+<script src="./js/bid/bas.js?v=2026-12-10a"></script>
+<script src="./js/bid/noder.js?v=2026-12-10a"></script>
+<script src="./js/bid/slam.js?v=2026-12-10a"></script>
+<script src="./js/bid/malval.js?v=2026-12-10a"></script>
+<script src="./js/bid/stord.js?v=2026-12-10a"></script>
+<script src="./js/bid/mothand.js?v=2026-12-10a"></script>
+<script src="./js/bid/ostord.js?v=2026-12-10a"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -422,7 +439,8 @@ function shuffled(list,seed){const a=list.slice();let t=seed>>>0;const rnd=()=>{
 function spinDeal(d,seed){let h=2166136261;for(const ch of seed+":"+d.id)h=Math.imul(h^ch.charCodeAt(0),16777619);let r=d;for(let k=(h>>>0)%4;k>0;k--)r=DealRotate.rotateDeal(r);return Object.assign({},r,{defense:false})}
 /* Vänt bord: vrid ett steg men behåll texterna och zonen i riktiga väderstreck */
 function viewDeal(d){const r=DealRotate.rotateDeal(d);r.defense=d.defense;r.realVul=d.vulnerability;if(d.answer){r.answer.explanation=d.answer.explanation;r.answer.play=d.answer.play}r.auction=r.auction.map((b,i)=>Object.assign({},b,{alert:d.auction[i].alert,annotation:d.auction[i].annotation}));if(d.notes)r.notes=d.notes;if(d.meta)r.meta=d.meta;return r}
-async function startTraining(seed){if(seed===undefined)seed=Math.floor(Math.random()*2147483647);if(!s.topics.size){$("#theme-line").textContent="Markera minst ett tema för att börja.";return}if(hasDeals()){let deals=[];try{for(const key of [...s.topics].filter(k=>dealFiles[k]).sort((x,y)=>+x.split("-")[1]-+y.split("-")[1])){const res=await fetch(dealFiles[key],{cache:"no-cache"});if(!res.ok)throw Error("HTTP "+res.status+" vid laddning av "+dealFiles[key]);deals=deals.concat((await res.json()).deals.map(x=>books[+key.split("-")[0]].forceDefense?Object.assign({},x,{_fd:1}):x))}}catch(e){$("#theme-line").textContent="Kunde inte läsa givarna: "+(e?.message||String(e));return}if(s.competitive){deals=deals.filter(hasCompetition);if(!deals.length){$("#theme-line").textContent="Inga givar med motbudgivning i de valda temana. Prova t.ex. Bok B tema 7–8 eller Bok C tema 10.";return}}setView();if(s.count>=3)deals=deals.map(d=>spinDeal(d,seed));else deals=deals.map(d=>!(s.defense||d._fd)?d:d.answer&&"EW".includes(d.answer.declarer)?Object.assign({},d,{defense:true}):DealRotate.rotateDeal(d));if(s.view)deals=deals.map(viewDeal);s.b4data={deals:shuffled(deals,seed)};s.dealIndex=0;try{beginB4()}catch(e){console.error("Startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}else{try{s.deal=null;drawHand();drawBids();page("game")}catch(e){console.error("Startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}}
+/* Startknappen visar direkt att trycket tagits */function startBusy(on){const b=$("#start");if(!b)return;if(on){b.dataset.txt=b.dataset.txt||b.textContent;b.textContent="Laddar givar …";b.classList.add("busy");b.disabled=true}else{if(b.dataset.txt)b.textContent=b.dataset.txt;b.classList.remove("busy");b.disabled=false}}
+async function startTraining(seed){if(seed===undefined)seed=Math.floor(Math.random()*2147483647);if(!s.topics.size){$("#theme-line").textContent="Markera minst ett tema för att börja.";return}if(hasDeals()){let deals=[];startBusy(true);try{/* Alla filer hämtas samtidigt (tidigare en i taget, långsamt med många teman) */const keys=[...s.topics].filter(k=>dealFiles[k]).sort((x,y)=>+x.split("-")[1]-+y.split("-")[1]);const parts=await Promise.all(keys.map(async key=>{const res=await fetch(dealFiles[key],{cache:"no-cache"});if(!res.ok)throw Error("HTTP "+res.status+" vid laddning av "+dealFiles[key]);return (await res.json()).deals.map(x=>books[+key.split("-")[0]].forceDefense?Object.assign({},x,{_fd:1}):x)}));deals=parts.flat()}catch(e){startBusy(false);$("#theme-line").textContent="Kunde inte läsa givarna: "+(e?.message||String(e));return}startBusy(false);if(s.competitive){deals=deals.filter(hasCompetition);if(!deals.length){$("#theme-line").textContent="Inga givar med motbudgivning i de valda temana. Prova t.ex. Bok B tema 7–8 eller Bok C tema 10.";return}}setView();if(s.count>=3)deals=deals.map(d=>spinDeal(d,seed));else deals=deals.map(d=>!(s.defense||d._fd)?d:d.answer&&"EW".includes(d.answer.declarer)?Object.assign({},d,{defense:true}):DealRotate.rotateDeal(d));if(s.view)deals=deals.map(viewDeal);s.b4data={deals:shuffled(deals,seed)};s.dealIndex=0;try{beginB4()}catch(e){console.error("Startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}else{try{s.deal=null;drawHand();drawBids();page("game")}catch(e){console.error("Startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}}
 $("#start").onclick=()=>{try{localStorage.setItem("spel-senast",JSON.stringify([...s.topics]))}catch(e){}const seed=Math.floor(Math.random()*2147483647);if(s.count>=2&&s.topics.size)Sync.send("start",{topics:[...s.topics],seed,defense:!!s.defense,competitive:!!s.competitive});s.startedAt=Date.now();startTraining(seed)};
 /* Handnummer för felrapporter: givens id i datafilen, t.ex. G10-2 eller B3-1 */
 function dealNo(d){return d.id||((d.section||"B").replace(":","")+"-"+d.board)}
@@ -463,7 +481,7 @@ function fillHistory(root,bids,markLatest){
   for(let cell=0;cell<cells;cell++){
     const seat=seats[cell%4],i=cell-offset,item=document.createElement("div");
     item.className="auction-call";item.setAttribute("aria-label",names[seat]);
-    if(i>=0&&i<bids.length){item.className+=(markLatest&&!s.ended&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call);const ck=markLatest&&s.ended&&!s.playing&&s.revealed&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
+    if(i>=0&&i<bids.length){item.className+=(markLatest&&!s.ended&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call);const ck=markLatest&&s.ended&&(!s.playing||(s.pl&&(s.pl.st.done||s.pl.ended)))&&s.revealed&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
     else{item.style.visibility="hidden";item.textContent="—"}
     root.append(item)
   }
@@ -475,7 +493,7 @@ function renderAuctionState(){
   ["N","E","S","W"].forEach(seat=>{
     const node=document.querySelector(".dummy."+({N:"north",E:"east",S:"south",W:"west"})[seat]);
     if(!node)return;
-    node.classList.toggle("active",!s.ended&&seat===turn&&!document.body.classList.contains("bids-incoming"));
+    node.classList.toggle("active",!s.ended&&seat===turn&&!document.body.classList.contains("bids-incoming"));node.classList.toggle("bot",seatOwner(seat)===null);
     const strong=node.querySelector("strong");
     if(!strong)return;
     strong.replaceChildren();strong.classList.remove("bidflash");
@@ -624,4 +642,4 @@ function requestCatchUp(){if(s.count<2||!s.deal||!s.linked)return;const pc=windo
 Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bids.length>m.bids)Sync.send("have",{deal:m.deal,calls:s.bids.map(b=>b.call)});if(window.sendPlaysFrom)window.sendPlaysFrom(Math.max(0,m.plays),m.plays>=0)});
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){if(seatOwner(auctionSeat())!=="peer")break;const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
-<script src="./js/play-ui.js?v=2026-12-07k"></script><div class="build" id="build">v2026-12-07k</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-10a"></script><div class="build" id="build">v2026-12-10a</div></body></html>

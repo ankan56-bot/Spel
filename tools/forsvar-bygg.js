@@ -19,6 +19,10 @@ function bidSuits(d) { // färger som spelförarsidan (Nord–Syd) har bjudit na
     if (!"NS".includes(b.seat)) continue;
     const m = String(b.call).match(/^[1-7]([CDHS]|NT)$/);
     if (!m) continue;
+    const rule = ((d.meta && d.meta.rules) || [])[d.auction.indexOf(b)] || "";
+    // Överföring visar nästa färg (2♦ = hjärter, 2♥ = spader); fullföljd överföring visar ingen egen färg
+    if (/OVERFORING/.test(rule)) { const t = { C: "D", D: "H", H: "S" }[m[1]]; if (t && !out.includes(t)) out.push(t); continue; }
+    if (/FULLFOLJ/.test(rule)) continue;
     if (m[1] === "NT") { nt = true; continue; }
     if (!out.includes(m[1])) out.push(m[1]);
   }
@@ -41,6 +45,7 @@ function playText(d) {
   return lines.join("\n");
 }
 
+if (require.main !== module) { module.exports = { bidSuits, playText }; return; }
 const input = JSON.parse(fs.readFileSync(process.argv[2], "utf8")).deals;
 const ok = input.filter((x) => x.meta.forsvar.computer.declTricks === x.meta.forsvar.need && x.meta.forsvar.allKillers.length <= 4);
 const sizes = [];
