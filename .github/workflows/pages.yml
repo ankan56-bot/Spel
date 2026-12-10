@@ -39,6 +39,11 @@ jobs:
           ref: budmotor
           path: budmotor-src
         continue-on-error: true
+      - name: Stämpla versionsnummer (så att iPaden inte använder gammal sparad kod)
+        run: |
+          V="$(date -u +%Y-%m-%d)-${GITHUB_SHA::7}"
+          sed -i -E "s/\?v=[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z0-9-]*/?v=$V/g; s/id=\"build\">v[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z0-9-]*/id=\"build\">v$V/" index.html
+          grep -o 'id="build">[^<]*' index.html
       - name: Installera Emscripten
         uses: mymindstorm/setup-emsdk@v14
         with:

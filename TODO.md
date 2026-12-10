@@ -7,6 +7,14 @@
 - [ ] Synk mellan två iPads: testa den riktiga anslutningen (PeerJS) på GitHub Pages.
 - [ ] Spara framsteg per spelare (vilka givar som varit rätt/fel).
 
+## Önskemål 2026-12-10 (nästa omgång)
+- [ ] Ny startsida: behåll logon, tre knappar – Träna själv, Spela med andra (dagens rumskod), Utmana (”kommer snart” tills servern finns).
+- [ ] Stopp- och alertkort, automatiskt: konstgjorda bud (t.ex. överföring) alertas, hoppbud får stoppkort; tryck på budet för förklaring.
+- [ ] Skrivna förklaringar till bud och spel för de genererade givarna (G).
+- [ ] Välj alla teman med ett tryck (sparat till senare).
+- [ ] Funbridge mobilversion som förebild – Jonas skickar skärmdumpar.
+- [ ] Server: rapportera giv och spara giv (Firebase-uppgifter kommer från Jonas).
+
 ## Senare
 - [x] **Snabbare dubbeldummy**: DDS 3.1 som WebAssembly (`dds/`). Kontrollera på iPad att tabellen kommer fram på någon sekund.
 - [ ] Riktigt par-resultat (med poäng och zon) i stället för "högsta kontrakt som går hem".

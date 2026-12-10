@@ -22,9 +22,3 @@ jobs:
         run: dds/build-wasm.sh
       - name: Tester
         run: for t in tests/*.test.js; do node "$t" || exit 1; done
-      - name: Spara byggd DDS (för test i webbläsare)
-        uses: actions/upload-artifact@v4
-        with:
-          name: dds-dist
-          path: dds/dist
-          retention-days: 7
