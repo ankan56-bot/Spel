@@ -275,7 +275,7 @@
         if (live()) setCenter(head, "");
       }
     }
-    // tabellen "Bästa möjliga teoretiska kontrakt" (bara med DDS – den gamla lösaren tar minuter)
+    // tabellen "Bästa möjliga kontrakt" (bara med DDS – den gamla lösaren tar minuter)
     if (!live()) return;
     if (live() && await ddsReady()) startDds({ st: st || { declarer: -1, trump: null } }, live);
   }
@@ -293,6 +293,7 @@
     for (let seat = 0; seat < 4; seat++) {
       const node = document.querySelector(".dummy." + POS[seat]);
       node.classList.toggle("active", st.turn === seat);
+      node.classList.toggle("bot", controllerOf(st, seat) === null);
       const strong = node.querySelector("strong");
       strong.replaceChildren();
       const name = document.createElement("span"), badge = document.createElement("span"), role = document.createElement("span");
@@ -358,9 +359,7 @@
       msg = (over >= 0 ? "Kontraktet går hem" + (over ? " med " + over + " överstick" : "") : "Kontraktet går " + -over + " bet") + " (" + decl + " stick).";
     } else if (ended) msg = "Given avslutad i förtid.";
     else if (st.pending) msg = seatName[Engine.SEATS[winner]] + " tar sticket. Tryck för att gå vidare.";
-    else if (pl.thinking) msg = "Datorn tänker …";
-    else if (remoteHuman(st, st.turn)) msg = "Väntar på " + playerName(Engine.SEATS[st.turn]) + " …";
-    else if (controlled(st, st.turn)) msg = "Din tur: " + seatName[Engine.SEATS[st.turn]] + (st.turn === st.dummy ? " (träkarl)" : "") + ".";
+    // Ingen text om vems tur det är – den gula ramen visar det.
     $("#play-msg").textContent = st.done || ended ? "" : msg;
     if (st.done) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), playedOutcome(decl - Engine.needed(st)));
     else if (ended) {
@@ -459,7 +458,7 @@
   const glyphHtml = (d) => '<span class="' + (d === "H" || d === "D" ? "red" : "") + '">' + DEN_GLYPH[d] + "</span>";
   function drawDds(pl, done, total) {
     const box = $("#dds-box"), played = pl.st;
-    let html = "<h2>Bästa möjliga teoretiska kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
+    let html = "<h2>Bästa möjliga kontrakt</h2><table class=\"dds\"><tr><th></th>" + DEN.map((d) => "<th>" + glyphHtml(d) + "</th>").join("") + "</tr>";
     for (const seat of ["N", "E", "S", "W"].map((r) => IDX[localSeat(r)])) {
       html += "<tr><th>" + seatName[Engine.SEATS[seat]][0] + "</th>";
       for (const d of DEN) {
