@@ -1,0 +1,2040 @@
+{
+ "meta": {
+  "title": "Bridgegivar – ny del (kapitel 1 och 12), separat JSON",
+  "language": "sv",
+  "source": "FunBridge screenshots (Kapitel/Giv), IMG_2264–2298, 11 Dec 2026",
+  "note": "Denna fil är en SEPARAT uppsättning. Kapitel 1 – Giv 2 här (4♥, ♦D-utspel) är inte samma giv som K1-G2 i den första filen (3NT, ♠D-utspel), så id:n har prefixet 'NY-' för att inte kollidera vid en sammanslagning.",
+  "notation": {
+   "seats": "N,E,S,W",
+   "suits": "S=spader,H=hjärter,D=ruter,C=klöver",
+   "ranks": "A K Q J T(=10) 9-2; each hand = string per suit, highest first; empty string = void",
+   "calls": "P=pass, X=dubbling, XX=redubbling, 1NT etc.; auction in bidding order starting with dealer",
+   "opening_lead": "suit+rank, e.g. HK = hjärter kung",
+   "dealer": "seat whose label is underlined on screen",
+   "vulnerability": "None/NS/EW/Both, read from seat-label colour (red = vulnerable, green = not)",
+   "tricks_needed": "Declarer's trick target shown on screen (e.g. NS:0/10)",
+   "hand_source": "visible = read directly; derived = by subtraction",
+   "hcp": "computed high-card points (A4 K3 Q2 J1)",
+   "complete": "true when all four hands, auction, contract, dealer and opening lead are available"
+  },
+  "totals": {
+   "deals": 17,
+   "complete": 17,
+   "incomplete": [],
+   "screenshots_used": 35
+  },
+  "deals_per_chapter": {
+   "1": [
+    2
+   ],
+   "12": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  "not_yet_received": "Chapters 2–11 (all deals) and chapter 1 deals other than 2: to be covered later; chapter 12 is complete (deals 1–16)"
+ },
+ "deals": [
+  {
+   "id": "NY-K1-G2",
+   "chapter": 1,
+   "deal": 2,
+   "source_part": "ny_del",
+   "dealer": "S",
+   "dealer_basis": "underlined seat label (SYD, IMG_2265)",
+   "vulnerability": "EW",
+   "vulnerability_basis": "VÄST/ÖST red, NORD/SYD green",
+   "hands": {
+    "N": {
+     "S": "K5",
+     "H": "AT432",
+     "D": "652",
+     "C": "AQT"
+    },
+    "E": {
+     "S": "AJT43",
+     "H": "Q8",
+     "D": "943",
+     "C": "K98"
+    },
+    "S": {
+     "S": "Q82",
+     "H": "KJ65",
+     "D": "AK7",
+     "C": "753"
+    },
+    "W": {
+     "S": "976",
+     "H": "97",
+     "D": "QJT8",
+     "C": "J642"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "S",
+     "1H"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "4H"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to North's 4H (East to bid on IMG_2265); final three passes inferred from the comment ('Ingen har något att tillägga') and the play screen",
+   "contract": "4H",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "DQ",
+   "tricks_needed": 10,
+   "comments": [
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "Nord har hjärterstöd och 14 htp (13 hp + 1 tp). Styrkan räcker alltså till utgång och att man har en bra trumffärg. Då är det bara att höja till 4♥.",
+     "note": "Bid screen IMG_2265."
+    },
+    {
+     "question": null,
+     "text": "Ingen har något att tillägga, så Väst skall spela ut mot Syds kontrakt 4♥. Väst har en stark sekvens i ruter och spelar ut ♦D.",
+     "note": "Play screen IMG_2264."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card Q♦ is the opening lead",
+    "Comment says North has 14 htp = 13 HCP + 1 distribution point (spade doubleton K-5); verified",
+    "This deal (Kapitel 1 - Giv 2) is NOT the same as K1-G2 in the first dataset (3NT, ♠Q lead): treat 'ny_del' as a separate set"
+   ],
+   "source_images": [
+    "IMG_2264",
+    "IMG_2265"
+   ],
+   "hcp": {
+    "N": 13,
+    "E": 10,
+    "S": 13,
+    "W": 4
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G1",
+   "chapter": 12,
+   "deal": 1,
+   "source_part": "ny_del",
+   "dealer": "S",
+   "dealer_basis": "underlined seat label (SYD)",
+   "vulnerability": "None",
+   "vulnerability_basis": "all labels green",
+   "hands": {
+    "N": {
+     "S": "Q2",
+     "H": "8654",
+     "D": "AK932",
+     "C": "95"
+    },
+    "E": {
+     "S": "K4",
+     "H": "KQ9",
+     "D": "76",
+     "C": "Q87632"
+    },
+    "S": {
+     "S": "AJT953",
+     "H": "A",
+     "D": "Q854",
+     "C": "A4"
+    },
+    "W": {
+     "S": "876",
+     "H": "JT732",
+     "D": "JT",
+     "C": "KJT"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "S",
+     "1S"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "1NT"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "2D"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "4D"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "4S"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "P"
+    ],
+    [
+     "E",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to North's pass (East to bid on IMG_2267); East's final pass inferred from the play screen (4S played by South)",
+   "contract": "4S",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "HJ",
+   "tricks_needed": 10,
+   "comments": [
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "När Syd visar att spadern är på sex kort är också den färgen gemensam. Då finns all anledning att spela den lägre utgången. 4♠ ger också bättre betalt än 5♦ om båda kontrakten går hem.",
+     "note": "Bid screen IMG_2267."
+    },
+    {
+     "question": null,
+     "text": "Väst väljer att spela ut ♥kn, det högre kortet från två intilliggande.",
+     "note": "Play screen IMG_2266."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card J♥ is the opening lead (West holds J-10-7-3-2 of hearts)",
+    "North's second call is partly covered by the card fan on the bid screen; read as 4♦ (orange diamond box, order 1NT – 4♦ – pass); its meaning is not explained in the comments",
+    "South 6 spades AJT953, 15 HCP; North 9 HCP with 5 diamonds AK932"
+   ],
+   "source_images": [
+    "IMG_2266",
+    "IMG_2267"
+   ],
+   "hcp": {
+    "N": 9,
+    "E": 10,
+    "S": 15,
+    "W": 6
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G2",
+   "chapter": 12,
+   "deal": 2,
+   "source_part": "ny_del",
+   "dealer": "W",
+   "dealer_basis": "underlined seat label (VÄST)",
+   "vulnerability": "EW",
+   "vulnerability_basis": "VÄST/ÖST red, NORD/SYD green",
+   "hands": {
+    "N": {
+     "S": "54",
+     "H": "A965",
+     "D": "AK93",
+     "C": "JT6"
+    },
+    "E": {
+     "S": "J972",
+     "H": "74",
+     "D": "742",
+     "C": "9872"
+    },
+    "S": {
+     "S": "AT",
+     "H": "QJT32",
+     "D": "JT86",
+     "C": "K5"
+    },
+    "W": {
+     "S": "KQ863",
+     "H": "K8",
+     "D": "Q5",
+     "C": "AQ43"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "W",
+     "1S"
+    ],
+    [
+     "N",
+     "X"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "4H"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "P"
+    ],
+    [
+     "E",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to South's 4H (West to bid on IMG_2269); final three passes inferred from the comment ('Mer händer inte') and the play screen",
+   "contract": "4H",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "SK",
+   "tricks_needed": 10,
+   "comments": [
+    {
+     "question": "Vad bjuder Syd?",
+     "text": "Eftersom Nord har minst tre kort i alla färger utanför spadern, är hjärtern gemensam. Syd får då räkna trumppoäng för sina två dubbeltons och kommer upp till 13 htp (11 hp + 2 tp). Därmed är Syd stark nog att gå direkt till 4♥.",
+     "note": "Bid screen IMG_2269."
+    },
+    {
+     "question": null,
+     "text": "Mer händer inte, och sedan skall Väst spela ut mot Syds kontrakt 4♥. Väst spelar ut ♠K, och Nord lägger upp sina kort.",
+     "note": "Play screen IMG_2268."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card K♠ is the opening lead (West holds K-Q-8-6-3 of spades)",
+    "Comment says South has 13 htp = 11 HCP + 2 distribution points (two doubletons ♠A-T and ♣K-5); verified",
+    "North's X over West's 1S = takeout double; South's jump to 4H = game directly (per comment)"
+   ],
+   "source_images": [
+    "IMG_2268",
+    "IMG_2269"
+   ],
+   "hcp": {
+    "N": 12,
+    "E": 1,
+    "S": 11,
+    "W": 16
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G3",
+   "chapter": 12,
+   "deal": 3,
+   "source_part": "ny_del",
+   "dealer": "E",
+   "dealer_basis": "underlined seat label (ÖST)",
+   "vulnerability": "EW",
+   "vulnerability_basis": "VÄST/ÖST red, NORD/SYD green",
+   "hands": {
+    "N": {
+     "S": "J72",
+     "H": "JT76",
+     "D": "J97",
+     "C": "JT9"
+    },
+    "E": {
+     "S": "T965",
+     "H": "AK5",
+     "D": "AQ865",
+     "C": "5"
+    },
+    "S": {
+     "S": "KQ8",
+     "H": "Q84",
+     "D": "K4",
+     "C": "AKQ72"
+    },
+    "W": {
+     "S": "A43",
+     "H": "932",
+     "D": "T32",
+     "C": "8643"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "E",
+     "1D"
+    ],
+    [
+     "S",
+     "X"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "1H"
+    ],
+    [
+     "E",
+     "1S"
+    ],
+    [
+     "S",
+     "2C"
+    ],
+    [
+     "W",
+     "2D"
+    ],
+    [
+     "N",
+     "3C"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ]
+   ],
+   "auction_status": "complete; West to bid on IMG_2271; West's final pass confirmed by comment ('Även Väst passar'); call order read from the box layout",
+   "contract": "3C",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "D2",
+   "tricks_needed": 9,
+   "comments": [
+    {
+     "question": "Vad bjuder Syd?",
+     "text": "Syd har förvisso en fin hand, men inte stort mer än vad han visat. Därför passar han och är nöjd med att spela ett delkontrakt.",
+     "note": "Bid screen IMG_2271."
+    },
+    {
+     "question": null,
+     "text": "Syd har förvisso en fin hand, men inte stort mer än vad han visat. Därför passar han och är nöjd med att spela ett delkontrakt. Även Väst passar, och sedan skall han spela ut mot Syds 3♣. Väst spelar ut ♦2, tredje kortet uppifrån i den gemensamma färgen.",
+     "note": "Play screen IMG_2270."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card 2♦ is the opening lead (West holds T-3-2 of diamonds)",
+    "South 19 HCP with 5 clubs AKQ72: X (takeout double of 1D) then 2C; North's 1H = response to the double; East's 1S = overcall; West's 2D = diamond raise; North's 3C = club raise – interpretations, not stated in the comments"
+   ],
+   "source_images": [
+    "IMG_2270",
+    "IMG_2271"
+   ],
+   "hcp": {
+    "N": 4,
+    "E": 13,
+    "S": 19,
+    "W": 4
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G4",
+   "chapter": 12,
+   "deal": 4,
+   "source_part": "ny_del",
+   "dealer": "S",
+   "dealer_basis": "underlined seat label (SYD)",
+   "vulnerability": "Both",
+   "vulnerability_basis": "all four seat labels red",
+   "hands": {
+    "N": {
+     "S": "KJ62",
+     "H": "T532",
+     "D": "J4",
+     "C": "AQT"
+    },
+    "E": {
+     "S": "Q54",
+     "H": "J7",
+     "D": "876",
+     "C": "98432"
+    },
+    "S": {
+     "S": "A3",
+     "H": "KQ86",
+     "D": "AQ52",
+     "C": "J75"
+    },
+    "W": {
+     "S": "T987",
+     "H": "A94",
+     "D": "KT93",
+     "C": "K6"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "derived",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "S",
+     "1NT"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "2C"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "2H"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "4H"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to North's 4H (East to bid on IMG_2274); final three passes from the comment ('Ingen bjuder mer') and the play screen",
+   "contract": "4H",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "ST",
+   "tricks_needed": 10,
+   "comments": [
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "Hjärtern är gemensam och styrkan räcker till utgång. Inget att fundera på således: 4♥.",
+     "note": "Bid screen IMG_2274."
+    },
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "Hjärtern är gemensam och styrkan räcker till utgång. Inget att fundera på således: 4♥. Ingen bjuder mer, och sedan skall Väst spela ut mot Syds kontrakt 4♥.",
+     "note": "West-hand screen IMG_2273 (only West face-up)."
+    },
+    {
+     "question": null,
+     "text": "Vem har troligen ♠D?",
+     "note": "Play screen IMG_2272 (question only; the answer is not shown)."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "West's hand read from IMG_2273; East's hand derived by subtraction (East face-down on all three screens)",
+    "Opening lead T♠ from T-9-8-7 (West)",
+    "North's 2C = Stayman, South's 2H = four hearts; North 11 HCP, South 16 HCP (1NT = 15-17)",
+    "By subtraction East holds Q♠ (♠Q54)"
+   ],
+   "source_images": [
+    "IMG_2272",
+    "IMG_2273",
+    "IMG_2274"
+   ],
+   "hcp": {
+    "N": 11,
+    "E": 3,
+    "S": 16,
+    "W": 10
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G5",
+   "chapter": 12,
+   "deal": 5,
+   "source_part": "ny_del",
+   "dealer": "N",
+   "dealer_basis": "underlined seat label (NORD)",
+   "vulnerability": "NS",
+   "vulnerability_basis": "NORD/SYD red, VÄST/ÖST green",
+   "hands": {
+    "N": {
+     "S": "K2",
+     "H": "6",
+     "D": "AKJ9862",
+     "C": "A85"
+    },
+    "E": {
+     "S": "T964",
+     "H": "AQJT43",
+     "D": "",
+     "C": "KQJ"
+    },
+    "S": {
+     "S": "AQ53",
+     "H": "K2",
+     "D": "T54",
+     "C": "9632"
+    },
+    "W": {
+     "S": "J87",
+     "H": "9875",
+     "D": "Q73",
+     "C": "T74"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "N",
+     "1D"
+    ],
+    [
+     "E",
+     "1H"
+    ],
+    [
+     "S",
+     "1S"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "3D"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "3NT"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "P"
+    ],
+    [
+     "E",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to South's 3NT (West to bid on IMG_2276); final three passes from the comment ('Tre pass följer')",
+   "contract": "3NT",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "H7",
+   "tricks_needed": 9,
+   "comments": [
+    {
+     "question": "Vad bjuder Syd?",
+     "text": "Syd har 9 hp och ruterstöd, så utgång bör bjudas. Men Syd har håll i hjärter, Östs färg, och föredrar 3 sang framför 5♦.",
+     "note": "Bid screen IMG_2276."
+    },
+    {
+     "question": null,
+     "text": "Syd har 9 hp och ruterstöd, så utgång bör bjudas. Men Syd har håll i hjärter, Östs färg, och föredrar 3 sang framför 5♦. Tre pass följer, och så skall Väst spela ut mot Syds 3 sang. Väst spelar förstås ut sin partners färg och startar med ♥7, tredje kortet uppifrån.",
+     "note": "Play screen IMG_2275."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card 7♥ is the opening lead (West holds 9-8-7-5 of hearts)",
+    "East is void in diamonds (6 hearts AQJT43); North has 7 diamonds AKJ9862",
+    "North's 3D = jump rebid showing a long diamond suit; South 9 HCP – interpretation, not stated"
+   ],
+   "source_images": [
+    "IMG_2275",
+    "IMG_2276"
+   ],
+   "hcp": {
+    "N": 15,
+    "E": 13,
+    "S": 9,
+    "W": 3
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G6",
+   "chapter": 12,
+   "deal": 6,
+   "source_part": "ny_del",
+   "dealer": "S",
+   "dealer_basis": "underlined seat label (SYD)",
+   "vulnerability": "NS",
+   "vulnerability_basis": "NORD/SYD red, VÄST/ÖST green",
+   "hands": {
+    "N": {
+     "S": "K5",
+     "H": "AKQ987",
+     "D": "63",
+     "C": "K52"
+    },
+    "E": {
+     "S": "T432",
+     "H": "T654",
+     "D": "98",
+     "C": "743"
+    },
+    "S": {
+     "S": "AQJ",
+     "H": "J2",
+     "D": "AKQJ",
+     "C": "AJ98"
+    },
+    "W": {
+     "S": "9876",
+     "H": "3",
+     "D": "T7542",
+     "C": "QT6"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "S",
+     "2C"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "2D"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "2NT"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "7NT"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to North's 7NT (East to bid on IMG_2278); final three passes inferred from the comment ('Ingen dubblar') and the play screen",
+   "contract": "7NT",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "S9",
+   "tricks_needed": 13,
+   "comments": [
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "Syd har visat 22-24 hp, så Nord-Syd har minst 37 hp tillsammans. Det brukar räcka till storslam, inte minst som Nord dessutom har en stark sexkortsfärg. För att inte riskera en stöld i utspelet, väljer Nord att spela storslammen i sang. Dessutom är det partävling, och +2210 för 7♥ med hemgång är sämre än +2220 för 7 sang med hemgång.",
+     "note": "Bid screen IMG_2278."
+    },
+    {
+     "question": null,
+     "text": "Ingen dubblar, så Väst skall spela ut mot Syds kontrakt 7 sang. Väst startar med ♠9 från sin sekvens.",
+     "note": "Play screen IMG_2277."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card 9♠ is the opening lead (West holds 9-8-7-6 of spades)",
+    "South 23 HCP (comment: 22-24 hp); 2C strong, North's 2D = waiting bid, South's 2NT = 22-24 balanced – the comment states the range; meaning of 2C/2D is an interpretation",
+    "North 15 HCP with six hearts AKQ987; North chooses 7NT over 7H (matchpoints, comment: +2220 vs +2210; scores confirm NS vulnerable)",
+    "Declarer is South although North bid 7NT: South was first to bid notrump (2NT)"
+   ],
+   "source_images": [
+    "IMG_2277",
+    "IMG_2278"
+   ],
+   "hcp": {
+    "N": 15,
+    "E": 0,
+    "S": 23,
+    "W": 2
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G7",
+   "chapter": 12,
+   "deal": 7,
+   "source_part": "ny_del",
+   "dealer": "S",
+   "dealer_basis": "underlined seat label (SYD)",
+   "vulnerability": "Both",
+   "vulnerability_basis": "all four seat labels red",
+   "hands": {
+    "N": {
+     "S": "KJ65",
+     "H": "3",
+     "D": "8742",
+     "C": "KT54"
+    },
+    "E": {
+     "S": "4",
+     "H": "J8754",
+     "D": "93",
+     "C": "J8763"
+    },
+    "S": {
+     "S": "A9873",
+     "H": "KT92",
+     "D": "AJ6",
+     "C": "Q"
+    },
+    "W": {
+     "S": "QT2",
+     "H": "AQ6",
+     "D": "KQT5",
+     "C": "A92"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "S",
+     "1S"
+    ],
+    [
+     "W",
+     "1NT"
+    ],
+    [
+     "N",
+     "2S"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "P"
+    ],
+    [
+     "E",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to South's pass (West to bid on IMG_2280); West's, North's and East's final passes inferred from the play screen (2S played by South)",
+   "contract": "2S",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "DK",
+   "tricks_needed": 8,
+   "comments": [
+    {
+     "question": "Vad bjuder Syd?",
+     "text": "Syds 16 htp (14 hp + 2 tp) är för litet för att hoppas på utgång mittemot Nord 6-9 htp, så Syd passar och är nöjd med ett delkontrakt.",
+     "note": "Bid screen IMG_2280."
+    },
+    {
+     "question": null,
+     "text": "Väst spelar ut ♦K från den oäkta sekvensen, och Nords kort läggs upp.",
+     "note": "Play screen IMG_2279."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card K♦ is the opening lead (West holds K-Q-T-5 of diamonds)",
+    "South 16 htp = 14 HCP + 2 distribution points (singleton club Q); verified",
+    "West's 1NT = overcall with 17 HCP; North's 2S = limited raise (6-9 htp per comment)",
+    "West's final call (after South's pass) is not shown; contract 2S by South per the play screen"
+   ],
+   "source_images": [
+    "IMG_2279",
+    "IMG_2280"
+   ],
+   "hcp": {
+    "N": 7,
+    "E": 2,
+    "S": 14,
+    "W": 17
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G8",
+   "chapter": 12,
+   "deal": 8,
+   "source_part": "ny_del",
+   "dealer": "N",
+   "dealer_basis": "underlined seat label (NORD, IMG_2282)",
+   "vulnerability": "None",
+   "vulnerability_basis": "all labels green",
+   "hands": {
+    "N": {
+     "S": "62",
+     "H": "K9654",
+     "D": "A5",
+     "C": "AQ86"
+    },
+    "E": {
+     "S": "AT73",
+     "H": "QT83",
+     "D": "743",
+     "C": "K5"
+    },
+    "S": {
+     "S": "KQJ8",
+     "H": "A7",
+     "D": "QJ62",
+     "C": "T92"
+    },
+    "W": {
+     "S": "954",
+     "H": "J2",
+     "D": "KT98",
+     "C": "J743"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "N",
+     "1H"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "1S"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "2C"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "3NT"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "P"
+    ],
+    [
+     "E",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to South's 3NT (West to bid on IMG_2282); final three passes from the comment ('Tre pass följer')",
+   "contract": "3NT",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "D9",
+   "tricks_needed": 9,
+   "comments": [
+    {
+     "question": "Vad bjuder Syd?",
+     "text": "Syd har 13 hp och två håll i den objudna färgen, ruter. Därmed är 3 sang det naturliga valet.",
+     "note": "Bid screen IMG_2282 (supplied later)."
+    },
+    {
+     "question": null,
+     "text": "Syd har 13 hp och två håll i den objudna färgen, ruter. Därmed är 3 sang det naturliga valet. Tre pass följer. Sedan skall Väst spela ut mot Syds 3 sang. Ruter är den objudna färgen, så Väst spelar ut ♦9 från mellansekvensen.",
+     "note": "Play screen IMG_2281."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card 9♦ is the opening lead (West holds K-T-9-8 of diamonds)",
+    "Auction read from the bid screen IMG_2282 (supplied after the first version of this file)",
+    "South 13 HCP (matches the comment); North's 2C = second suit after 1H–1S"
+   ],
+   "source_images": [
+    "IMG_2281",
+    "IMG_2282"
+   ],
+   "hcp": {
+    "N": 13,
+    "E": 9,
+    "S": 13,
+    "W": 5
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G9",
+   "chapter": 12,
+   "deal": 9,
+   "source_part": "ny_del",
+   "dealer": "S",
+   "dealer_basis": "underlined seat label (SYD, IMG_2284)",
+   "vulnerability": "EW",
+   "vulnerability_basis": "VÄST/ÖST red, NORD/SYD green",
+   "hands": {
+    "N": {
+     "S": "A63",
+     "H": "AK54",
+     "D": "T84",
+     "C": "K93"
+    },
+    "E": {
+     "S": "J42",
+     "H": "JT97",
+     "D": "K3",
+     "C": "T642"
+    },
+    "S": {
+     "S": "KQ5",
+     "H": "Q32",
+     "D": "J975",
+     "C": "AJ5"
+    },
+    "W": {
+     "S": "T987",
+     "H": "86",
+     "D": "AQ62",
+     "C": "Q87"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "S",
+     "1D"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "1H"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "1NT"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "3NT"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to North's 3NT (East to bid on IMG_2284); final three passes from the comment ('Alla passar')",
+   "contract": "3NT",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "ST",
+   "tricks_needed": 9,
+   "comments": [
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "Hjärtern var inte gemensam, men styrkan räcker till utgång. Då får det bli 3 sang.",
+     "note": "Bid screen IMG_2284."
+    },
+    {
+     "question": null,
+     "text": "Vad bjuder Nord? Hjärtern var inte gemensam, men styrkan räcker till utgång. Då får det bli 3 sang. Alla passar. Sedan skall Väst spela ut mot Syds 3 sang. Västs bästa färg är ruter, men den har Syd bjudit. Väst spelar i stället ut ♠10 från sekvensen.",
+     "note": "Play screen IMG_2283."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card T♠ is the opening lead (West holds T-9-8-7 of spades)",
+    "North 14 HCP, South 13 HCP; South's 1NT = 12-14 balanced rebid (interpretation)",
+    "Vulnerability: VÄST/ÖST red, NORD/SYD green"
+   ],
+   "source_images": [
+    "IMG_2283",
+    "IMG_2284"
+   ],
+   "hcp": {
+    "N": 14,
+    "E": 5,
+    "S": 13,
+    "W": 8
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G10",
+   "chapter": 12,
+   "deal": 10,
+   "source_part": "ny_del",
+   "dealer": "E",
+   "dealer_basis": "underlined seat label (ÖST)",
+   "vulnerability": "Both",
+   "vulnerability_basis": "all four seat labels red",
+   "hands": {
+    "N": {
+     "S": "AKQ62",
+     "H": "952",
+     "D": "A7",
+     "C": "653"
+    },
+    "E": {
+     "S": "85",
+     "H": "83",
+     "D": "KQJ9862",
+     "C": "72"
+    },
+    "S": {
+     "S": "93",
+     "H": "AKJT6",
+     "D": "54",
+     "C": "KJT9"
+    },
+    "W": {
+     "S": "JT74",
+     "H": "Q74",
+     "D": "T3",
+     "C": "AQ84"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "E",
+     "3D"
+    ],
+    [
+     "S",
+     "3H"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "4H"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to North's 4H (East to bid on IMG_2286); final three passes from the comment ('Tre pass följer')",
+   "contract": "4H",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "DT",
+   "tricks_needed": 10,
+   "comments": [
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "Syd har lovat minst fem hjärter, så den färgen är gemensam. Med 14 htp skall Nord därför höja till utgång.",
+     "note": "Bid screen IMG_2286."
+    },
+    {
+     "question": null,
+     "text": "Syd har lovat minst fem hjärter, så den färgen är gemensam. Med 14 htp skall Nord därför höja till utgång. Tre pass följer, och sedan skall Väst spela ut mot Syds kontrakt 4♥. Väst spelar ut sin partners färg, och startar med ♦10, högsta kortet från en dubbelton.",
+     "note": "Play screen IMG_2285."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card T♦ is the opening lead (West holds T-3 of diamonds, a doubleton)",
+    "East 3D = preemptive opening with seven diamonds KQJ9862; South's 3H = overcall (5 hearts AKJT6, 12 HCP); North 13 HCP + 1 distribution point (diamond doubleton) = 14 htp (matches the comment)",
+    "Dealer E from the underlined ÖST label; vulnerability: all four labels red"
+   ],
+   "source_images": [
+    "IMG_2285",
+    "IMG_2286"
+   ],
+   "hcp": {
+    "N": 13,
+    "E": 6,
+    "S": 12,
+    "W": 9
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G11",
+   "chapter": 12,
+   "deal": 11,
+   "source_part": "ny_del",
+   "dealer": "E",
+   "dealer_basis": "underlined seat label (ÖST)",
+   "vulnerability": "None",
+   "vulnerability_basis": "all labels green",
+   "hands": {
+    "N": {
+     "S": "QJT965",
+     "H": "6",
+     "D": "KQJT2",
+     "C": "A"
+    },
+    "E": {
+     "S": "7",
+     "H": "AKJ843",
+     "D": "63",
+     "C": "KT62"
+    },
+    "S": {
+     "S": "AK843",
+     "H": "92",
+     "D": "A85",
+     "C": "J85"
+    },
+    "W": {
+     "S": "2",
+     "H": "QT75",
+     "D": "974",
+     "C": "Q9743"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "E",
+     "1H"
+    ],
+    [
+     "S",
+     "1S"
+    ],
+    [
+     "W",
+     "2H"
+    ],
+    [
+     "N",
+     "4NT"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "5H"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "6S"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to North's 6S (East to bid on IMG_2288); final three passes from the comment ('Alla passar på det')",
+   "contract": "6S",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "H7",
+   "tricks_needed": 12,
+   "comments": [
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "När Syd har två ess, är Nord villig att spela lillslam i spader.",
+     "note": "Bid screen IMG_2288."
+    },
+    {
+     "question": null,
+     "text": "Vad bjuder Nord? När Syd har två ess, är Nord villig att spela lillslam i spader. Alla passar på det, så Väst skall spela ut mot Syds kontrakt 6♠. Väst spelar ut den gemensamma färgen: ♥7, enligt 1-3-5-regeln.",
+     "note": "Play screen IMG_2287."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card 7♥ is the opening lead (West holds Q-T-7-5 of hearts)",
+    "North's 4NT is partly covered by the card fan; read as 4NT, followed by 6♠. 4NT = ace-asking (Blackwood) and South's 5H = two aces per the comment 'När Syd har två ess' – interpretation of the call meanings",
+    "North 13 HCP with six spades QJT965 and five diamonds KQJT2; South 12 HCP",
+    "Dealer E from the underlined ÖST label; vulnerability: all labels green"
+   ],
+   "source_images": [
+    "IMG_2287",
+    "IMG_2288"
+   ],
+   "hcp": {
+    "N": 13,
+    "E": 11,
+    "S": 12,
+    "W": 4
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G12",
+   "chapter": 12,
+   "deal": 12,
+   "source_part": "ny_del",
+   "dealer": "W",
+   "dealer_basis": "underlined seat label (VÄST)",
+   "vulnerability": "Both",
+   "vulnerability_basis": "all four seat labels red",
+   "hands": {
+    "N": {
+     "S": "92",
+     "H": "AQJ98",
+     "D": "AK8",
+     "C": "AQ3"
+    },
+    "E": {
+     "S": "54",
+     "H": "T732",
+     "D": "J9763",
+     "C": "K7"
+    },
+    "S": {
+     "S": "KQ8",
+     "H": "6",
+     "D": "Q54",
+     "C": "JT8652"
+    },
+    "W": {
+     "S": "AJT763",
+     "H": "K54",
+     "D": "T2",
+     "C": "94"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "W",
+     "2S"
+    ],
+    [
+     "N",
+     "X"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "3C"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "3H"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "3NT"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "P"
+    ],
+    [
+     "E",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to South's 3NT (West to bid on IMG_2290); final three passes from the comment ('Tre pass följer')",
+   "contract": "3NT",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "ST",
+   "tricks_needed": 9,
+   "comments": [
+    {
+     "question": "Vad bjuder Syd?",
+     "text": "Nord visar en stark hand med minst fem hjärter, och Syd har 8 hp samt dubbelhåll i spader. Då får det bli 3 sang.",
+     "note": "Bid screen IMG_2290."
+    },
+    {
+     "question": null,
+     "text": "Nord visar en stark hand med minst fem hjärter, och Syd har 8 hp samt dubbelhåll i spader. Då får det bli 3 sang. Tre pass följer, och sedan skall Väst spela ut mot Syds kontrakt 3 sang. Väst har en mellansekvens i spader och spelar ut ♠10, tredje kortet uppifrån.",
+     "note": "Play screen IMG_2289."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card T♠ is the opening lead (West holds A-J-T-7-6-3 of spades)",
+    "West 2S = weak two (six spades, 8 HCP); North's X = strong takeout double (20 HCP) then 3H = five-plus hearts (per comment); South 8 HCP (matches the comment), 3C = six clubs JT8652",
+    "Dealer W from the underlined VÄST label; all four labels red"
+   ],
+   "source_images": [
+    "IMG_2289",
+    "IMG_2290"
+   ],
+   "hcp": {
+    "N": 20,
+    "E": 4,
+    "S": 8,
+    "W": 8
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G13",
+   "chapter": 12,
+   "deal": 13,
+   "source_part": "ny_del",
+   "dealer": "W",
+   "dealer_basis": "underlined seat label (VÄST)",
+   "vulnerability": "EW",
+   "vulnerability_basis": "VÄST/ÖST red, NORD/SYD green",
+   "hands": {
+    "N": {
+     "S": "62",
+     "H": "AQ85",
+     "D": "AQ93",
+     "C": "KT4"
+    },
+    "E": {
+     "S": "JT9",
+     "H": "4",
+     "D": "K862",
+     "C": "97653"
+    },
+    "S": {
+     "S": "Q3",
+     "H": "KT632",
+     "D": "T754",
+     "C": "A8"
+    },
+    "W": {
+     "S": "AK8754",
+     "H": "J97",
+     "D": "J",
+     "C": "QJ2"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "W",
+     "1S"
+    ],
+    [
+     "N",
+     "X"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "3H"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "4H"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to North's 4H (East to bid on IMG_2292); final three passes inferred from the play screen (4H played by South)",
+   "contract": "4H",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "SA",
+   "tricks_needed": 10,
+   "comments": [
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "Nords dubbling lovade 12 hp, så när Nord har 16 htp finns all anledning att gå det sista steget till utgång. Att Nord har fyra fina hjärter är ett plus. Han lovade inte fler än tre.",
+     "note": "Bid screen IMG_2292."
+    },
+    {
+     "question": null,
+     "text": "Väst spelar ut ♠E, eftersom han har ess-kung i toppen på sin färg.",
+     "note": "Play screen IMG_2291."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card A♠ is the opening lead (West holds A-K-8-7-5-4 of spades)",
+    "Comment says North has 16 htp = 15 HCP + 1 distribution point (spade doubleton); verified",
+    "North's 4H is partly covered by the card fan; read as 4H",
+    "West 1S = opening with 12 HCP; North's X = takeout double; South's 3H = competitive raise/new suit (9 HCP, five hearts KT632)"
+   ],
+   "source_images": [
+    "IMG_2291",
+    "IMG_2292"
+   ],
+   "hcp": {
+    "N": 15,
+    "E": 4,
+    "S": 9,
+    "W": 12
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G14",
+   "chapter": 12,
+   "deal": 14,
+   "source_part": "ny_del",
+   "dealer": "S",
+   "dealer_basis": "underlined seat label (SYD)",
+   "vulnerability": "None",
+   "vulnerability_basis": "all labels green",
+   "hands": {
+    "N": {
+     "S": "KJ98",
+     "H": "652",
+     "D": "A",
+     "C": "KQT82"
+    },
+    "E": {
+     "S": "Q743",
+     "H": "74",
+     "D": "KT763",
+     "C": "43"
+    },
+    "S": {
+     "S": "5",
+     "H": "KQT",
+     "D": "QJ952",
+     "C": "AJ97"
+    },
+    "W": {
+     "S": "AT62",
+     "H": "AJ983",
+     "D": "84",
+     "C": "65"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "S",
+     "1D"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "2C"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "3C"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "3S"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "3NT"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "P"
+    ],
+    [
+     "E",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to South's 3NT (West to bid on IMG_2294); final three passes inferred from the comment ('När alla förklarar sig nöjda') and the play screen",
+   "contract": "3NT",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "H3",
+   "tricks_needed": 9,
+   "comments": [
+    {
+     "question": "Vad bjuder Syd?",
+     "text": "Med dubbelhåll i den objudna färgen, hjärter, har Syd ett upplagt 3 sang-bud.",
+     "note": "Bid screen IMG_2294."
+    },
+    {
+     "question": null,
+     "text": "Med dubbelhåll i den objudna färgen, hjärter, har Syd ett upplagt 3 sang-bud. När alla förklarar sig nöjda med det, skall Väst spela ut mot Syds kontrakt 3 sang. Väst startar med ♥3, lägsta kortet från en femkortsfärg.",
+     "note": "Play screen IMG_2293."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card 3♥ is the opening lead (West holds A-J-9-8-3 of hearts)",
+    "East's hand read from the play screen (suit symbols of the red cards partly hard to see; confirmed by the suit counts: 13 cards per suit, no duplicates)",
+    "South 13 HCP, North 13 HCP; South's 3C = club raise, North's 3S = natural second suit (4 spades KJ98) – interpretation, not stated in the comments",
+    "Dealer S from the underlined SYD label; vulnerability: all labels green"
+   ],
+   "source_images": [
+    "IMG_2293",
+    "IMG_2294"
+   ],
+   "hcp": {
+    "N": 13,
+    "E": 5,
+    "S": 13,
+    "W": 9
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G15",
+   "chapter": 12,
+   "deal": 15,
+   "source_part": "ny_del",
+   "dealer": "W",
+   "dealer_basis": "underlined seat label (VÄST)",
+   "vulnerability": "NS",
+   "vulnerability_basis": "NORD/SYD red, VÄST/ÖST green",
+   "hands": {
+    "N": {
+     "S": "KQT2",
+     "H": "52",
+     "D": "AJ7",
+     "C": "KJ96"
+    },
+    "E": {
+     "S": "AJ97",
+     "H": "83",
+     "D": "T94",
+     "C": "A852"
+    },
+    "S": {
+     "S": "83",
+     "H": "A9",
+     "D": "KQ8653",
+     "C": "QT4"
+    },
+    "W": {
+     "S": "654",
+     "H": "KQJT764",
+     "D": "2",
+     "C": "73"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "W",
+     "3H"
+    ],
+    [
+     "N",
+     "X"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "3NT"
+    ],
+    [
+     "W",
+     "P"
+    ],
+    [
+     "N",
+     "P"
+    ],
+    [
+     "E",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to South's 3NT (West to bid on IMG_2296); final three passes inferred from the play screen (3NT played by South)",
+   "contract": "3NT",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "HK",
+   "tricks_needed": 9,
+   "comments": [
+    {
+     "question": "Vad bjuder Syd?",
+     "text": "Nord har stöd i alla objudna färger, så rutern är gemensam. Syd har 11 hp, och räknar 2 tp för sina dubbeltons. Men 5♦ kräver elva stick, så när Syd har håll i Västs hjärterfärg och en stark långfärg, som kan ta många stick i sang, är 3 sang ett bättre alternativ.",
+     "note": "Bid screen IMG_2296."
+    },
+    {
+     "question": null,
+     "text": "Ingen bjuder mer, så Väst skall spela ut mot Syds kontrakt 3 sang. Väst spelar ut ♥K, högsta kortet från sekvensen.",
+     "note": "Play screen IMG_2295."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card K♥ is the opening lead (West holds K-Q-J-T-7-6-4 of hearts)",
+    "West 3H = preemptive opening (seven hearts); North's X = takeout double; South 11 HCP (matches the comment) + 2 distribution points for two doubletons",
+    "Dealer W from the underlined VÄST label; vulnerability: NORD/SYD red (NS vulnerable), VÄST/ÖST green"
+   ],
+   "source_images": [
+    "IMG_2295",
+    "IMG_2296"
+   ],
+   "hcp": {
+    "N": 14,
+    "E": 9,
+    "S": 11,
+    "W": 6
+   },
+   "complete": true
+  },
+  {
+   "id": "NY-K12-G16",
+   "chapter": 12,
+   "deal": 16,
+   "source_part": "ny_del",
+   "dealer": "E",
+   "dealer_basis": "underlined seat label (ÖST)",
+   "vulnerability": "EW",
+   "vulnerability_basis": "VÄST/ÖST red, NORD/SYD green",
+   "hands": {
+    "N": {
+     "S": "A6",
+     "H": "8",
+     "D": "A9852",
+     "C": "QT632"
+    },
+    "E": {
+     "S": "KQT53",
+     "H": "Q65",
+     "D": "4",
+     "C": "AJ75"
+    },
+    "S": {
+     "S": "7",
+     "H": "AJT2",
+     "D": "KQJT63",
+     "C": "84"
+    },
+    "W": {
+     "S": "J9842",
+     "H": "K9743",
+     "D": "7",
+     "C": "K9"
+    }
+   },
+   "hand_source": {
+    "N": "visible",
+    "E": "visible",
+    "S": "visible",
+    "W": "visible"
+   },
+   "auction": [
+    [
+     "E",
+     "1S"
+    ],
+    [
+     "S",
+     "2D"
+    ],
+    [
+     "W",
+     "3S"
+    ],
+    [
+     "N",
+     "5D"
+    ],
+    [
+     "E",
+     "P"
+    ],
+    [
+     "S",
+     "P"
+    ],
+    [
+     "W",
+     "P"
+    ]
+   ],
+   "auction_status": "complete up to North's 5D (East to bid on IMG_2298); final three passes inferred from the play screen (5D played by South)",
+   "contract": "5D",
+   "declarer": "S",
+   "opening_leader": "W",
+   "opening_lead": "S2",
+   "tricks_needed": 11,
+   "comments": [
+    {
+     "question": "Vad bjuder Nord?",
+     "text": "Även Nord har stöd i sin partners färg. Med 13 htp (10 hp + 3 tp) har Nord styrka till utgång. Visserligen har han spaderhåll, men med många trumf och obalanserad fördelning (5-5-2-1) är det bättre att hoppa till 5♦.",
+     "note": "Bid screen IMG_2298."
+    },
+    {
+     "question": null,
+     "text": "Väst spelar ut ♠2, femte kortet uppifrån enligt 1-3-5-regeln.",
+     "note": "Play screen IMG_2297."
+    }
+   ],
+   "flags": [
+    "Declarer S inferred from layout (North dummy face-up, West leads) and auction",
+    "All four hands visible on the play screen (East and West face-up); West's 13th card 2♠ is the opening lead (West holds J-9-8-4-2 of spades)",
+    "Comment says North has 13 htp = 10 HCP + 3 distribution points (singleton heart, doubleton spade); verified",
+    "North's 5D is a jump to game in South's suit (South's overcall 2D); contract 5D needs 11 tricks",
+    "Dealer E from the underlined ÖST label; vulnerability: VÄST/ÖST red, NORD/SYD green"
+   ],
+   "source_images": [
+    "IMG_2297",
+    "IMG_2298"
+   ],
+   "hcp": {
+    "N": 10,
+    "E": 12,
+    "S": 11,
+    "W": 7
+   },
+   "complete": true
+  }
+ ]
+}
