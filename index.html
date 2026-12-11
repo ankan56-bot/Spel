@@ -300,6 +300,12 @@ html,body{touch-action:manipulation}
 .rn-card{width:min(440px,86vw);background:#f4efe2;color:#16201b;border-radius:16px;padding:22px 24px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .rn-card h3{margin:0 0 8px;font-size:1.3rem}.rn-card p{margin:0 0 18px;line-height:1.4}
 .rn-ok{min-width:180px;padding:12px 20px;border:0;border-radius:12px;background:#1d9a4b;color:#fff;font-weight:800;font-size:1.1rem}
+.player-prev-bids{display:inline-flex;gap:12px;align-items:center;margin-right:4px}.player-prev-bids:empty{display:none}
+.prev-bid{position:relative;padding:1px 7px;min-width:2.2ch;text-align:center;border-radius:7px;background:var(--ivory);color:var(--ink);font-weight:800;font-size:1.05rem;line-height:1.25;opacity:.82}
+.prev-bid .suit-symbol{font-size:1.1em}
+.prev-bid .al-badge{transform:scale(.82);right:-9px}.prev-bid .stop-badge{transform:scale(.82);left:-9px}
+.dummy.east .player-prev-bids,.dummy.west .player-prev-bids{gap:6px}
+.dummy.east .player-prev-bids,.dummy.west .player-prev-bids{flex-wrap:wrap;justify-content:center;max-width:150px}
 </style></head>
 <body>
 <section id="home" class="wrap">
@@ -517,8 +523,11 @@ function renderAuctionState(){
     const latest=[...s.bids].reverse().find(item=>item.seat===seat);
     bid.className="player-last-bid"+(latest&&bidSuitClass(latest.call)?" "+bidSuitClass(latest.call):"");bid.innerHTML=latest?formatCallHtml(latest.call)+bidMarks(s.bids,s.bids.lastIndexOf(latest)):"";
     bid.setAttribute("aria-label",latest?"Senaste bud: "+formatCall(latest.call):"");if(latest){const w=bidWait(s.bids.lastIndexOf(latest));if(w>0){bid.classList.add("incoming");bid.style.setProperty("--d",w+"ms");strong.classList.add("bidflash");strong.style.setProperty("--d",w+"ms")}}
-    if(seat==="E"||seat==="W")strong.append(badge,bid,name);
-    else strong.append(name,badge,bid);
+    /* Budhistorik framför varje spelare: alla tidigare bud i ordning, det senaste störst (som i Funbridge) */
+    const prev=document.createElement("span");prev.className="player-prev-bids";
+    s.bids.forEach((item,i)=>{if(item.seat!==seat||item===latest)return;const t=document.createElement("span");t.className="prev-bid "+bidSuitClass(item.call);t.innerHTML=formatCallHtml(item.call)+bidMarks(s.bids,i);prev.append(t)});
+    if(seat==="E"||seat==="W")strong.append(badge,prev,bid,name);
+    else strong.append(name,badge,prev,bid);
   });
   $("#contract").innerHTML=s.ended?(s.deal?.answer?.contract||"Budgivning klar"):"";
   if(!s.ended){$("#history-box").classList.remove("ok","bad");$("#history-correct-box").classList.add("hidden");$("#bid-result").classList.add("hidden")}
