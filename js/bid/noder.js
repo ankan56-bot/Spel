@@ -209,8 +209,9 @@
       K("NT-ST-NEJ", bid(b + 1, 1), () => true, { len: { 2: [0, 3], 3: [0, 3] }, art: true }, `${pretty(bid(b + 1, 1))}: ingen fyrkortshögfärg.`),
     ];
     const COMPL = (M) => [
-      K("NT-SUPERACC", bid(3, M), (h) => b === 1 && h.hp >= 16 && h.len[M] >= 4, { pts: [16, 17], len: len(M, 4), invite: true },
-        `${pretty(bid(3, M))}: superaccept – 16–17 hp och fyrkortsstöd.`),
+      // Bara efter 1NT: efter 2NT är 3M en vanlig fullföljning och ska inte tolkas som superaccept (samstämmighetstest)
+      K("NT-SUPERACC", () => (b === 1 ? bid(3, M) : null), (h) => h.hp >= 16 && h.len[M] >= 4, { pts: [16, 17], len: len(M, 4), invite: true },
+        `${pretty(bid(3, M))}: superaccept – 16–17 hp och fyrkortsstöd.`, (c) => b === 1 && c === bid(3, M)),
       // Beslut 2026-12-11 (Jonas, FunBridge K10-G11): efter 2NT hoppar öppnaren till utgång med maximum (21 hp) och fyrkortsstöd
       K("NT-SUPERACC-2NT", bid(4, M), (h) => b === 2 && h.hp >= hi && h.len[M] >= 4, { pts: [hi, hi], len: len(M, 4), signoff: true },
         `${pretty(bid(4, M))}: superaccept – maximum och fyrkortsstöd.`),

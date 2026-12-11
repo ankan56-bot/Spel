@@ -192,3 +192,9 @@ Fyllda luckor (kompletterad logik, id med KOMPL – grundreglerna är orörda):
 
 Jämförelse mot föregående version: 4000 givar, 66 med olika slutkontrakt, +99 IMP (double dummy).
 - (20 000 givar) Öppnaren efter 1X–P–P–(inkliv i fjärde hand): samma naturliga bud, men ingen dubbling (partnern har 0–5 hp och straffpassar i onödan). Öppnaren efter 1X–P–P–(D): ombud eller ny färg. Återöppningsdubbling med 18+ hp kräver inte trekortsstöd i alla objudna färger och tillåter dubbelton i deras färg. Jämförelse: 6000 givar, +78 IMP.
+
+## Samstämmighetstest (2026-12-11)
+`tools/samstammighet.js` kontrollerar efter varje bud att den verkliga handen ryms i partnerns bild av den (poäng, längder, jämn hand).
+Rättat: 3M efter 2NT–överföring tolkades som superaccept; återöppningsdubbling med 18+ visar högst dubbelton; överbud och ombud i kompletterad logik har tolkning.
+Prövat men avstängt: att partnern räknar med reservbudens bredare intervall (UNION i bas.js) – ärligare men −27 IMP på 5000 givar.
+Kvarstående avvikelser (val, inte tolkning): ny färg som söker sang utan fyra kort (beslut 2026-12-07), falsk preferens med dubbelton, stark dubblare som passar partnerns svar.
