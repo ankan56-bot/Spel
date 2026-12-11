@@ -60,7 +60,7 @@ diffs.forEach((x, i) => {
   let j = 0; while (j < x.a.log.length && x.b.log[j] && x.a.log[j].call === x.b.log[j].call) j++;
   const r = x.a.log[j] || {}, side = "NS".includes(r.seat) ? 1 : -1;
   x.first = r; x.sideImp = side * x.imp;
-  const e = byRule.get(r.id) || { n: 0, imp: 0, ex: [] }; e.n++; e.imp += x.sideImp; if (e.ex.length < 3) e.ex.push(x); byRule.set(r.id, e);
+  const e = byRule.get(r.id) || { n: 0, imp: 0, ex: [] }; e.n++; e.imp += x.sideImp; if (e.ex.length < (process.env.EX || 3)) e.ex.push(x); byRule.set(r.id, e);
 });
 console.log(`# Jämförelse: ${N} givar, ${diffs.length} med olika slutkontrakt\n`);
 console.log("Per regel där budgivningen först skiljer sig (IMP för sidan som bjöd olika, + = nya versionen bättre):\n");

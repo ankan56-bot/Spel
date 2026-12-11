@@ -191,3 +191,4 @@ Fyllda luckor (kompletterad logik, id med KOMPL – grundreglerna är orörda):
 - Dubblaren efter (1X)–D–(2X)–P–(P): stark hand (17+) bjuder egen femkortsfärg eller dubblar igen.
 
 Jämförelse mot föregående version: 4000 givar, 66 med olika slutkontrakt, +99 IMP (double dummy).
+- (20 000 givar) Öppnaren efter 1X–P–P–(inkliv i fjärde hand): samma naturliga bud, men ingen dubbling (partnern har 0–5 hp och straffpassar i onödan). Öppnaren efter 1X–P–P–(D): ombud eller ny färg. Återöppningsdubbling med 18+ hp kräver inte trekortsstöd i alla objudna färger och tillåter dubbelton i deras färg. Jämförelse: 6000 givar, +78 IMP.
