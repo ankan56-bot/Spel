@@ -2,7 +2,7 @@
    Datorn väljer som i appen – slumpar de dolda händerna utifrån budgivningen och löser varje slump med DDS –
    men med ett fast antal slumpar (appen: 6–32 inom 1,2 s). Varje läge körs med flera frön.
    Kör: node tools/spelteknik.js [slumpar=16] [frön=10] [--test]  (--test: felkod om något läge spelas fel)
-   Resultat 2026-12-11: med 32 slumpar rätt i alla lägen; med 8 slumpar ibland fel → appens minimum höjt till 16.   (kräver dds/build/cli: bash dds/build-native.sh) */
+   Resultat 2026-12-11: med 32 slumpar rätt i alla lägen; med 8 slumpar ibland fel → appens antal slumpar satt till 32 (Jonas, 2026-12-12).   (kräver dds/build/cli: bash dds/build-native.sh) */
 const path = require("path"), { spawnSync } = require("child_process");
 const E = require("../js/engine.js"), SD = require("../js/single-dummy.js");
 const num = process.argv.slice(2).filter((a) => /^\d+$/.test(a));
