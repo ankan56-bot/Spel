@@ -187,6 +187,8 @@
   function stopBid(h, S, strain, must, sum, R) {
     const his = S.his;
     if (S.theirs && !must) {
+      // I konkurrens om delkontrakt spelar vi i fitfärgen, inte sang (FunBridge K7-G8)
+      if (strain === 4) { const f = [3, 2, 1, 0].filter((t) => h.len[t] + his.len[t][0] >= 8).sort((a, b) => (h.len[b] + his.len[b][0]) - (h.len[a] + his.len[a][0]) || b - a); if (f.length) strain = f[0]; }
       // Konkurrens om delkontrakt: lägsta lagliga stopp med säker fit, annars pass (Lagen om totala stick är inte aktiv)
       if (strain != null && strain < 4) {
         const fit = h.len[strain] + his.len[strain][0], l = S.cheapestLevel(strain);
@@ -276,6 +278,16 @@
     return r;
   }
   function interpMalval0(call, S) {
+    const r = interpMalval1(call, S);
+    // SH:s andra bud efter öppnarens enkla återbud (OSTÖRD sida 14): samma tabell som när budet väljs –
+    // stopp (t.ex. preferens) 6–10, invit 11–12, utgång 13+. Tolkningen måste vara konsekvent med valet (samma villkor: ostört).
+    if (sh2Simple(S) && !(S.interf || S.theyOpened) && r.shows && r.shows.pts) {
+      const P = { "MALVAL-STOPP": [6, 10], "MALVAL-INVIT": [11, 12], "MALVAL-UTGANG": [13, 37] }[r.id];
+      if (P) return { id: r.id, shows: { ...r.shows, pts: P } };
+    }
+    return r;
+  }
+  function interpMalval1(call, S) {
     const his = S.his, p = parseCall(call);
     if (p.type !== "bid") return { id: "MALVAL", shows: {} };
     const s = p.strain, g = GOAL(s), gl = GAMELVL(s);
