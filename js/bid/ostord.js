@@ -82,7 +82,7 @@
       };
       return S;
     };
-    const artFlags = new Map();
+    const artFlags = new Map(), alertFlags = new Map();
     const lastShowsArt = (x) => !!artFlags.get(x.i);
     seq.forEach((x, k) => {
       const S = view(x.seat, k, x.i);
@@ -103,6 +103,8 @@
       if (sh.penalty) side.penalty = true;
       lastShows[x.seat] = sh;
       if (sh.art) artFlags.set(x.i, true);
+      // Alert: konstgjorda bud, essfrågan (inte kvantitativ 4NT) och svaret på den, Stenberg och Herbert
+      if (sh.art || (sh.ask && !sh.quant) || r.id === "SLAM-SVAR" || /STENBERG|HERBERT/.test(r.id || "")) alertFlags.set(x.i, true);
       if (sh.gf) side.gf = true;
       if (sh.twoOverOne) side.twoOverOne = true;
       if (sh.gfOff) side.gf = false;
@@ -112,7 +114,7 @@
       if (sh.slamEnd) side.slamEnd = true;
     });
     const S = view(me, seq.length, calls.length);
-    return { S, R, me, pa, opp, seq, side, a, art: [...artFlags.keys()] };
+    return { S, R, me, pa, opp, seq, side, a, art: [...artFlags.keys()], alert: [...alertFlags.keys()] };
   }
 
   /* =====================================================================
@@ -144,16 +146,22 @@
   /** Vad varje spelare har visat med sina bud, enligt budmotorns tolkning: {N,E,S,W: {pts:[min,max], len:[[min,max]×4], bal}}.
       Används av den ärliga datorn i kortspelet (js/single-dummy.js). Färgindex 0=♣ 1=♦ 2=♥ 3=♠. art = index i budlistan för konstgjorda bud (Stayman, överföring, Herbert …). */
   function shownAll(calls, dealer) {
-    const out = { art: [] };
+    const out = { art: [], alert: [] };
     for (const seat of ["N", "E"]) {
       const st = buildState(calls, dealer, seat);
       out[seat] = st.R[seat]; out[partnerOf(seat)] = st.R[partnerOf(seat)];
       out.art.push(...st.art);
+      out.alert.push(...st.alert);
     }
     return out;
   }
 
 
-  const api = { decide, buildState, shownAll, nodeFor, malval, interpMalval };
+  /** Index (i budlistan) för bud som ska alertas: konstgjorda bud, essfråga med svar, Stenberg, Herbert. */
+  function alerts(calls, dealer) {
+    try { return [...new Set(shownAll(calls, dealer).alert)].sort((a, b) => a - b); } catch (e) { return []; }
+  }
+
+  const api = { decide, buildState, shownAll, alerts, nodeFor, malval, interpMalval };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.BidOstord = api;
 })(typeof self !== "undefined" ? self : this);

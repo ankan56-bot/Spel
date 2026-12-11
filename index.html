@@ -292,6 +292,14 @@ html,body{touch-action:manipulation}
 #start.busy{opacity:1!important;cursor:progress!important;animation:busyPulse 1s ease-in-out infinite}@keyframes busyPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
 .play-result .book:empty{display:none}
 .lead-verdict.ok{color:#5fd28f}.lead-verdict.bad{color:#ff7b86}
+.auction-call,.player-last-bid{position:relative}
+.al-badge{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 3px;border-radius:5px;background:#1f6fe0;color:#fff;font:800 .68rem/17px system-ui,sans-serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.stop-badge{position:absolute;top:-7px;left:-6px;padding:0 4px;height:16px;border-radius:4px;background:#d8322b;color:#fff;font:800 .58rem/16px system-ui,sans-serif;letter-spacing:.03em;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.rotate-note{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45)}
+.rotate-note.hidden{display:none}
+.rn-card{width:min(440px,86vw);background:#f4efe2;color:#16201b;border-radius:16px;padding:22px 24px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.rn-card h3{margin:0 0 8px;font-size:1.3rem}.rn-card p{margin:0 0 18px;line-height:1.4}
+.rn-ok{min-width:180px;padding:12px 20px;border:0;border-radius:12px;background:#1d9a4b;color:#fff;font-weight:800;font-size:1.1rem}
 </style></head>
 <body>
 <section id="home" class="wrap">
@@ -472,6 +480,12 @@ function formatCallHtml(call){
   return match[1]+'<span class="suit-symbol '+color+'">'+symbols[suit]+'</span>';
 }
 function bidSuitClass(call){const m=String(call??"").trim().match(/^[1-7]\s*([CDHS])$/i);return m?({C:"suit-clubs",D:"suit-diamonds",H:"suit-hearts",S:"suit-spades"})[m[1].toUpperCase()]:""}
+/* Alert och stopp (automatiskt): budmotorn märker konstgjorda bud, essfråga med svar, Stenberg och Herbert.
+   Stopp = hoppbud (minst ett steg högre än lägsta lagliga nivå i samma valör). */
+let _alertKey="",_alertSet=new Set();
+function alertSet(bids){const calls=bids.map(b=>b.call),key=(s.deal?.dealer||"N")+"|"+calls.join(",");if(key!==_alertKey){_alertKey=key;try{_alertSet=new Set(window.BidOstord?BidOstord.alerts(calls,s.deal?.dealer||"N"):[])}catch(e){_alertSet=new Set()}}return _alertSet}
+function isJumpBid(bids,i){const m=String(bids[i]?.call||"").match(/^([1-7])(C|D|H|S|NT)$/);if(!m)return false;const ord=["C","D","H","S","NT"];let last=null;for(let k=i-1;k>=0;k--){const q=String(bids[k].call).match(/^([1-7])(C|D|H|S|NT)$/);if(q){last=q;break}}const lv=+m[1],st=ord.indexOf(m[2]);const min=last?(st>ord.indexOf(last[2])?+last[1]:+last[1]+1):1;return lv>min}
+function bidMarks(bids,i){return (isJumpBid(bids,i)?'<span class="stop-badge" title="Stopp – hoppbud">STOP</span>':"")+(alertSet(bids).has(i)?'<span class="al-badge" title="Alert – konstgjort bud">A</span>':"")}
 function fillHistory(root,bids,markLatest){
   root.replaceChildren();
   const seats=["N","E","S","W"].map(localSeat),names=seatName;
@@ -481,7 +495,7 @@ function fillHistory(root,bids,markLatest){
   for(let cell=0;cell<cells;cell++){
     const seat=seats[cell%4],i=cell-offset,item=document.createElement("div");
     item.className="auction-call";item.setAttribute("aria-label",names[seat]);
-    if(i>=0&&i<bids.length){item.className+=(markLatest&&!s.ended&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call);const ck=markLatest&&s.ended&&(!s.playing||(s.pl&&(s.pl.st.done||s.pl.ended)))&&s.revealed&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
+    if(i>=0&&i<bids.length){item.className+=(markLatest&&!s.ended&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call)+bidMarks(bids,i);const ck=markLatest&&s.ended&&(!s.playing||(s.pl&&(s.pl.st.done||s.pl.ended)))&&s.revealed&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
     else{item.style.visibility="hidden";item.textContent="—"}
     root.append(item)
   }
@@ -501,7 +515,7 @@ function renderAuctionState(){
     name.className="player-name";name.textContent=playerName(seat);
     badge.className="seat-badge";badge.textContent=seatName[seat];
     const latest=[...s.bids].reverse().find(item=>item.seat===seat);
-    bid.className="player-last-bid"+(latest&&bidSuitClass(latest.call)?" "+bidSuitClass(latest.call):"");bid.innerHTML=latest?formatCallHtml(latest.call):"";
+    bid.className="player-last-bid"+(latest&&bidSuitClass(latest.call)?" "+bidSuitClass(latest.call):"");bid.innerHTML=latest?formatCallHtml(latest.call)+bidMarks(s.bids,s.bids.lastIndexOf(latest)):"";
     bid.setAttribute("aria-label",latest?"Senaste bud: "+formatCall(latest.call):"");if(latest){const w=bidWait(s.bids.lastIndexOf(latest));if(w>0){bid.classList.add("incoming");bid.style.setProperty("--d",w+"ms");strong.classList.add("bidflash");strong.style.setProperty("--d",w+"ms")}}
     if(seat==="E"||seat==="W")strong.append(badge,bid,name);
     else strong.append(name,badge,bid);
