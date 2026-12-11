@@ -195,8 +195,9 @@
       K("NT-4NT-KVANT", "4NT", (h) => (b === 1 && h.hp === 16) || (b === 2 && h.hp === 11), { pts: b === 1 ? [16, 16] : [11, 11], quant: true },
         "4NT: kvantitativ invit till 6NT."),
       K("NT-3NT", "3NT", (h) => h.hp + lo >= 25, { pts: [25 - lo, 31 - lo], signoff: true }, "3NT: tillsammans minst 25 hp – slutbud."),
-      K("NT-3LAG", (h) => { const s = [1, 0].find((s) => h.len[s] >= 6 && h.top3(s) >= 2); return s == null ? null : bid(3, s); },
-        (h) => b === 1 && h.hp + hi >= 25, (c) => ({ pts: [25 - hi, 24 - lo], len: len(str(c), 6), invite: true }),
+      // Beslut 2026-12-11 (Jonas, FunBridge K1-G2, K4-G11, K4-G12): 1NT–3♣/3♦ är invit med bra sexkortsfärg och 6–9 hp
+      K("NT-3LAG", (h) => { const s = [1, 0].find((s) => h.len[s] >= 6 && B.goodSuit(h, s)); return s == null ? null : bid(3, s); },
+        (h) => b === 1 && h.hp >= 6 && h.hp + lo < 25, (c) => ({ pts: [6, 9], len: len(str(c), 6), invite: true }),
         (h, S, c) => `${pretty(c)}: invit med bra sexkorts ${NAME[str(c)]}.`, (c) => b === 1 && (c === "3C" || c === "3D")),
       K("NT-2NT", "2NT", (h) => b === 1 && h.hp + hi >= 25, { pts: [25 - hi, 24 - lo], invite: true, len: { 2: [0, 3], 3: [0, 3] } }, "2NT: invit, 8–9 hp utan fyrkortshögfärg."),
       K("NT-TVINGAD-3NT", "3NT", () => noPass, { pts: [0, 37] }, "3NT: svararen får inte passa efter 2♣–2♦–2NT."),
@@ -210,9 +211,17 @@
     const COMPL = (M) => [
       K("NT-SUPERACC", bid(3, M), (h) => b === 1 && h.hp >= 16 && h.len[M] >= 4, { pts: [16, 17], len: len(M, 4), invite: true },
         `${pretty(bid(3, M))}: superaccept – 16–17 hp och fyrkortsstöd.`),
+      // Beslut 2026-12-11 (Jonas, FunBridge K10-G11): efter 2NT hoppar öppnaren till utgång med maximum (21 hp) och fyrkortsstöd
+      K("NT-SUPERACC-2NT", bid(4, M), (h) => b === 2 && h.hp >= hi && h.len[M] >= 4, { pts: [hi, hi], len: len(M, 4), signoff: true },
+        `${pretty(bid(4, M))}: superaccept – maximum och fyrkortsstöd.`),
       K("NT-FULLFOLJ", bid(b + 1, M), () => true, { len: len(M, 2) }, `${pretty(bid(b + 1, M))}: fullföljer överföringen.`),
     ];
-    return { R, ANS, COMPL, stay, trH, trS };
+    // Svar på 1NT–3♣/3♦ (invit, bra sexkortsfärg 6–9 hp): 3NT med maximum, eller med 15 hp och honnör i färgen; annars pass
+    const LAG3 = (m) => [
+      K("NT-3LAG-3NT", "3NT", (h) => h.hp >= 16 || (h.hp >= 15 && h.top3(m) >= 1), { signoff: true }, `3NT: accepterar inviten – färgen bör löpa i sang.`),
+      K("NT-3LAG-PASS", "Pass", () => true, { pts: [15, 15] }, "Pass: minimum – spelar i lågfärgen."),
+    ];
+    return { R, ANS, COMPL, LAG3, stay, trH, trS };
   }
 
   /* =====================================================================
@@ -327,6 +336,7 @@
       if (m === 1) return sys.R;
       if (m === 2 && rel[1] === sys.stay) return sys.ANS;
       if (m === 2 && (rel[1] === sys.trH || rel[1] === sys.trS)) return sys.COMPL(rel[1] === sys.trH ? 2 : 3);
+      if (m === 2 && b === 1 && (rel[1] === "3C" || rel[1] === "3D")) return sys.LAG3(str(rel[1]));
       if (m === 2 && rel[1] === "4NT" && S.side.quant) return QUANT(b);
       if (m === 3 && rel[1] === sys.stay) return STAY_R(b, lo, hi, str(rel[2]));
       if (m === 4 && rel[1] === sys.stay) return STAY_O(b, lo, hi, str(rel[2]), rel[3]);

@@ -154,3 +154,20 @@ Kompletterad logik, byggd från bokens givar:
 - Negativ dubbling: öppnaren konkurrerar med fyrkortsstöd; hopp i ny färg med 18+ hp; naturlig femkorts lågfärg före dubbelt när ingen högfärg är objuden.
 - Öppnarens återöppningsdubbling (STORD-REO) och svaren på den.
 - Delkontraktskonkurrens spelar i fitfärgen i stället för sang.
+
+## Systemval 2026-12-11 (Jonas, efter FunBridge-förklaringarna)
+- Enkel höjning efter motståndarnas inkliv med trekortsstöd (6–9 stp).
+- Motbud över vår 1NT: ny färg på två- eller trenivån utan hopp är svag och att spela; dubbelt är negativ upplysning från 6 hp (4 efter 2NT);
+  utgångskrav: hopp i femkorts högfärg, 3NT med håll, överbud i deras färg (frågar efter håll). Öppnaren efter dubbelt räknar med 6+ hp (10+ på trenivån).
+- 1NT–3♣/3♦: invit med bra sexkortsfärg och 6–9 hp; öppnaren bjuder 3NT med 16–17, eller 15 och honnör i färgen.
+- 2NT–överföring: superaccept till fyra i högfärgen med 21 hp och fyrkortsstöd.
+- Efter partnerns inkliv på tvånivån: 2NT 11–12, 3NT 13+ med håll (3NT före lågfärgsutgång).
+- Överbud med stöd även när öppnarens partner har bjudit en färg; inklivaren visar minimum med billigaste bud.
+- Dubblarens andra bud även efter spärr och när högerhand bjuder; hopp till fem i partnerns lågfärg med stöd och fördelning;
+  inkliv på trenivån över spärr med bra femkorts högfärg.
+- Efter deras 1NT-inkliv är svararens färgbud naturliga och inte krav (familj C) – öppnaren använder inte ostörd två-över-ett.
+
+## Färgbytestest
+`tests/fargbyte.test.js` byter ♣↔♦, ♥↔♠ och båda i FunBridge-givarna och kontrollerar att motorn fattar samma beslut i den bytta färgen.
+Kvarvarande skillnader är konventionella bud (Stayman, överföringar), nivåskillnader (en färg går att bjuda på ettnivån men inte den andra)
+och avsiktliga ordningsregler (hjärter före spader vid två fyrkortsfärger, högre färg vid lika längd, svag tvåa finns inte i klöver).
