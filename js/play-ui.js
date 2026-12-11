@@ -71,7 +71,7 @@
   async function bestCards(st) {
     if (!playWorker.broken) {
       try {
-        const r = await playWorker.ask({ kind: "single", st: snapshot(st), opts: { seed: seedFor(st), budget: 1200, min: 6, max: 32, bids: s.bids } });
+        const r = await playWorker.ask({ kind: "single", st: snapshot(st), opts: { seed: seedFor(st), budget: 1200, min: 16, max: 32, bids: s.bids } });
         if (r.cards && r.cards.length) return r.cards;
       } catch (e) { console.warn("Ärlig dator misslyckades – använder dubbeldummy.", e && e.message); }
     }
