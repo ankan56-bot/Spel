@@ -35,7 +35,8 @@
       if (U.length === 2) return ![2, 3].some((m) => h.len[m] >= 5 && natOK(h, S, m)) && [2, 3].some((m) => h.len[m] >= 4);
       // 1♥-(1♠): naturligt 2♣/2♦ med tvånivåstyrka och femkortsfärg går före dubbelt (STÖRD 14.2)
       if (L === 1) return h.hp >= 8 && [0, 1].some((m) => m !== X && h.len[m] >= 4) && ![0, 1].some((m) => h.len[m] >= 5 && natOK(h, S, m));
-      return L === 2 && h.hp >= 8;
+      // Utan objuden högfärg: naturlig femkortsfärg med styrka går före dubbelt också på tvånivån (FunBridge K7-G2)
+      return L === 2 && h.hp >= 8 && ![0, 1].some((m) => m !== X && h.len[m] >= 5 && natOK(h, S, m));
     };
     const negShows = () => {
       const l = { pts: [negMin, 37], neg: true };
@@ -83,7 +84,8 @@
     const jump = (S, s, k) => { const l = cheapLvl(S, s); return l && l + k <= 7 ? bid(l + k, s) : null; };
     const ntStop = (h) => h.stopper(Y);
     return [
-      K("STORD-NEG-PASS", "Pass", (h) => interfAgain && h.hp <= 14, { pts: [12, 14] }, "Pass: minimum, och motståndarna har bjudit igen – partnern får en ny chans."),
+      // Med fyrkortsstöd i högfärgen som dubblingen visade konkurrerar öppnaren: på tvånivån alltid, på trenivån med 14+ hp (FunBridge K8-G9, K8-G10)
+      K("STORD-NEG-PASS", "Pass", (h, S) => interfAgain && h.hp <= 14 && !(supSuit(h) != null && (cheapLvl(S, supSuit(h)) <= 2 || h.hp >= 14)), { pts: [12, 14] }, "Pass: minimum, och motståndarna har bjudit igen – partnern får en ny chans."),
       K("STORD-NEG-STOD-UTG", (h) => bid(4, supSuit(h)), (h) => supSuit(h) != null && st(h) >= 19, (c) => ({ pts: [19, 21], len: len(str(c), 4) }),
         (h, S, c) => `${pretty(c)}: fyrkortsstöd till den visade högfärgen och 19+ stödpoäng.`, (c) => c === "4H" || c === "4S"),
       K("STORD-NEG-STOD-HOPP", (h, S) => jump(S, supSuit(h), 1), (h) => supSuit(h) != null && st(h) >= 16, (c) => ({ pts: [16, 18], invite: true, len: len(str(c), 4) }),
@@ -95,6 +97,10 @@
       K("STORD-NEG-NT", (h, S) => (h.hp >= 18 ? jump(S, 4, 1) : S.cheapest(4)), (h) => h.balanced && ntStop(h) && (h.hp <= 14 || h.hp >= 18),
         (c) => ({ pts: lvl(c) >= 2 && c !== "2NT" ? [18, 19] : c === "1NT" ? [12, 14] : [12, 19], stop: Y, bal: true }),
         (h, S, c) => `${pretty(c)}: balanserad hand med håll i ${NAME[Y]}.`, (c) => /NT$/.test(c) && lvl(c) <= 3),
+      // Ny färg med hopp: 18+ hp och minst 5–4 (FunBridge K8-G14)
+      K("STORD-NEG-NYFARG-HOPP", (h, S) => { const c = [0, 1, 2, 3].filter((s) => s !== X && s !== Y && !U.includes(s) && h.len[s] >= 4 && cheapLvl(S, s) <= 2); return c.length ? jump(S, pickSuit(h, c), 1) : null; },
+        (h) => h.hp >= 18, (c) => ({ pts: [18, 21], len: len(str(c), 4), force: "R" }), (h, S, c) => `${pretty(c)}: hopp i ny färg – 18+ hp och minst 5–4, rondkrav.`,
+        (c, S) => isSuit(c) && str(c) !== X && str(c) !== Y && !U.includes(str(c)) && lvl(c) === cheapLvl(S, str(c)) + 1),
       K("STORD-NEG-NYFARG", (h, S) => { const c = [0, 1, 2, 3].filter((s) => s !== X && s !== Y && !U.includes(s) && h.len[s] >= 4 && cheapLvl(S, s) <= 3); return c.length ? S.cheapest(pickSuit(h, c)) : null; },
         () => true, (c) => ({ len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: ny färg, minst 5–4.`, (c) => isSuit(c) && str(c) !== X && str(c) !== Y && !U.includes(str(c))),
       K("STORD-NEG-OMBUD5-KOMPL", (h, S) => S.cheapest(X), (h, S) => cheapLvl(S, X) <= 3, { len: len(X, 5) }, (h, S, c) => `${pretty(c)}: öppningsfärgen igen (kompletterad logik).`, () => false),
@@ -173,13 +179,51 @@
       K("STORD-H-4M", (h) => bid(4, h.len[3] >= 6 ? 3 : 2), (h) => Math.max(h.len[2], h.len[3]) >= 6 && h.hp + lo >= 25, { signoff: true },
         (h, S, c) => `${pretty(c)}: sexkortshögfärg och utgångsstyrka.`, (c) => c === "4H" || c === "4S"),
       K("STORD-H-3NT", "3NT", (h) => h.hp + lo >= 25 && h.stopper(Y), { signoff: true, stop: Y }, `3NT: utgångsstyrka och håll i ${NAME[Y]}.`),
-      K("STORD-H-NY3", (h, S) => { const c = [0, 1, 2, 3].filter((s) => s !== Y && h.len[s] >= 5 && cheapLvl(S, s) === 3); return c.length ? S.cheapest(pickSuit(h, c)) : null; },
+      // Femkorts högfärg som går att bjuda på tvånivån visas med hopp till tre (utgångskrav) före en lågfärg på trenivån (FunBridge K9-G4)
+      K("STORD-H-NY3", (h, S) => { const m = [3, 2].filter((s) => s !== Y && h.len[s] >= 5 && cheapLvl(S, s) === 2 && S.ok(bid(3, s))); if (m.length) return bid(3, m[0]); const c = [0, 1, 2, 3].filter((s) => s !== Y && h.len[s] >= 5 && cheapLvl(S, s) === 3); return c.length ? S.cheapest(pickSuit(h, c)) : null; },
         (h) => h.hp + lo >= 25, (c) => ({ len: len(str(c), 5), gf: true }), (h, S, c) => `${pretty(c)}: femkortsfärg – utgångskrav.`, (c) => isSuit(c) && lvl(c) === 3),
       K("STORD-H-UD", "Double", (h) => h.hp + hi >= 25 && h.len[Y] <= 3 && [0, 1, 2, 3].filter((s) => s !== Y).every((s) => h.len[s] >= 3 || (s < 2 && h.len[s] >= 2)),
         { pts: [25 - hi, 37], len: len(Y, 0, 3), takeout: true }, "Dubbelt: upplysning – minst invit och stöd i objudna färger (NS)."),
       K("STORD-H-NY2", (h, S) => { const c = [0, 1, 2, 3].filter((s) => s !== Y && h.len[s] >= 5 && cheapLvl(S, s) === 2); return c.length ? S.cheapest(pickSuit(h, c)) : null; },
         (h) => b === 1 && h.hp + hi >= 25, (c) => ({ len: len(str(c), 5), invite: true }), (h, S, c) => `${pretty(c)}: naturligt med femkortsfärg och invit (NS).`, (c) => isSuit(c) && lvl(c) === 2),
       K("STORD-H-PASS", "Pass", () => true, {}, "Pass."),
+    ];
+  }
+
+  /** Familj H, öppnarens fortsättning: vår 1NT/2NT, inkliv, partnern dubblar (upplysning, minst invit), högerhand passar.
+      Kompletterad logik (FunBridge K9-G6): högfärgsutgång med femkortsfärg och utgångsstyrka, 3NT med håll, straffpass med lång trumf, annars billigaste färg. */
+  function stH_OH(lo, hi, Y) {
+    const pmin = 25 - hi;
+    const maj5 = (h, S) => [3, 2].filter((s) => s !== Y && h.len[s] >= 5).find((s) => h.stp(s, 3) + pmin >= 25 && S.ok(bid(4, s)));
+    const pick = (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== Y && S.cheapestLevel(s) && S.cheapestLevel(s) <= 3); if (!c.length) return null;
+      c.sort((a, b) => h.len[b] - h.len[a] || b - a); return S.cheapest(c[0]); };
+    return [
+      K("STORD-H-OH-4M", (h, S) => { const s = maj5(h, S); return s != null ? bid(4, s) : null; }, () => true, (c) => ({ len: len(str(c), 5), signoff: true }),
+        (h, S, c) => `${pretty(c)}: femkortsfärg – partnerns dubbling lovar minst invitstyrka och stöd, så utgång.`, (c) => /^4[HS]$/.test(c)),
+      K("STORD-H-OH-3NT", "3NT", (h) => h.stopper(Y) && h.hp + pmin >= 24, { stop: Y, signoff: true }, `3NT: håll i ${NAME[Y]} och utgångsstyrka mittemot dubblingen.`),
+      K("STORD-H-OH-STRAFF", "Pass", (h) => h.len[Y] >= 4 && h.top3(Y) >= 1, { penalty: true, len: len(Y, 4) }, `Pass: straff – fyra kort och honnör i ${NAME[Y]}.`),
+      K("STORD-H-OH-FARG", pick, () => true, (c) => ({ len: len(str(c), 3) }), (h, S, c) => `${pretty(c)}: längsta färgen – minimum mittemot partnerns dubbling.`, (c) => isSuit(c) && str(c) !== Y),
+    ];
+  }
+
+  /** Öppnarens återöppning: vi öppnade på ettnivån, inkliv, partnern och högerhand passar. Med kort i inklivsfärgen och stöd i de
+      objudna färgerna dubblar öppnaren för upplysning (13+ hp på tvånivån, 15+ på trenivån). Kompletterad logik, FunBridge K7-G6, K8-G15. */
+  function stReopen(X, Y, L) {
+    const minHp = L >= 3 ? 15 : 13;
+    return [
+      K("STORD-REO-UD", "Double", (h) => h.len[Y] <= 1 && h.len[X] <= 5 && h.hp >= minHp && [0, 1, 2, 3].filter((s) => s !== X && s !== Y).every((s) => h.len[s] >= 3),
+        { pts: [minHp, 37], len: len(Y, 0, 1), takeout: true }, `Dubbelt: återöppning – kort i ${NAME[Y]} och stöd i de objudna färgerna.`),
+    ];
+  }
+  /** Svar på öppnarens återöppningsdubbling: straffpass med lång trumf, annars femkorts högfärg (hopp med 7+ hp), annars längsta färgen. */
+  function stReopenResp(X, Y) {
+    const maj = (h) => [3, 2].filter((s) => s !== X && s !== Y && h.len[s] >= 5)[0];
+    return [
+      K("STORD-REO-STRAFF", "Pass", (h) => h.len[Y] >= 4 && h.top3(Y) >= 1, { penalty: true, len: len(Y, 4) }, `Pass: straff – lång och stark i ${NAME[Y]}.`),
+      K("STORD-REO-HOPP", (h, S) => { const s = maj(h); if (s == null) return null; const l = S.cheapestLevel(s); return l && l + 1 <= 4 ? bid(l + 1, s) : null; }, (h) => h.hp >= 7,
+        (c) => ({ pts: [7, 11], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: femkortsfärg och 7+ hp – partnern har återöppnat med stöd.`, (c, S) => isSuit(c) && c[0] > "1" && str(c) >= 2 && str(c) !== Y),
+      K("STORD-REO-FARG", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== Y && S.cheapestLevel(s) && S.cheapestLevel(s) <= 3).sort((a, b) => h.len[b] - h.len[a] || b - a); return c.length ? S.cheapest(c[0]) : null; },
+        () => true, (c) => ({ pts: [0, 9], len: len(str(c), 3) }), (h, S, c) => `${pretty(c)}: längsta färgen efter återöppningen.`, (c) => isSuit(c) && str(c) !== Y),
     ];
   }
 
@@ -208,20 +252,25 @@
       if (/^[234][DHS]$/.test(o0) || /^[34]C$/.test(o0)) return stE(X, lvl(o0), Y);
       return null;
     }
+    if (n === 4 && (o0 === "1NT" || o0 === "2NT") && isSuit(tl[1].call) && tl[2].call === "Double" && tl[3].call === "Pass")
+      return o0 === "1NT" ? stH_OH(15, 17, str(tl[1].call)) : stH_OH(20, 21, str(tl[1].call));
     if (n === 4 && /^1[CDHS]$/.test(o0)) {
       const act = tl[1].call, resp = tl[2].call, act2 = tl[3].call;
       const Y = isSuit(act) ? str(act) : null;
       if (act !== "Pass" && resp === "Double" && Y != null) return stOH_NEG(X, Y, lvl(act), act2 !== "Pass");
       if (act === "Double" && resp === "Redouble") return stB_OH(X, isSuit(act2) ? str(act2) : null);
+      if (Y != null && resp === "Pass" && act2 === "Pass") return stReopen(X, Y, lvl(act));
       if (resp === "Pass" || resp === "Double" || resp === "Redouble") return null;
       if (X < 2 && resp === "2NT" && act !== "Pass") return null; // naturligt 2NT efter inkliv – MÅLVAL
       const base = ostordNode({ ...S, our: [o0, resp] });
       if (act === "Pass" && act2 !== "Pass") return stF(base, resp);
       return base;
     }
+    if (n === 6 && /^1[CDHS]$/.test(o0) && isSuit(tl[1].call) && tl[2].call === "Pass" && tl[3].call === "Pass" && tl[4].call === "Double" && tl[5].call === "Pass")
+      return stReopenResp(X, str(tl[1].call));
     return null;
   }
 
 
-  Object.assign(B, { stA, stB, stB_OH, stC, stD, stE, stF, stH, stOH_NEG, stordNode });
+  Object.assign(B, { stA, stB, stB_OH, stC, stD, stE, stF, stH, stH_OH, stOH_NEG, stReopen, stReopenResp, stordNode });
 })(typeof self !== "undefined" ? self : this);

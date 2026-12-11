@@ -129,6 +129,55 @@
       K("MH-R-PASS", "Pass", () => true, {}, "Pass."),
     ];
   }
+  /** Upplysningsdubblarens andra bud efter partnerns svar i färg (motståndarna tysta). Partnerns spann kommer från tolkningen av svaret.
+      Med fyrkortsstöd efter ett svagt svar: 16–18 stp höjer ett steg, 19–21 hoppar, 22+ bjuder utgång; efter ett hopp räknas tillsammans mot utgång.
+      Egen femkortsfärg eller jämn hand med håll: 17+ hp, annars pass med minimal dubbling (kompletterad logik, FunBridge K6-G10, K6-G11, K6-G16). */
+  function mhDoublerRebid(oc, resp, S0) {
+    const X = str(oc), Y = str(resp), P = S0.his.pts, weak = P[1] <= 9;
+    const G = B.GOAL(Y), GL = B.GAMELVL(Y);
+    const fit = (h) => h.len[Y] >= 4;
+    const E = (h) => h.stp(Y, Math.max(S0.his.len[Y][0], 4));
+    const raise = (h, S) => {
+      if (!fit(h)) return null;
+      const e = E(h), cur = S.cheapestLevel(Y);
+      let up;
+      if (weak) up = e >= 22 ? 9 : e >= 19 ? 1 : e >= 16 ? 0 : null;
+      else up = e + P[0] >= G ? 9 : e + P[1] >= G ? 0 : null;
+      if (up == null) return null;
+      const l = Math.min(up === 9 ? GL : cur + up, GL);
+      return l >= cur && S.ok(bid(l, Y)) ? bid(l, Y) : null;
+    };
+    const own = (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && s !== Y && h.len[s] >= 5 && S.cheapestLevel(s) && S.cheapestLevel(s) <= 3); return c.length ? S.cheapest(pickSuit(h, c)) : null; };
+    return [
+      K("MH-UDR-HOJ", raise, () => true, (c) => {
+        const j = lvl(c) - lvl(resp) - 1;
+        if (lvl(c) >= GL) return { pts: weak ? [22, 37] : [16, 37], len: len(Y, 4), signoff: true };
+        return weak ? { pts: j >= 1 ? [19, 21] : [16, 18], len: len(Y, 4), invite: true } : { pts: [16, 37], len: len(Y, 4), invite: true };
+      },
+        (h, S, c) => `${pretty(c)}: stöd till partnerns ${NAME[Y]} – ${E(h)} stödpoäng${weak ? "" : " och partnern har visat styrka"}.`, (c) => isSuit(c) && str(c) === Y),
+      K("MH-UDR-FARG", own, (h) => h.hp >= 17, (c) => ({ pts: [17, 37], len: len(str(c), 5) }),
+        (h, S, c) => `${pretty(c)}: egen femkortsfärg – stark dubbling, 17+ hp (NS).`, (c, S) => isSuit(c) && str(c) !== X && str(c) !== Y && lvl(c) === S.cheapestLevel(str(c))),
+      K("MH-UDR-NT", (h, S) => S.cheapest(4), (h) => h.balanced && h.hp >= 18 && h.hp <= 20 && h.stopper(X), { pts: [18, 20], bal: true, stop: X },
+        (h, S, c) => `${pretty(c)}: 18–20 hp, jämn hand med håll i ${NAME[X]}.`, (c, S) => c === S.cheapest(4)),
+      ...(weak ? [K("MH-UDR-PASS", "Pass", (h) => h.hp <= 16 || !fit(h), { pts: [12, 16] }, "Pass: minimal dubbling – partnern har visat en svag hand.")] : []),
+    ];
+  }
+  /** Inklivarens andra bud efter partnerns överbud (krav, trekortsstöd) eller nya färg (rondkrav), motståndarna tysta.
+      Minimum (högst 13 hp) visas med billigaste bud; extra styrka går till utgång eller hoppar (kompletterad logik, FunBridge K5-G2, K5-G8, K10-G14). */
+  function mhOvercallerRebid(oc, ourCall, pa) {
+    const X = str(oc), Y = str(ourCall), cue = isSuit(pa) && str(pa) === X, Z = isSuit(pa) && !cue && str(pa) !== Y ? str(pa) : null;
+    if (!cue && Z == null) return null;
+    const GL = B.GAMELVL(Y);
+    const zSup = (h) => Z != null && h.len[Z] >= (Z >= 2 ? 3 : 4);
+    return [
+      K("MH-IR-UTG", (h, S) => (Y >= 2 && (cue || h.len[Y] >= 6) && S.ok(bid(GL, Y)) ? bid(GL, Y) : null), (h) => (cue ? h.stp(Y, 3) : h.hp) >= 14 && !zSup(h),
+        { pts: [14, 17], len: len(Y, 5), signoff: true }, (h, S, c) => `${pretty(c)}: inkliv med extra styrka – utgång.`, (c) => c === bid(GL, Y)),
+      K("MH-IR-3NT", "3NT", (h) => h.hp >= 14 && h.stopper(X) && Y < 2, { pts: [14, 17], stop: X, signoff: true }, `3NT: extra styrka och håll i ${NAME[X]}.`),
+      K("MH-IR-STOD", (h, S) => (zSup(h) ? (h.hp >= 14 && S.cheapestLevel(Z) + 1 <= B.GAMELVL(Z) ? bid(S.cheapestLevel(Z) + 1, Z) : S.cheapest(Z)) : null), () => true,
+        (c, S) => ({ pts: [10, 17], len: len(Z, 3) }), (h, S, c) => `${pretty(c)}: stöd till partnerns ${NAME[Z]}.`, (c) => Z != null && isSuit(c) && str(c) === Z),
+      K("MH-IR-MIN", (h, S) => S.cheapest(Y), () => true, { pts: [10, 13], len: len(Y, 5) }, (h, S, c) => `${pretty(c)}: minimalt inkliv – billigaste bud i egen färg.`, (c, S) => c === S.cheapest(Y)),
+    ];
+  }
   function mothandNode(S) {
     const tl = S.tl, n = tl.length, oc = tl[0].call;
     if (n === 1) return mhDirect(oc);
@@ -142,13 +191,24 @@
     }
     if (ours.length === 1 && theirsActs.length === 1 && ours[0].seat !== S.me && tl[n - 1].call === "Pass" && tl[n - 2] === ours[0] && isSuit(oc) && lvl(oc) === 1)
       return mhAdv(oc, ours[0].call);
+    if (ours.length === 2 && ours[0].seat === S.me && isSuit(ours[0].call) && theirsActs.length === 1 && tl[n - 1].call === "Pass" && tl[n - 2] === ours[1] && isSuit(oc) && lvl(oc) === 1) {
+      const node = mhOvercallerRebid(oc, ours[0].call, ours[1].call);
+      if (node) return node;
+    }
+    if (ours.length === 2 && ours[0].call === "Double" && ours[0].seat === S.me && isSuit(ours[1].call) && theirsActs.length === 1 && tl[n - 1].call === "Pass" && tl[n - 2] === ours[1] && isSuit(oc) && lvl(oc) === 1)
+      return mhDoublerRebid(oc, ours[1].call, S);
     if (ours.length === 1 && ours[0].call === "Double" && theirsActs.length === 1 && ours[0].seat !== S.me && tl[n - 1].call === "Pass" && tl[n - 2] === ours[0] && isSuit(oc) && lvl(oc) >= 2 && oc !== "2C")
       return mhAdvSp(oc);
     // Partnerns upplysningsdubbling och motståndarna bjuder igen: fritt bud med femkortsfärg och 7+ hp (pass visar svag hand; bokjämförelse B8-1, B10-4)
     if (ours.length === 1 && ours[0].call === "Double" && theirsActs.length === 2 && ours[0].seat !== S.me && tl[n - 2] === ours[0] && isBid(tl[n - 1].call) && isSuit(oc)) {
       const opp = theirsActs.filter((x) => isSuit(x.call)).map((x) => str(x.call));
       const pick = (h, S) => { const c = [3, 2, 1, 0].filter((s) => !opp.includes(s) && h.len[s] >= 5 && S.cheapestLevel(s) && S.cheapestLevel(s) <= 3); return c.length ? S.cheapest(c.sort((a, b) => h.len[b] - h.len[a] || b - a)[0]) : null; };
+      const pmin = lvl(oc) >= 2 ? 13 : 12;
+      const game = (h, S) => { const c = [3, 2].filter((s) => !opp.includes(s) && h.len[s] >= 5 && h.hp + pmin >= 25 && S.ok(bid(4, s))); return c.length ? bid(4, c[0]) : null; };
       return [
+        // Utgångsstyrka mittemot dubblingen (13+ hp efter spärr): högfärgsutgång direkt med femkortsfärg (FunBridge K6-G14)
+        K("MH-UD-FRI-UTG", game, () => true, (c) => ({ pts: [25 - pmin, 37], len: len(str(c), 5), signoff: true }),
+          (h, S, c) => `${pretty(c)}: femkortsfärg och utgångsstyrka mittemot partnerns upplysningsdubbling.`, (c) => /^4[HS]$/.test(c) && !opp.includes(str(c))),
         K("MH-UD-FRI", pick, (h) => h.hp >= 7 && h.hp <= 12, (c) => ({ pts: [7, 12], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: fritt bud efter partnerns upplysningsdubbling – femkortsfärg och 7–12 hp.`,
           (c) => isSuit(c) && !opp.includes(str(c)) && lvl(c) <= 3),
       ];

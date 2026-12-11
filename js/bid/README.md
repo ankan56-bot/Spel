@@ -143,3 +143,14 @@ Bokjämförelsen: 6 fler spärröppningar rätt (B10-1, B10-3, C9-3, C10-2, D11-
 - Fritt bud efter partnerns upplysningsdubbling när motståndaren bjuder (MH-UD-FRI, 7–12 hp, femkortsfärg).
 
 **Rättningar 2026-12-08 (bokjämförelse E8-2, E8-9, E11-11):** svar på partnerns dubbling väljer vid lika långa färger den högsta, men hjärter före spader med 4–4 i högfärgerna; hopp med 8–10 stp går därför i fyrkortshögfärg före lågfärg. Mot spärr bjuds en stark sexkortsfärg (två topphonnörer, under 17 hp) naturligt i stället för upplysningsdubbling.
+
+## FunBridge-boken (2026-12-11)
+Motorn jämförs med FunBridge-boken (data/H*.json) i `tests/funbridge.test.js`: 257 av 299 Nord/Syd-bud som boken (tidigare 236).
+Kompletterad logik, byggd från bokens givar:
+- Upplysningsdubblarens andra bud (MH-UDR): stöd 16–18 / 19–21 / 22+ stp efter svagt svar, egen femkortsfärg eller sang 18–20 visar styrka, annars pass.
+- Fritt bud med utgång efter partnerns upplysningsdubbling av spärr när motståndarna höjer (MH-UD-FRI-UTG).
+- Inklivarens andra bud efter partnerns överbud eller nya färg (MH-IR): minimum visas med billigaste bud.
+- Störd 1NT: femkorts högfärg med utgångsstyrka hoppar till tre; öppnarens fortsättning efter partnerns dubbling (STORD-H-OH).
+- Negativ dubbling: öppnaren konkurrerar med fyrkortsstöd; hopp i ny färg med 18+ hp; naturlig femkorts lågfärg före dubbelt när ingen högfärg är objuden.
+- Öppnarens återöppningsdubbling (STORD-REO) och svaren på den.
+- Delkontraktskonkurrens spelar i fitfärgen i stället för sang.

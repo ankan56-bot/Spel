@@ -187,6 +187,8 @@
   function stopBid(h, S, strain, must, sum, R) {
     const his = S.his;
     if (S.theirs && !must) {
+      // I konkurrens om delkontrakt spelar vi i fitfärgen, inte sang (FunBridge K7-G8)
+      if (strain === 4) { const f = [3, 2, 1, 0].filter((t) => h.len[t] + his.len[t][0] >= 8).sort((a, b) => (h.len[b] + his.len[b][0]) - (h.len[a] + his.len[a][0]) || b - a); if (f.length) strain = f[0]; }
       // Konkurrens om delkontrakt: lägsta lagliga stopp med säker fit, annars pass (Lagen om totala stick är inte aktiv)
       if (strain != null && strain < 4) {
         const fit = h.len[strain] + his.len[strain][0], l = S.cheapestLevel(strain);
