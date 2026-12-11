@@ -72,7 +72,7 @@
       K("STORD-A-3NT-KOMPL", "3NT", (h) => h.hp >= 13 && h.balanced && h.stopper(Y), { pts: [13, 37], stop: Y, signoff: true },
         `3NT: 13+ hp, balanserad med håll i ${NAME[Y]} (kompletterad logik).`),
       K("STORD-A-OVERBUD-KOMPL", (h, S) => S.cheapest(Y), (h) => h.hp >= 13, { pts: [13, 37], gf: true },
-        (h, S, c) => `${pretty(c)}: överbud – utgångskrav utan naturligt bud (kompletterad logik).`, () => false),
+        (h, S, c) => `${pretty(c)}: överbud – utgångskrav utan naturligt bud (kompletterad logik).`, (c, S) => c === S.cheapest(Y)),
       K("STORD-A-PASS", "Pass", () => true, { pts: [0, 12] }, "Pass: inget obligatoriskt bud – passets betydelse följer av vad som inte bjöds."),
     ];
   }
@@ -104,7 +104,7 @@
         (c, S) => isSuit(c) && str(c) !== X && str(c) !== Y && !U.includes(str(c)) && lvl(c) === cheapLvl(S, str(c)) + 1),
       K("STORD-NEG-NYFARG", (h, S) => { const c = [0, 1, 2, 3].filter((s) => s !== X && s !== Y && !U.includes(s) && h.len[s] >= 4 && cheapLvl(S, s) <= 3); return c.length ? S.cheapest(pickSuit(h, c)) : null; },
         () => true, (c) => ({ len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: ny färg, minst 5–4.`, (c) => isSuit(c) && str(c) !== X && str(c) !== Y && !U.includes(str(c))),
-      K("STORD-NEG-OMBUD5-KOMPL", (h, S) => S.cheapest(X), (h, S) => cheapLvl(S, X) <= 3, { len: len(X, 5) }, (h, S, c) => `${pretty(c)}: öppningsfärgen igen (kompletterad logik).`, () => false),
+      K("STORD-NEG-OMBUD5-KOMPL", (h, S) => S.cheapest(X), (h, S) => cheapLvl(S, X) <= 3, { len: len(X, 5) }, (h, S, c) => `${pretty(c)}: öppningsfärgen igen (kompletterad logik).`, (c, S) => c === S.cheapest(X)),
       K("STORD-NEG-NT-KOMPL", (h, S) => S.cheapest(4), (h, S) => cheapLvl(S, 4) <= 3, {}, (h, S, c) => `${pretty(c)}: billigaste sang (kompletterad logik).`, () => false),
     ];
   }
@@ -224,7 +224,7 @@
     const minHp = L >= 3 ? 15 : 13;
     return [
       K("STORD-REO-UD", "Double", (h) => (h.len[Y] <= 1 || (h.hp >= 18 && h.len[Y] <= 2)) && (h.len[X] <= 5 || h.hp >= 18) && h.hp >= minHp && (h.hp >= 18 || [0, 1, 2, 3].filter((s) => s !== X && s !== Y).every((s) => h.len[s] >= 3)),
-        { pts: [minHp, 37], len: len(Y, 0, 1), takeout: true }, `Dubbelt: återöppning – kort i ${NAME[Y]} och stöd i de objudna färgerna.`),
+        { pts: [minHp, 37], len: len(Y, 0, 2), takeout: true }, `Dubbelt: återöppning – kort i ${NAME[Y]} och stöd i de objudna färgerna.`),
       // Lucka (luckletaren 2026-12-11): öppnaren passade med stark hand när dubbling inte passade. Kompletterad logik, naturliga bud:
       // jämn 18–19 med håll → sang (hopp till 2NT över ettnivån); egen sexkortsfärg; ny femkortsfärg (reverse 16+).
       K("STORD-REO-KOMPL-NT", (h, S) => { const l = L === 1 ? 2 : S.cheapestLevel(4); return l && l <= 3 ? bid(l, 4) : null; }, (h) => h.balanced && h.hp >= 18 && h.hp <= 19 && h.stopper(Y),

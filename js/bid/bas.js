@@ -28,12 +28,29 @@
     }
     return null;
   }
+  // Av: unionen gör tolkningen ärligare men kostade 27 IMP på 5000 givar (tools/jamfor.js, 2026-12-11) – partnern blir för försiktig
+  const UNION = false;
   function interpret(list, call, S) {
-    for (const k of list) {
-      const m = typeof k.call === "string" ? k.call === call : k.can ? k.can(call, S) : false;
-      if (m) return { id: k.id, shows: typeof k.shows === "function" ? k.shows(call, S) : k.shows };
+    const match = (k) => (typeof k.call === "string" ? k.call === call : k.can ? k.can(call, S) : false);
+    const showsOf = (k) => (typeof k.shows === "function" ? k.shows(call, S) : k.shows) || {};
+    const i = list.findIndex(match);
+    if (i < 0) return null;
+    let shows = showsOf(list[i]);
+    // Samstämmighet: ett senare reservbud (RESERV/KOMPL) med samma bud kan väljas med en hand utanför det första budets intervall –
+    // partnern ska då räkna med båda (unionen av intervallen), annars missförstår hon handen (tools/samstammighet.js)
+    if (UNION) for (const k of list.slice(i + 1)) if (/RESERV|KOMPL/.test(k.id) && !/RESERV|KOMPL/.test(list[i].id) && match(k)) shows = union(shows, showsOf(k));
+    return { id: list[i].id, shows };
+  }
+  function union(a, b) {
+    const n = { ...a };
+    if (a.pts || b.pts) n.pts = a.pts && b.pts ? [Math.min(a.pts[0], b.pts[0]), Math.max(a.pts[1], b.pts[1])] : undefined;
+    if (a.len || b.len) {
+      n.len = {};
+      for (const s of Object.keys(a.len || {})) if (b.len && b.len[s]) n.len[s] = [Math.min(a.len[s][0], b.len[s][0]), Math.max(a.len[s][1], b.len[s][1])];
     }
-    return null;
+    if (a.bal !== b.bal) delete n.bal;
+    if (n.pts === undefined) delete n.pts;
+    return n;
   }
 
   /* ---------- Hjälp ---------- */
