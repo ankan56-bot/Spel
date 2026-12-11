@@ -3,6 +3,11 @@
 (function () {
   const IDX = { N: 0, E: 1, S: 2, W: 3 };
   const POS = ["north", "east", "south", "west"];
+  // Vridet bord under spelet: när Nord är spelförare (och du spelar Nords kort) byter händerna plats så att
+  // spelförarens hand ligger längst ner (rot = 2). Gäller bara på en iPad (inte vid synk) och nollställs när spelet stängs.
+  let rot = 0;
+  const P = (seat) => POS[(seat + rot) % 4];
+  const TC = (seat) => ".tc." + "nesw"[(seat + rot) % 4];
   const SUITCH = "SHDC";
   const rankLabel = (r) => (Engine.RANKS[r] === "T" ? "10" : Engine.RANKS[r]);
   const glyph = (suit) => suitGlyph[SUITCH[suit]];
@@ -235,10 +240,10 @@
   function revealHands() {
     if (!s.deal || !s.deal.hands) return;
     s.revealed = true;
-    renderCards($("#north-hand"), s.deal.hands.N);
-    renderCards($("#south-hand"), s.deal.hands.S);
-    fillMini($("#east-hand"), Engine.parseHand(s.deal.hands.E));
-    fillMini($("#west-hand"), Engine.parseHand(s.deal.hands.W));
+    renderCards($("#" + P(0) + "-hand"), s.deal.hands.N);
+    renderCards($("#" + P(2) + "-hand"), s.deal.hands.S);
+    fillMini($("#" + P(1) + "-hand"), Engine.parseHand(s.deal.hands.E));
+    fillMini($("#" + P(3) + "-hand"), Engine.parseHand(s.deal.hands.W));
     ["east", "west"].forEach((p) => document.querySelector(".dummy." + p).classList.add("show-hand"));
     $(".center-board").classList.add("wide-sides", "reveal");
     $("#play-wrap").classList.add("hidden");
@@ -249,7 +254,7 @@
     { const rb = $("#replay-hand"); if (rb) { rb.textContent = s.pl ? "Spela om given" : "Spela given"; rb.classList.toggle("hidden", !(s.pl || Engine.finalContract(s.bids))); } }
     // poäng och fördelning för alla fyra i namnskyltarna
     ["N", "E", "S", "W"].forEach((seat, i) => {
-      const plate = document.querySelector(".dummy." + POS[i] + " strong");
+      const plate = document.querySelector(".dummy." + P(i) + " strong");
       if (!plate) return;
       plate.querySelectorAll(".hp-chip").forEach((x) => x.remove());
       const st = handStats(s.deal.hands[seat]), chip = document.createElement("span");
@@ -310,7 +315,7 @@
     g.classList.add("play-mode");
     // namnplattor
     for (let seat = 0; seat < 4; seat++) {
-      const node = document.querySelector(".dummy." + POS[seat]);
+      const node = document.querySelector(".dummy." + P(seat));
       node.classList.toggle("active", st.turn === seat);
       node.classList.toggle("bot", controllerOf(st, seat) === null);
       const strong = node.querySelector("strong");
@@ -329,10 +334,10 @@
       if (!pl.answerShown) { pl.answerShown = true; if (typeof showB4Answer === "function") showB4Answer(); }
     } else {
       ["#east-hand", "#west-hand"].forEach((q) => $(q).classList.remove("mini-hand"));
-      fillFan($("#north-hand"), st, 0);
-      fillFan($("#south-hand"), st, 2);
-      fillSide($("#east-hand"), st, 1);
-      fillSide($("#west-hand"), st, 3);
+      fillFan($("#" + P(0) + "-hand"), st, 0);
+      fillFan($("#" + P(2) + "-hand"), st, 2);
+      fillSide($("#" + P(1) + "-hand"), st, 1);
+      fillSide($("#" + P(3) + "-hand"), st, 3);
       $(".center-board").classList.toggle("wide-sides", visible(st, 1) || visible(st, 3));
       glideCards(before);
     }
@@ -348,12 +353,12 @@
       el.classList.add("trick-card");
       el.style.zIndex = String(i + 1);
       if (c.seat === winner) { el.classList.add("winner"); el.style.zIndex = "9"; }
-      $("#trick-grid " + cells[c.seat]).append(el);
+      $("#trick-grid " + TC(c.seat)).append(el);
       if (i === st.trick.length - 1) flyEl = { el, c };
     });
     // kortet glider från handen till bordet (inte när ett tvingat kort redan glidit in). Render körs flera gånger i följd, så glidningen återupptas i varje ny kortbild.
     if (flyEl && total > prevTotal && !pl.flown) {
-      const from = pl.src && pl.src.seat === flyEl.c.seat ? pl.src.rect : (document.querySelector(".dummy." + POS[flyEl.c.seat]) || document.body).getBoundingClientRect();
+      const from = pl.src && pl.src.seat === flyEl.c.seat ? pl.src.rect : (document.querySelector(".dummy." + P(flyEl.c.seat)) || document.body).getBoundingClientRect();
       const to = flyEl.el.getBoundingClientRect();
       pl.fly = { suit: flyEl.c.suit, rank: flyEl.c.rank, t0: performance.now(), dx: from.left + from.width / 2 - (to.left + to.width / 2), dy: from.top + from.height / 2 - (to.top + to.height / 2) };
     }
@@ -367,7 +372,8 @@
     const declNS = Engine.side(st.declarer) === 0, need = Engine.needed(st);
     $("#play-info").innerHTML = '<span class="pchip"><b>' + contractHtml(st) + "</b> " + seatName[Engine.SEATS[st.declarer]] + "</span>";
     // Lokal sida 0 är de riktiga N/S – utom vid vänt bord (Öst/Väst), där den är Ö/V
-    const chip = (label, side) => '<span class="pchip">' + label + " <b>" + st.tricks[side] + "</b>" + ((side === 0) === declNS ? " av " + need : "") + "</span>";
+    // Sticken mot målet: spelförarsidan "3 av 9", motspelarna "1 av 5 för bet"
+    const chip = (label, side) => '<span class="pchip">' + label + " <b>" + st.tricks[side] + "</b>" + ((side === 0) === declNS ? " av " + need : " av " + (14 - need) + " för bet") + "</span>";
     $("#play-score").innerHTML = s.view ? chip("N/S", 1) + chip("Ö/V", 0) : chip("N/S", 0) + chip("Ö/V", 1);
     const decl = st.tricks[Engine.side(st.declarer)];
 
@@ -582,7 +588,7 @@
   // Det lyfta kortet glider in till sin plats i sticket
   function flyIn(seat) {
     if (s.pl) s.pl.flown = true;
-    const el = document.querySelector(".auto-pick"), cell = $("#trick-grid " + { 0: ".tc.n", 1: ".tc.e", 2: ".tc.s", 3: ".tc.w" }[seat]);
+    const el = document.querySelector(".auto-pick"), cell = $("#trick-grid " + TC(seat));
     if (!el || !cell) return;
     const a = el.getBoundingClientRect(), b = cell.getBoundingClientRect();
     const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
@@ -740,6 +746,7 @@
     // Facits utspel används bara om man spelar samma kontrakt som i facit
     if (s.count >= 2 && fromRemote !== true) Sync.send("playstart");
     s.pl = { queue: [], sent: 0, st, id: ((s.pl && s.pl.id) || 0) + 1, running: false, thinking: false, skip: null, facit: fc.call === String(ans.contract).toUpperCase() && fc.declarer === ans.declarer };
+    rot = s.count < 2 && st.declarer === 0 && controlled(st, 0) ? 2 : 0;
     $(".bid-panel").classList.add("hidden");
     $("#play-wrap").classList.add("hidden");
     $("#trick-area").classList.remove("hidden");
@@ -748,7 +755,19 @@
     ["#history-correct-box", "#explanation-box", "#answer", "#bid-result"].forEach((q) => $(q).classList.add("hidden"));
     renderStats("N", null);
     render();
-    advance();
+    if (rot) showRotateNote(() => advance()); else advance();
+  }
+  /* När Nord är spelförare: kort förklaring innan första utspelet (spelet väntar tills man tryckt Spela) */
+  function showRotateNote(done) {
+    let box = $("#rotate-note");
+    if (!box) {
+      box = document.createElement("div"); box.id = "rotate-note"; box.className = "rotate-note";
+      box.innerHTML = '<div class="rn-card"><h3>Du spelar som Nord</h3><p>Nord är spelförare. Händerna har bytt plats, så att spelförarens hand ligger längst ner och träkarlen (Syd) överst.</p><button type="button" class="rn-ok">Spela</button></div>';
+      document.body.append(box);
+    }
+    box.classList.remove("hidden");
+    const id = s.pl && s.pl.id;
+    box.querySelector(".rn-ok").onclick = () => { box.classList.add("hidden"); if (s.pl && s.pl.id === id) done(); };
   }
   /* Spela om handen: samma giv och samma kontrakt, spelet börjar om från första utspelet */
   function replayHand(fromRemote) {
@@ -768,6 +787,7 @@
   function stopPlay() {
     const wasPlaying = !!s.playing;
     s.playing = false;
+    const rn = $("#rotate-note"); if (rn) rn.classList.add("hidden");
     if (s.pl) s.pl.id++; // avbryter pågående drag
     s.pl = null;
     stopDds();
@@ -787,6 +807,7 @@
     $(".center-board").classList.remove("wide-sides", "reveal");
     ["east", "west"].forEach((p) => { $("#" + p + "-hand").replaceChildren(); $("#" + p + "-hand").classList.remove("mini-hand"); const d = document.querySelector(".dummy." + p); d.classList.remove("show-hand"); });
     if (wasPlaying || wasRevealed) ["north", "south"].forEach((p) => $("#" + p + "-hand").replaceChildren());
+    rot = 0;
   }
 
   document.addEventListener("click", (e) => {
@@ -831,7 +852,7 @@
       el.classList.add("trick-card");
       el.style.zIndex = String(i + 1);
       if (c.seat === last.winner) { el.classList.add("winner"); el.style.zIndex = "9"; }
-      $("#last-trick-box " + cells[c.seat]).append(el);
+      $("#last-trick-box " + TC(c.seat)).append(el);
     });
     $("#last-trick-head").innerHTML = "Stick " + st.history.length + " · <b>" + seatName[Engine.SEATS[last.winner]] + "</b> tog det";
     $("#last-trick-box").classList.remove("hidden");
