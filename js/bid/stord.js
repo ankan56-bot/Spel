@@ -223,7 +223,7 @@
   function stReopen(X, Y, L) {
     const minHp = L >= 3 ? 15 : 13;
     return [
-      K("STORD-REO-UD", "Double", (h) => h.len[Y] <= 1 && (h.len[X] <= 5 || h.hp >= 18) && h.hp >= minHp && [0, 1, 2, 3].filter((s) => s !== X && s !== Y).every((s) => h.len[s] >= 3),
+      K("STORD-REO-UD", "Double", (h) => (h.len[Y] <= 1 || (h.hp >= 18 && h.len[Y] <= 2)) && (h.len[X] <= 5 || h.hp >= 18) && h.hp >= minHp && (h.hp >= 18 || [0, 1, 2, 3].filter((s) => s !== X && s !== Y).every((s) => h.len[s] >= 3)),
         { pts: [minHp, 37], len: len(Y, 0, 1), takeout: true }, `Dubbelt: återöppning – kort i ${NAME[Y]} och stöd i de objudna färgerna.`),
       // Lucka (luckletaren 2026-12-11): öppnaren passade med stark hand när dubbling inte passade. Kompletterad logik, naturliga bud:
       // jämn 18–19 med håll → sang (hopp till 2NT över ettnivån); egen sexkortsfärg; ny femkortsfärg (reverse 16+).
@@ -297,6 +297,11 @@
       if (Y != null && resp === "Pass" && act2 === "Pass") return stReopen(X, Y, lvl(act));
       // Luckor (luckletaren 2026-12-11), kompletterad logik: öppnaren efter deras 1NT-inkliv och två pass, och efter 1X–(D)–P–(färg)
       if (act === "1NT" && resp === "Pass" && act2 === "Pass") return stReopen1NT(X);
+      // Öppnaren efter 1X–P–P–(inkliv i fjärde hand): samma naturliga bud som när öppnaren passats tillbaka (partnern har visat 0–5 hp)
+      // (ingen dubbling här: partnern har passat med 0–5 hp och straffpassar annars i onödan – jämförelse med double dummy)
+      if (act === "Pass" && resp === "Pass" && isSuit(act2) && str(act2) !== X) return stReopen(X, str(act2), lvl(act2)).filter((k) => k.id !== "STORD-REO-UD");
+      // Öppnaren efter 1X–P–P–(D): ombud i sexkortsfärg eller ny färg; annars pass (kompletterad logik)
+      if (act === "Pass" && resp === "Pass" && act2 === "Double") return stReopen(X, null, 1).filter((k) => !/REO-UD|KOMPL-NT/.test(k.id));
       if (act === "Double" && resp === "Pass" && isSuit(act2) && str(act2) !== X) return stReopen(X, str(act2), lvl(act2)).filter((k) => k.id !== "STORD-REO-UD");
       if (resp === "Pass" || resp === "Double" || resp === "Redouble") return null;
       // Efter deras 1NT-inkliv är svararens färgbud naturliga och inte krav (familj C), oavsett färg – inte ostörd två-över-ett (färgbytestest K7-G4)
