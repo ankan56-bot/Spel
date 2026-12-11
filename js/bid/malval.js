@@ -276,6 +276,16 @@
     return r;
   }
   function interpMalval0(call, S) {
+    const r = interpMalval1(call, S);
+    // SH:s andra bud efter öppnarens enkla återbud (OSTÖRD sida 14): samma tabell som när budet väljs –
+    // stopp (t.ex. preferens) 6–10, invit 11–12, utgång 13+. Tolkningen måste vara konsekvent med valet (samma villkor: ostört).
+    if (sh2Simple(S) && !(S.interf || S.theyOpened) && r.shows && r.shows.pts) {
+      const P = { "MALVAL-STOPP": [6, 10], "MALVAL-INVIT": [11, 12], "MALVAL-UTGANG": [13, 37] }[r.id];
+      if (P) return { id: r.id, shows: { ...r.shows, pts: P } };
+    }
+    return r;
+  }
+  function interpMalval1(call, S) {
     const his = S.his, p = parseCall(call);
     if (p.type !== "bid") return { id: "MALVAL", shows: {} };
     const s = p.strain, g = GOAL(s), gl = GAMELVL(s);
