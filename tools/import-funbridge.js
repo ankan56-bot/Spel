@@ -1,15 +1,19 @@
 #!/usr/bin/env node
 // Bok H "FunBridge": gör om tools/bok-h/funbridge.json (givar avlästa från FunBridge-skärmdumpar) till data/H<n>.json.
-// Användning: node tools/import-funbridge.js [källfil=tools/bok-h/funbridge.json]
-// Kör om när fler givar kommer: lägg den nya JSON-filen som tools/bok-h/funbridge.json och kör skriptet.
+// Användning: node tools/import-funbridge.js [källkatalog=tools/bok-h]
+// Läser alla *.json i katalogen. Kör om när fler givar kommer: lägg den nya JSON-filen i tools/bok-h och kör skriptet.
+// Samma giv-id i flera filer: den senare filen (i namnordning) ersätter den tidigare.
 // Bokens kapitelnummer behålls i namnen ("Kapitel 4"); filerna numreras i följd (H1, H2, …) eftersom kapitel kan saknas.
 // Skriptet skriver också ut raden som ska stå i books-listan i index.html.
 const fs = require("fs"), path = require("path");
-const SRC = process.argv[2] || path.join(__dirname, "bok-h", "funbridge.json");
+const SRC = process.argv[2] || path.join(__dirname, "bok-h");
 const OUT = path.join(__dirname, "..", "data");
 const ZONE = { None: "Ingen", Both: "Alla", NS: "NS", EW: "ÖV" };
 const CALL = { P: "Pass", X: "Double", XX: "Redouble" };
-const J = JSON.parse(fs.readFileSync(SRC, "utf8"));
+const byId = new Map();
+for (const f of fs.readdirSync(SRC).filter((f) => f.endsWith(".json")).sort())
+  for (const d of JSON.parse(fs.readFileSync(path.join(SRC, f), "utf8")).deals) byId.set(d.id, d);
+const J = { deals: [...byId.values()] };
 
 // Längsta varianten av varje kommentar (samma text finns ofta i en kort och en lång version)
 function pickTexts(comments) {
@@ -22,7 +26,7 @@ const chapters = [...new Set(J.deals.map((d) => d.chapter))].sort((a, b) => a - 
 const sizes = [], topics = [];
 chapters.forEach((ch, i) => {
   const n = i + 1;
-  const deals = J.deals.filter((d) => d.chapter === ch).sort((a, b) => a.deal - b.deal).map((d, k) => {
+  const deals = J.deals.filter((d) => d.chapter === ch).sort((a, b) => a.deal - b.deal || a.id.localeCompare(b.id)).map((d, k) => {
     const auction = d.auction.map(([seat, c]) => ({ seat, call: CALL[c] || c }));
     // Saknade slutpass (avläsningen slutar ibland på sista budet): fyll på till tre pass
     const SEATS = ["N", "E", "S", "W"];
