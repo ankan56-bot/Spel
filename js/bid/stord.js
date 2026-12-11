@@ -270,6 +270,8 @@
       if (act === "Double" && resp === "Redouble") return stB_OH(X, isSuit(act2) ? str(act2) : null);
       if (Y != null && resp === "Pass" && act2 === "Pass") return stReopen(X, Y, lvl(act));
       if (resp === "Pass" || resp === "Double" || resp === "Redouble") return null;
+      // Efter deras 1NT-inkliv är svararens färgbud naturliga och inte krav (familj C), oavsett färg – inte ostörd två-över-ett (färgbytestest K7-G4)
+      if (act === "1NT") return null;
       if (X < 2 && resp === "2NT" && act !== "Pass") return null; // naturligt 2NT efter inkliv – MÅLVAL
       const base = ostordNode({ ...S, our: [o0, resp] });
       if (act === "Pass" && act2 !== "Pass") return stF(base, resp);

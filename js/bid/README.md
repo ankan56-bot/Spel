@@ -165,3 +165,9 @@ Kompletterad logik, byggd från bokens givar:
 - Överbud med stöd även när öppnarens partner har bjudit en färg; inklivaren visar minimum med billigaste bud.
 - Dubblarens andra bud även efter spärr och när högerhand bjuder; hopp till fem i partnerns lågfärg med stöd och fördelning;
   inkliv på trenivån över spärr med bra femkorts högfärg.
+- Efter deras 1NT-inkliv är svararens färgbud naturliga och inte krav (familj C) – öppnaren använder inte ostörd två-över-ett.
+
+## Färgbytestest
+`tests/fargbyte.test.js` byter ♣↔♦, ♥↔♠ och båda i FunBridge-givarna och kontrollerar att motorn fattar samma beslut i den bytta färgen.
+Kvarvarande skillnader är konventionella bud (Stayman, överföringar), nivåskillnader (en färg går att bjuda på ettnivån men inte den andra)
+och avsiktliga ordningsregler (hjärter före spader vid två fyrkortsfärger, högre färg vid lika längd, svag tvåa finns inte i klöver).
