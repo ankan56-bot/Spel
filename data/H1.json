@@ -189,6 +189,86 @@
   {
    "id": "H1-3",
    "section": "H:1",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "K5",
+     "H": "AT432",
+     "D": "652",
+     "C": "AQT"
+    },
+    "E": {
+     "S": "AJT43",
+     "H": "Q8",
+     "D": "943",
+     "C": "K98"
+    },
+    "S": {
+     "S": "Q82",
+     "H": "KJ65",
+     "D": "AK7",
+     "C": "753"
+    },
+    "W": {
+     "S": "976",
+     "H": "97",
+     "D": "QJT8",
+     "C": "J642"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DQ",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Nord har hjärterstöd och 14 htp (13 hp + 1 tp). Styrkan räcker alltså till utgång och att man har en bra trumffärg. Då är det bara att höja till 4♥.",
+    "play": "Ingen har något att tillägga, så Väst skall spela ut mot Syds kontrakt 4♥. Väst har en stark sekvens i ruter och spelar ut ♦D."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 1,
+    "deal": 2,
+    "id": "NY-K1-G2"
+   },
+   "meta": {
+    "question": "Vad bjuder Nord?"
+   }
+  },
+  {
+   "id": "H1-4",
+   "section": "H:1",
    "board": 3,
    "dealer": "S",
    "vulnerability": "ÖV",
@@ -267,7 +347,7 @@
    }
   },
   {
-   "id": "H1-4",
+   "id": "H1-5",
    "section": "H:1",
    "board": 4,
    "dealer": "S",
@@ -355,7 +435,7 @@
    }
   },
   {
-   "id": "H1-5",
+   "id": "H1-6",
    "section": "H:1",
    "board": 5,
    "dealer": "S",
@@ -451,7 +531,7 @@
    }
   },
   {
-   "id": "H1-6",
+   "id": "H1-7",
    "section": "H:1",
    "board": 6,
    "dealer": "S",
@@ -547,7 +627,7 @@
    }
   },
   {
-   "id": "H1-7",
+   "id": "H1-8",
    "section": "H:1",
    "board": 7,
    "dealer": "S",
@@ -651,7 +731,7 @@
    }
   },
   {
-   "id": "H1-8",
+   "id": "H1-9",
    "section": "H:1",
    "board": 8,
    "dealer": "S",
