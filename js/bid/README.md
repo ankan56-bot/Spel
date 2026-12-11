@@ -177,3 +177,17 @@ och avsiktliga ordningsregler (hjärter före spader vid två fyrkortsfärger, h
 - Hoppsvaret tolkas nu som hopp (tidigare som lägsta nivå), och dubblaren går till utgång när mittvärdet av partnerns spann räcker.
 - Öppnaren efter 1X–(D)–RD–(flykt): sexkortsfärg ombjuds på tvånivån (12–15 hp).
 - I konkurrens räcker 25 stödpoäng med högfärgsfit till utgång – inget utrymme att invitera.
+
+## Luckor (2026-12-11)
+`tools/luckor.js` slumpar givar och listar budsituationer där ingen särskild regel finns (motorn faller tillbaka på målval eller reservpass),
+abstraherat så att färgerna byts mot roller (a b c = våra, x y = deras). `--starka` visar bara pass med en hand som borde bjuda.
+`tools/jamfor.js <katalog>` låter två motorversioner bjuda samma givar och räknar skillnaden i IMP med double dummy.
+
+Fyllda luckor (kompletterad logik, id med KOMPL – grundreglerna är orörda):
+- Öppnaren efter 1X–(inkliv)–P–(P): 2NT/sang 18–19 med håll, hopp i bra sexkortsfärg 16–18, ombud i sexkortsfärg, ny femkortsfärg (13+ med två femkortsfärger, även på trenivån). Återöppningsdubbling tillåts också med 18+ hp och lång egen färg.
+- Öppnaren efter 1X–(1NT)–P–(P): straffdubbling 16+, sexkortsfärg eller två femkortsfärger på tvånivån.
+- Öppnaren efter 1X–(D)–P–(färg): samma naturliga bud.
+- Efter (1X)–P–(svar): upplysningsdubbling med fyra-fyra i de objudna högfärgerna (12–17 hp); mot deras 1NT-svar dubbelt med 16+.
+- Dubblaren efter (1X)–D–(2X)–P–(P): stark hand (17+) bjuder egen femkortsfärg eller dubblar igen.
+
+Jämförelse mot föregående version: 4000 givar, 66 med olika slutkontrakt, +99 IMP (double dummy).

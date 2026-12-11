@@ -133,6 +133,11 @@
     return [
       K("MH-R-INKLIV", pick, (h) => h.hp <= 17, (c) => ({ pts: [10, 17], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: inkliv efter motståndarnas svar – femkortsfärg och 12–17 hp (NS).`,
         (c) => isSuit(c) && !opp.includes(str(c)) && lvl(c) <= 2),
+      // Luckor (luckletaren 2026-12-11), kompletterad logik: upplysningsdubbling av svaret med fyra-fyra i de objudna högfärgerna,
+      // och styrkedubbling (16+ hp) när de har svarat 1NT
+      K("MH-R-KOMPL-UD", "Double", (h) => isSuit(rc) ? h.hp >= 12 && h.hp <= 17 && [2, 3].filter((s) => !opp.includes(s)).length === 2 && h.len[2] >= 4 && h.len[3] >= 4 : h.hp >= 16,
+        isSuit(rc) ? { pts: [12, 17], len: { 2: [4, 13], 3: [4, 13] }, takeout: true } : { pts: [16, 37] },
+        isSuit(rc) ? "Dubbelt: upplysning – fyra kort i båda högfärgerna." : "Dubbelt: 16+ hp – styrka mot deras 1NT-svar."),
       K("MH-R-PASS", "Pass", () => true, {}, "Pass."),
     ];
   }
@@ -220,6 +225,16 @@
     // Högerhand bjuder efter partnerns svar: dubblaren visar ändå stark hand med egen färg eller stöd (FunBridge K12-G3)
     if (ours.length === 2 && ours[0].call === "Double" && ours[0].seat === S.me && isSuit(ours[1].call) && theirsActs.length === 2 && isSuit(tl[n - 1].call) && tl[n - 2] === ours[1] && isSuit(oc) && lvl(oc) === 1)
       return mhDoublerRebid(oc, ours[1].call, S, str(tl[n - 1].call)).filter((k) => k.id !== "MH-UDR-NT");
+    // Lucka (luckletaren 2026-12-11), kompletterad logik: dubblaren när motståndarna höjt och partnern passat – stark hand bjuder egen femkortsfärg eller dubblar igen
+    if (ours.length === 1 && ours[0].call === "Double" && ours[0].seat === S.me && theirsActs.length === 2 && isSuit(oc) && n === 5 && isSuit(tl[2].call) && str(tl[2].call) === str(oc) && tl[3].call === "Pass" && tl[4].call === "Pass") {
+      const X = str(oc);
+      return [
+        K("MH-UDR-KOMPL-FARG", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 5 && S.cheapestLevel(s) && S.cheapestLevel(s) <= 3); return c.length ? S.cheapest(pickSuit(h, c)) : null; }, (h) => h.hp >= 17,
+          (c) => ({ pts: [17, 37], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: egen femkortsfärg – stark dubbling.`, (c) => isSuit(c) && str(c) !== X),
+        K("MH-UDR-KOMPL-UD", "Double", (h) => h.hp >= 17 && h.len[X] <= 2, { pts: [17, 37], takeout: true }, "Dubbelt igen: stark hand, fortfarande upplysning."),
+        K("MH-UDR-KOMPL-PASS", "Pass", () => true, {}, "Pass."),
+      ];
+    }
     if (ours.length === 1 && ours[0].call === "Double" && theirsActs.length === 1 && ours[0].seat !== S.me && tl[n - 1].call === "Pass" && tl[n - 2] === ours[0] && isSuit(oc) && lvl(oc) >= 2 && oc !== "2C")
       return mhAdvSp(oc);
     // Partnerns upplysningsdubbling och motståndarna bjuder igen: fritt bud med femkortsfärg och 7+ hp (pass visar svag hand; bokjämförelse B8-1, B10-4)
