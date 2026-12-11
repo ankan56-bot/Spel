@@ -134,7 +134,7 @@ assert.strictEqual(O.decide(H("J976532 K6 A7 64"), [], "N").call, "Pass", "ingen
 assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N", "NS").call, "Pass", "ogynnsam zon kräver två topphonnörer");
 assert.strictEqual(O.decide(H("KJT843 42 K95 J3"), [], "N", "Alla").call, "2S", "båda i zonen – inte ogynnsam");
 // Rättningar efter bokjämförelsen (beslut 2026-12-08): färgval i svar på dubbling, stark sexkortsfärg före upplysningsdubbling mot spärr
-assert.strictEqual(O.decide(H("A976 53 862 K984"), ["1D", "Double", "Pass"], "E", "NS").call, "2S", "hopp i fyrkortshögfärg före lågfärg (E8-2)");
+assert.strictEqual(O.decide(H("A976 53 862 K984"), ["1D", "Double", "Pass"], "E", "NS").call, "1S", "fyrkortshögfärg före lågfärg, 7 hp räcker inte till hopp – som boken (E8-2, FunBridge K6-G11)");
 assert.strictEqual(O.decide(H("984 5 AKQJ74 KQ2"), ["Pass", "2H"], "W", "Ingen").call, "3D", "naturligt inkliv med stark sexkortsfärg i stället för dubbelt (E11-11)");
 assert.strictEqual(O.decide(H("AQ53 9754 84 853"), ["1C", "Double", "Pass"], "E", "NS").call, "1H", "fyra-fyra i högfärgerna: hjärter före spader (E8-9)");
 // SH efter reverse (OSTÖRD sida 14)

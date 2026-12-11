@@ -2,7 +2,7 @@
 // Avvikelserna som finns kvar är främst systemskillnader (femkortshögfärg, 1NT–3 i lågfärg som invit m.m.).
 const assert = require("assert"), fs = require("fs"), path = require("path");
 const O = require("../js/bid/ostord.js");
-const MIN = 340; // höj när motorn förbättras
+const MIN = 347; // höj när motorn förbättras
 // Bud som rättats mot boken 2026-12-11 och ska ligga kvar: källans giv-id och budgivningen före budet
 const FIXED = [
   ["K6-G11", "1D Double Pass 1H Pass"], ["K6-G14", "2H Double 3H"], ["K6-G16", "Pass Pass 1H Double Pass 2C Pass"],

@@ -46,6 +46,8 @@
   const respSuit = (h, suits) => {
     const max = Math.max(...suits.map((s) => h.len[s])), top = suits.filter((s) => h.len[s] === max);
     if (max < 5 && top.includes(2) && top.includes(3)) return 2;
+    // Två fyrkorts lågfärger (ingen högfärg lika lång): klöver – lägsta nivån (FunBridge K6-G16)
+    if (max < 5 && top.length === 2 && top.includes(0) && top.includes(1)) return 0;
     return Math.max(...top);
   };
   function mhAdv(oc, ours) {
@@ -63,9 +65,11 @@
         (c) => ({ pts: [10, 12], len: len(str(c), 5), invite: true }), (h, S, c) => `${pretty(c)}: 11–12 stp och femkortsfärg, invit.`, (c) => isSuit(c) && lvl(c) === 3),
       K("MH-UD-2NT", "2NT", (h) => h.hp >= 10 && h.hp <= 12 && h.stopper(X), { pts: [10, 12], stop: X, invite: true }, "2NT: 10–12 hp och håll (NS)."),
       K("MH-UD-OVERBUD2", (h, S) => S.cheapest(X), (h) => h.hp >= 10, { pts: [10, 37], force: "R" }, (h, S, c) => `${pretty(c)}: överbud – 10+ hp, krav (NS).`, () => false),
-      K("MH-UD-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 4 && h.stp(s, 3) >= 8 && h.stp(s, 3) <= 10); if (!c.length) return null; const s = respSuit(h, c); const l = cheapLvl(S, s); return l + 1 <= 3 ? bid(l + 1, s) : null; },
-        (h) => h.hp >= 6 && h.hp <= 9, (c) => ({ pts: [6, 9], len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: hopp – 8–10 stp och fyrkortsfärg.`, () => false),
-      K("MH-UD-1NT", "1NT", (h) => h.hp >= 6 && h.hp <= 9 && h.stopper(X), { pts: [6, 9], stop: X }, "1NT: 6–9 hp och håll i öppningsfärgen (NS)."),
+      K("MH-UD-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 4 && h.stp(s, 3) >= 9 && h.stp(s, 3) <= 11); if (!c.length) return null; const s = respSuit(h, c); const l = cheapLvl(S, s);
+        // Hopp till trenivån i lågfärg bara med femkortsfärg; annars hellre 1NT med håll (FunBridge K6-G9)
+        if (l + 1 === 3 && s < 2 && h.len[s] < 5 && h.stopper(X)) return null; return l + 1 <= 3 ? bid(l + 1, s) : null; },
+        (h) => h.hp >= 7 && h.hp <= 10, (c) => ({ pts: [9, 11], len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: hopp – 9–11 stp och fyrkortsfärg (FunBridge: 9–12 htp).`, (c, S) => isSuit(c) && str(c) !== X && lvl(c) === S.cheapestLevel(str(c)) + 1),
+      K("MH-UD-1NT", "1NT", (h) => h.hp >= 6 && h.hp <= 10 && h.stopper(X), { pts: [6, 10], stop: X }, "1NT: 6–9 hp och håll i öppningsfärgen (NS)."),
       K("MH-UD-FARG", (h, S) => S.cheapest(respSuit(h, [3, 2, 1, 0].filter((s) => s !== X))), () => true,
         (c) => ({ pts: [0, 9], len: len(str(c), 3) }), (h, S, c) => `${pretty(c)}: lägsta nivå, 0–7 hp (NS) – längsta objudna färgen.`, (c) => isSuit(c) && str(c) !== X),
     ];
@@ -136,7 +140,7 @@
       Med fyrkortsstöd efter ett svagt svar: 16–18 stp höjer ett steg, 19–21 hoppar, 22+ bjuder utgång; efter ett hopp räknas tillsammans mot utgång.
       Egen femkortsfärg eller jämn hand med håll: 17+ hp, annars pass med minimal dubbling (kompletterad logik, FunBridge K6-G10, K6-G11, K6-G16). */
   function mhDoublerRebid(oc, resp, S0, Z) {
-    const X = str(oc), Y = str(resp), P = S0.his.pts, weak = P[1] <= 10;
+    const X = str(oc), Y = str(resp), P = S0.his.pts, weak = P[0] < 7; // svagt svar = lägsta nivå (0–9); hopp visar 9–11 htp
     const G = B.GOAL(Y), GL = B.GAMELVL(Y);
     const fit = (h) => h.len[Y] >= 4;
     const E = (h) => h.stp(Y, Math.max(S0.his.len[Y][0], 4));
@@ -145,7 +149,7 @@
       const e = E(h), cur = S.cheapestLevel(Y);
       let up;
       if (weak) up = e >= 22 ? 9 : e >= 19 ? 1 : e >= 16 ? 0 : null;
-      else up = e + P[0] >= G ? 9 : e + P[1] >= G ? 0 : null;
+      else up = e + (P[0] + P[1]) / 2 >= G ? 9 : e + P[1] >= G ? 0 : null; // efter hopp: mittvärdet räcker (FunBridge K6-G10: 16 htp mot 9–12 → utgång)
       if (up == null) return null;
       const l = Math.min(up === 9 ? GL : cur + up, GL);
       return l >= cur && S.ok(bid(l, Y)) ? bid(l, Y) : null;
