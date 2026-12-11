@@ -1,0 +1,750 @@
+{
+ "section": "H:1",
+ "source": "FunBridge",
+ "deals": [
+  {
+   "id": "H1-1",
+   "section": "H:1",
+   "board": 1,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AJ84",
+     "H": "T86",
+     "D": "8643",
+     "C": "J5"
+    },
+    "E": {
+     "S": "KT973",
+     "H": "J43",
+     "D": "952",
+     "C": "T2"
+    },
+    "S": {
+     "S": "2",
+     "H": "AKQ972",
+     "D": "AKJ",
+     "C": "Q43"
+    },
+    "W": {
+     "S": "Q65",
+     "H": "5",
+     "D": "QT7",
+     "C": "AK9876"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "2C"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CA",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "När Nord stödjer hjärtern, kan Syd räkna 2 tp för sin singelton. Och med 21 htp är Syd stark nog för att bjuda utgång. Någon invit behövs inte.",
+    "play": "Väst har ess-kung i toppen på sin färg och spelar därför ♣E. Då får han både se träkarlen och partnerns markering."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 1,
+    "deal": 1,
+    "id": "K1-G1"
+   },
+   "meta": {
+    "question": "Vad bjuder Syd?"
+   }
+  },
+  {
+   "id": "H1-2",
+   "section": "H:1",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "94",
+     "H": "87",
+     "D": "AQJ874",
+     "C": "J43"
+    },
+    "E": {
+     "S": "A53",
+     "H": "QJT9",
+     "D": "652",
+     "C": "875"
+    },
+    "S": {
+     "S": "K72",
+     "H": "K54",
+     "D": "K93",
+     "C": "AKT6"
+    },
+    "W": {
+     "S": "QJT86",
+     "H": "A632",
+     "D": "T",
+     "C": "Q92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SQ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd har ♦K i Nords långfärg. Då kommer den att ge många stick. Utöver det har Syd ♣E-K och håll i båda högfärgerna. Syd bjuder därför 3 sang.",
+    "play": "När alla passar, skall Väst spela ut mot Syds kontrakt 3 sang. Väst startar med ♠D från den täta sekvensen."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 1,
+    "deal": 2,
+    "id": "K1-G2"
+   },
+   "meta": {
+    "question": "Vad bjuder Syd?"
+   }
+  },
+  {
+   "id": "H1-3",
+   "section": "H:1",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "KQ",
+     "H": "A3",
+     "D": "AKQ982",
+     "C": "863"
+    },
+    "E": {
+     "S": "A7632",
+     "H": "865",
+     "D": "T6",
+     "C": "QJ7"
+    },
+    "S": {
+     "S": "84",
+     "H": "KQJT94",
+     "D": "J7",
+     "C": "K54"
+    },
+    "W": {
+     "S": "JT95",
+     "H": "72",
+     "D": "543",
+     "C": "AT92"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SJ",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syds svaga två-öppning visar en bra sexkortsfärg, så hjärtern är en bra trumf. Nord tar då chansen på 4♥.",
+    "play": "Ingen vill bjuda över eller dubbla, så Väst skall spela ut mot Syds 4♥. ♠Kn från sekvensen verkar bra."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 1,
+    "deal": 3,
+    "id": "K1-G3"
+   },
+   "meta": {
+    "question": "Vad bjuder Nord?"
+   }
+  },
+  {
+   "id": "H1-4",
+   "section": "H:1",
+   "board": 4,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "T98",
+     "H": "9654",
+     "D": "QT93",
+     "C": "KQ"
+    },
+    "E": {
+     "S": "7",
+     "H": "73",
+     "D": "7542",
+     "C": "JT9752"
+    },
+    "S": {
+     "S": "AKQJ6",
+     "H": "J2",
+     "D": "AKJ8",
+     "C": "86"
+    },
+    "W": {
+     "S": "5432",
+     "H": "AKQT8",
+     "D": "6",
+     "C": "A43"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "2H"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HA",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Spadern är gemensam, så Syd räknar 2 tp för sina dubbeltons. Med 21 htp kan han då gå direkt till utgång. Mer händer inte i budgivningen. Sedan skall Väst spela ut mot Syds kontrakt 4♠.",
+    "play": "♥E från sekvensen ser naturligt ut."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 1,
+    "deal": 4,
+    "id": "K1-G4"
+   },
+   "meta": {
+    "question": "Vad bjuder Syd?"
+   }
+  },
+  {
+   "id": "H1-5",
+   "section": "H:1",
+   "board": 5,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "754",
+     "H": "KQT",
+     "D": "AQT83",
+     "C": "K6"
+    },
+    "E": {
+     "S": "JT2",
+     "H": "A3",
+     "D": "6542",
+     "C": "7432"
+    },
+    "S": {
+     "S": "K98",
+     "H": "864",
+     "D": "KJ",
+     "C": "AQT98"
+    },
+    "W": {
+     "S": "AQ63",
+     "H": "J9752",
+     "D": "97",
+     "C": "J5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Både Nord och Syd har balanserade händer, och de har tillsammans 26-28 hp. När de inte har någon åttakorts högfärg, får slutbudet bli 3 sang.",
+    "play": "Västs starkaste färg är spader, men hjärtern är längre. Därför tänker Väst starta med den färgen. Med en femkortsfärg är det rätt att spela ut det lägsta kortet, så Väst väljer ♥2 som utspelskort."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 1,
+    "deal": 5,
+    "id": "K1-G5"
+   },
+   "meta": {
+    "question": "Vad bjuder Nord?"
+   }
+  },
+  {
+   "id": "H1-6",
+   "section": "H:1",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "T75",
+     "H": "J3",
+     "D": "432",
+     "C": "QJT95"
+    },
+    "E": {
+     "S": "J98",
+     "H": "652",
+     "D": "986",
+     "C": "A732"
+    },
+    "S": {
+     "S": "AKQ",
+     "H": "AQT4",
+     "D": "KJ75",
+     "C": "K8"
+    },
+    "W": {
+     "S": "6432",
+     "H": "K987",
+     "D": "AQT",
+     "C": "64"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H8",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd har visat både styrka och fördelning. När Nord då bjuder utgång, är det säkert lagom högt. Syd passar därför.",
+    "play": "Väst spelar ut ♥8, tredje kortet uppifrån i sin bästa fyrkortsfärg."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 1,
+    "deal": 6,
+    "id": "K1-G6"
+   },
+   "meta": {
+    "question": "Vad bjuder Syd?"
+   }
+  },
+  {
+   "id": "H1-7",
+   "section": "H:1",
+   "board": 7,
+   "dealer": "S",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "Q9632",
+     "H": "QJ8",
+     "D": "3",
+     "C": "A763"
+    },
+    "E": {
+     "S": "KT84",
+     "H": "42",
+     "D": "42",
+     "C": "KQJT4"
+    },
+    "S": {
+     "S": "J5",
+     "H": "AKT93",
+     "D": "AQT86",
+     "C": "5"
+    },
+    "W": {
+     "S": "A7",
+     "H": "765",
+     "D": "KJ975",
+     "C": "982"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H5",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Nord inviterar och Syd har 17 htp (14 hp + 3 tp). Klart att han då skall acceptera sin partners invit.",
+    "play": "Väst är ju stark i Syds sidofärg, men Nord kanske är kort där. I så fall kan Syd stjäla ruter på bordet. Genom att spela ut trumf, hoppas Väst att det blir så få ruterstölder som möjligt. När träkarlen läggs upp, ser det ut som om Väst hittat ett bra utspel, för bordet har singel ruter."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 1,
+    "deal": 7,
+    "id": "K1-G7"
+   },
+   "meta": {
+    "question": "Vad bjuder Syd?"
+   }
+  },
+  {
+   "id": "H1-8",
+   "section": "H:1",
+   "board": 8,
+   "dealer": "S",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "Q54",
+     "H": "652",
+     "D": "AQ32",
+     "C": "AJ5"
+    },
+    "E": {
+     "S": "K76",
+     "H": "A7",
+     "D": "J854",
+     "C": "Q863"
+    },
+    "S": {
+     "S": "AJT3",
+     "H": "QT4",
+     "D": "K96",
+     "C": "KT4"
+    },
+    "W": {
+     "S": "982",
+     "H": "KJ983",
+     "D": "T7",
+     "C": "972"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H3",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Med 13 hp mittemot Syds 12-14 hp bör 3 sang ha goda chanser att lyckas.",
+    "play": "Alla passar, och sedan skall Väst spela ut mot Syds kontrakt 3 sang. Väst har fem bra hjärtar och drar i den färgen genom att spela ut sitt lägsta kort."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 1,
+    "deal": 8,
+    "id": "K1-G8"
+   },
+   "meta": {
+    "question": "Vad bjuder Nord?"
+   }
+  }
+ ]
+}
