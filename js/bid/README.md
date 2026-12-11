@@ -171,3 +171,9 @@ Kompletterad logik, byggd från bokens givar:
 `tests/fargbyte.test.js` byter ♣↔♦, ♥↔♠ och båda i FunBridge-givarna och kontrollerar att motorn fattar samma beslut i den bytta färgen.
 Kvarvarande skillnader är konventionella bud (Stayman, överföringar), nivåskillnader (en färg går att bjuda på ettnivån men inte den andra)
 och avsiktliga ordningsregler (hjärter före spader vid två fyrkortsfärger, högre färg vid lika längd, svag tvåa finns inte i klöver).
+
+## FunBridge, andra omgången (2026-12-11)
+- Svar på upplysningsdubbling: hopp visar 9–11 stödpoäng (FunBridge 9–12 htp); 1NT 6–10 hp med håll. Hopp till trenivån i lågfärg kräver femkortsfärg – annars 1NT med håll. Två fyrkorts lågfärger: klöver.
+- Hoppsvaret tolkas nu som hopp (tidigare som lägsta nivå), och dubblaren går till utgång när mittvärdet av partnerns spann räcker.
+- Öppnaren efter 1X–(D)–RD–(flykt): sexkortsfärg ombjuds på tvånivån (12–15 hp).
+- I konkurrens räcker 25 stödpoäng med högfärgsfit till utgång – inget utrymme att invitera.

@@ -126,6 +126,9 @@
   function stB_OH(X, run) {
     return [
       K("STORD-B-STRAFF", "Double", (h) => run != null && h.len[run] >= 4, { penalty: true }, "Dubbelt: straff – fyra kort i motståndarnas flyktfärg."),
+      // Sexkortsfärg och obalanserad hand: ombjud den för att visa formen (FunBridge K7-G7), annars överlåt till partnern
+      K("STORD-B-OH-OMBUD", (h, S) => (run != null && h.len[X] >= 6 && S.cheapestLevel(X) === 2 ? bid(2, X) : null), (h) => h.hp <= 15 && !(run != null && h.len[run] >= 4),
+        { pts: [12, 15], len: len(X, 6) }, (h, S, c) => `${pretty(c)}: sexkortsfärg, ingen straffdubbling – visar formen.`, (c) => run != null && c === bid(2, X)),
       K("STORD-B-OH-PASS", "Pass", () => true, {}, run == null ? "Pass: spelar redubblat." : "Pass: överlåter till partnern, som har visat 10+ hp."),
     ];
   }

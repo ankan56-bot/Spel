@@ -94,6 +94,8 @@
     if (!comp && !S.paInvite && sh2Simple(S)) goal = E >= 13 ? "game" : E >= 11 ? "invite" : "stop";
     if (S.gf && !atGame) goal = "game";
     if (S.side.twoOverOne && strain != null && strain < 4 && h.len[strain] + his.len[strain][0] >= 8 && goal === "invite") goal = "game";
+    // Fastställd högfärgsfit (minst åtta kort) räknat i stödpoäng: 25 räcker till utgång i konkurrens, där det inte finns utrymme att invitera (FunBridge K8-G10)
+    if (comp && goal === "invite" && !S.paInvite && strain != null && strain >= 2 && strain < 4 && h.len[strain] + his.len[strain][0] >= 8 && Tmin >= g - 1) goal = "game";
     if (comp && S.theirs && goal === "invite" && !S.paInvite) goal = "stop"; // över motståndarnas bud: bara uttryckligt godkända inviter
     // Passad hand i konkurrens (har bara passat hittills): inga inviter på partnerns okända extra (konkurrensen visar inte styrka)
     if (comp && goal === "invite" && !S.paInvite && (strain == null || strain === 4) && S.tl.filter((x) => x.seat === S.me).every((x) => x.call === "Pass")) goal = "stop";
