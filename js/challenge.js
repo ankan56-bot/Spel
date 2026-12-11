@@ -79,7 +79,11 @@
   root.Challenge = api;
 
   /* ---------- Datalager (lokalt) ---------- */
-  const KEY = "spel-utmaningar";
+  /* ?server=local: testläge där två flikar i samma webbläsare spelar som två iPads (varje flik är en egen "enhet"). */
+  const TEST = /[?&]server=local\b/.test(location.search);
+  let DEV = "";
+  if (TEST) { try { DEV = sessionStorage.getItem("spel-dev") || ""; if (!DEV) { DEV = "-" + Math.random().toString(36).slice(2, 6); sessionStorage.setItem("spel-dev", DEV); } } catch (e) {} }
+  const KEY = "spel-utmaningar" + DEV;
   const Store = {
     all() { try { const o = JSON.parse(localStorage.getItem(KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } },
     list() { return Object.values(this.all()).sort((a, b) => b.created - a.created); },
@@ -88,6 +92,38 @@
     remove(id) { const o = this.all(); delete o[id]; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} },
   };
   api.Store = Store;
+
+  /* ---------- Serverlager för utmaningar mellan iPads ----------
+     Gränssnitt (samma för testversionen nedan och kommande Firebase-version):
+       create(rec) → Promise   join(code, name) → Promise<rec>   submit(code, p, results, done) → Promise
+       subscribe(code, fn) → avsluta()   (fn anropas med senaste rec vid varje ändring)
+     rec = { code, created, expires, deals, players:[{name}], results:[[…],[…]], done:[tid|0, tid|0] } */
+  const LocalRemote = (function () {
+    const K = "spel-delade-utmaningar", subs = {};
+    const all = () => { try { return JSON.parse(localStorage.getItem(K) || "{}") || {}; } catch (e) { return {}; } };
+    const save = (o) => localStorage.setItem(K, JSON.stringify(o));
+    const fire = (code) => { const r = all()[code]; if (r) (subs[code] || []).forEach((f) => f(r)); };
+    window.addEventListener("storage", (e) => { if (e.key === K) Object.keys(subs).forEach(fire); });
+    // Missade händelser medan fliken låg i bakgrunden: läs om när den syns igen
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) Object.keys(subs).forEach(fire); });
+    window.addEventListener("focus", () => Object.keys(subs).forEach(fire));
+    return {
+      label: "testserver (två flikar)",
+      async create(rec) { const o = all(); o[rec.code] = rec; save(o); },
+      async join(code, name) {
+        const o = all(), r = o[code];
+        if (!r) throw Error("Hittar ingen utmaning med koden " + code + ".");
+        if (r.players.length > 1 && r.players[1].name.toLowerCase() !== name.toLowerCase()) throw Error("Utmaningen har redan två spelare.");
+        if (r.players[0].name.toLowerCase() === name.toLowerCase()) throw Error("Ni behöver olika namn.");
+        if (r.players.length < 2) r.players.push({ name });
+        save(o); setTimeout(() => fire(code), 0); return r;
+      },
+      async submit(code, p, results, done) { const o = all(), r = o[code]; if (!r) return; r.results[p] = results; r.done[p] = done ? Date.now() : 0; save(o); setTimeout(() => fire(code), 0); },
+      subscribe(code, fn) { (subs[code] = subs[code] || []).push(fn); setTimeout(() => fire(code), 0); return () => { subs[code] = (subs[code] || []).filter((f) => f !== fn); }; },
+    };
+  })();
+  const Remote = TEST ? LocalRemote : (root.ChallengeServer || null); // Firebase-versionen sätter window.ChallengeServer
+  api.Remote = Remote;
 
   /* ---------- Hjälpare ---------- */
   const $ = (q) => document.querySelector(q);
@@ -129,6 +165,65 @@
       results: [Array(N_DEALS).fill(null), Array(N_DEALS).fill(null)], turn: 0, status: "p1", finished: 0 };
   }
   const nextIndex = (ch, p) => ch.results[p].findIndex((r) => !r);
+  const newCode = () => { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let c = ""; for (let i = 0; i < 6; i++) c += A[Math.floor(Math.random() * A.length)]; return c; };
+
+  /* ---------- Samtidigt spel på olika iPads ---------- */
+  const unsub = {};
+  function watch(id) {
+    const ch = Store.get(id); if (!Remote || !ch || ch.mode !== "online" || ch.status === "done" || unsub[id]) return;
+    unsub[id] = Remote.subscribe(ch.code, (r) => merge(id, r));
+  }
+  function merge(id, r) {
+    const ch = Store.get(id); if (!ch) return;
+    const o = 1 - ch.me, before = ch.status;
+    ch.players = [0, 1].map((k) => r.players[k] || { name: "" });
+    ch.otherDone = !!r.done[o];
+    // Motståndarens resultat tas bara in när hen är helt klar (servern lämnar inte ut dem förrän båda är klara)
+    if (r.done[o]) ch.results[o] = r.results[o].slice(0, N_DEALS);
+    const mine = nextIndex(ch, ch.me) < 0;
+    ch.status = mine && r.done[o] && r.done[ch.me] ? "done" : mine ? "waiting" : "p1";
+    if (ch.status === "done" && !ch.finished) ch.finished = Math.max(r.done[0], r.done[1]) || Date.now();
+    Store.put(ch);
+    if (ch.status === "done") { if (unsub[id]) { unsub[id](); delete unsub[id]; } }
+    if (before !== "done" && ch.status === "done") {
+      if (r.done[o] < r.done[ch.me]) return; // jag blev klar sist: resultatet visas direkt via "Klar →"
+      pling(ch);
+      const onWait = !$("#ch-pass").classList.contains("hidden") && $("#ch-pass").dataset.id === id;
+      if (onWait) showResult(id); else toast(id, ch.players[o].name + " är klar – resultatet är klart!");
+    } else if (!$("#ch-pass").classList.contains("hidden") && $("#ch-pass").dataset.id === id) showPass(id);
+    else if (!$("#utmana").classList.contains("hidden")) showHub();
+  }
+  function pling(ch) {
+    try {
+      const A = root.AudioContext || root.webkitAudioContext, a = new A();
+      [880, 1320].forEach((f, i) => { const o = a.createOscillator(), g = a.createGain(), t0 = a.currentTime + i * 0.18; o.frequency.value = f; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.3, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.5); o.start(t0); o.stop(t0 + 0.55); });
+    } catch (e) {}
+    try { if (navigator.vibrate) navigator.vibrate(120); } catch (e) {}
+    try {
+      if (document.hidden && root.Notification && Notification.permission === "granted" && navigator.serviceWorker)
+        navigator.serviceWorker.ready.then((reg) => reg.showNotification("Utmaningen är klar", { body: ch.players[1 - ch.me].name + " har spelat klart. Se resultatet!", icon: "assets/icon-192.png", tag: ch.code, data: { challenge: ch.id } }));
+    } catch (e) {}
+  }
+  function toast(id, text) {
+    $("#ch-toast-text").textContent = text; $("#ch-toast").dataset.id = id; $("#ch-toast").classList.remove("hidden");
+  }
+  $("#ch-toast-go").onclick = () => { const id = $("#ch-toast").dataset.id; $("#ch-toast").classList.add("hidden"); if (!cur) showResult(id); else { $("#ch-toast-text").textContent = "Resultatet finns under Utmana när du spelat klart."; $("#ch-toast").classList.remove("hidden"); } };
+  $("#ch-toast-x").onclick = () => $("#ch-toast").classList.add("hidden");
+  function askNotify() { try { if (root.Notification && Notification.permission === "default") Notification.requestPermission(); } catch (e) {} }
+  async function createOnline(name, deals) {
+    const code = newCode(), now = Date.now();
+    await Remote.create({ code, created: now, expires: now + 24 * 3600e3, deals, players: [{ name }], results: [[], []], done: [0, 0] });
+    const ch = makeChallenge([name, ""], deals);
+    Object.assign(ch, { id: code, code, mode: "online", me: 0, turn: 0, expires: now + 24 * 3600e3 });
+    Store.put(ch); watch(ch.id); return ch;
+  }
+  async function joinOnline(code, name) {
+    const r = await Remote.join(code, name);
+    const ch = makeChallenge([r.players[0].name, name], r.deals);
+    Object.assign(ch, { id: code, code, mode: "online", me: 1, turn: 1, created: r.created, expires: r.expires });
+    if (!Store.get(code)) Store.put(ch);
+    watch(code); return Store.get(code);
+  }
 
   /* ---------- Startsidan: tre knappar ---------- */
   function homeView(v) {
@@ -170,11 +265,17 @@
     if (!$("#ch-p1").value) $("#ch-p1").value = last[0] || (localStorage.getItem("spel-namn") || "");
     if (!$("#ch-p2").value) $("#ch-p2").value = last[1] || "";
     $("#ch-msg").textContent = msg || "";
+    $("#ch-online").classList.toggle("hidden", !Remote);
+    document.querySelector(".ch-soon").classList.toggle("hidden", !!Remote);
+    if (Remote) { $("#ch-on-msg").textContent = ""; if (!$("#ch-on-name").value) $("#ch-on-name").value = last[0] || (localStorage.getItem("spel-namn") || ""); $("#ch-on-label").textContent = Remote.label ? "Kopplad till " + Remote.label + "." : ""; }
     // Pågående
     const open = list.filter((c) => c.status !== "done");
     $("#ch-open").innerHTML = open.length ? "<h2>Pågående</h2>" + open.map((c) => {
-      const p = c.turn, i = nextIndex(c, p);
-      return '<div class="ch-row"><div><b>' + esc(c.players[0].name) + " mot " + esc(c.players[1].name) + '</b><small>' + esc(c.players[p].name) + " spelar · giv " + (i + 1) + " av " + N_DEALS + " · " + fmtDate(c.created) + '</small></div><div class="ch-row-btns"><button data-del="' + c.id + '" class="ch-ghost">Ta bort</button><button data-cont="' + c.id + '" class="primary">Fortsätt</button></div></div>';
+      const p = c.turn, i = nextIndex(c, p), on = c.mode === "online", other = c.players[1 - (on ? c.me : p)].name || "?";
+      const info = on ? (c.status === "waiting" ? "Du är klar · väntar på " + esc(other) : "Du spelar giv " + (i + 1) + " av " + N_DEALS + (c.otherDone ? " · " + esc(other) + " är klar" : "")) + " · kod " + esc(c.code)
+        : esc(c.players[p].name) + " spelar · giv " + (i + 1) + " av " + N_DEALS + " · " + fmtDate(c.created);
+      const btn = on && c.status === "waiting" ? '<button data-cont="' + c.id + '" class="ch-ghost">Visa</button>' : '<button data-cont="' + c.id + '" class="primary">Fortsätt</button>';
+      return '<div class="ch-row"><div><b>' + esc(c.players[0].name) + " mot " + esc(c.players[1].name || "…") + (on ? ' <span class="ch-tag">på olika iPads</span>' : "") + '</b><small>' + info + '</small></div><div class="ch-row-btns"><button data-del="' + c.id + '" class="ch-ghost">Ta bort</button>' + btn + "</div></div>";
     }).join("") : "";
     // Statistik per par
     const st = pairStats(list);
@@ -204,6 +305,22 @@
     } catch (e) { $("#ch-msg").textContent = "Kunde inte läsa givarna: " + (e.message || e); }
     finally { btn.disabled = false; btn.textContent = "Starta utmaningen"; }
   };
+  $("#ch-on-new").onclick = async () => {
+    const name = $("#ch-on-name").value.trim(); if (!name) { $("#ch-on-msg").textContent = "Skriv ditt namn."; return; }
+    askNotify();
+    const btn = $("#ch-on-new"); btn.disabled = true;
+    try { const ch = await createOnline(name, await pickDeals()); showPass(ch.id); }
+    catch (e) { $("#ch-on-msg").textContent = "Det gick inte att skapa utmaningen: " + (e.message || e); }
+    finally { btn.disabled = false; }
+  };
+  $("#ch-on-join").onclick = async () => {
+    const name = $("#ch-on-name").value.trim(), code = $("#ch-on-code").value.trim().toUpperCase();
+    if (!name) { $("#ch-on-msg").textContent = "Skriv ditt namn."; return; }
+    if (!code) { $("#ch-on-msg").textContent = "Skriv koden du fått."; return; }
+    askNotify();
+    try { const ch = await joinOnline(code, name); showPass(ch.id); }
+    catch (e) { $("#ch-on-msg").textContent = e.message || String(e); }
+  };
   $("#utmana").addEventListener("click", (e) => {
     const t = e.target.closest("[data-cont],[data-show],[data-del]");
     if (!t) return;
@@ -216,6 +333,22 @@
   function showPass(id) {
     const ch = Store.get(id); if (!ch) return showHub();
     if (ch.status === "done") return showResult(id);
+    $("#ch-pass").dataset.id = id;
+    $("#ch-go").classList.remove("hidden");
+    if (ch.mode === "online") {
+      const other = ch.players[1 - ch.me].name, i = nextIndex(ch, ch.me), code = '<div class="ch-code">' + esc(ch.code) + "</div>";
+      let h;
+      if (ch.status === "waiting") {
+        h = '<p class="pass-done">Du är klar!</p><h2>Väntar på ' + esc(other || "din vän") + "</h2><p>" + (other ? esc(other) + " spelar fortfarande" : "Ingen har gått med än. Ge din vän koden") + ". Resultatet visas här när båda är klara, och du får ett pling.</p>" + (other ? "" : code);
+        $("#ch-go").classList.add("hidden");
+      } else if (i > 0) h = "<h2>Fortsätt utmaningen</h2><p>Giv " + (i + 1) + " av " + N_DEALS + (other ? " · mot " + esc(other) : "") + ".</p>";
+      else h = "<h2>" + (other ? "Du utmanar " + esc(other) : "Utmaning skapad") + "</h2><p>Ni spelar samma " + N_DEALS + " givar som Syd, samtidigt eller när det passar.</p>" + (ch.me === 0 && !other ? "<p>Ge koden till din vän:</p>" + code : "") + "<p>När båda är klara visas resultatet, och den som blev klar först får ett pling.</p>";
+      $("#ch-pass-text").innerHTML = h;
+      $("#ch-go").textContent = i > 0 ? "Fortsätt" : "Börja spela";
+      $("#ch-go").onclick = () => playChallenge(id);
+      watch(id);
+      return root.page("ch-pass");
+    }
     const p = ch.turn, me = ch.players[p].name, other = ch.players[1 - p].name, i = nextIndex(ch, p);
     let h;
     if (i > 0) h = "<h2>" + esc(me) + " fortsätter</h2><p>Giv " + (i + 1) + " av " + N_DEALS + ".</p>";
@@ -238,7 +371,7 @@
     if (!cur) { saved.name = s.name; saved.count = s.count; saved.seats = s.seats; saved.mySeat = s.mySeat; saved.defense = s.defense; saved.topics = s.topics; }
     if (typeof leaveRoom === "function" && s.room) try { leaveRoom(); } catch (e) {}
     cur = { id, p, i, done: false, started: false };
-    s.room = ""; s.count = 1; s.seats = ["S"]; s.mySeat = null; s.defense = false; s.competitive = false; s.name = ch.players[p].name;
+    s.room = ""; s.count = 1; s.seats = ["S"]; s.mySeat = null; s.defense = false; s.competitive = false; s.name = ch.players[p].name || "Du";
     setView();
     s.b4data = { deals: ch.deals }; s.dealIndex = i;
     document.body.classList.add("challenge");
@@ -249,7 +382,7 @@
   }
   function drawChip() {
     const ch = cur && Store.get(cur.id); if (!ch) return;
-    $("#ch-chip").innerHTML = "Utmaning · <b>" + esc(ch.players[cur.p].name) + "</b> · giv " + (cur.i + 1) + " av " + N_DEALS;
+    $("#ch-chip").innerHTML = "Utmaning · <b>" + esc(ch.players[cur.p].name || "Du") + "</b> · giv " + (cur.i + 1) + " av " + N_DEALS;
   }
   function tick() {
     if (!cur || cur.done || !s.deal) return;
@@ -273,14 +406,16 @@
     res.bids = s.bids.map((b) => b.call);
     res.score = nsScore(ch.deals[cur.i], res);
     ch.results[cur.p][cur.i] = res;
-    const more = nextIndex(ch, cur.p) >= 0;
+    const more = nextIndex(ch, cur.p) >= 0, on = ch.mode === "online";
     if (!more) {
-      if (cur.p === 0) { ch.turn = 1; ch.status = "p2"; }
+      if (on) ch.status = "waiting";
+      else if (cur.p === 0) { ch.turn = 1; ch.status = "p2"; }
       else { ch.status = "done"; ch.finished = Date.now(); }
     }
     Store.put(ch);
+    if (on && Remote) Remote.submit(ch.code, ch.me, ch.results[ch.me], !more).catch((e) => console.warn("Kunde inte skicka resultatet", e));
     const nb = $("#ch-next");
-    nb.textContent = more ? "Nästa giv →" : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
+    nb.textContent = more ? "Nästa giv →" : on ? (ch.otherDone ? "Se resultatet →" : "Klar →") : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
     nb.classList.remove("hidden");
     if (res.call === "PASS") $("#play-note").textContent = "Alla passade – 0 poäng.";
     const pm = $("#play-msg");
@@ -292,6 +427,7 @@
     $("#ch-next").classList.add("hidden");
     if (!ch) return showHub();
     if (ch.status === "done") { leaveChallenge(true); return showResult(id); }
+    if (ch.status === "waiting") { leaveChallenge(true); return showPass(id); }
     if (ch.turn !== cur.p) { leaveChallenge(true); return showPass(id); }
     playChallenge(id);
   };
@@ -336,6 +472,7 @@
     }).join("");
     $("#ch-res-body").innerHTML = head + cols + body;
     $("#ch-res-body").dataset.id = id;
+    $("#ch-again").classList.toggle("hidden", ch.mode === "online");
     root.page("ch-result");
   }
   $("#ch-res-back").onclick = () => showHub();
@@ -346,6 +483,7 @@
   };
   $("#ch-rematch").onclick = () => {
     const ch = Store.get($("#ch-res-body").dataset.id); if (!ch) return;
+    if (ch.mode === "online") { $("#ch-on-name").value = ch.players[ch.me].name; showHub(); $("#ch-on-new").click(); return; }
     $("#ch-p1").value = ch.players[0].name; $("#ch-p2").value = ch.players[1].name;
     showHub(); $("#ch-new").click();
   };
@@ -358,5 +496,12 @@
       '<div class="aucs"><div><h4>' + esc(A) + "</h4>" + auctionHtml(d, ch.results[0][i] && ch.results[0][i].bids) + "</div><div><h4>" + esc(B) + "</h4>" + auctionHtml(d, ch.results[1][i] && ch.results[1][i].bids) + "</div></div>";
     $("#ch-look").classList.remove("hidden");
   });
+  /* Start: bevaka pågående utmaningar, registrera service worker (för push), öppna ?utmaning=… */
+  Store.list().forEach((c) => watch(c.id));
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("Service worker:", e));
+    navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.t === "open-challenge" && e.data.id && !cur) showResult(e.data.id); });
+  }
+  try { const u = new URLSearchParams(location.search).get("utmaning"); if (u && Store.get(u)) setTimeout(() => (Store.get(u).status === "done" ? showResult(u) : showPass(u)), 0); } catch (e) {}
   $("#ch-look").onclick = (e) => { if (e.target.id === "ch-look" || e.target.id === "ch-look-close") $("#ch-look").classList.add("hidden"); };
 })(typeof window !== "undefined" ? window : this);

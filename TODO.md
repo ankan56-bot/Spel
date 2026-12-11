@@ -10,7 +10,8 @@
 ## Önskemål 2026-12-10 (nästa omgång)
 - [x] Ny startsida: behåll logon, tre knappar – Träna själv, Spela med andra (dagens rumskod), Utmana.
 - [x] Utmana på samma iPad (js/challenge.js): 6 slumpade G-givar, spelare 1 och sedan 2 som Syd, IMP per giv, statistik per par (senaste 5), historik, ”Spela om samma givar” och ”Utmana på nytt”. Sparas lokalt (localStorage ”spel-utmaningar”) i en form som passar Firebase.
-- [ ] Utmana mellan iPads via servern: byt ut Store i js/challenge.js mot Firebase, 24 h-gräns, push, vänlista. Förebild: Jonas skärmdumpar från Funbridge ”Utmana” (2026-12-10) – resultatsida med IMP per giv och två rader per giv (kontrakt, spelförare, över/under, utspel, poäng, förstoringsglas), statistik per vän (vinster/oavgjorda/förluster, senaste 5), historik per datum, ”Spela om” och ”Utmana på nytt”.
+- [x] Förberett: samtidigt spel på olika iPads (kod, väntar-läge, pling, notis) mot utbytbart serverlager, testläge ?server=local med två flikar. sw.js för push. Se docs/server.md.
+- [ ] Utmana mellan iPads via servern: skriv js/challenge-server.js (Firebase) enligt docs/server.md, 24 h-gräns, push, vänlista. Förebild: Jonas skärmdumpar från Funbridge ”Utmana” (2026-12-10) – resultatsida med IMP per giv och två rader per giv (kontrakt, spelförare, över/under, utspel, poäng, förstoringsglas), statistik per vän (vinster/oavgjorda/förluster, senaste 5), historik per datum, ”Spela om” och ”Utmana på nytt”.
 - [ ] Stopp- och alertkort, automatiskt: konstgjorda bud (t.ex. överföring) alertas, hoppbud får stoppkort; tryck på budet för förklaring.
 - [ ] Skrivna förklaringar till bud och spel för de genererade givarna (G).
 - [ ] Välj alla teman med ett tryck (sparat till senare).

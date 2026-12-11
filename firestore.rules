@@ -1,0 +1,40 @@
+rules_version = '2';
+// Regler för Utmana. Se docs/server.md.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && me() == uid;
+    }
+
+    match /challenges/{code} {
+      function ch() { return get(/databases/$(db)/documents/challenges/$(code)).data; }
+      function player() { return me() in resource.data.uids; }
+
+      // Den som har koden kan läsa utmaningen för att gå med (givarna är inte hemliga).
+      allow get: if signedIn();
+      allow list: if signedIn() && me() in resource.data.uids;
+      allow create: if signedIn() && request.resource.data.uids == [me()]
+                    && request.resource.data.expires is timestamp;
+      // Gå med (bli spelare 2) eller markera sig som klar.
+      allow update: if signedIn() && request.time < resource.data.expires && (
+        (resource.data.uids.size() == 1 && request.resource.data.uids == resource.data.uids.concat([me()])
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["uids", "players"]))
+        || (player() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["done"])
+          && request.resource.data.done.diff(resource.data.done).affectedKeys().hasOnly([me()]))
+      );
+
+      match /results/{uid} {
+        function bothDone() {
+          let c = ch();
+          return c.uids.size() == 2 && c.done.keys().hasAll(c.uids);
+        }
+        allow read: if signedIn() && me() in ch().uids && (uid == me() || bothDone());
+        allow write: if signedIn() && uid == me() && me() in ch().uids && request.time < ch().expires;
+      }
+    }
+  }
+}
