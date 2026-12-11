@@ -1,0 +1,374 @@
+{
+ "section": "H:2",
+ "source": "FunBridge",
+ "deals": [
+  {
+   "id": "H2-1",
+   "section": "H:2",
+   "board": 9,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "JT98",
+     "H": "KT",
+     "D": "543",
+     "C": "AKJT"
+    },
+    "E": {
+     "S": "654",
+     "H": "AQ76",
+     "D": "82",
+     "C": "8765"
+    },
+    "S": {
+     "S": "AKQ7",
+     "H": "J98",
+     "D": "QJ96",
+     "C": "Q9"
+    },
+    "W": {
+     "S": "32",
+     "H": "5432",
+     "D": "AKT7",
+     "C": "432"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DA",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Spadern är gemensam och styrkan räcker till utgång. Då är det inte mycket att fundera på!",
+    "play": "Med ess-kung i toppen på ruterfärgen spelar Väst ut ♦E. Nord lägger då upp sina kort."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 2,
+    "deal": 9,
+    "id": "K2-G9"
+   },
+   "meta": {
+    "question": "Vad bjuder Nord?"
+   }
+  },
+  {
+   "id": "H2-2",
+   "section": "H:2",
+   "board": 10,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "AQJT9",
+     "H": "KJ6",
+     "D": "JT2",
+     "C": "T2"
+    },
+    "E": {
+     "S": "6543",
+     "H": "3",
+     "D": "9843",
+     "C": "QJ98"
+    },
+    "S": {
+     "S": "K2",
+     "H": "AQT987",
+     "D": "K7",
+     "C": "764"
+    },
+    "W": {
+     "S": "87",
+     "H": "542",
+     "D": "AQ65",
+     "C": "AK53"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CA",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Med 13 htp och bra hjärterstöd verkar 4♥ lagom högt.",
+    "play": "Väst har ess-kung i toppen på klövern, så han spelar ut ♣E för att dels få se träkarlen, dels få en markering från partnern."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 2,
+    "deal": 10,
+    "id": "K2-G10"
+   },
+   "meta": {
+    "question": "Vad bjuder Nord?"
+   }
+  },
+  {
+   "id": "H2-3",
+   "section": "H:2",
+   "board": 11,
+   "dealer": "N",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "QJ42",
+     "H": "KJT",
+     "D": "A76",
+     "C": "874"
+    },
+    "E": {
+     "S": "873",
+     "H": "A987",
+     "D": "KQ2",
+     "C": "965"
+    },
+    "S": {
+     "S": "AKT65",
+     "H": "Q2",
+     "D": "J53",
+     "C": "QT3"
+    },
+    "W": {
+     "S": "9",
+     "H": "6543",
+     "D": "T984",
+     "C": "AKJ2"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CA",
+   "answer": {
+    "contract": "3S",
+    "declarer": "S",
+    "explanation": "Med bara 13 htp har Syd för dåligt för att låta sig frestas. Han passar.",
+    "play": "Väst spelar ut ♣E, eftersom han också har ♣K."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 2,
+    "deal": 11,
+    "id": "K2-G11"
+   },
+   "meta": {
+    "question": "Vad bjuder Syd?"
+   }
+  },
+  {
+   "id": "H2-4",
+   "section": "H:2",
+   "board": 12,
+   "dealer": "S",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "A54",
+     "H": "JT9",
+     "D": "JT983",
+     "C": "A7"
+    },
+    "E": {
+     "S": "KQ3",
+     "H": "8753",
+     "D": "A62",
+     "C": "KQJ"
+    },
+    "S": {
+     "S": "J9",
+     "H": "AKQ6",
+     "D": "KQ4",
+     "C": "T964"
+    },
+    "W": {
+     "S": "T8762",
+     "H": "42",
+     "D": "75",
+     "C": "8532"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Det är ovanligt att motståndarna bjuder utgång när man har 15 hp, men det betyder inte att Öst skall dubbla. Väst har säkert en helt blank hand, och då är risken stor att 3 sang går hem.",
+    "play": "Väst har fem spader och drar i den färgen genom att spela ut ♠2, det lägsta kortet enligt 1-3-5-regeln."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 2,
+    "deal": 12,
+    "id": "K2-G12"
+   },
+   "meta": {
+    "question": "Vad bjuder Öst?"
+   }
+  }
+ ]
+}
