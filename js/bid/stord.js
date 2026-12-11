@@ -223,8 +223,31 @@
   function stReopen(X, Y, L) {
     const minHp = L >= 3 ? 15 : 13;
     return [
-      K("STORD-REO-UD", "Double", (h) => h.len[Y] <= 1 && h.len[X] <= 5 && h.hp >= minHp && [0, 1, 2, 3].filter((s) => s !== X && s !== Y).every((s) => h.len[s] >= 3),
+      K("STORD-REO-UD", "Double", (h) => h.len[Y] <= 1 && (h.len[X] <= 5 || h.hp >= 18) && h.hp >= minHp && [0, 1, 2, 3].filter((s) => s !== X && s !== Y).every((s) => h.len[s] >= 3),
         { pts: [minHp, 37], len: len(Y, 0, 1), takeout: true }, `Dubbelt: återöppning – kort i ${NAME[Y]} och stöd i de objudna färgerna.`),
+      // Lucka (luckletaren 2026-12-11): öppnaren passade med stark hand när dubbling inte passade. Kompletterad logik, naturliga bud:
+      // jämn 18–19 med håll → sang (hopp till 2NT över ettnivån); egen sexkortsfärg; ny femkortsfärg (reverse 16+).
+      K("STORD-REO-KOMPL-NT", (h, S) => { const l = L === 1 ? 2 : S.cheapestLevel(4); return l && l <= 3 ? bid(l, 4) : null; }, (h) => h.balanced && h.hp >= 18 && h.hp <= 19 && h.stopper(Y),
+        { pts: [18, 19], bal: true, stop: Y }, (h, S, c) => `${pretty(c)}: 18–19 hp, jämn hand med håll i ${NAME[Y]}.`, (c) => /NT$/.test(c) && lvl(c) <= 3),
+      K("STORD-REO-KOMPL-HOPP", (h, S) => { const l = S.cheapestLevel(X); return l && l + 1 <= 3 ? bid(l + 1, X) : null; }, (h) => h.len[X] >= 6 && h.hp >= 16 && h.hp <= 18 && B.goodSuit(h, X),
+        { pts: [16, 18], len: len(X, 6), invite: true }, (h, S, c) => `${pretty(c)}: hopp – bra sexkortsfärg och 16–18 hp.`, (c, S) => isSuit(c) && str(c) === X && lvl(c) === S.cheapestLevel(X) + 1),
+      K("STORD-REO-KOMPL-OMBUD", (h, S) => { const l = S.cheapestLevel(X); return l && l <= 3 ? bid(l, X) : null; },
+        (h, S) => h.len[X] >= 6 && (S.cheapestLevel(X) <= 2 ? h.hp >= 12 : h.hp >= 15 || (h.len[X] >= 7 && h.hp >= 13)),
+        (c) => ({ pts: [12, 18], len: len(X, 6) }), (h, S, c) => `${pretty(c)}: sexkortsfärg – öppnaren tävlar.`, (c, S) => isSuit(c) && str(c) === X && lvl(c) === S.cheapestLevel(X)),
+      // Ny femkortsfärg: 14+ hp på två-nivån; med två femkortsfärger räcker 13 hp och även trenivån (luckletaren: 1♠–(3♦)–P–P med 5-5)
+      K("STORD-REO-KOMPL-NY", (h, S) => { const two = h.len[X] >= 5; const c = [3, 2, 1, 0].filter((s) => s !== X && s !== Y && h.len[s] >= 5 && S.cheapestLevel(s)
+          && (S.cheapestLevel(s) <= 2 ? h.hp >= 14 || two : two && S.cheapestLevel(s) === 3)
+          && (S.cheapestLevel(s) === 1 || s < X || h.hp >= 16)); return c.length ? S.cheapest(pickSuit(h, c)) : null; }, (h) => h.hp >= 13,
+        (c) => ({ pts: [14, 21], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: ny femkortsfärg – öppnaren tävlar med extra styrka.`, (c, S) => isSuit(c) && str(c) !== X && str(c) !== Y && lvl(c) === S.cheapestLevel(str(c))),
+    ];
+  }
+  /** Öppnaren efter 1X–(1NT)–P–(P): straffdubbling med 16+ hp, annars sexkortsfärg eller ny femkortsfärg på tvånivån (kompletterad logik). */
+  function stReopen1NT(X) {
+    return [
+      K("STORD-REO-KOMPL-STRAFF", "Double", (h) => h.hp >= 16, { pts: [16, 37], penalty: true }, "Dubbelt: straff – 16+ hp mot deras 1NT."),
+      K("STORD-REO-KOMPL-OMBUD", bid(2, X), (h) => h.len[X] >= 6 && h.hp >= 12, { pts: [12, 15], len: len(X, 6) }, `2${S_(X)}: sexkortsfärg – öppnaren tävlar.`, (c) => c === bid(2, X)),
+      K("STORD-REO-KOMPL-NY", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 5 && h.len[X] >= 5 && (s < X || h.hp >= 16)); return c.length ? bid(2, pickSuit(h, c)) : null; }, (h) => h.hp >= 12,
+        (c) => ({ pts: [12, 15], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: två femkortsfärger – öppnaren tävlar.`, (c) => isSuit(c) && str(c) !== X && lvl(c) === 2),
     ];
   }
   /** Svar på öppnarens återöppningsdubbling: straffpass med lång trumf, annars femkorts högfärg (hopp med 7+ hp), annars längsta färgen. */
@@ -272,6 +295,9 @@
       if (act !== "Pass" && resp === "Double" && Y != null) return stOH_NEG(X, Y, lvl(act), act2 !== "Pass");
       if (act === "Double" && resp === "Redouble") return stB_OH(X, isSuit(act2) ? str(act2) : null);
       if (Y != null && resp === "Pass" && act2 === "Pass") return stReopen(X, Y, lvl(act));
+      // Luckor (luckletaren 2026-12-11), kompletterad logik: öppnaren efter deras 1NT-inkliv och två pass, och efter 1X–(D)–P–(färg)
+      if (act === "1NT" && resp === "Pass" && act2 === "Pass") return stReopen1NT(X);
+      if (act === "Double" && resp === "Pass" && isSuit(act2) && str(act2) !== X) return stReopen(X, str(act2), lvl(act2)).filter((k) => k.id !== "STORD-REO-UD");
       if (resp === "Pass" || resp === "Double" || resp === "Redouble") return null;
       // Efter deras 1NT-inkliv är svararens färgbud naturliga och inte krav (familj C), oavsett färg – inte ostörd två-över-ett (färgbytestest K7-G4)
       if (act === "1NT") return null;
@@ -286,5 +312,5 @@
   }
 
 
-  Object.assign(B, { stA, stB, stB_OH, stC, stD, stE, stF, stH, stH_OH, stOH_NEG, stReopen, stReopenResp, stordNode });
+  Object.assign(B, { stReopen1NT, stA, stB, stB_OH, stC, stD, stE, stF, stH, stH_OH, stOH_NEG, stReopen, stReopenResp, stordNode });
 })(typeof self !== "undefined" ? self : this);
