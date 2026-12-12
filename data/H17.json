@@ -1,0 +1,190 @@
+{
+ "section": "H:17",
+ "source": "FunBridge",
+ "deals": [
+  {
+   "id": "H17-1",
+   "section": "H:17",
+   "board": 9,
+   "dealer": "N",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "K62",
+     "H": "AKQ76",
+     "D": "3",
+     "C": "J973"
+    },
+    "E": {
+     "S": "5",
+     "H": "89",
+     "D": "467TQK",
+     "C": "26TK"
+    },
+    "S": {
+     "S": "A8743",
+     "H": "32",
+     "D": "852",
+     "C": "A84"
+    },
+    "W": {
+     "S": "QJT9",
+     "H": "JT54",
+     "D": "AJ9",
+     "C": "Q5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SQ",
+   "answer": {
+    "contract": "2S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Trots att spader är trumf, spelar Väst ut ♠D. Det är ofta bra när man har styrka i alla sidofärger, som här. Dessutom är utspelet ofarligt, eftersom Väst har en tät sekvens."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 130,
+    "deal": 9,
+    "id": "D3-B10-9"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H17-2",
+   "section": "H:17",
+   "board": 12,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "K73",
+     "H": "J73",
+     "D": "32",
+     "C": "KQT75"
+    },
+    "E": {
+     "S": "T",
+     "H": "4568",
+     "D": "45JQK",
+     "C": "469"
+    },
+    "S": {
+     "S": "AQJ54",
+     "H": "9",
+     "D": "AT98",
+     "C": "AJ3"
+    },
+    "W": {
+     "S": "9862",
+     "H": "AKQT2",
+     "D": "76",
+     "C": "82"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HA",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Ingen bjuder över eller dubblar, så Väst skall spela ut mot slutbudet 4 spader. ♥E ser ganska självklart ut."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 130,
+    "deal": 12,
+    "id": "D3-B10-12"
+   },
+   "meta": {
+    "question": null
+   }
+  }
+ ]
+}
