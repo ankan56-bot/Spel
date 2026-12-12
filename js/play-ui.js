@@ -776,7 +776,7 @@
     // Facits utspel används bara om man spelar samma kontrakt som i facit
     if (s.count >= 2 && fromRemote !== true) Sync.send("playstart");
     s.pl = { queue: [], sent: 0, st, id: ((s.pl && s.pl.id) || 0) + 1, running: false, thinking: false, skip: null, facit: fc.call === String(ans.contract).toUpperCase() && fc.declarer === ans.declarer };
-    rot = s.count < 2 && st.declarer === 0 && controlled(st, 0) ? 2 : 0;
+    rot = 0; // man ser alltid sin egen hand nederst (Syd)
     $(".bid-panel").classList.add("hidden");
     $("#play-wrap").classList.add("hidden");
     $("#trick-area").classList.remove("hidden");
@@ -785,7 +785,7 @@
     ["#history-correct-box", "#explanation-box", "#answer", "#bid-result"].forEach((q) => $(q).classList.add("hidden"));
     renderStats("N", null);
     render();
-    if (rot) showRotateNote(() => advance()); else advance();
+    advance();
   }
   /* När Nord är spelförare: kort förklaring innan första utspelet (spelet väntar tills man tryckt Spela) */
   function showRotateNote(done) {
