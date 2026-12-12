@@ -1,0 +1,262 @@
+{
+ "section": "H:11",
+ "source": "FunBridge",
+ "deals": [
+  {
+   "id": "H11-1",
+   "section": "H:11",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "KQ5",
+     "H": "J7",
+     "D": "AQT97",
+     "C": "432"
+    },
+    "E": {
+     "S": "9843",
+     "H": "QT42",
+     "D": "42",
+     "C": "QJ9"
+    },
+    "S": {
+     "S": "AJ6",
+     "H": "A3",
+     "D": "863",
+     "C": "AK765"
+    },
+    "W": {
+     "S": "T72",
+     "H": "K9865",
+     "D": "KJ5",
+     "C": "T8"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H5",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Med 12 hp mittemot Nords 15–17 hp, räcker styrkan till utgång med råge. Nord har ingen fyrkorts högfärg, som kan tänkas vara en bra trumf. Därför går han direkt till 3 sang. Tre pass följer, så slutbudet är 3 sang och Väst skall spela ut. Väst drar för sin längsta färg genom att spela ut ♥5, enligt 1–3–5-regeln."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 101,
+    "deal": 3,
+    "id": "D3-A1-3"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H11-2",
+   "section": "H:11",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "KJT",
+     "H": "AQ4",
+     "D": "AT963",
+     "C": "A2"
+    },
+    "E": {
+     "S": "8762",
+     "H": "853",
+     "D": "J4",
+     "C": "QJ93"
+    },
+    "S": {
+     "S": "AQ9",
+     "H": "J72",
+     "D": "K5",
+     "C": "K8654"
+    },
+    "W": {
+     "S": "543",
+     "H": "KT96",
+     "D": "Q872",
+     "C": "T7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "6NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Efter tre pass skall Väst spela ut mot Syds lillslam i sang. ♥K från sekvensen ser ut som ett bra val. Får Syd höja till 7 sang om han har maximum? Precis som när Nord höjer till 3 sang, är 6 sang ett slutbud. Syd skall passa, oavsett om han har maximum eller minimum."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 101,
+    "deal": 6,
+    "id": "D3-A1-6"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H11-3",
+   "section": "H:11",
+   "board": 7,
+   "dealer": "N",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "K54",
+     "H": "T2",
+     "D": "AQT876",
+     "C": "K3"
+    },
+    "E": {
+     "S": "QT",
+     "H": "98764",
+     "D": "J543",
+     "C": "AT"
+    },
+    "S": {
+     "S": "A63",
+     "H": "A3",
+     "D": "K92",
+     "C": "Q8754"
+    },
+    "W": {
+     "S": "J9872",
+     "H": "KQJ5",
+     "D": "",
+     "C": "J962"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HK",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Vilket kort bör Väst spela ut? Spader är Västs längsta färg, men Väst bör hellre spela ut hjärter, när han har en så stark sekvens i toppen på den färgen. Och så lägger Nord upp sina kort. Ruter är gemensam, men fem i lågfärg är en utgång man väljer i sista hand. Så när Syd har 13 hp och håll i båda högfärgerna föredrar han 3 sang i stället."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 101,
+    "deal": 7,
+    "id": "D3-A1-7"
+   },
+   "meta": {
+    "question": null
+   }
+  }
+ ]
+}
