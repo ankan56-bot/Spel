@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spel – servertest</title>
+<style>
+  body{font:20px -apple-system,system-ui,sans-serif;background:#0f5132;color:#fff;max-width:640px;margin:0 auto;padding:32px 20px}
+  li{list-style:none;background:#ffffff1a;border-radius:12px;padding:14px 16px;margin:10px 0}
+  ul{padding:0} button{font:inherit;padding:12px 22px;border:0;border-radius:12px;background:#f2c94c;color:#222}
+  small{display:block;opacity:.8;word-break:break-word}
+</style>
+</head>
+<body>
+<h1>Servertest</h1>
+<button id="run">Testa servern</button>
+<ul>
+  <li id="s0">○ Ladda Firebase</li>
+  <li id="s1">○ Logga in</li>
+  <li id="s2">○ Spara i databasen</li>
+  <li id="s3">○ Läsa tillbaka</li>
+</ul>
+<script type="module">
+import { firebaseConfig } from "./js/firebase-config.js";
+const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
+const names = ["Ladda Firebase", "Logga in", "Spara i databasen", "Läsa tillbaka"];
+const mark = (i, sign, info) => {
+  const li = document.getElementById("s" + i);
+  li.textContent = sign + " " + names[i];
+  if (info) { const s = document.createElement("small"); s.textContent = info; li.append(s); }
+};
+/* Utan nät eller databas väntar Firestore för evigt, därför en tidsgräns. */
+const limit = (p) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("Inget svar inom 15 sekunder")), 15000))]);
+const button = document.getElementById("run");
+button.onclick = async () => {
+  button.disabled = true;
+  names.forEach((_, i) => mark(i, "○"));
+  let step = 0;
+  const next = async (work) => { mark(step, "…"); const r = await limit(work()); mark(step++, "✅"); return r; };
+  try {
+    const [app, auth, fs] = await next(() => Promise.all(["app", "auth", "firestore"].map((m) => import(SDK + "firebase-" + m + ".js"))));
+    const a = app.getApps()[0] || app.initializeApp(firebaseConfig);
+    const user = await next(async () => (await auth.signInAnonymously(auth.getAuth(a))).user);
+    const ref = fs.doc(fs.getFirestore(a), "test", user.uid);
+    const stamp = Date.now();
+    await next(() => fs.setDoc(ref, { stamp }));
+    await next(async () => { const d = await fs.getDocFromServer(ref); if (d.data()?.stamp !== stamp) throw new Error("Fel värde tillbaka"); });
+  } catch (e) {
+    mark(step, "❌", e.code || e.message);
+  }
+  button.disabled = false;
+};
+</script>
+</body>
+</html>
