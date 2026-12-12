@@ -38,7 +38,7 @@ self.onmessage = async (e) => {
       const st = m.st;
       if (engine === "dds" && typeof SingleDummy !== "undefined") {
         const r = SingleDummy.decide(solver, st, m.opts);
-        postMessage({ id: m.id, cards: r ? r.cards : null, samples: r ? r.samples : 0, engine });
+        postMessage({ id: m.id, cards: r ? r.cards : null, samples: r ? r.samples : 0, stats: r && m.full ? r.stats : undefined, engine });
       } else {
         const r = solver.solve(st.hands, st.trump, st.trick || [], st.turn);
         postMessage({ id: m.id, cards: r.optimal, samples: 0, engine });
