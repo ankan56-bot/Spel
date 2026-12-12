@@ -1,8 +1,32 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+
     match /test/{uid} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      allow read, write: if me(uid);
+    }
+    match /users/{uid} {
+      allow read, write: if me(uid);
+      match /friends/{friend} {
+        allow read, write: if me(uid);
+      }
+    }
+    // Vänkoder kan slås upp en i taget men inte listas
+    match /codes/{code} {
+      allow get: if signedIn();
+      allow create: if me(request.resource.data.uid);
+      allow update: if me(resource.data.uid) && me(request.resource.data.uid);
+    }
+    match /challenges/{id} {
+      allow read, delete: if signedIn() && request.auth.uid in resource.data.uids;
+      allow create: if signedIn() && request.resource.data.uids.size() == 2
+        && request.resource.data.uids[0] == request.auth.uid
+        && request.resource.data.uids[1] != request.auth.uid;
+      // Var och en får bara skriva sina egna resultat
+      allow update: if (me(resource.data.uids[0]) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r0']))
+        || (me(resource.data.uids[1]) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r1']));
     }
   }
 }
