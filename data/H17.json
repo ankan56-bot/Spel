@@ -229,6 +229,118 @@
   {
    "id": "H17-3",
    "section": "H:17",
+   "board": 4,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "43",
+     "H": "AK542",
+     "D": "AQ3",
+     "C": "Q43"
+    },
+    "E": {
+     "S": "QJT7",
+     "H": "QJ876",
+     "D": "K87",
+     "C": "2"
+    },
+    "S": {
+     "S": "K52",
+     "H": "3",
+     "D": "654",
+     "C": "AKJT86"
+    },
+    "W": {
+     "S": "A986",
+     "H": "T9",
+     "D": "JT92",
+     "C": "975"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DJ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "När Syd bjuder sang, och med det visar håll i spader, är det troligt att 3 sang är rätt slutbud. Det är också bra att Syd är spelförare, för då kommer hans spaderstyrka inte på mellanhand i utspelet. Därför väljer Väst ♦J från sekvensen i stället."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 127,
+    "deal": 4,
+    "id": "D3-B7-4"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H17-4",
+   "section": "H:17",
    "board": 5,
    "dealer": "S",
    "vulnerability": "Okänd",
@@ -323,7 +435,7 @@
    }
   },
   {
-   "id": "H17-4",
+   "id": "H17-5",
    "section": "H:17",
    "board": 6,
    "dealer": "S",
@@ -435,7 +547,119 @@
    }
   },
   {
-   "id": "H17-5",
+   "id": "H17-6",
+   "section": "H:17",
+   "board": 7,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "KQT98",
+     "H": "93",
+     "D": "765",
+     "C": "K76"
+    },
+    "E": {
+     "S": "A7632",
+     "H": "85",
+     "D": "84",
+     "C": "QJT3"
+    },
+    "S": {
+     "S": "J",
+     "H": "AKJ76",
+     "D": "AT9",
+     "C": "A982"
+    },
+    "W": {
+     "S": "54",
+     "H": "QT42",
+     "D": "KQJ32",
+     "C": "54"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DK",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Nord har litet mer än vad han har visat, dessutom en stark femkortsfärg. Därför accepterar han inviten och bjuder 3 sang. I hjärter finns bara sju trumf, så 4 hjärter är ett sämre val. Alla passar, så Väst skall spela ut mot 3 sang. Med en stark sekvens i den objudna färgen spelar Väst förstås ut ♦K."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 127,
+    "deal": 7,
+    "id": "D3-B7-7"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H17-7",
    "section": "H:17",
    "board": 8,
    "dealer": "S",

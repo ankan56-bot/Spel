@@ -301,6 +301,110 @@
   {
    "id": "H20-4",
    "section": "H:20",
+   "board": 12,
+   "dealer": "N",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "K73",
+     "H": "J73",
+     "D": "32",
+     "C": "KQT75"
+    },
+    "E": {
+     "S": "T",
+     "H": "4568",
+     "D": "45JQK",
+     "C": "469"
+    },
+    "S": {
+     "S": "AQJ54",
+     "H": "9",
+     "D": "AT98",
+     "C": "AJ3"
+    },
+    "W": {
+     "S": "9862",
+     "H": "AKQT2",
+     "D": "76",
+     "C": "82"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HA",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Ingen bjuder över eller dubblar, så Väst skall spela ut mot slutbudet 4 spader. ♥E ser ganska självklart ut."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 130,
+    "deal": 12,
+    "id": "D3-B10-12"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H20-5",
+   "section": "H:20",
    "board": 13,
    "dealer": "W",
    "vulnerability": "Okänd",
@@ -423,7 +527,7 @@
    }
   },
   {
-   "id": "H20-5",
+   "id": "H20-6",
    "section": "H:20",
    "board": 14,
    "dealer": "S",
@@ -519,7 +623,7 @@
    }
   },
   {
-   "id": "H20-6",
+   "id": "H20-7",
    "section": "H:20",
    "board": 15,
    "dealer": "S",
@@ -631,7 +735,7 @@
    }
   },
   {
-   "id": "H20-7",
+   "id": "H20-8",
    "section": "H:20",
    "board": 16,
    "dealer": "E",

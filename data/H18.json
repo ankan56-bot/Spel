@@ -5,6 +5,182 @@
   {
    "id": "H18-1",
    "section": "H:18",
+   "board": 9,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "82",
+     "H": "KJ5",
+     "D": "KJT96",
+     "C": "KT6"
+    },
+    "E": {
+     "S": "Q73",
+     "H": "873",
+     "D": "Q7",
+     "C": "Q9732"
+    },
+    "S": {
+     "S": "AJ",
+     "H": "AQT92",
+     "D": "853",
+     "C": "A54"
+    },
+    "W": {
+     "S": "KT9654",
+     "H": "64",
+     "D": "A42",
+     "C": "J8"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S9",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Mittemot Syds jämna hand med 15–17 hp räcker Nords 11 hp till utgång. Nord saknar fyrkorts högfärg och går därför direkt till 3 sang. Väst spelar ut från sin längsta färg och väljer ♠9, tredje högsta från en mellansekvens."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 128,
+    "deal": 9,
+    "id": "D3-B8-9"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H18-2",
+   "section": "H:18",
+   "board": 10,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "87",
+     "H": "KJT7",
+     "D": "AQT6",
+     "C": "A64"
+    },
+    "E": {
+     "S": "Q93",
+     "H": "6543",
+     "D": "K2",
+     "C": "QJT9"
+    },
+    "S": {
+     "S": "AK5",
+     "H": "Q82",
+     "D": "J97",
+     "C": "K732"
+    },
+    "W": {
+     "S": "JT642",
+     "H": "A9",
+     "D": "8543",
+     "C": "85"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "När Syd återbjuder 1 sang, har han inte fyra hjärter, så den högfärgen är inte gemensam. Därför hoppar Nord till 3 sang. Det är ju troligt att det är rätt slutbud. Öst, Syd och Väst passar. Väst har femkorts spader och bör spela ut den färgen, men då han bara har två intilliggande kort i toppen börjar han med ♠2, enligt 1–3–5-regeln."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 128,
+    "deal": 10,
+    "id": "D3-B8-10"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H18-3",
+   "section": "H:18",
    "board": 11,
    "dealer": "S",
    "vulnerability": "Okänd",
@@ -99,7 +275,7 @@
    }
   },
   {
-   "id": "H18-2",
+   "id": "H18-4",
    "section": "H:18",
    "board": 12,
    "dealer": "W",
@@ -183,7 +359,7 @@
    }
   },
   {
-   "id": "H18-3",
+   "id": "H18-5",
    "section": "H:18",
    "board": 13,
    "dealer": "W",
@@ -267,7 +443,7 @@
    }
   },
   {
-   "id": "H18-4",
+   "id": "H18-6",
    "section": "H:18",
    "board": 14,
    "dealer": "W",
@@ -351,7 +527,7 @@
    }
   },
   {
-   "id": "H18-5",
+   "id": "H18-7",
    "section": "H:18",
    "board": 15,
    "dealer": "E",
@@ -451,7 +627,7 @@
    }
   },
   {
-   "id": "H18-6",
+   "id": "H18-8",
    "section": "H:18",
    "board": 16,
    "dealer": "S",
