@@ -63,6 +63,21 @@ body.in-game{background:radial-gradient(120% 80% at 50% 0,#0d3a2d,#06251e 70%) f
 .bid-controls .pass{border:0;background:#2a8a58;color:#fff;font-size:1.1rem}
 .bid-controls .double{border:0;background:#b6353d;color:#fff;font-size:.95rem}.bid-controls .double:last-child{background:#2c64a8}
 .bid-controls .hint{text-align:center;color:var(--muted);font-size:.9rem;padding:6px}
+/* Färgade bud i FunBridges färger: budlådan, budhistoriken och bubblorna vid spelarna */
+:root{--b-c-bg:#e4e7ed;--b-c-ink:#566275;--b-d-bg:#fadcb9;--b-d-ink:#cf6708;--b-h-bg:#f9cbd0;--b-h-ink:#b5160c;--b-s-bg:#b9c3d2;--b-s-ink:#0e1a33;--b-n-bg:#cde4fb;--b-n-ink:#0f3d85}
+.bid-controls .suit-btn:nth-child(1){background:var(--b-c-bg);color:var(--b-c-ink)}
+.bid-controls .suit-btn:nth-child(2){background:var(--b-d-bg);color:var(--b-d-ink)}
+.bid-controls .suit-btn:nth-child(3){background:var(--b-h-bg);color:var(--b-h-ink)}
+.bid-controls .suit-btn:nth-child(4){background:var(--b-s-bg);color:var(--b-s-ink)}
+.bid-controls .suit-btn:nth-child(5){background:var(--b-n-bg);color:var(--b-n-ink)}
+.auction-call.suit-clubs,.player-last-bid.suit-clubs,.prev-bid.suit-clubs{background:var(--b-c-bg);color:var(--b-c-ink)}
+.auction-call.suit-diamonds,.player-last-bid.suit-diamonds,.prev-bid.suit-diamonds{background:var(--b-d-bg);color:var(--b-d-ink)}
+.auction-call.suit-hearts,.player-last-bid.suit-hearts,.prev-bid.suit-hearts{background:var(--b-h-bg);color:var(--b-h-ink)}
+.auction-call.suit-spades,.player-last-bid.suit-spades,.prev-bid.suit-spades{background:var(--b-s-bg);color:var(--b-s-ink)}
+.auction-call.suit-nt,.player-last-bid.suit-nt,.prev-bid.suit-nt{background:var(--b-n-bg);color:var(--b-n-ink)}
+.auction-call.call-pass,.player-last-bid.call-pass,.prev-bid.call-pass{background:#1f9d55;color:#fff}
+.auction-call.call-x,.player-last-bid.call-x,.prev-bid.call-x{background:#b6353d;color:#fff}
+.auction-call.call-xx,.player-last-bid.call-xx,.prev-bid.call-xx{background:#2c64a8;color:#fff}
 /* Sidopanel */
 .side{display:flex;flex-direction:column;gap:12px}
 .bid-box{padding:14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
@@ -404,21 +419,21 @@ const Full=(function(){
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
 <script>/* Ingen zoom vid dubbeltryck eller nypning (iPad) */(function(){let last=0;document.addEventListener("touchend",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select"))return;const now=Date.now();if(now-last<350){e.preventDefault();if(t&&t.click&&t.closest&&t.closest("button,.card"))t.closest("button,.card").click()}last=now},{passive:false});["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false})})();</script>
-<script src="./js/engine.js?v=2026-12-12e"></script>
-<script src="./js/dds.js?v=2026-12-12e"></script>
-<script src="./js/sync.js?v=2026-12-12e"></script>
-<script src="./js/qr.js?v=2026-12-12e"></script>
-<script src="./js/deal-rotate.js?v=2026-12-12e"></script>
-<script src="./js/play-rules.js?v=2026-12-12e"></script>
-<script src="./js/bid/core.js?v=2026-12-12e"></script>
-<script src="./js/bid/delar.js?v=2026-12-12e"></script>
-<script src="./js/bid/bas.js?v=2026-12-12e"></script>
-<script src="./js/bid/noder.js?v=2026-12-12e"></script>
-<script src="./js/bid/slam.js?v=2026-12-12e"></script>
-<script src="./js/bid/malval.js?v=2026-12-12e"></script>
-<script src="./js/bid/stord.js?v=2026-12-12e"></script>
-<script src="./js/bid/mothand.js?v=2026-12-12e"></script>
-<script src="./js/bid/ostord.js?v=2026-12-12e"></script>
+<script src="./js/engine.js?v=2026-12-12f"></script>
+<script src="./js/dds.js?v=2026-12-12f"></script>
+<script src="./js/sync.js?v=2026-12-12f"></script>
+<script src="./js/qr.js?v=2026-12-12f"></script>
+<script src="./js/deal-rotate.js?v=2026-12-12f"></script>
+<script src="./js/play-rules.js?v=2026-12-12f"></script>
+<script src="./js/bid/core.js?v=2026-12-12f"></script>
+<script src="./js/bid/delar.js?v=2026-12-12f"></script>
+<script src="./js/bid/bas.js?v=2026-12-12f"></script>
+<script src="./js/bid/noder.js?v=2026-12-12f"></script>
+<script src="./js/bid/slam.js?v=2026-12-12f"></script>
+<script src="./js/bid/malval.js?v=2026-12-12f"></script>
+<script src="./js/bid/stord.js?v=2026-12-12f"></script>
+<script src="./js/bid/mothand.js?v=2026-12-12f"></script>
+<script src="./js/bid/ostord.js?v=2026-12-12f"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game","utmana","ch-pass","ch-result"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -539,7 +554,7 @@ function formatCallHtml(call){
   const color=(suit==="D"||suit==="H")?"red":"black";
   return match[1]+'<span class="suit-symbol '+color+'">'+symbols[suit]+'</span>';
 }
-function bidSuitClass(call){const m=String(call??"").trim().match(/^[1-7]\s*([CDHS])$/i);return m?({C:"suit-clubs",D:"suit-diamonds",H:"suit-hearts",S:"suit-spades"})[m[1].toUpperCase()]:""}
+function bidSuitClass(call){const t=String(call??"").trim().toUpperCase();if(t==="PASS"||t==="P")return"call-pass";if(t==="DOUBLE"||t==="X")return"call-x";if(t==="REDOUBLE"||t==="XX")return"call-xx";const m=t.match(/^[1-7]\s*(NT|N|[CDHS])$/);return m?({C:"suit-clubs",D:"suit-diamonds",H:"suit-hearts",S:"suit-spades",NT:"suit-nt",N:"suit-nt"})[m[1]]:""}
 /* Alert och stopp (automatiskt): budmotorn märker konstgjorda bud, essfråga med svar, Stenberg och Herbert.
    Stopp = hoppbud (minst ett steg högre än lägsta lagliga nivå i samma valör). */
 let _alertKey="",_alertSet=new Set();
@@ -719,4 +734,4 @@ function requestCatchUp(){if(s.count<2||!s.deal||!s.linked)return;const pc=windo
 Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bids.length>m.bids)Sync.send("have",{deal:m.deal,calls:s.bids.map(b=>b.call)});if(window.sendPlaysFrom)window.sendPlaysFrom(Math.max(0,m.plays),m.plays>=0)});
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){if(seatOwner(auctionSeat())!=="peer")break;const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
-<script src="./js/play-ui.js?v=2026-12-12e"></script><script src="./js/challenge.js?v=2026-12-12e"></script><script src="./js/online.js?v=2026-12-12e"></script><div class="build" id="build">v2026-12-12e</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-12f"></script><script src="./js/challenge.js?v=2026-12-12f"></script><script src="./js/online.js?v=2026-12-12f"></script><div class="build" id="build">v2026-12-12f</div></body></html>
