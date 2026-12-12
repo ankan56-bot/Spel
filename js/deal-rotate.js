@@ -24,7 +24,7 @@
   }
 
   /** Ny giv där alla platser flyttats ett steg medsols. Originalet ändras inte. */
-  function rotateDeal(d) {
+  function rotateOnce(d) {
     const r = JSON.parse(JSON.stringify(d));
     r.hands = {};
     for (const p of "NESW") r.hands[NEXT[p]] = d.hands[p];
@@ -43,6 +43,14 @@
     }
     if (d.notes) r.notes = Array.isArray(d.notes) ? d.notes.map(rotateText) : rotateText(d.notes);
     r.defense = true;
+    return r;
+  }
+
+  /** Vrider en giv `steps` steg medsols (standard 1). 0 steg ger en kopia. */
+  function rotateDeal(d, steps) {
+    const n = steps === undefined ? 1 : ((steps % 4) + 4) % 4;
+    let r = n === 0 ? JSON.parse(JSON.stringify(d)) : d;
+    for (let i = 0; i < n; i++) r = rotateOnce(r);
     return r;
   }
 

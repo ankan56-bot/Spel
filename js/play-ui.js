@@ -404,7 +404,7 @@
     // Lokal sida 0 är de riktiga N/S – utom vid vänt bord (Öst/Väst), där den är Ö/V
     // Sticken mot målet: spelförarsidan "3 av 9", motspelarna "1 av 5 för bet"
     const chip = (label, side) => '<span class="pchip">' + label + " <b>" + st.tricks[side] + "</b>" + ((side === 0) === declNS ? " av " + need : " av " + (14 - need) + " för bet") + "</span>";
-    $("#play-score").innerHTML = s.view ? chip("N/S", 1) + chip("Ö/V", 0) : chip("N/S", 0) + chip("Ö/V", 1);
+    $("#play-score").innerHTML = (s.view & 1) ? chip("N/S", 1) + chip("Ö/V", 0) : chip("N/S", 0) + chip("Ö/V", 1);
     const decl = st.tricks[Engine.side(st.declarer)];
 
     let msg = "";
