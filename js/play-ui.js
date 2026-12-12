@@ -268,6 +268,45 @@
       root.append(row);
     }
   }
+  /* ---------- Analyssida: när given är slut ligger alla fyra händerna kompakt uppe till vänster, resten är analys ---------- */
+  const rankTxt = (r) => (r === "T" ? "10" : r);
+  function buildAnalysisHands() {
+    const side = document.querySelector(".side"); if (!side || !s.deal) return;
+    let box = $("#analysis-hands");
+    if (!box) { box = document.createElement("section"); box.id = "analysis-hands"; box.className = "analysis-hands"; side.prepend(box); }
+    box.replaceChildren();
+    const decl = s.pl && s.pl.st ? Engine.SEATS[s.pl.st.declarer] : (Engine.finalContract(s.bids) ? Engine.SEATS[Engine.finalContract(s.bids).declarer] : null);
+    const cell = (cls, seat) => {
+      const d = document.createElement("div"); d.className = "ah " + cls + (seat === decl ? " decl" : "");
+      const st = handStats(s.deal.hands[seat]);
+      const h = document.createElement("div"); h.className = "ah-head";
+      h.innerHTML = "<b></b><span></span>"; h.querySelector("b").textContent = seatName[seat] + (seat === decl ? " (spelförare)" : "");
+      h.querySelector("span").textContent = st.hp + " hp · " + st.shape;
+      d.append(h);
+      for (const su of ["S", "H", "D", "C"]) {
+        const row = document.createElement("div"); row.className = "ah-row" + (su === "H" || su === "D" ? " red" : "");
+        const cards = [...(s.deal.hands[seat][su] || [])].map(rankTxt).join(" ");
+        row.innerHTML = '<i class="ah-s"></i><span class="ah-c"></span>';
+        row.querySelector(".ah-s").textContent = suitGlyph[su];
+        row.querySelector(".ah-c").textContent = cards || "–";
+        d.append(row);
+      }
+      return d;
+    };
+    const mid = document.createElement("div"); mid.className = "ah ah-mid"; mid.id = "ah-mid";
+    box.append(cell("ah-n", "N"), cell("ah-w", "W"), mid, cell("ah-e", "E"), cell("ah-s", "S"));
+    syncAnalysisCenter();
+  }
+  function syncAnalysisCenter() {
+    const mid = $("#ah-mid"), c = $("#center-result"); if (!mid || !c) return;
+    mid.innerHTML = c.classList.contains("hidden") ? "" : c.innerHTML;
+  }
+  (function () {
+    const c = $("#center-result"); if (!c || typeof MutationObserver === "undefined") return;
+    new MutationObserver(syncAnalysisCenter).observe(c, { childList: true, subtree: true, attributes: true });
+  })();
+  function enterAnalysis() { $("#game").classList.add("analysis"); buildAnalysisHands(); }
+  function exitAnalysis() { $("#game").classList.remove("analysis"); const b = $("#analysis-hands"); if (b) b.remove(); }
   function revealHands() {
     if (!s.deal || !s.deal.hands) return;
     s.revealed = true;
@@ -293,6 +332,7 @@
       chip.innerHTML = "<b>" + st.hp + "</b> hp<i></i>" + st.shape;
       plate.append(chip);
     });
+    enterAnalysis();
   }
   // Resultattext mitt på bordet, t.ex. "4♥ Syd – går hem med 1 överstick"
   const playedOutcome = (over) => (over > 0 ? "går hem med " + over + " överstick" : over === 0 ? "går hem" : "går " + -over + " bet");
@@ -835,6 +875,7 @@
     const wasRevealed = !!s.revealed;
     $("#center-result").classList.add("hidden");
     s.revealed = false;
+    exitAnalysis();
     $(".center-board").classList.remove("wide-sides", "reveal");
     ["east", "west"].forEach((p) => { $("#" + p + "-hand").replaceChildren(); $("#" + p + "-hand").classList.remove("mini-hand"); const d = document.querySelector(".dummy." + p); d.classList.remove("show-hand"); });
     if (wasPlaying || wasRevealed) ["north", "south"].forEach((p) => $("#" + p + "-hand").replaceChildren());
