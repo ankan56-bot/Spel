@@ -872,6 +872,24 @@
     const show = !!(st && st.history.length && !st.done && !s.pl.ended);
     b.classList.toggle("hidden", !show);
     if (!show) hideLastTrick();
+    drawLastTrickSide(show);
+  }
+  /* På iPad ligger senaste sticket alltid kvar i sidopanelen */
+  function drawLastTrickSide(show) {
+    const box = $("#lt-side"); if (!box) return;
+    const st = s.pl && s.pl.st;
+    box.classList.toggle("hidden", !show);
+    if (!show || !st) return;
+    const last = st.history[st.history.length - 1];
+    ["n", "e", "s", "w"].forEach((q) => $("#lt-side .tc." + q).replaceChildren());
+    last.cards.forEach((c, i) => {
+      const el = cardEl(c.suit, c.rank, "div");
+      el.classList.add("trick-card");
+      el.style.zIndex = String(i + 1);
+      if (c.seat === last.winner) { el.classList.add("winner"); el.style.zIndex = "9"; }
+      $("#lt-side " + TC(c.seat)).append(el);
+    });
+    $("#lt-side-head").innerHTML = "Senaste sticket (" + st.history.length + ") · <b>" + seatName[Engine.SEATS[last.winner]] + "</b> tog det";
   }
   function showLastTrick() {
     const st = s.pl && s.pl.st; if (!st || !st.history.length) return;
