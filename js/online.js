@@ -13,7 +13,7 @@
   const empty = () => Array(Challenge.N_DEALS).fill(null);
   const count = (r) => r.filter(Boolean).length;
 
-  let fs, db, uid, me = null, friends = [], starting = null, note = "";
+  let fs, db, uid, fbAuth, au, email = "", showLogin = false, me = null, friends = [], starting = null, note = "";
   const items = {}; // id → utmaning i samma form som de lokala
 
   /* Egna resultat sparas också på iPaden, så att de kan skickas om nätet saknas just då. */
@@ -30,9 +30,10 @@
         import("./firebase-config.js"), import(SDK + "firebase-app.js"), import(SDK + "firebase-auth.js"), import(SDK + "firebase-firestore.js")]);
       fs = store;
       const a = app.getApps()[0] || app.initializeApp(firebaseConfig);
-      const au = auth.getAuth(a);
+      fbAuth = auth; au = auth.getAuth(a);
       if (au.authStateReady) await au.authStateReady(); // behåll den sparade inloggningen
-      uid = (au.currentUser || (await auth.signInAnonymously(au)).user).uid;
+      const user = au.currentUser || (await auth.signInAnonymously(au)).user;
+      uid = user.uid; email = user.email || "";
       db = fs.getFirestore(a);
       const u = await fs.getDoc(fs.doc(db, "users", uid));
       if (u.exists()) listen(u.data());
@@ -127,6 +128,46 @@
     finally { busy = false; }
   }
 
+  /* ---------- Konto med e-post ----------
+     Det anonyma kontot kopplas till e-posten, så att uid, vänkod, vänner och utmaningar följer med. */
+  const ERR = {
+    "auth/email-already-in-use": "det finns redan ett konto med den adressen – välj Logga in",
+    "auth/invalid-email": "e-postadressen ser fel ut",
+    "auth/weak-password": "lösenordet behöver minst 6 tecken",
+    "auth/invalid-credential": "fel e-post eller lösenord",
+    "auth/too-many-requests": "för många försök, vänta en stund",
+    "auth/operation-not-allowed": "inloggning med e-post är inte påslagen i Firebase",
+  };
+  async function account(what, mail, pw) {
+    await start();
+    if (!mail) throw new Error("skriv din e-postadress");
+    if (what === "reset") {
+      await limit(fbAuth.sendPasswordResetEmail(au, mail));
+      note = "Om det finns ett konto får du ett mejl om nytt lösenord.";
+      return draw();
+    }
+    if (!pw) throw new Error("skriv ett lösenord");
+    if (what === "save") {
+      await limit(fbAuth.linkWithCredential(au.currentUser, fbAuth.EmailAuthProvider.credential(mail, pw)));
+      email = mail;
+      return draw();
+    }
+    await limit(fbAuth.signInWithEmailAndPassword(au, mail, pw));
+    location.reload(); // enklast: börja om som den inloggade spelaren
+  }
+  function accountHtml() {
+    if (email) return '<p class="note">Inloggad som ' + esc(email) + '</p><button type="button" class="ch-ghost" id="on-logout">Logga ut</button>';
+    const login = showLogin || !me;
+    if (!me && !showLogin) return '<button type="button" class="ch-ghost" id="on-showlogin">Jag har redan ett konto</button>';
+    return "<h3>" + (login ? "Logga in" : "Spara ditt konto") + "</h3>" +
+      (login ? "" : '<p class="note">Då behåller du vänkod, vänner och resultat även på en ny iPad.</p>') +
+      '<div class="field"><label for="on-mail">E-post</label><input id="on-mail" type="email" autocomplete="email" autocapitalize="off"></div>' +
+      '<div class="field"><label for="on-pw">Lösenord (minst 6 tecken)</label><input id="on-pw" type="password" autocomplete="' + (login ? "current-password" : "new-password") + '"></div>' +
+      '<div class="actions">' + (login
+        ? '<button type="button" class="ch-ghost" id="on-reset">Glömt lösenordet</button><button type="button" class="ch-ghost" id="on-hidelogin">Avbryt</button><button type="button" class="primary" id="on-login">Logga in</button>'
+        : '<button type="button" class="ch-ghost" id="on-showlogin">Jag har redan ett konto</button><button type="button" class="primary" id="on-save">Spara konto</button>') + "</div>";
+  }
+
   /* ---------- Utmana-sidan ---------- */
   const fmtLeft = (ms) => { const h = Math.floor(ms / 3600000); return h >= 1 ? h + " tim kvar" : Math.max(1, Math.ceil(ms / 60000)) + " min kvar"; };
   function row(c) {
@@ -161,6 +202,7 @@
         friends.map((f) => '<div class="ch-row"><div><b>' + esc(f.name) + '</b></div><div class="ch-row-btns"><button type="button" class="primary" data-ch="' + f.uid + '">Utmana</button></div></div>').join("") +
         '<div class="on-add"><div class="field"><label for="on-code">Lägg till en vän med vänkod</label><input id="on-code" maxlength="8" autocomplete="off" autocapitalize="characters"></div><button type="button" id="on-addbtn">Lägg till</button></div>';
     }
+    if (uid) h += accountHtml();
     if (note) h += '<p class="note warn-msg">' + esc(note) + "</p>";
     box.innerHTML = h;
     Object.keys(typed).forEach((id) => { const i = $("#" + id); if (i) i.value = typed[id]; });
@@ -183,7 +225,13 @@
   $("#utmana").addEventListener("click", async (e) => {
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
-    if (t.id === "on-create") {
+    const what = { "on-save": "save", "on-login": "login", "on-reset": "reset" }[t.id];
+    if (what) {
+      note = ""; t.disabled = true;
+      account(what, $("#on-mail").value.trim(), $("#on-pw").value).then(() => { t.disabled = false; }, (err) => { note = "Det gick inte: " + (ERR[err.code] || err.message); draw(); });
+    } else if (t.id === "on-showlogin" || t.id === "on-hidelogin") { showLogin = t.id === "on-showlogin"; note = ""; draw(); }
+    else if (t.id === "on-logout") fbAuth.signOut(au).then(() => location.reload(), fail("Kunde inte logga ut"));
+    else if (t.id === "on-create") {
       const name = $("#on-name").value.trim();
       if (!name) { note = "Skriv ditt namn."; return draw(); }
       note = ""; t.disabled = true;
