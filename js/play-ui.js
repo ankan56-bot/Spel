@@ -148,6 +148,7 @@
   }
   document.addEventListener("click", (e) => {
     if (justTapped) { justTapped = false; return; }
+    if (e.target.closest && e.target.closest("button, .card, .rchip, #trick-area")) return; // bara tryck på själva bordet fäller ihop
     if (!s.pl || !s.pl.st || s.pl.st.done) return;
     const st = s.pl.st;
     if (!document.querySelector(".sgroup.fan")) return;
