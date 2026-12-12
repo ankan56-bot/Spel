@@ -5,6 +5,118 @@
   {
    "id": "H13-1",
    "section": "H:13",
+   "board": 1,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "KQT4",
+     "H": "A93",
+     "D": "2",
+     "C": "KQJ83"
+    },
+    "E": {
+     "S": "63",
+     "H": "QJT4",
+     "D": "J854",
+     "C": "T54"
+    },
+    "S": {
+     "S": "AJ952",
+     "H": "75",
+     "D": "AQ63",
+     "C": "A6"
+    },
+    "W": {
+     "S": "87",
+     "H": "K862",
+     "D": "KT97",
+     "C": "972"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "7S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S8",
+   "answer": {
+    "contract": "7S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Ingen bjuder över eller dubblar, så Väst skall spela ut mot Syds kontrakt 7♠. I storslam räcker det med ett stick för straff. Därför skall Väst inte välja ett riskabelt utspel. En trumfhacka verkar lugnast."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 103,
+    "deal": 1,
+    "id": "D3-A3-1"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H13-2",
+   "section": "H:13",
    "board": 2,
    "dealer": "S",
    "vulnerability": "Okänd",
@@ -83,7 +195,111 @@
    }
   },
   {
-   "id": "H13-2",
+   "id": "H13-3",
+   "section": "H:13",
+   "board": 3,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "AJ93",
+     "H": "Q62",
+     "D": "T84",
+     "C": "AQ3"
+    },
+    "E": {
+     "S": "T52",
+     "H": "AT83",
+     "D": "A652",
+     "C": "75"
+    },
+    "S": {
+     "S": "KQ874",
+     "H": "KJ4",
+     "D": "3",
+     "C": "K982"
+    },
+    "W": {
+     "S": "6",
+     "H": "975",
+     "D": "KQJ97",
+     "C": "JT64"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DK",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Nord visar minimum och Nord har bara 13 hp. Då finns ingen slam. När också Öst passar, skall Väst spela ut mot Syds kontrakt 4♠. Väst spelar ut ♦K från sekvensen, och träkarlen läggs upp."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 103,
+    "deal": 3,
+    "id": "D3-A3-3"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H13-4",
    "section": "H:13",
    "board": 4,
    "dealer": "S",
@@ -179,7 +395,7 @@
    }
   },
   {
-   "id": "H13-3",
+   "id": "H13-5",
    "section": "H:13",
    "board": 5,
    "dealer": "N",
@@ -291,7 +507,7 @@
    }
   },
   {
-   "id": "H13-4",
+   "id": "H13-6",
    "section": "H:13",
    "board": 6,
    "dealer": "S",
@@ -387,7 +603,7 @@
    }
   },
   {
-   "id": "H13-5",
+   "id": "H13-7",
    "section": "H:13",
    "board": 7,
    "dealer": "S",
@@ -499,7 +715,7 @@
    }
   },
   {
-   "id": "H13-6",
+   "id": "H13-8",
    "section": "H:13",
    "board": 8,
    "dealer": "S",

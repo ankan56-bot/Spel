@@ -10,28 +10,148 @@
    "vulnerability": "Okänd",
    "hands": {
     "N": {
-     "S": "K62",
-     "H": "AKQ76",
-     "D": "3",
-     "C": "J973"
+     "S": "872",
+     "H": "QJ963",
+     "D": "T93",
+     "C": "AQ"
     },
     "E": {
-     "S": "5",
-     "H": "89",
-     "D": "467TQK",
-     "C": "26TK"
+     "S": "654",
+     "H": "K542",
+     "D": "K542",
+     "C": "64"
     },
     "S": {
-     "S": "A8743",
-     "H": "32",
-     "D": "852",
-     "C": "A84"
+     "S": "AK3",
+     "H": "7",
+     "D": "AQ86",
+     "C": "KJT52"
     },
     "W": {
      "S": "QJT9",
-     "H": "JT54",
-     "D": "AJ9",
-     "C": "Q5"
+     "H": "AT8",
+     "D": "J7",
+     "C": "9873"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SQ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "När Syd stoppar spadern verkar 3 sang vara rätt utgång. Tre pass följer, så Väst skall spela ut mot Syds kontrakt 3 sang. ♠D ser närliggande ut, eller hur!"
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 126,
+    "deal": 9,
+    "id": "D3-B6-9"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H16-2",
+   "section": "H:16",
+   "board": 11,
+   "dealer": "N",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "A72",
+     "H": "AQ743",
+     "D": "2",
+     "C": "KQT8"
+    },
+    "E": {
+     "S": "T6543",
+     "H": "82",
+     "D": "AJ93",
+     "C": "53"
+    },
+    "S": {
+     "S": "KQJ98",
+     "H": "K6",
+     "D": "765",
+     "C": "A42"
+    },
+    "W": {
+     "S": "",
+     "H": "JT95",
+     "D": "KQT84",
+     "C": "J976"
     }
    },
    "auction": [
@@ -53,7 +173,7 @@
     },
     {
      "seat": "N",
-     "call": "2S"
+     "call": "2C"
     },
     {
      "seat": "E",
@@ -61,19 +181,59 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "2D"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "6S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
-   "openingLead": "SQ",
+   "openingLead": "DK",
    "answer": {
-    "contract": "2S",
+    "contract": "6S",
     "declarer": "S",
     "explanation": "",
-    "play": "Trots att spader är trumf, spelar Väst ut ♠D. Det är ofta bra när man har styrka i alla sidofärger, som här. Dessutom är utspelet ofarligt, eftersom Väst har en tät sekvens."
+    "play": "När Nord hade två av de tre saknade essen, räknar Syd med att Öst–Väst bara får för sitt ess. Därför hoppar han till 6 spader. Alla passar, så Väst skall spela ut mot Syds kontrakt 6 spader. Väst spelar ut ♦K från den oäkta sekvensen."
    },
    "flags": {
     "rotatedToNS": false,
@@ -82,16 +242,16 @@
    },
    "source": {
     "file": "FunBridge",
-    "chapter": 130,
-    "deal": 9,
-    "id": "D3-B10-9"
+    "chapter": 126,
+    "deal": 11,
+    "id": "D3-B6-11"
    },
    "meta": {
     "question": null
    }
   },
   {
-   "id": "H16-2",
+   "id": "H16-3",
    "section": "H:16",
    "board": 12,
    "dealer": "S",
@@ -100,29 +260,237 @@
     "N": {
      "S": "K73",
      "H": "J73",
-     "D": "32",
-     "C": "KQT75"
+     "D": "JT",
+     "C": "AKJT7"
     },
     "E": {
-     "S": "T",
-     "H": "4568",
-     "D": "45JQK",
-     "C": "469"
+     "S": "T4",
+     "H": "QT864",
+     "D": "6542",
+     "C": "Q3"
     },
     "S": {
-     "S": "AQJ54",
-     "H": "9",
-     "D": "AT98",
-     "C": "AJ3"
+     "S": "AQ65",
+     "H": "A9",
+     "D": "AK983",
+     "C": "95"
     },
     "W": {
-     "S": "9862",
-     "H": "AKQT2",
-     "D": "76",
-     "C": "82"
+     "S": "J982",
+     "H": "K52",
+     "D": "Q7",
+     "C": "8642"
     }
    },
    "auction": [
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H2",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Alla färger utom hjärtern är naturligt bjudna av motståndarna. Då är det troligt att Öst–Västs bästa färg är hjärter. Väst spelar därför ut ♥2 enligt 1–3–5-regeln."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 126,
+    "deal": 12,
+    "id": "D3-B6-12"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H16-4",
+   "section": "H:16",
+   "board": 13,
+   "dealer": "N",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "AQT32",
+     "H": "T2",
+     "D": "AK92",
+     "C": "75"
+    },
+    "E": {
+     "S": "K864",
+     "H": "953",
+     "D": "J876",
+     "C": "T6"
+    },
+    "S": {
+     "S": "J9",
+     "H": "KQ7",
+     "D": "QT4",
+     "C": "AQ942"
+    },
+    "W": {
+     "S": "75",
+     "H": "AJ864",
+     "D": "53",
+     "C": "KJ83"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H4",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Med 14 hp mittemot Nords öppningsbud, och med bra håll i den objudna färgen, verkar 3 sang vara rätt slutbud. Syd har då ingen anledning att leta vidare. Ingen har något att tillägga, så Väst skall spela ut mot Syds kontrakt 3 sang. Med fem kort i den objudna färgen är ruter fyra ett givet val. Sedan läggs träkarlen upp."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 126,
+    "deal": 13,
+    "id": "D3-B6-13"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H16-5",
+   "section": "H:16",
+   "board": 14,
+   "dealer": "N",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "Q3",
+     "H": "AJ932",
+     "D": "74",
+     "C": "AQJ2"
+    },
+    "E": {
+     "S": "75",
+     "H": "QT87",
+     "D": "T865",
+     "C": "K84"
+    },
+    "S": {
+     "S": "AKJ92",
+     "H": "K4",
+     "D": "A2",
+     "C": "T973"
+    },
+    "W": {
+     "S": "T864",
+     "H": "65",
+     "D": "KQJ93",
+     "C": "65"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
     {
      "seat": "S",
      "call": "1S"
@@ -133,6 +501,22 @@
     },
     {
      "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
      "call": "2S"
     },
     {
@@ -141,7 +525,7 @@
     },
     {
      "seat": "S",
-     "call": "3H"
+     "call": "4S"
     },
     {
      "seat": "W",
@@ -149,27 +533,19 @@
     },
     {
      "seat": "N",
-     "call": "4S"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
-   "openingLead": "HA",
+   "openingLead": "DK",
    "answer": {
     "contract": "4S",
     "declarer": "S",
     "explanation": "",
-    "play": "Ingen bjuder över eller dubblar, så Väst skall spela ut mot slutbudet 4 spader. ♥E ser ganska självklart ut."
+    "play": "5 klöver är en möjlighet, men Syd föredrar att spela 4 spader med sju trumf – eftersom Syds spader är så stark. De sex spader som saknas sitter oftast 3–3 eller 4–2, så Syd kan för det mesta trumfa ut och ha spader kvar därefter. Alla passar, så Väst skall spela ut mot Syds kontrakt 4 spader. ♣K från den starka sekvensen är ett självklart val."
    },
    "flags": {
     "rotatedToNS": false,
@@ -178,9 +554,225 @@
    },
    "source": {
     "file": "FunBridge",
-    "chapter": 130,
-    "deal": 12,
-    "id": "D3-B10-12"
+    "chapter": 126,
+    "deal": 14,
+    "id": "D3-B6-14"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H16-6",
+   "section": "H:16",
+   "board": 15,
+   "dealer": "N",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "AJ",
+     "H": "AQ987",
+     "D": "87",
+     "C": "AKQJ"
+    },
+    "E": {
+     "S": "872",
+     "H": "JT43",
+     "D": "A65",
+     "C": "543"
+    },
+    "S": {
+     "S": "KQT96",
+     "H": "65",
+     "D": "J93",
+     "C": "T96"
+    },
+    "W": {
+     "S": "543",
+     "H": "K2",
+     "D": "KQT42",
+     "C": "872"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DK",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Nord har visat ungefär vad han har, och Syd nöjer sig med utgång. Då är det säkert lagom. Nord respekterar sin partner och passar. Också Öst passar. Sedan skall Väst spela ut. Han väljer ♣K från den oäkta sekvensen."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 126,
+    "deal": 15,
+    "id": "D3-B6-15"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H16-7",
+   "section": "H:16",
+   "board": 16,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "KQ543",
+     "H": "97",
+     "D": "J74",
+     "C": "KQ5"
+    },
+    "E": {
+     "S": "J762",
+     "H": "A53",
+     "D": "A852",
+     "C": "T7"
+    },
+    "S": {
+     "S": "9",
+     "H": "KJT864",
+     "D": "K9",
+     "C": "A642"
+    },
+    "W": {
+     "S": "AT8",
+     "H": "Q2",
+     "D": "QT63",
+     "C": "J983"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "D6",
+   "answer": {
+    "contract": "2H",
+    "declarer": "S",
+    "explanation": "",
+    "play": "När Syd visar sexkorts hjärter, är den färgen gemensam. Men med bara 11 hp mittemot ett minimalt öppningsbud, är det mindre troligt att utgång går hem. Därför passar Nord och nöjer sig med ett delkontrakt. Östs pass avslutar budgivningen. Då skall Väst spela ut mot Syds kontrakt 2 hjärter. Rutern är den enda färg som inte bjudits naturligt, så Väst startar med ♦6 enligt 1–3–5-regeln."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 126,
+    "deal": 16,
+    "id": "D3-B6-16"
    },
    "meta": {
     "question": null

@@ -5,6 +5,98 @@
   {
    "id": "H11-1",
    "section": "H:11",
+   "board": 1,
+   "dealer": "E",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "Q8742",
+     "H": "2",
+     "D": "A874",
+     "C": "J76"
+    },
+    "E": {
+     "S": "K63",
+     "H": "Q876",
+     "D": "T32",
+     "C": "QT3"
+    },
+    "S": {
+     "S": "AJ",
+     "H": "AJT953",
+     "D": "65",
+     "C": "AK2"
+    },
+    "W": {
+     "S": "T95",
+     "H": "K4",
+     "D": "KQJ9",
+     "C": "9854"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DK",
+   "answer": {
+    "contract": "3H",
+    "declarer": "S",
+    "explanation": "",
+    "play": "♦K från sekvensen är ett utmärkt utspel."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 101,
+    "deal": 1,
+    "id": "D3-A1-1"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H11-2",
+   "section": "H:11",
    "board": 3,
    "dealer": "S",
    "vulnerability": "Okänd",
@@ -83,7 +175,191 @@
    }
   },
   {
-   "id": "H11-2",
+   "id": "H11-3",
+   "section": "H:11",
+   "board": 4,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "5",
+     "H": "874",
+     "D": "KQJ43",
+     "C": "AQ65"
+    },
+    "E": {
+     "S": "K8",
+     "H": "K53",
+     "D": "T987",
+     "C": "J942"
+    },
+    "S": {
+     "S": "QJT9763",
+     "H": "A62",
+     "D": "A5",
+     "C": "T"
+    },
+    "W": {
+     "S": "A42",
+     "H": "QJT9",
+     "D": "62",
+     "C": "K873"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HQ",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Alla passar och sedan är det Västs utspel mot kontraktet 4♠. Hjärter är den objudna färgen, och där har Väst en sekvens. Då blir utspelet lätt: ♥D. Syd har förvisso håll i den objudna färgen, men med så svitad fördelning och en lång, stark färg är ett trumfkontrakt att föredra. För att riktigt understryka att spadern duger som trumf även utan stöd, hoppar Syd till 4♠."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 101,
+    "deal": 4,
+    "id": "D3-A1-4"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H11-4",
+   "section": "H:11",
+   "board": 5,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "K852",
+     "H": "72",
+     "D": "KQJ",
+     "C": "K543"
+    },
+    "E": {
+     "S": "QT3",
+     "H": "6",
+     "D": "8743",
+     "C": "QJT98"
+    },
+    "S": {
+     "S": "AJ964",
+     "H": "84",
+     "D": "A52",
+     "C": "A76"
+    },
+    "W": {
+     "S": "7",
+     "H": "AKQJT953",
+     "D": "T96",
+     "C": "2"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "4H"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HA",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Väst spelar ut ♥A, och träkarlen läggs upp. För det första är det inte säkert att 4♠ kommer att gå hem. Nords 4♠-bud var ju bjudet under press, och det är möjligt att han inte riktigt hade till sitt bud."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 101,
+    "deal": 5,
+    "id": "D3-A1-5"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H11-5",
    "section": "H:11",
    "board": 6,
    "dealer": "S",
@@ -163,7 +439,7 @@
    }
   },
   {
-   "id": "H11-3",
+   "id": "H11-6",
    "section": "H:11",
    "board": 7,
    "dealer": "N",
@@ -253,6 +529,106 @@
     "chapter": 101,
     "deal": 7,
     "id": "D3-A1-7"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H11-7",
+   "section": "H:11",
+   "board": 8,
+   "dealer": "W",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "QT85",
+     "H": "A3",
+     "D": "J542",
+     "C": "976"
+    },
+    "E": {
+     "S": "632",
+     "H": "K9852",
+     "D": "AT7",
+     "C": "T3"
+    },
+    "S": {
+     "S": "AKJ74",
+     "H": "64",
+     "D": "Q63",
+     "C": "AKQ"
+    },
+    "W": {
+     "S": "9",
+     "H": "QJT7",
+     "D": "K98",
+     "C": "J8542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "HQ",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Väst spelar ut ♥D från sekvensen. Med 20 hp mittemot Nords 6–9 hp räcker styrkan till utgång. Inte mycket att fundera på då! Tre pass följer. Sedan skall Väst spela ut mot slutbudet 4♠. Väst spelar ut ♥D från sekvensen."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 101,
+    "deal": 8,
+    "id": "D3-A1-8"
    },
    "meta": {
     "question": null
