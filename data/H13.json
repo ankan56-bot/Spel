@@ -1,0 +1,590 @@
+{
+ "section": "H:13",
+ "source": "FunBridge",
+ "deals": [
+  {
+   "id": "H13-1",
+   "section": "H:13",
+   "board": 2,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "8",
+     "H": "K98632",
+     "D": "54",
+     "C": "KJ54"
+    },
+    "E": {
+     "S": "KT942",
+     "H": "JT",
+     "D": "A632",
+     "C": "A3"
+    },
+    "S": {
+     "S": "Q53",
+     "H": "AQ54",
+     "D": "KT9",
+     "C": "QT2"
+    },
+    "W": {
+     "S": "AJ76",
+     "H": "7",
+     "D": "QJ87",
+     "C": "9876"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DQ",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Väst startar med ♦D, högsta kortet från två intilliggande."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 103,
+    "deal": 2,
+    "id": "D3-A3-2"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H13-2",
+   "section": "H:13",
+   "board": 4,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "KT74",
+     "H": "AT94",
+     "D": "73",
+     "C": "AK2"
+    },
+    "E": {
+     "S": "8",
+     "H": "752",
+     "D": "A842",
+     "C": "QJT74"
+    },
+    "S": {
+     "S": "AQ32",
+     "H": "KQJ63",
+     "D": "95",
+     "C": "85"
+    },
+    "W": {
+     "S": "J965",
+     "H": "8",
+     "D": "KQJT6",
+     "C": "963"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DK",
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Väst spelar ut ♦K från sekvensen, och träkarlen läggs upp. Nord bjuder 4♥. Syd har minimal styrka och ingen kortfärg. Då kan det inte finnas slam när också Nord har minimum för sitt första bud. Utgång får räcka."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 103,
+    "deal": 4,
+    "id": "D3-A3-4"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H13-3",
+   "section": "H:13",
+   "board": 5,
+   "dealer": "N",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "J9862",
+     "H": "A842",
+     "D": "",
+     "C": "A653"
+    },
+    "E": {
+     "S": "3",
+     "H": "JT965",
+     "D": "AQJ72",
+     "C": "87"
+    },
+    "S": {
+     "S": "AKQT75",
+     "H": "K3",
+     "D": "T6",
+     "C": "KQ2"
+    },
+    "W": {
+     "S": "4",
+     "H": "Q7",
+     "D": "K98543",
+     "C": "JT94"
+    }
+   },
+   "auction": [
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "7S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "CJ",
+   "answer": {
+    "contract": "7S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Nord har precis vad han lovat, så Syd ser att spelet kommer att gå snabbt. När Nord hade de två saknade essen, vore det bra konstigt om inte 7♠ skulle gå hem. Ruterhackorna kan ju stjälas på Nords hand, och essen tar hand om ♥3 och ♣2."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 103,
+    "deal": 5,
+    "id": "D3-A3-5"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H13-4",
+   "section": "H:13",
+   "board": 6,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "JT32",
+     "H": "AQ9",
+     "D": "J8",
+     "C": "KQJ4"
+    },
+    "E": {
+     "S": "7",
+     "H": "J72",
+     "D": "T9642",
+     "C": "AT82"
+    },
+    "S": {
+     "S": "AK654",
+     "H": "K54",
+     "D": "KQ53",
+     "C": "3"
+    },
+    "W": {
+     "S": "Q98",
+     "H": "T863",
+     "D": "A7",
+     "C": "9765"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "H6",
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Väst väljer att spela ut ♥6, enligt 1–3–5-regeln. Syd har visserligen 17 hp och fina honnörer, men när Nord bjuder 4♠ och varnar för slam inser Syd att det krävs mer än så här för att bjuda vidare. Pass, därför."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 103,
+    "deal": 6,
+    "id": "D3-A3-6"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H13-5",
+   "section": "H:13",
+   "board": 7,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "876",
+     "H": "KJ95",
+     "D": "KT",
+     "C": "AKQ9"
+    },
+    "E": {
+     "S": "AJT53",
+     "H": "74",
+     "D": "J96",
+     "C": "852"
+    },
+    "S": {
+     "S": "9",
+     "H": "AQT832",
+     "D": "AQ5",
+     "C": "T73"
+    },
+    "W": {
+     "S": "KQ42",
+     "H": "6",
+     "D": "87432",
+     "C": "J64"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "6H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SK",
+   "answer": {
+    "contract": "6H",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Väst spelar ut ♠K, högsta kortet från två intilliggande honnörer. Syd har två ess, så motspelarna har ett ess. Nord hoppas att det esset är det enda stick de får och bjuder 6♥."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 103,
+    "deal": 7,
+    "id": "D3-A3-7"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H13-6",
+   "section": "H:13",
+   "board": 8,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "8",
+     "H": "Q",
+     "D": "JT6542",
+     "C": "QJ763"
+    },
+    "E": {
+     "S": "K732",
+     "H": "KJ6543",
+     "D": "7",
+     "C": "T9"
+    },
+    "S": {
+     "S": "AJ65",
+     "H": "98",
+     "D": "AKQ83",
+     "C": "A8"
+    },
+    "W": {
+     "S": "QT94",
+     "H": "AT72",
+     "D": "9",
+     "C": "K542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "S9",
+   "answer": {
+    "contract": "5D",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Alla passar och sedan skall Väst spela ut mot Syds kontrakt 5♦. Väst startar med ♠9, tredje kortet uppifrån från mellansekevensen, och träkarlen läggs upp."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 103,
+    "deal": 8,
+    "id": "D3-A3-8"
+   },
+   "meta": {
+    "question": null
+   }
+  }
+ ]
+}

@@ -22,7 +22,9 @@ function pickTexts(comments) {
   return { question: (bid[0] || {}).question || null, bid: longest(bid), play: longest(play) };
 }
 
+// Givar med fältet "group" (t.ex. Del 3) bildar egna kapitel efter de vanliga; chapter används då bara för ordningen.
 const chapters = [...new Set(J.deals.map((d) => d.chapter))].sort((a, b) => a - b);
+const labelOf = (ch) => (J.deals.find((d) => d.chapter === ch && d.group) || {}).group || `Kapitel ${ch}`;
 const sizes = [], topics = [];
 chapters.forEach((ch, i) => {
   const n = i + 1;
@@ -43,7 +45,7 @@ chapters.forEach((ch, i) => {
     };
   });
   fs.writeFileSync(path.join(OUT, `H${n}.json`), JSON.stringify({ section: `H:${n}`, source: "FunBridge", deals }, null, 1) + "\n");
-  sizes.push(deals.length); topics.push(`Kapitel ${ch}`);
+  sizes.push(deals.length); topics.push(labelOf(ch));
   console.log(`H${n}.json: kapitel ${ch}, ${deals.length} givar`);
 });
 console.log(`\n{name:"FunBridge",prefix:"H",sizes:${JSON.stringify(sizes)},topics:${JSON.stringify(topics)}}`);
