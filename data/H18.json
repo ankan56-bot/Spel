@@ -1,0 +1,550 @@
+{
+ "section": "H:18",
+ "source": "FunBridge",
+ "deals": [
+  {
+   "id": "H18-1",
+   "section": "H:18",
+   "board": 11,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "Q",
+     "H": "AJT8",
+     "D": "9865",
+     "C": "KJ65"
+    },
+    "E": {
+     "S": "65432",
+     "H": "Q73",
+     "D": "A4",
+     "C": "T74"
+    },
+    "S": {
+     "S": "AK",
+     "H": "952",
+     "D": "QJT32",
+     "C": "AQ3"
+    },
+    "W": {
+     "S": "JT987",
+     "H": "K64",
+     "D": "K7",
+     "C": "982"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SJ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "När Syd saknar fyrkorts högfärger, vet Nord att minst en av lågfärgerna är gemensam. Men då fem i lågfärg är den utgång som har lägst prioritet, föredrar Nord att hoppa till 3 sang. Ingen har något att tillägga. Väst skall därmed spela ut mot Syds 3 sang. ♠kn från sekvensen ser ut som ett gott val."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 128,
+    "deal": 11,
+    "id": "D3-B8-11"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H18-2",
+   "section": "H:18",
+   "board": 12,
+   "dealer": "W",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "43",
+     "H": "AK",
+     "D": "QJT962",
+     "C": "A65"
+    },
+    "E": {
+     "S": "95",
+     "H": "T9853",
+     "D": "A8",
+     "C": "QJ93"
+    },
+    "S": {
+     "S": "AK2",
+     "H": "Q762",
+     "D": "75",
+     "C": "KT87"
+    },
+    "W": {
+     "S": "QJT876",
+     "H": "J4",
+     "D": "K43",
+     "C": "42"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "2S"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "SQ",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": "Med inklivet 3 ruter har Nord visat en bra färg och styrka för ett normalt öppningsbud. Med 12 hp och dubbelhåll i Västs färg är 3 sang Syds naturliga val. Tre pass följer, så budgivningen är slut. Väst skall spela ut mot Syds kontrakt 3 sang. Väst spelar ut ♠D från sekvensen."
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 128,
+    "deal": 12,
+    "id": "D3-B8-12"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H18-3",
+   "section": "H:18",
+   "board": 13,
+   "dealer": "W",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "9",
+     "H": "T932",
+     "D": "AKQ",
+     "C": "Q9873"
+    },
+    "E": {
+     "S": "763",
+     "H": "QJ",
+     "D": "76542",
+     "C": "642"
+    },
+    "S": {
+     "S": "AKT8",
+     "H": "65",
+     "D": "J98",
+     "C": "AJT5"
+    },
+    "W": {
+     "S": "QJ542",
+     "H": "AK874",
+     "D": "T3",
+     "C": "K"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1S"
+    },
+    {
+     "seat": "N",
+     "call": "Double"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": null,
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": ""
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 128,
+    "deal": 13,
+    "id": "D3-B8-13"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H18-4",
+   "section": "H:18",
+   "board": 14,
+   "dealer": "W",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "J987",
+     "H": "AK64",
+     "D": "3",
+     "C": "KQJ5"
+    },
+    "E": {
+     "S": "345",
+     "H": "Q952",
+     "D": "74",
+     "C": "A643"
+    },
+    "S": {
+     "S": "AKT",
+     "H": "JT8",
+     "D": "AJ8",
+     "C": "T987"
+    },
+    "W": {
+     "S": "Q62",
+     "H": "73",
+     "D": "KQT9652",
+     "C": "2"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "3D"
+    },
+    {
+     "seat": "N",
+     "call": "Double"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "DK",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": ""
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 128,
+    "deal": 14,
+    "id": "D3-B8-14"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H18-5",
+   "section": "H:18",
+   "board": 15,
+   "dealer": "E",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "Q7",
+     "H": "AT52",
+     "D": "932",
+     "C": "AJ86"
+    },
+    "E": {
+     "S": "AJT84",
+     "H": "73",
+     "D": "K87",
+     "C": "Q52"
+    },
+    "S": {
+     "S": "K932",
+     "H": "KQJ",
+     "D": "A4",
+     "C": "KT97"
+    },
+    "W": {
+     "S": "65",
+     "H": "9864",
+     "D": "QJT65",
+     "C": "43"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": null,
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": ""
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 128,
+    "deal": 15,
+    "id": "D3-B8-15"
+   },
+   "meta": {
+    "question": null
+   }
+  },
+  {
+   "id": "H18-6",
+   "section": "H:18",
+   "board": 16,
+   "dealer": "S",
+   "vulnerability": "Okänd",
+   "hands": {
+    "N": {
+     "S": "AJ",
+     "H": "T42",
+     "D": "65",
+     "C": "AK5432"
+    },
+    "E": {
+     "S": "K43",
+     "H": "K976",
+     "D": "J83",
+     "C": "QT8"
+    },
+    "S": {
+     "S": "Q65",
+     "H": "A83",
+     "D": "AK742",
+     "C": "76"
+    },
+    "W": {
+     "S": "T9872",
+     "H": "QJ5",
+     "D": "QT9",
+     "C": "J9"
+    }
+   },
+   "auction": [
+    {
+     "seat": "S",
+     "call": "1D"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "openingLead": "ST",
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "",
+    "play": ""
+   },
+   "flags": {
+    "rotatedToNS": false,
+    "noAuction": false,
+    "misprintCorrected": false
+   },
+   "source": {
+    "file": "FunBridge",
+    "chapter": 128,
+    "deal": 16,
+    "id": "D3-B8-16"
+   },
+   "meta": {
+    "question": null
+   }
+  }
+ ]
+}
