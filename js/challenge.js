@@ -88,6 +88,12 @@
     remove(id) { const o = this.all(); delete o[id]; try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} },
   };
   api.Store = Store;
+  /* Utmaningar mot en annan iPad (js/online.js) ligger på servern, inte i localStorage. */
+  api.remote = null;
+  Object.assign(api, { showPass: (id) => showPass(id), showResult: (id) => showResult(id), showHub: (m) => showHub(m), pickDeals: () => pickDeals(), nextIndex: (c, p) => nextIndex(c, p) });
+  const localGet = Store.get.bind(Store), localPut = Store.put.bind(Store);
+  Store.get = (id) => (api.remote && api.remote.get(id)) || localGet(id);
+  Store.put = (c) => (c.mode === "online" && api.remote ? api.remote.put(c) : localPut(c));
 
   /* ---------- Hjälpare ---------- */
   const $ = (q) => document.querySelector(q);
@@ -189,6 +195,7 @@
       return '<button class="ch-row ch-histrow" data-show="' + c.id + '"><span class="hd">' + fmtDate(c.finished || c.created) + '</span><span class="hn' + (sm.winner === 0 ? " win" : "") + '">' + esc(c.players[0].name) + '</span><span class="hs">' + sm.pa + " – " + sm.pb + '</span><span class="hn' + (sm.winner === 1 ? " win" : "") + '">' + esc(c.players[1].name) + '</span><span class="hgo">›</span></button>';
     }).join("") : "";
     root.page("utmana");
+    if (api.remote) api.remote.hubOpened();
   }
   $("#ch-back").onclick = () => root.page("home");
   $("#ch-new").onclick = async () => {
@@ -216,9 +223,11 @@
   function showPass(id) {
     const ch = Store.get(id); if (!ch) return showHub();
     if (ch.status === "done") return showResult(id);
+    if (ch.mode === "online" && nextIndex(ch, ch.turn) < 0) return showHub();
     const p = ch.turn, me = ch.players[p].name, other = ch.players[1 - p].name, i = nextIndex(ch, p);
     let h;
     if (i > 0) h = "<h2>" + esc(me) + " fortsätter</h2><p>Giv " + (i + 1) + " av " + N_DEALS + ".</p>";
+    else if (ch.mode === "online") h = "<h2>Du mot " + esc(other) + "</h2><p>Du spelar " + N_DEALS + " givar som Syd. Datorn är partner och motspelare.</p><p>" + esc(other) + " spelar samma givar på sin egen iPad.</p>";
     else if (p === 0) h = "<h2>" + esc(me) + " börjar</h2><p>Du spelar " + N_DEALS + " givar som Syd. Datorn är partner och motspelare.</p><p>Sedan spelar " + esc(other) + " samma givar, och ni jämförs giv för giv i IMP.</p>";
     else h = '<p class="pass-done">' + esc(other) + " är klar!</p><h2>Lämna över till " + esc(me) + "</h2><p>" + esc(other) + " ska inte titta. " + esc(me) + " spelar nu samma " + N_DEALS + " givar.</p>";
     $("#ch-pass-text").innerHTML = h;
@@ -272,15 +281,21 @@
     cur.done = true; clearInterval(timer);
     res.bids = s.bids.map((b) => b.call);
     res.score = nsScore(ch.deals[cur.i], res);
+    res.at = Date.now();
     ch.results[cur.p][cur.i] = res;
     const more = nextIndex(ch, cur.p) >= 0;
-    if (!more) {
+    const online = ch.mode === "online";
+    if (!more && online) {
+      const both = nextIndex(ch, 1 - cur.p) < 0;
+      ch.status = both ? "done" : "waiting";
+      if (both) ch.finished = Date.now();
+    } else if (!more) {
       if (cur.p === 0) { ch.turn = 1; ch.status = "p2"; }
       else { ch.status = "done"; ch.finished = Date.now(); }
     }
     Store.put(ch);
     const nb = $("#ch-next");
-    nb.textContent = more ? "Nästa giv →" : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
+    nb.textContent = more ? "Nästa giv →" : online ? (ch.status === "done" ? "Se resultatet →" : "Klar – skicka →") : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
     nb.classList.remove("hidden");
     if (res.call === "PASS") $("#play-note").textContent = "Alla passade – 0 poäng.";
     const pm = $("#play-msg");
@@ -292,6 +307,7 @@
     $("#ch-next").classList.add("hidden");
     if (!ch) return showHub();
     if (ch.status === "done") { leaveChallenge(true); return showResult(id); }
+    if (ch.mode === "online" && nextIndex(ch, cur.p) < 0) { const other = ch.players[1 - cur.p].name; leaveChallenge(true); return showHub("Klart! Resultatet visas när " + other + " har spelat."); }
     if (ch.turn !== cur.p) { leaveChallenge(true); return showPass(id); }
     playChallenge(id);
   };
@@ -336,6 +352,7 @@
     }).join("");
     $("#ch-res-body").innerHTML = head + cols + body;
     $("#ch-res-body").dataset.id = id;
+    $("#ch-again").classList.toggle("hidden", ch.mode === "online");
     root.page("ch-result");
   }
   $("#ch-res-back").onclick = () => showHub();
@@ -346,6 +363,7 @@
   };
   $("#ch-rematch").onclick = () => {
     const ch = Store.get($("#ch-res-body").dataset.id); if (!ch) return;
+    if (ch.mode === "online") return api.remote.rematch(ch);
     $("#ch-p1").value = ch.players[0].name; $("#ch-p2").value = ch.players[1].name;
     showHub(); $("#ch-new").click();
   };

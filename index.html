@@ -315,6 +315,7 @@ html,body{touch-action:manipulation}
 body.solo #players .choice-grid:not(.seat-grid),body.solo #players .panel>h2:first-child{display:none}
 body.solo #roomline{display:none}
 /* Utmana */
+.on-code{font:800 1.6rem/1.2 ui-monospace,monospace;letter-spacing:.12em;color:#ffe7a6}.on-add{display:flex;gap:10px;align-items:flex-end;margin-top:8px}.on-add .field{flex:1;margin:0}
 .ch-head{display:flex;align-items:center;gap:16px;margin-bottom:12px}.ch-head .page-title{margin:0}
 #utmana .panel,#ch-result .panel{width:min(820px,94vw);margin:0 auto 14px}
 .ch-names{display:flex;align-items:flex-end;gap:14px}.ch-names .field{flex:1}.ch-vs{padding-bottom:14px;opacity:.7}
@@ -359,7 +360,8 @@ body.challenge .auction-call.c-bad .suit-symbol.red{color:var(--card-red)!import
 <div id="home-room" class="hidden"><button id="room-back" class="th-back home-back" type="button">← Tillbaka</button><section class="panel"><div class="field"><label for="room">Rumskod</label><input id="room" placeholder="T.EX. SKVIS 47" maxlength="12" autocomplete="off"></div><div class="field"><label for="name">Namn (valfritt)</label><input id="name" placeholder="Ditt namn" maxlength="24"></div><div class="actions"><button id="make">Skapa ny kod</button><button id="qr-btn">Bjud in med QR-kod</button><button id="join" class="primary">Anslut</button></div><p id="home-msg" class="note">Skriv samma rumskod på enheterna för att spela tillsammans.</p></section></div>
 </section>
 <section id="utmana" class="wrap hidden"><div class="ch-head"><button id="ch-back" class="th-back" type="button">← Tillbaka</button><h1 class="page-title">Utmana</h1></div>
-<section class="panel ch-newbox"><h2>Ny utmaning på samma iPad</h2><p class="note">Ni spelar samma 6 givar efter varandra som Syd. Datorn är partner och motspelare. Sedan jämförs ni giv för giv i IMP.</p><div class="ch-names"><div class="field"><label for="ch-p1">Spelare 1</label><input id="ch-p1" maxlength="20" autocomplete="off" placeholder="Namn"></div><span class="ch-vs">mot</span><div class="field"><label for="ch-p2">Spelare 2</label><input id="ch-p2" maxlength="20" autocomplete="off" placeholder="Namn"></div></div><div class="actions"><button id="ch-new" class="primary" type="button">Starta utmaningen</button></div><p id="ch-msg" class="note warn-msg"></p><p class="note soon">Kommer snart: utmana vänner på andra iPads, när servern är klar.</p></section>
+<section class="panel ch-newbox"><h2>Ny utmaning på samma iPad</h2><p class="note">Ni spelar samma 6 givar efter varandra som Syd. Datorn är partner och motspelare. Sedan jämförs ni giv för giv i IMP.</p><div class="ch-names"><div class="field"><label for="ch-p1">Spelare 1</label><input id="ch-p1" maxlength="20" autocomplete="off" placeholder="Namn"></div><span class="ch-vs">mot</span><div class="field"><label for="ch-p2">Spelare 2</label><input id="ch-p2" maxlength="20" autocomplete="off" placeholder="Namn"></div></div><div class="actions"><button id="ch-new" class="primary" type="button">Starta utmaningen</button></div><p id="ch-msg" class="note warn-msg"></p></section>
+<section id="on-friends" class="panel"></section><section id="on-list" class="panel ch-list"></section><section id="on-stats" class="panel ch-list"></section>
 <section id="ch-open" class="panel ch-list"></section><section id="ch-stats" class="panel ch-list"></section><section id="ch-hist" class="panel ch-list"></section></section>
 <section id="ch-pass" class="wrap hidden"><div class="pass-card"><div id="ch-pass-text"></div><button id="ch-go" class="primary" type="button">Börja</button><button id="ch-pass-back" class="ch-ghost" type="button">Tillbaka till Utmana</button></div></section>
 <section id="ch-result" class="wrap hidden"><div class="ch-head"><button id="ch-res-back" class="th-back" type="button">← Utmana</button><h1 class="page-title">Resultat</h1></div><div id="ch-res-body" class="panel res-panel"></div><div class="actions res-actions"><button id="ch-again" type="button">Spela om samma givar</button><button id="ch-rematch" class="primary" type="button">Utmana på nytt</button></div></section>
@@ -401,21 +403,21 @@ const Full=(function(){
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
 <script>/* Ingen zoom vid dubbeltryck eller nypning (iPad) */(function(){let last=0;document.addEventListener("touchend",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select"))return;const now=Date.now();if(now-last<350){e.preventDefault();if(t&&t.click&&t.closest&&t.closest("button,.card"))t.closest("button,.card").click()}last=now},{passive:false});["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false})})();</script>
-<script src="./js/engine.js?v=2026-12-12a"></script>
-<script src="./js/dds.js?v=2026-12-12a"></script>
-<script src="./js/sync.js?v=2026-12-12a"></script>
-<script src="./js/qr.js?v=2026-12-12a"></script>
-<script src="./js/deal-rotate.js?v=2026-12-12a"></script>
-<script src="./js/play-rules.js?v=2026-12-12a"></script>
-<script src="./js/bid/core.js?v=2026-12-12a"></script>
-<script src="./js/bid/delar.js?v=2026-12-12a"></script>
-<script src="./js/bid/bas.js?v=2026-12-12a"></script>
-<script src="./js/bid/noder.js?v=2026-12-12a"></script>
-<script src="./js/bid/slam.js?v=2026-12-12a"></script>
-<script src="./js/bid/malval.js?v=2026-12-12a"></script>
-<script src="./js/bid/stord.js?v=2026-12-12a"></script>
-<script src="./js/bid/mothand.js?v=2026-12-12a"></script>
-<script src="./js/bid/ostord.js?v=2026-12-12a"></script>
+<script src="./js/engine.js?v=2026-12-12b"></script>
+<script src="./js/dds.js?v=2026-12-12b"></script>
+<script src="./js/sync.js?v=2026-12-12b"></script>
+<script src="./js/qr.js?v=2026-12-12b"></script>
+<script src="./js/deal-rotate.js?v=2026-12-12b"></script>
+<script src="./js/play-rules.js?v=2026-12-12b"></script>
+<script src="./js/bid/core.js?v=2026-12-12b"></script>
+<script src="./js/bid/delar.js?v=2026-12-12b"></script>
+<script src="./js/bid/bas.js?v=2026-12-12b"></script>
+<script src="./js/bid/noder.js?v=2026-12-12b"></script>
+<script src="./js/bid/slam.js?v=2026-12-12b"></script>
+<script src="./js/bid/malval.js?v=2026-12-12b"></script>
+<script src="./js/bid/stord.js?v=2026-12-12b"></script>
+<script src="./js/bid/mothand.js?v=2026-12-12b"></script>
+<script src="./js/bid/ostord.js?v=2026-12-12b"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game","utmana","ch-pass","ch-result"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -716,4 +718,4 @@ function requestCatchUp(){if(s.count<2||!s.deal||!s.linked)return;const pc=windo
 Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bids.length>m.bids)Sync.send("have",{deal:m.deal,calls:s.bids.map(b=>b.call)});if(window.sendPlaysFrom)window.sendPlaysFrom(Math.max(0,m.plays),m.plays>=0)});
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){if(seatOwner(auctionSeat())!=="peer")break;const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
-<script src="./js/play-ui.js?v=2026-12-12a"></script><script src="./js/challenge.js?v=2026-12-12a"></script><div class="build" id="build">v2026-12-12a</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-12b"></script><script src="./js/challenge.js?v=2026-12-12b"></script><script src="./js/online.js?v=2026-12-12b"></script><div class="build" id="build">v2026-12-12b</div></body></html>
