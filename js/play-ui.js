@@ -113,7 +113,7 @@
     if (tag !== "div") b.type = "button";
     b.className = "card" + (isRed(suit) ? " red" : "") + (suit === 1 || suit === 3 ? " gray-suit" : "");
     const g = glyph(suit);
-    if ("AKQJ".includes(rankLabel(rank))) b.classList.add("fc", "fc-" + rankLabel(rank) + "CDHS"[suit]);
+    if ("AKQJ".includes(rankLabel(rank))) b.classList.add("fc", "fc-" + rankLabel(rank) + "SHDC"[suit]);
     b.innerHTML = '<span class="r">' + rankLabel(rank) + '</span><span class="s">' + g + '</span><span class="pip">' + g + "</span>";
     b.setAttribute("aria-label", rankLabel(rank) + " " + g);
     return b;
@@ -293,13 +293,16 @@
       }
       return d;
     };
-    const mid = document.createElement("div"); mid.className = "ah ah-mid"; mid.id = "ah-mid";
-    box.append(cell("ah-n", "N"), cell("ah-w", "W"), mid, cell("ah-e", "E"), cell("ah-s", "S"));
+    const mid = document.createElement("div"); mid.className = "ah-cap"; mid.id = "ah-mid";
+    box.append(cell("ah-n", "N"), cell("ah-w", "W"), cell("ah-e", "E"), cell("ah-s", "S"), mid);
     syncAnalysisCenter();
   }
   function syncAnalysisCenter() {
     const mid = $("#ah-mid"), c = $("#center-result"); if (!mid || !c) return;
-    mid.innerHTML = c.classList.contains("hidden") ? "" : c.innerHTML;
+    const res = c.classList.contains("hidden") ? "" : c.innerHTML.replace(/<small>/g, " <small>");
+    const vul = s.deal ? (s.deal.realVul || s.deal.vulnerability) : "";
+    const info = s.deal && vul !== "Okänd" ? '<span class="ah-info">Zon ' + vul + " · giv " + seatName[s.deal.dealer] + "</span>" : "";
+    mid.innerHTML = res + info;
   }
   (function () {
     const c = $("#center-result"); if (!c || typeof MutationObserver === "undefined") return;
@@ -880,6 +883,7 @@
     ["east", "west"].forEach((p) => { $("#" + p + "-hand").replaceChildren(); $("#" + p + "-hand").classList.remove("mini-hand"); const d = document.querySelector(".dummy." + p); d.classList.remove("show-hand"); });
     if (wasPlaying || wasRevealed) ["north", "south"].forEach((p) => $("#" + p + "-hand").replaceChildren());
     rot = 0;
+    fan = null; armed = null;
   }
 
   document.addEventListener("click", (e) => {

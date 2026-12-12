@@ -385,11 +385,11 @@ body.challenge .auction-call.c-bad .suit-symbol.red{color:var(--card-red)!import
 /* Analyssida: bordet ersätts av fyra kompakta händer uppe till vänster, resten av sidan är analys. Allt ryms på en iPad-sida. */
 .analysis-hands{display:none}
 #game.analysis .table-area,#game.analysis .lt-side{display:none!important}
-#game.analysis .analysis-hands{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,auto);gap:6px;align-self:start}
+#game.analysis .analysis-hands{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;grid-template-rows:auto auto auto;gap:6px;align-self:start}
 .ah{background:rgba(6,37,30,.55);border:1px solid rgba(210,180,90,.28);border-radius:12px;padding:6px 9px;min-width:0}
 .ah.decl{border-color:var(--brass);box-shadow:0 0 0 1px rgba(210,180,90,.3)}
-.ah-n{grid-column:2;grid-row:1}.ah-w{grid-column:1;grid-row:2}.ah-mid{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:.9rem;line-height:1.3;padding:4px}.ah-e{grid-column:3;grid-row:2}.ah-s{grid-column:2;grid-row:3}
-.ah-mid .cr-head{font-weight:800;display:block}.ah-mid small{display:block;opacity:.8}
+.ah-n{grid-column:2;grid-row:1}.ah-s{grid-column:2;grid-row:2}.ah-w{grid-column:1;grid-row:1/3;align-self:center}.ah-e{grid-column:3;grid-row:1/3;align-self:center}
+.ah-cap{grid-column:1/4;grid-row:3;text-align:center;font-size:.9rem;line-height:1.35;padding:2px 4px}.ah-cap .cr-head{font-weight:800}.ah-cap small{opacity:.8}.ah-cap .ah-info{display:block;opacity:.75;font-size:.8rem}
 .ah-head{display:flex;flex-direction:column;margin-bottom:3px;line-height:1.15}.ah-head b{font-size:.86rem}.ah-head span{font-size:.74rem;opacity:.8}
 .ah-row{display:flex;gap:5px;align-items:baseline;font:700 .98rem Georgia,serif;white-space:nowrap}.ah-row .ah-s{font-style:normal;width:1.05em;text-align:center}.ah-row.red{color:#ff8b8b}
 @media(min-width:1000px){
@@ -400,14 +400,14 @@ body.challenge .auction-call.c-bad .suit-symbol.red{color:var(--card-red)!import
 #game.analysis #history-box{grid-column:1;grid-row:2}
 #game.analysis #history-correct-box{grid-column:2;grid-row:2}
 #game.analysis #play-result{grid-column:3;grid-row:1}
-#game.analysis #lead-box{grid-column:3;grid-row:2}
-#game.analysis #explanation-box{grid-column:4;grid-row:1}
-#game.analysis #dds-box{grid-column:4;grid-row:2}
+#game.analysis #dds-box{grid-column:3;grid-row:2}
+#game.analysis #lead-box{grid-column:3;grid-row:3}
+#game.analysis #explanation-box{grid-column:4;grid-row:1/4}
 #game.analysis .side .auction-history{gap:3px}
 #game.analysis .side .auction-call{min-width:0;padding:4px 2px;font-size:.78rem}
 #game.analysis .side .auction-heading{font-size:.8rem}
 }
-@media(max-width:699px){#game.analysis .analysis-hands{grid-template-columns:1fr 1fr}#game.analysis .ah-n{grid-column:1;grid-row:1}#game.analysis .ah-e{grid-column:2;grid-row:1}#game.analysis .ah-w{grid-column:1;grid-row:2}#game.analysis .ah-s{grid-column:2;grid-row:2}#game.analysis .ah-mid{grid-column:1/3;grid-row:3}.ah-row{font-size:.9rem}}
+@media(max-width:699px){#game.analysis .analysis-hands{grid-template-columns:1fr 1fr}#game.analysis .ah-n{grid-column:1;grid-row:1}#game.analysis .ah-e{grid-column:2;grid-row:1}#game.analysis .ah-w{grid-column:1;grid-row:2}#game.analysis .ah-s{grid-column:2;grid-row:2}#game.analysis .ah-cap{grid-column:1/3;grid-row:3}.ah-row{font-size:.9rem}}
 </style></head>
 <body>
 <section id="home" class="wrap">
@@ -459,21 +459,21 @@ const Full=(function(){
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
 <script>/* Ingen zoom vid dubbeltryck eller nypning (iPad) */(function(){let last=0;document.addEventListener("touchend",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select"))return;const now=Date.now();if(now-last<350){e.preventDefault();if(t&&t.click&&t.closest&&t.closest("button,.card"))t.closest("button,.card").click()}last=now},{passive:false});["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false})})();</script>
-<script src="./js/engine.js?v=2026-12-12r"></script>
-<script src="./js/dds.js?v=2026-12-12r"></script>
-<script src="./js/sync.js?v=2026-12-12r"></script>
-<script src="./js/qr.js?v=2026-12-12r"></script>
-<script src="./js/deal-rotate.js?v=2026-12-12r"></script>
-<script src="./js/play-rules.js?v=2026-12-12r"></script>
-<script src="./js/bid/core.js?v=2026-12-12r"></script>
-<script src="./js/bid/delar.js?v=2026-12-12r"></script>
-<script src="./js/bid/bas.js?v=2026-12-12r"></script>
-<script src="./js/bid/noder.js?v=2026-12-12r"></script>
-<script src="./js/bid/slam.js?v=2026-12-12r"></script>
-<script src="./js/bid/malval.js?v=2026-12-12r"></script>
-<script src="./js/bid/stord.js?v=2026-12-12r"></script>
-<script src="./js/bid/mothand.js?v=2026-12-12r"></script>
-<script src="./js/bid/ostord.js?v=2026-12-12r"></script>
+<script src="./js/engine.js?v=2026-12-12t"></script>
+<script src="./js/dds.js?v=2026-12-12t"></script>
+<script src="./js/sync.js?v=2026-12-12t"></script>
+<script src="./js/qr.js?v=2026-12-12t"></script>
+<script src="./js/deal-rotate.js?v=2026-12-12t"></script>
+<script src="./js/play-rules.js?v=2026-12-12t"></script>
+<script src="./js/bid/core.js?v=2026-12-12t"></script>
+<script src="./js/bid/delar.js?v=2026-12-12t"></script>
+<script src="./js/bid/bas.js?v=2026-12-12t"></script>
+<script src="./js/bid/noder.js?v=2026-12-12t"></script>
+<script src="./js/bid/slam.js?v=2026-12-12t"></script>
+<script src="./js/bid/malval.js?v=2026-12-12t"></script>
+<script src="./js/bid/stord.js?v=2026-12-12t"></script>
+<script src="./js/bid/mothand.js?v=2026-12-12t"></script>
+<script src="./js/bid/ostord.js?v=2026-12-12t"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game","utmana","ch-pass","ch-result"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -774,4 +774,4 @@ function requestCatchUp(){if(s.count<2||!s.deal||!s.linked)return;const pc=windo
 Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bids.length>m.bids)Sync.send("have",{deal:m.deal,calls:s.bids.map(b=>b.call)});if(window.sendPlaysFrom)window.sendPlaysFrom(Math.max(0,m.plays),m.plays>=0)});
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){if(seatOwner(auctionSeat())!=="peer")break;const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
-<script src="./js/play-ui.js?v=2026-12-12r"></script><script src="./js/challenge.js?v=2026-12-12r"></script><script src="./js/online.js?v=2026-12-12r"></script><div class="build" id="build">v2026-12-12r</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-12t"></script><script src="./js/challenge.js?v=2026-12-12t"></script><script src="./js/online.js?v=2026-12-12t"></script><div class="build" id="build">v2026-12-12t</div></body></html>
