@@ -130,11 +130,39 @@
   const playsDone = (st) => st.history.length * 4 + st.trick.length;
   const isArmed = (st, su, r) => !!armed && armed.suit === su && armed.rank === r && armed.n === playsDone(st) && armed.turn === st.turn;
   function tapCard(st, b, su, r) {
+    justTapped = true;
     if (isArmed(st, su, r)) { armed = null; if (s.pl) s.pl.src = { seat: st.turn, rect: b.getBoundingClientRect() }; onPlay(su, r); return; }
     armed = { suit: su, rank: r, n: playsDone(st), turn: st.turn };
+    const m = $("#play-msg"); if (m) m.textContent = "Tryck igen på kortet för att lägga det.";
+    if (b.classList.contains("card")) { fan = { n: playsDone(st), su, off: false }; render(); return; } // färgen breder ut sig på en rad
     document.querySelectorAll(".card.lift,.rchip.lift").forEach((x) => x.classList.remove("lift"));
     b.classList.add("lift");
-    const m = $("#play-msg"); if (m) m.textContent = "Tryck igen på kortet för att lägga det.";
+  }
+  /* Utbredd färg: ett tryck på ett kort breder ut hela färgen på en rad. Utspelad färg breder ut sig själv.
+     Ett tryck bredvid korten fäller ihop handen igen (gäller till nästa kort läggs). */
+  let fan = null, justTapped = false;
+  function fanSuit(st, led) {
+    if (fan && fan.n !== playsDone(st)) fan = null;
+    return fan ? (fan.off ? -1 : fan.su) : led;
+  }
+  document.addEventListener("click", (e) => {
+    if (justTapped) { justTapped = false; return; }
+    if (!s.pl || !s.pl.st || s.pl.st.done) return;
+    const st = s.pl.st;
+    if (!document.querySelector(".sgroup.fan")) return;
+    armed = null; fan = { n: playsDone(st), su: -1, off: true };
+    const m = $("#play-msg"); if (m) m.textContent = "";
+    render();
+  });
+  function fitFan(root) {
+    const g = root.querySelector(".sgroup.fan");
+    if (!g || !root.clientWidth) return;
+    const kids = root.children;
+    for (let ov = 0.12; ov <= 0.5; ov += 0.04) {
+      g.style.setProperty("--fan-ov", String(ov));
+      const w = kids[kids.length - 1].getBoundingClientRect().right - kids[0].getBoundingClientRect().left;
+      if (w <= root.clientWidth - 6) break;
+    }
   }
   /* ---------- Mjuka rörelser: korten glider till sina nya platser i stället för att hoppa (FLIP) ---------- */
   const HAND_SEL = "#north-hand,#south-hand,#east-hand,#west-hand";
@@ -161,10 +189,11 @@
     if (!visible(st, seat)) { if (count(hand)) root.innerHTML = backs(); return; }
     const legal = controlled(st, seat) && st.turn === seat ? Engine.legalCards(st, seat) : null;
     const led = legal ? followSuit(st, seat) : -1;
+    const open = legal ? fanSuit(st, led) : -1;
     for (let su = 0; su < 4; su++) {
       if (!hand[su]) continue;
       const grp = document.createElement("div");
-      grp.className = "sgroup" + (su === led ? " active" : "");
+      grp.className = "sgroup" + (su === led ? " active" : "") + (su === open ? " fan" : "");
       for (let r = 12; r >= 0; r--) {
         if (!(hand[su] >> r & 1)) continue;
         const b = cardEl(su, r);
@@ -180,6 +209,7 @@
       }
       root.append(grp);
     }
+    fitFan(root);
   }
   function fillSide(root, st, seat) {
     root.replaceChildren();
