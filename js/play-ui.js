@@ -113,6 +113,7 @@
     if (tag !== "div") b.type = "button";
     b.className = "card" + (isRed(suit) ? " red" : "") + (suit === 1 || suit === 3 ? " gray-suit" : "");
     const g = glyph(suit);
+    if ("AKQJ".includes(rankLabel(rank))) b.classList.add("fc", "fc-" + rankLabel(rank) + "CDHS"[suit]);
     b.innerHTML = '<span class="r">' + rankLabel(rank) + '</span><span class="s">' + g + '</span><span class="pip">' + g + "</span>";
     b.setAttribute("aria-label", rankLabel(rank) + " " + g);
     return b;
