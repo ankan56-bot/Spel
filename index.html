@@ -354,7 +354,7 @@ body.solo #roomline{display:none}
 .warn-msg{color:#ffb4b4}.warn-msg:empty{display:none}.soon{opacity:.65;font-size:.88rem}
 .ch-list:empty{display:none}.ch-list h2{margin:0 0 8px}
 .ch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px;border-top:1px solid rgba(255,255,255,.1);width:100%;background:none;color:inherit;text-align:left;border-radius:0;border-left:0;border-right:0;border-bottom:0}
-.ch-row small{display:block;opacity:.75;margin-top:2px}.ch-row-btns{display:flex;gap:8px}button.ch-opp{cursor:pointer;font:inherit;box-shadow:none}.ch-opp small{font-weight:400}.ch-opp i{font-style:normal;font-size:1.2rem;opacity:.7}.ch-sub{padding-left:10px}.ch-sub .ch-row{flex-wrap:wrap;gap:8px}.ch-sub .ch-row-btns{margin-left:auto}.ch-sub button{white-space:nowrap}
+.ch-row small{display:block;opacity:.75;margin-top:2px}.ch-row-btns{display:flex;gap:8px}button.ch-opp{cursor:pointer;font:inherit;box-shadow:none}.ch-opp small{font-weight:400}.ch-opp i{font-style:normal;font-size:1.2rem;opacity:.7}.auction-call.tappable{cursor:pointer}.auction-call.tappable:active{filter:brightness(.9)}.auction-call.info-open{outline:3px solid var(--gold,#d6b45a);outline-offset:1px}.bid-info{position:fixed;z-index:95;width:min(360px,calc(100vw - 16px));max-height:60vh;overflow:auto;background:#f4efe2;color:#16201b;border-radius:16px;padding:14px 18px;box-shadow:0 16px 50px rgba(0,0,0,.55)}.bid-info.hidden{display:none}.bid-info h3{margin:0 40px 6px 0;font-size:1.4rem}.bid-info h3 small{font-size:.95rem;font-weight:400;opacity:.65}.bid-info .red{color:#c8242c}.bid-info p{margin:0;font-size:1.08rem;line-height:1.45}.bid-info-x{position:absolute;top:6px;right:6px;width:40px;height:40px;padding:0;border:0;background:transparent;color:#16201b;font-size:1.3rem;box-shadow:none}.aucs .bids-one{padding:10px 8px}.ch-sub{padding-left:10px}.ch-sub .ch-row{flex-wrap:wrap;gap:8px}.ch-sub .ch-row-btns{margin-left:auto}.ch-sub button{white-space:nowrap}
 .ch-ghost{background:transparent;border:1px solid rgba(255,255,255,.3);color:inherit}.ch-ghost.warn{background:#a8322c;border-color:#a8322c}
 .st-names{display:flex;align-items:center;gap:12px;font-size:1.05rem}.st-score{padding:3px 10px;border-radius:8px;background:rgba(255,255,255,.1)}
 .st-last{display:flex;align-items:center;gap:5px}.st-last small{margin-right:6px;opacity:.7}
@@ -483,22 +483,23 @@ const Full=(function(){
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
 <script>/* Ingen zoom vid dubbeltryck eller nypning (iPad) */(function(){let last=0;document.addEventListener("touchend",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select"))return;const now=Date.now();if(now-last<350){e.preventDefault();if(t&&t.click&&t.closest&&t.closest("button,.card"))t.closest("button,.card").click()}last=now},{passive:false});["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false})})();</script>
-<script src="./js/engine.js?v=2026-12-13g"></script>
-<script src="./js/dds.js?v=2026-12-13g"></script>
-<script src="./js/sync.js?v=2026-12-13g"></script>
-<script src="./js/qr.js?v=2026-12-13g"></script>
-<script src="./js/deal-rotate.js?v=2026-12-13g"></script>
-<script src="./js/play-analysis.js?v=2026-12-13g"></script>
-<script src="./js/play-rules.js?v=2026-12-13g"></script>
-<script src="./js/bid/core.js?v=2026-12-13g"></script>
-<script src="./js/bid/delar.js?v=2026-12-13g"></script>
-<script src="./js/bid/bas.js?v=2026-12-13g"></script>
-<script src="./js/bid/noder.js?v=2026-12-13g"></script>
-<script src="./js/bid/slam.js?v=2026-12-13g"></script>
-<script src="./js/bid/malval.js?v=2026-12-13g"></script>
-<script src="./js/bid/stord.js?v=2026-12-13g"></script>
-<script src="./js/bid/mothand.js?v=2026-12-13g"></script>
-<script src="./js/bid/ostord.js?v=2026-12-13g"></script>
+<script src="./js/engine.js?v=2026-12-13h"></script>
+<script src="./js/dds.js?v=2026-12-13h"></script>
+<script src="./js/sync.js?v=2026-12-13h"></script>
+<script src="./js/qr.js?v=2026-12-13h"></script>
+<script src="./js/deal-rotate.js?v=2026-12-13h"></script>
+<script src="./js/play-analysis.js?v=2026-12-13h"></script>
+<script src="./js/play-rules.js?v=2026-12-13h"></script>
+<script src="./js/bid/core.js?v=2026-12-13h"></script>
+<script src="./js/bid/delar.js?v=2026-12-13h"></script>
+<script src="./js/bid/bas.js?v=2026-12-13h"></script>
+<script src="./js/bid/noder.js?v=2026-12-13h"></script>
+<script src="./js/bid/slam.js?v=2026-12-13h"></script>
+<script src="./js/bid/malval.js?v=2026-12-13h"></script>
+<script src="./js/bid/stord.js?v=2026-12-13h"></script>
+<script src="./js/bid/mothand.js?v=2026-12-13h"></script>
+<script src="./js/bid/ostord.js?v=2026-12-13h"></script>
+<script src="./js/bid-info.js?v=2026-12-13h"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game","utmana","ch-pass","ch-result"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -635,7 +636,7 @@ function fillHistory(root,bids,markLatest){
   for(let cell=0;cell<cells;cell++){
     const seat=seats[cell%4],i=cell-offset,item=document.createElement("div");
     item.className="auction-call";item.setAttribute("aria-label",names[seat]);
-    if(i>=0&&i<bids.length){item.className+=(markLatest&&!s.ended&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call)+bidMarks(bids,i);const ck=markLatest&&s.ended&&(!s.playing||(s.pl&&(s.pl.st.done||s.pl.ended)))&&s.revealed&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
+    if(i>=0&&i<bids.length){item.className+=(markLatest&&!s.ended&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call)+bidMarks(bids,i);if(window.BidInfo)BidInfo.attach(item,bids,i,s.deal?.dealer||"N",seats[cell%4]===localSeat(bids[i].seat)?names[seat]:"");const ck=markLatest&&s.ended&&(!s.playing||(s.pl&&(s.pl.st.done||s.pl.ended)))&&s.revealed&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
     else{item.style.visibility="hidden";item.textContent="—"}
     root.append(item)
   }
@@ -802,4 +803,4 @@ function requestCatchUp(){if(s.count<2||!s.deal||!s.linked)return;const pc=windo
 Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bids.length>m.bids)Sync.send("have",{deal:m.deal,calls:s.bids.map(b=>b.call)});if(window.sendPlaysFrom)window.sendPlaysFrom(Math.max(0,m.plays),m.plays>=0)});
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){if(seatOwner(auctionSeat())!=="peer")break;const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
-<script src="./js/play-ui.js?v=2026-12-13g"></script><script src="./js/challenge.js?v=2026-12-13g"></script><script src="./js/online.js?v=2026-12-13g"></script><div class="build" id="build">v2026-12-13g</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-13h"></script><script src="./js/challenge.js?v=2026-12-13h"></script><script src="./js/online.js?v=2026-12-13h"></script><div class="build" id="build">v2026-12-13h</div></body></html>

@@ -39,7 +39,7 @@
     // Samstämmighet: ett senare reservbud (RESERV/KOMPL) med samma bud kan väljas med en hand utanför det första budets intervall –
     // partnern ska då räkna med båda (unionen av intervallen), annars missförstår hon handen (tools/samstammighet.js)
     if (UNION) for (const k of list.slice(i + 1)) if (/RESERV|KOMPL/.test(k.id) && !/RESERV|KOMPL/.test(list[i].id) && match(k)) shows = union(shows, showsOf(k));
-    return { id: list[i].id, shows };
+    return { id: list[i].id, shows, text: list[i].text };
   }
   function union(a, b) {
     const n = { ...a };

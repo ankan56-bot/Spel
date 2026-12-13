@@ -346,12 +346,12 @@
   function handHtml(h) {
     return ["S", "H", "D", "C"].map((x) => '<div class="hl">' + SUIT_HTML[x] + " " + (h[x] ? h[x].split("").map(rankTxt).join(" ") : "—") + "</div>").join("");
   }
-  function auctionHtml(deal, bids) {
-    const order = ["W", "N", "E", "S"], start = order.indexOf(deal.dealer);
-    let h = '<div class="aud"><b>V</b><b>N</b><b>Ö</b><b>S</b>';
-    for (let k = 0; k < start; k++) h += "<span></span>";
-    (bids || []).forEach((c) => { h += "<span>" + (c === "Pass" ? "pass" : c === "Double" ? "X" : c === "Redouble" ? "XX" : callHtml(String(c).toUpperCase())) + "</span>"; });
-    return h + "</div>";
+  /* Samma budruta som vid spelbordet (färger, alert, stopp och tryck för betydelse). fillHistory läser given ur s.deal, så den lånas en stund. */
+  function fillBids(el, deal, calls) {
+    const keep = { deal: s.deal, view: s.view }, order = ["N", "E", "S", "W"], start = order.indexOf(deal.dealer);
+    s.deal = deal; s.view = 0;
+    try { fillHistory(el, calls.map((call, n) => ({ call, seat: order[(start + n) % 4] })), false); }
+    finally { s.deal = keep.deal; s.view = keep.view; }
   }
   function resRow(name, r, imp, mine, bidKey) {
     const lead = r && r.lead ? SUIT_HTML[r.lead[0]] + rankTxt(r.lead[1]) : "";
@@ -405,11 +405,7 @@
     const ch = Store.get($("#ch-res-body").dataset.id), [i, k] = key.split(":").map(Number), d = ch.deals[i], r = ch.results[k][i];
     const contract = r.call === "PASS" ? "Alla passade" : callHtml(r.call) + (r.dbl ? " " + r.dbl : "") + " " + SEAT_SV[r.decl] + " " + overTxt(r);
     $("#ch-look-body").innerHTML = "<h3>" + esc(ch.players[k].name) + " <small>" + contract + '</small></h3><div class="bids-one"><div class="auction-history"></div></div>';
-    // Samma budruta som vid spelbordet (färger, alert och stopp). fillHistory läser given ur s.deal, så den lånas en stund.
-    const keep = { deal: s.deal, view: s.view }, order = ["N", "E", "S", "W"], start = order.indexOf(d.dealer);
-    s.deal = d; s.view = 0;
-    try { fillHistory($("#ch-look-body .auction-history"), r.bids.map((call, n) => ({ call, seat: order[(start + n) % 4] })), false); }
-    finally { s.deal = keep.deal; s.view = keep.view; }
+    fillBids($("#ch-look-body .auction-history"), d, r.bids);
     $("#ch-look").classList.remove("hidden");
   }
   $("#ch-res-body").addEventListener("keydown", (e) => {
@@ -422,7 +418,8 @@
     const ch = Store.get($("#ch-res-body").dataset.id), i = +t.dataset.look, d = ch.deals[i];
     $("#ch-look-body").innerHTML = "<h3>Giv " + (i + 1) + " <small>" + esc(d.id || "") + " · zon " + esc(d.vulnerability) + "</small></h3>" +
       '<div class="dg"><div class="dn">' + handHtml(d.hands.N) + '</div><div class="dw">' + handHtml(d.hands.W) + '</div><div class="dc">N<br>V Ö<br>S</div><div class="de">' + handHtml(d.hands.E) + '</div><div class="ds">' + handHtml(d.hands.S) + "</div></div>" +
-      '<div class="aucs">' + ch.players.map((p, k) => ch.results[k][i] ? "<div><h4>" + esc(p.name) + "</h4>" + auctionHtml(d, ch.results[k][i].bids) + "</div>" : "").join("") + "</div>";
+      '<div class="aucs">' + ch.players.map((p, k) => ch.results[k][i] ? '<div><h4>' + esc(p.name) + '</h4><div class="bids-one"><div class="auction-history" data-k="' + k + '"></div></div></div>' : "").join("") + "</div>";
+    all("#ch-look-body .auction-history").forEach((el) => fillBids(el, d, ch.results[+el.dataset.k][i].bids));
     $("#ch-look").classList.remove("hidden");
   });
   $("#ch-look").onclick = (e) => { if (e.target.id === "ch-look" || e.target.id === "ch-look-close") $("#ch-look").classList.add("hidden"); };

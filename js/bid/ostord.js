@@ -82,7 +82,7 @@
       };
       return S;
     };
-    const artFlags = new Map(), alertFlags = new Map();
+    const artFlags = new Map(), alertFlags = new Map(), notes = new Map();
     const lastShowsArt = (x) => !!artFlags.get(x.i);
     seq.forEach((x, k) => {
       const S = view(x.seat, k, x.i);
@@ -102,6 +102,7 @@
       if (isBid(x.call) && lvl(x.call) >= GAMELVL(str(x.call)) && !side.preempt) side.gameReached = true;
       if (sh.penalty) side.penalty = true;
       lastShows[x.seat] = sh;
+      notes.set(x.i, { id: r.id, text: r.text, shows: sh });
       if (sh.art) artFlags.set(x.i, true);
       // Alert: konstgjorda bud, essfrågan (inte kvantitativ 4NT) och svaret på den, Stenberg och Herbert
       if (sh.art || (sh.ask && !sh.quant) || r.id === "SLAM-SVAR" || /STENBERG|HERBERT/.test(r.id || "")) alertFlags.set(x.i, true);
@@ -114,7 +115,7 @@
       if (sh.slamEnd) side.slamEnd = true;
     });
     const S = view(me, seq.length, calls.length);
-    return { S, R, me, pa, opp, seq, side, a, art: [...artFlags.keys()], alert: [...alertFlags.keys()] };
+    return { S, R, me, pa, opp, seq, side, a, notes, art: [...artFlags.keys()], alert: [...alertFlags.keys()] };
   }
 
   /* =====================================================================
@@ -162,6 +163,13 @@
     try { return [...new Set(shownAll(calls, dealer).alert)].sort((a, b) => a - b); } catch (e) { return []; }
   }
 
-  const api = { decide, buildState, shownAll, alerts, nodeFor, malval, interpMalval };
+  /** Tolkningen av varje bud, sett utifrån (utan händerna): Map index → {id, text?, shows}. Pass före öppningen saknas. */
+  function meanings(calls, dealer) {
+    const out = new Map();
+    for (const seat of ["N", "E"]) for (const [i, n] of buildState(calls, dealer, seat).notes) out.set(i, n);
+    return out;
+  }
+
+  const api = { meanings, decide, buildState, shownAll, alerts, nodeFor, malval, interpMalval };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.BidOstord = api;
 })(typeof self !== "undefined" ? self : this);
