@@ -809,6 +809,14 @@
           if (cl) { pl.claim = cl; pl.thinking = false; render(); showClaim(pl); return; }
         }
         if (pl.claim) return;
+        // Kort som en annan enhet redan har (hämtade ikapp) läggs först, oavsett vems tur det är
+        if (s.count >= 2 && pl.queue.length) {
+          const c = pl.queue.shift();
+          try { Engine.playCard(st, c); } catch (e) { console.error("Ogiltigt kort från andra iPaden", e); return; }
+          pl.sent++; pl.thinking = false; render();
+          await delay(250);
+          continue;
+        }
         if (controlled(st, st.turn)) {
           // Bara ett tillåtet kort: det spelas automatiskt efter en kort stund
           const lg = Engine.legalCards(st, st.turn);
@@ -852,6 +860,7 @@
           // Bland korten som lösaren anser lika bra tar datorn det som boken föreskriver (js/play-rules.js)
           card = (typeof PlayRules !== "undefined" && PlayRules.pickCard(best, st)) || choose(best, st);
         }
+        if (s.count >= 2 && pl.queue.length) continue; // kortet hann komma från en annan enhet – det gäller
         Engine.playCard(st, card);
         sendPlay(pl, card);
         pl.thinking = false; render();
@@ -909,7 +918,7 @@
   /* Spela om handen: samma giv och samma kontrakt, spelet börjar om från första utspelet */
   function replayHand(fromRemote, pre) {
     if (!s.deal || !s.ended || !Engine.finalContract(s.bids)) return;
-    if (s.count >= 2 && fromRemote !== true) Sync.send("replay", { pre: pre || 0 });
+    if (s.count >= 2 && fromRemote !== true) Sync.send("replay", { pre: pre || 0, v: bumpVer() });
     stopPlay();
     startPlay(true, pre || 0);
   }
@@ -961,7 +970,7 @@
   $("#end-hand").onclick = () => endHand(false);
   if (typeof Sync !== "undefined") {
     Sync.on("endplay", () => endDeal(true));
-    Sync.on("replay", (m) => { if (s.count >= 2) replayHand(true, m && m.pre); });
+    Sync.on("replay", (m) => { if (s.count >= 2) { s.ver = (m && m.v) || s.ver; replayHand(true, m && m.pre); } });
     Sync.on("claim", (m) => { const pl = s.pl; if (pl && m.h === pl.st.history.length) { if (!pl.claim) { const cl = findClaim(pl.st); if (cl) pl.claim = cl; } acceptClaim(true); } });
     Sync.on("claimskip", (m) => { const pl = s.pl; if (pl && pl.claim && m.h === pl.st.history.length) declineClaim(true); });
     Sync.on("endhand", () => { if (s.count >= 2) endHand(true); });
