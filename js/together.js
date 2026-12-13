@@ -8,8 +8,14 @@
   const SEAT = { N: "Nord", E: "Öst", S: "Syd", W: "Väst" };
   const $ = (q) => document.querySelector(q);
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const picked = new Set(), waiting = new Set(); // valda spelare · inbjudningar jag väntar på här
-  let invites = [], watching = "", stop = null, note = "", busy = false;
+  /* Kommer ihåg även efter omladdning: bord jag väntar på, och bord jag redan har varit vid. */
+  const stored = (store, key) => {
+    let list = []; try { list = JSON.parse(root[store].getItem(key)) || []; } catch (e) {}
+    const set = new Set(list), save = () => { try { root[store].setItem(key, JSON.stringify([...set].slice(-20))); } catch (e) {} };
+    return { has: (x) => set.has(x), add(x) { set.add(x); save(); }, delete(x) { set.delete(x); save(); } };
+  };
+  const picked = new Set(), waiting = stored("sessionStorage", "spel-vantar"), seated = stored("localStorage", "spel-bord");
+  let invites = [], watching = "", stop = null, note = "", busy = false, before = new Map(); // id → väntande inbjudan jag har sett
 
   const view = () => !$("#home").classList.contains("hidden") && !$("#home-room").classList.contains("hidden");
   const mine = (v) => { const c = Online.ctx(); return v.uids.indexOf(c.uid); };
@@ -27,13 +33,29 @@
     const c = Online.ctx(), id = c.loggedIn && c.db ? c.uid : "";
     if (id === watching) return draw();
     if (stop) stop();
-    watching = id; stop = null; invites = [];
+    watching = id; stop = null; invites = []; before = new Map(); note = "";
     if (id) stop = c.fs.onSnapshot(c.fs.query(c.fs.collection(c.db, "invites"), c.fs.where("uids", "array-contains", id)), (q) => {
       note = "";
       invites = q.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => b.created - a.created);
-      autoEnter(); draw();
+      gone(); autoEnter(); draw();
     }, fail("Kunde inte läsa inbjudningarna"));
     draw();
+  }
+
+  /* Säg varför en inbjudan försvinner: värden tog bort den, tiden gick ut eller spelet startade utan mig. */
+  function gone() {
+    const now = new Map();
+    invites.forEach((v) => { if (mine(v) >= 0 && open(v) && seat(v, mine(v)) !== "no") now.set(v.id, v); });
+    before.forEach((old, id) => {
+      if (now.has(id)) return;
+      const v = invites.find((x) => x.id === id), host = old.uids[0] === watching;
+      if (v && (live(v) || seat(v, mine(v)) === "no")) return;
+      if (!v) { if (!host) note = old.names[0] + " tog bort inbjudan."; }
+      else if (v.started) note = "Spelet startade utan dig.";
+      else note = host ? "Din inbjudan gick ut. Bjud in igen om ni vill spela." : "Inbjudan från " + old.names[0] + " gick ut.";
+      waiting.delete(id);
+    });
+    before = now;
   }
 
   /* Värden har startat: den som sitter och väntar tas direkt till bordet. */
@@ -44,6 +66,7 @@
   }
 
   function enterTable(v) {
+    seated.add(v.id);
     const k = mine(v), people = sitting(v);
     if (typeof leaveRoom === "function") leaveRoom();
     document.body.classList.remove("solo"); document.body.classList.add("invited");
@@ -121,7 +144,9 @@
     } else if (host) {
       const north = sitting(v).some((i) => seat(v, i) === "N");
       title = "Din inbjudan · " + left(v);
-      body = north ? "" : '<p class="note">Du kan starta när någon sitter Nord.</p>';
+      const unsure = v.uids.some((_, i) => i > 0 && !v["s" + i]), movable = sitting(v).filter((i) => i > 0).map((i) => v.names[i]);
+      const why = unsure ? "Du kan starta när någon sitter Nord." : movable.length ? "Nord är tom. Be " + movable[0] + " trycka Byt plats." : "Alla har avböjt. Tryck Avbryt och bjud in igen.";
+      body = north ? "" : '<p class="note">' + esc(why) + "</p>";
       buttons = btn("cancel", v.id, "Avbryt") + btn("share", v.id, "Dela länk") + btn("start", v.id, "Starta", "primary", !north);
     } else if (SEAT[at]) {
       title = "Du sitter " + SEAT[at] + " · " + left(v);
@@ -139,13 +164,14 @@
     return invites.filter((v) => { const k = mine(v); return k >= 0 && (live(v) || (open(v) && seat(v, k) !== "no")); });
   }
   function badge() {
-    const n = watching ? invites.filter((v) => mine(v) > 0 && open(v) && !seat(v, mine(v))).length : 0;
+    // obesvarade inbjudningar, och startade bord där jag har en plats men inte har satt mig
+    const n = watching ? invites.filter((v) => mine(v) > 0 && ((open(v) && !seat(v, mine(v))) || (live(v) && !seated.has(v.id)))).length : 0;
     const b = $("#room-badge");
     b.textContent = n; b.classList.toggle("hidden", !n);
     b.setAttribute("aria-label", n + " inbjudningar väntar");
   }
   function draw() {
-    badge();
+    gone(); badge();
     if (!view()) return;
     const c = Online.ctx(), list = watching ? shown() : [];
     $("#tg-cards").innerHTML = list.map(card).join("");
@@ -175,7 +201,7 @@
     else if (act === "unseat") take(id, "");
     else if (act === "share") share(v);
     else if (act === "table") enterTable(v);
-    else if (act === "cancel") { waiting.delete(id); c.fs.deleteDoc(ref(id)).catch(fail("Kunde inte ta bort")); }
+    else if (act === "cancel") { waiting.delete(id); before.delete(id); c.fs.deleteDoc(ref(id)).catch(fail("Kunde inte ta bort")); }
     else if (act === "start") { t.disabled = true; waiting.add(id); c.fs.updateDoc(ref(id), { started: Date.now() }).catch(fail("Kunde inte starta")); }
   });
 
