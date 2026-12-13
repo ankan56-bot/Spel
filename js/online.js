@@ -13,6 +13,7 @@
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const count = (r) => r.filter(Boolean).length;
 
+  const subs = [], tell = () => subs.forEach((f) => { try { f(); } catch (e) { console.warn(e); } });
   let fs, db, uid, fbAuth, au, email = "", me = null, players = [], starting = null, note = "", listNote = "", query = "";
   const picked = new Set(), BUDDIE = "buddie"; // valda motståndare till nästa utmaning
   const items = {}, raw = {}; // id → utmaning i samma form som de lokala, och serverns dokument
@@ -70,7 +71,7 @@
     fs.onSnapshot(fs.collection(db, "players"), (q) => {
       listNote = "";
       players = q.docs.filter((d) => d.id !== uid).map((d) => ({ uid: d.id, name: d.data().name })).sort((x, y) => x.name.localeCompare(y.name, "sv"));
-      draw();
+      draw(); tell();
     }, (e) => { console.warn("players", e); listed = false; listNote = e.code === "permission-denied" ? LIST_HELP : "Kunde inte läsa spelarlistan."; draw(); });
   }
 
@@ -204,13 +205,13 @@
     write(playedKey(), [...played]);
     upload([...played].filter((id) => !server.has(id))); // det som spelats utan nät
     publish();
-    drawHome(); badge();
+    drawHome(); badge(); tell();
   }
   function signedOut() {
     if (registering) return;
     account = null; played.clear();
     try { localStorage.removeItem(ACC); } catch (e) {}
-    drawHome(); badge();
+    drawHome(); badge(); tell();
   }
   root.Account = {
     loggedIn: () => !!account,
@@ -233,7 +234,7 @@
   }
 
   /* ---------- Förstasidan: välkommen eller inloggning ---------- */
-  let drawn = "", wantRoom = !!$("#room").value;
+  let drawn = "", wantRoom = !!$("#room").value || /[?&]bjud=/.test(location.search);
   const input = (id, label, type, auto, extra) => '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + type + '" autocomplete="' + auto + '"' + (extra || "") + "></div>";
   function drawHome() {
     const open = !!account;
@@ -260,7 +261,7 @@
       }
     }
     if ($("#acc-msg")) $("#acc-msg").textContent = msg;
-    if (open && wantRoom) { wantRoom = false; $("#go-room").click(); } // QR-länk till ett rum
+    if (open && wantRoom) { wantRoom = false; $("#go-room").click(); } // QR-länk till ett rum eller en delad inbjudan
   }
   const val = (id) => ($("#" + id) ? $("#" + id).value.trim() : "");
   function busyForm(on) { document.querySelectorAll("#home-account button").forEach((b) => { b.disabled = on; }); }
@@ -412,6 +413,9 @@
       fs.updateDoc(fs.doc(db, "challenges", d.no), { ["r" + items[d.no].turn]: "no" }).catch(fail("Kunde inte avböja"));
     }
   });
+
+  /* Det som js/together.js behöver av kontot och databasen. */
+  root.Online = { ctx: () => ({ fs, db, uid, me, players, loggedIn: !!account && !!email }), subscribe(f) { subs.push(f); f(); } };
 
   drawHome();
   start().catch((e) => console.warn("Ingen kontakt med servern", e));
