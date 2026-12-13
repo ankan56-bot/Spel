@@ -350,10 +350,11 @@
     (bids || []).forEach((c) => { h += "<span>" + (c === "Pass" ? "pass" : c === "Double" ? "X" : c === "Redouble" ? "XX" : callHtml(String(c).toUpperCase())) + "</span>"; });
     return h + "</div>";
   }
-  function resRow(name, r, imp, mine) {
+  function resRow(name, r, imp, mine, bidKey) {
     const lead = r && r.lead ? SUIT_HTML[r.lead[0]] + rankTxt(r.lead[1]) : "";
     const ct = !r ? "—" : r.call === "PASS" ? "Pass" : callHtml(r.call) + (r.dbl ? " " + r.dbl : "") + " " + SEAT_SV[r.decl];
-    return '<div class="rr' + (imp > 0 ? " up" : "") + '"><span class="rn">' + esc(name) + '</span><span class="rc">' + ct + '</span><span class="ro">' + (r ? overTxt(r) : "") + '</span><span class="rl">' + lead + '</span><span class="rs">' + (r ? signed(r.score) : "") + '</span><span class="ri">' + (imp > 0 ? num(imp) + " IMP" : "") + "</span></div>";
+    const tap = r && bidKey ? ' role="button" tabindex="0" data-bids="' + bidKey + '"' : "";
+    return '<div class="rr' + (imp > 0 ? " up" : "") + (tap ? " tap" : "") + '"' + tap + '><span class="rn">' + esc(name) + '</span><span class="rc">' + ct + '</span><span class="ro">' + (r ? overTxt(r) : "") + '</span><span class="rl">' + lead + '</span><span class="rs">' + (r ? signed(r.score) : "") + '</span><span class="ri">' + (imp > 0 ? num(imp) + " IMP" : "") + "</span></div>";
   }
   const num = (v) => String(Math.round(v * 10) / 10).replace(".", ",");
   function showResult(id) {
@@ -375,9 +376,9 @@
     const body = sm.rows.map((r, i) => {
       const d = ch.deals[i];
       return '<div class="res-deal"><div class="rd-head"><span>Giv ' + (i + 1) + " <small>· " + esc(d.id || "") + " · zon " + esc(d.vulnerability) + " · giv " + esc(SEAT_SV[d.dealer] || d.dealer) + '</small></span><button class="rd-look" data-look="' + i + '" aria-label="Visa given">Visa giv</button></div>' +
-        names.map((n, k) => resRow(n, r.res[k], two ? (k === 0 ? r.imp : r.imp == null ? null : -r.imp) : r.imps[k], true)).join("") + "</div>";
+        names.map((n, k) => resRow(n, r.res[k], two ? (k === 0 ? r.imp : r.imp == null ? null : -r.imp) : r.imps[k], true, i + ":" + k)).join("") + "</div>";
     }).join("");
-    $("#ch-res-body").innerHTML = head + '<p class="res-verdict">' + verdict + "</p>" + cols + body;
+    $("#ch-res-body").innerHTML = head + '<p class="res-verdict">' + verdict + "</p>" + cols + body + '<p class="note">Tryck på en spelares rad för att se budgivningen.</p>';
     $("#ch-res-body").dataset.id = id;
     $("#ch-again").classList.toggle("hidden", ch.mode === "online");
     $("#ch-rematch").textContent = "Utmana igen";
@@ -396,7 +397,24 @@
     $("#ch-p1").value = ch.players[0].name; $("#ch-p2").value = ch.players[1].name;
     showHub(); $("#ch-new").click();
   };
+  /* Budrutan för en spelares rad */
+  function showBids(key) {
+    const ch = Store.get($("#ch-res-body").dataset.id), [i, k] = key.split(":").map(Number), d = ch.deals[i], r = ch.results[k][i];
+    const contract = r.call === "PASS" ? "Alla passade" : callHtml(r.call) + (r.dbl ? " " + r.dbl : "") + " " + SEAT_SV[r.decl] + " " + overTxt(r);
+    $("#ch-look-body").innerHTML = "<h3>" + esc(ch.players[k].name) + " <small>" + contract + '</small></h3><div class="bids-one"><div class="auction-history"></div></div>';
+    // Samma budruta som vid spelbordet (färger, alert och stopp). fillHistory läser given ur s.deal, så den lånas en stund.
+    const keep = { deal: s.deal, view: s.view }, order = ["N", "E", "S", "W"], start = order.indexOf(d.dealer);
+    s.deal = d; s.view = 0;
+    try { fillHistory($("#ch-look-body .auction-history"), r.bids.map((call, n) => ({ call, seat: order[(start + n) % 4] })), false); }
+    finally { s.deal = keep.deal; s.view = keep.view; }
+    $("#ch-look").classList.remove("hidden");
+  }
+  $("#ch-res-body").addEventListener("keydown", (e) => {
+    const t = e.target.closest("[data-bids]");
+    if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showBids(t.dataset.bids); }
+  });
   $("#ch-res-body").addEventListener("click", (e) => {
+    const row = e.target.closest("[data-bids]"); if (row) return showBids(row.dataset.bids);
     const t = e.target.closest("[data-look]"); if (!t) return;
     const ch = Store.get($("#ch-res-body").dataset.id), i = +t.dataset.look, d = ch.deals[i];
     $("#ch-look-body").innerHTML = "<h3>Giv " + (i + 1) + " <small>" + esc(d.id || "") + " · zon " + esc(d.vulnerability) + "</small></h3>" +

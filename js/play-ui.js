@@ -156,12 +156,13 @@
     const m = $("#play-msg"); if (m) m.textContent = "";
     render();
   });
+  const SPREAD_MAX = 7; // så få kort får plats utbredda: då ligger hela handen utbredd och inget trycks ihop eller breddas under sticken
   function fitFan(root) {
-    const g = root.querySelector(".sgroup.fan");
-    if (!g || !root.clientWidth) return;
+    const fanned = root.querySelectorAll(".sgroup.fan");
+    if (!fanned.length || !root.clientWidth) return;
     const kids = root.children;
     for (let ov = 0.12; ov <= 0.5; ov += 0.04) {
-      g.style.setProperty("--fan-ov", String(ov));
+      fanned.forEach((g) => g.style.setProperty("--fan-ov", String(ov)));
       const w = kids[kids.length - 1].getBoundingClientRect().right - kids[0].getBoundingClientRect().left;
       if (w <= root.clientWidth - 6) break;
     }
@@ -182,7 +183,7 @@
       if (!r0) return;
       const r1 = el.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top;
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-      el.animate([{ translate: dx + "px " + dy + "px" }, { translate: "0 0" }], { duration: 280, easing: "cubic-bezier(.2,.7,.3,1)" });
+      el.animate([{ translate: dx + "px " + dy + "px" }, { translate: "0 0" }], { duration: 380, easing: "cubic-bezier(.3,.6,.3,1)", fill: "backwards" }); // backwards: annars kan kortet blinka till på sin nya plats första bildrutan
     }));
   }
   function fillFan(root, st, seat) {
@@ -192,10 +193,11 @@
     const legal = controlled(st, seat) && st.turn === seat ? Engine.legalCards(st, seat) : null;
     const led = legal ? followSuit(st, seat) : -1;
     const open = legal ? fanSuit(st, led) : -1;
+    const spread = count(hand) <= SPREAD_MAX;
     for (let su = 0; su < 4; su++) {
       if (!hand[su]) continue;
       const grp = document.createElement("div");
-      grp.className = "sgroup" + (su === led ? " active" : "") + (su === open ? " fan" : "");
+      grp.className = "sgroup" + (su === led ? " active" : "") + (spread ? " fan spread" : su === open ? " fan" : "");
       for (let r = 12; r >= 0; r--) {
         if (!(hand[su] >> r & 1)) continue;
         const b = cardEl(su, r);
