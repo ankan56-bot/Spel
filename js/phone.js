@@ -1,4 +1,4 @@
-/* iPhone (stående, smal skärm): knapparna bakom ‹ och ⋯, budhistoriken mitt på bordet och handen i en rad.
+/* iPhone (stående, smal skärm): knapparna bakom ‹ och ⋯, budhistoriken mitt på bordet och handen på två rader.
    iPad och liggande skärm påverkas inte. Utseendet ligger i css/phone.css. */
 (function () {
   "use strict";
@@ -17,12 +17,30 @@
   bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b !== more) close(); });
   document.addEventListener("click", (e) => { if (!bar.contains(e.target)) close(); });
 
-  /* Lika mycket överlapp mellan alla kort, så att hela handen får plats på en rad. */
+  /* Handen på två rader: spader till vänster och hjärter från mitten, under dem ruter och klöver.
+     Är en färg för lång för sin halva flyttas mitten, så länge grannfärgen får plats. */
+  const ROWS = [["♠", "♥"], ["♦", "♣"]], STEP = 22, GAP = 5;
   function fit(hand) {
-    const cards = hand.querySelectorAll(".card");
-    if (cards.length < 2 || !hand.clientWidth) return;
-    const w = cards[0].offsetWidth, step = Math.min(w + 3, (hand.clientWidth - 10 - w) / (cards.length - 1));
-    hand.style.setProperty("--ph-ov", step - w + "px");
+    const groups = [...hand.querySelectorAll(".sgroup")];
+    if (!groups.length || !hand.clientWidth) return clearFit(hand);
+    const w = groups[0].querySelector(".card").offsetWidth, h = w * 1.4, W = hand.clientWidth;
+    ROWS.forEach((pair, row) => {
+      const g = pair.map((su) => groups.find((x) => x.querySelector(".card").getAttribute("aria-label").endsWith(su)));
+      const need = g.map((x) => (x ? w + (x.childElementCount - 1) * STEP : 0));
+      const split = !need[1] ? W : Math.max(W / 2, need[0]) + need[1] <= W ? Math.max(W / 2, need[0]) : need[0] + need[1] <= W ? W - need[1] : (W * need[0]) / (need[0] + need[1]);
+      g.forEach((x, i) => {
+        if (!x) return;
+        const room = (i ? W - split : split) - GAP, n = x.childElementCount;
+        x.style.left = (i ? split : 0) + "px";
+        x.style.top = 8 + row * (h + 8) + "px";
+        x.style.setProperty("--ph-ov", (n > 1 ? Math.min(w * 0.62, (room - w) / (n - 1)) : 0) - w + "px");
+      });
+    });
+    hand.style.height = 2 * h + 22 + "px";
+  }
+  function clearFit(hand) {
+    hand.style.height = "";
+    hand.querySelectorAll(".sgroup").forEach((x) => { x.style.left = x.style.top = ""; x.style.removeProperty("--ph-ov"); });
   }
   /* Budhistoriken ligger mitt på bordet medan man bjuder och spelar, annars på sin vanliga plats. */
   function place() {
@@ -35,7 +53,7 @@
     place();
     bids.textContent = game.classList.contains("ph-showbids") ? "Dölj budgivningen" : "Visa budgivningen";
     bids.classList.toggle("hidden", !game.classList.contains("play-mode"));
-    if (!narrow.matches) return close();
+    if (!narrow.matches) { hands.forEach(clearFit); return close(); }
     hands.forEach(fit);
   }
   let queued = false;
