@@ -161,6 +161,7 @@
       const data = { v: 2, created: now, deadline: now + DURATION, uids: [uid].concat(humans), names: [me.name].concat(humans.map(nameOf)),
         buddy: ids.includes(BUDDIE), deals: JSON.stringify(deals), r0: "", r1: "", r2: "", r3: "", rb: "" };
       await limit(fs.setDoc(ref, data));
+      if (window.Push) Push.notify(humans);
       picked.clear(); raw[ref.id] = data;
       take(ref.id, data);
       Challenge.showPass(ref.id);
@@ -310,7 +311,7 @@
     } else if (t.id === "acc-reset") run("reset");
     else if (t.id === "acc-logout") {
       t.disabled = true;
-      start().then(() => fbAuth.signOut(au)).then(() => {
+      start().then(() => window.Push && limit(Push.forget()).catch((er) => console.warn("push", er))).then(() => fbAuth.signOut(au)).then(() => {
         try { localStorage.removeItem(ACC); localStorage.removeItem(KEY); } catch (er) {}
         location.reload();
       }, () => { t.disabled = false; t.textContent = "Kunde inte logga ut – försök igen"; });

@@ -3,7 +3,7 @@ self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", (e) => {
   e.waitUntil(self.registration.showNotification("Jonas Bridge", {
-    body: "Det har hänt något – öppna appen.", icon: "./assets/icon-192.png", tag: "spel",
+    body: "Du har en ny inbjudan eller utmaning.", icon: "./assets/icon-192.png", tag: "spel",
   }));
 });
 self.addEventListener("notificationclick", (e) => {
