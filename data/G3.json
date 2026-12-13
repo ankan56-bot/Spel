@@ -1008,24 +1008,32 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3C",
-    "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♣: invit med bra sexkorts klöver.\n\nSlutkontrakt: 3♣ av Nord (Nord–Syd). 3♣ går hem med 10 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♣: invit med bra sexkorts klöver.\nSyd: 3NT: accepterar inviten – färgen bör löpa i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "1NT – invit och utgång",
     "difficulty": "lätt",
     "seed": 1021833,
     "engine": "budmotor-2",
-    "ddTricks": 10,
+    "ddTricks": 8,
     "rules": [
      "O-PASS",
      "O-PASS",
@@ -1033,17 +1041,19 @@
      "MH-PASS-STARK",
      "NT-3LAG",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "NT-3LAG-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Bra sexkortslågfärg – invitera på trenivån",
-     "text": "Nord har sex bra klöver och 9 hp. Med 3♣ visar Nord en lång lågfärg och invit: öppnaren kan bjuda 3NT med stöd i klöver. Syd har bara två små klöver och passar. Tio stick i 3♣.",
-     "tip": "3♣/3♦ på 1NT = bra sexkortsfärg och invit.",
-     "forAuction": "Pass Pass 1NT Pass 3C Pass Pass Pass"
+     "title": "Invit och accept – men en bet",
+     "text": "Nord inviterar med 3♣ på sex bra klöver och 9 hp. Syd har 16 hp och bjuder 3NT. Syd har bara två små klöver, så färgen löper inte av sig själv. Med bästa försvar blir det åtta stick, en bet.",
+     "tip": "3NT på en lång lågfärg går lättare när öppnaren har en honnör i färgen.",
+     "forAuction": "Pass Pass 1NT Pass 3C Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "HQ"
+   "openingLead": "S3"
   },
   {
    "id": "G3-12",
@@ -1190,17 +1200,25 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3C",
-    "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 3♣: invit med bra sexkorts klöver.\n\nSlutkontrakt: 3♣ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♣ en straff om alla spelar perfekt (8 stick)."
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 3♣: invit med bra sexkorts klöver.\nNord: 3NT: accepterar inviten – färgen bör löpa i sang.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "1NT – invit och utgång",
@@ -1215,17 +1233,19 @@
      "MH-PASS-STARK",
      "NT-3LAG",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "NT-3LAG-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Klöverinvit – och partnern avslår",
-     "text": "Syd har sex bra klöver och 8 hp och inviterar med 3♣. Nord har 15 hp och passar. Kontraktet går en straff med den här kortsittningen, men budgivningen är riktig.",
-     "tip": "Öppnaren passar 3♣/3♦ med minimum.",
-     "forAuction": "Pass Pass 1NT Pass 3C Pass Pass Pass"
+     "title": "Klöverinvit och accept",
+     "text": "Syd inviterar med 3♣ på sex bra klöver. Nord har 15 hp med ♣A och bjuder 3NT. Med den här kortsittningen blir det åtta stick, en bet, men chansen var rimlig.",
+     "tip": "15 hp och honnör i färgen räcker för att acceptera.",
+     "forAuction": "Pass Pass 1NT Pass 3C Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "HJ"
+   "openingLead": "D9"
   },
   {
    "id": "G3-14",
@@ -1278,40 +1298,50 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3D",
-    "declarer": "N",
-    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♦: invit med bra sexkorts ruter.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). 3♦ går hem med 12 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♦: invit med bra sexkorts ruter.\nSyd: 3NT: accepterar inviten – färgen bör löpa i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "1NT – invit och utgång",
     "difficulty": "lätt",
     "seed": 1030753,
     "engine": "budmotor-2",
-    "ddTricks": 12,
+    "ddTricks": 8,
     "rules": [
      "O-1NT",
      "MH-PASS-STARK",
      "NT-3LAG",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "NT-3LAG-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Lång ruter – invit på trenivån",
-     "text": "Nord har åtta ruter och 9 hp. Med 3♦ visar Nord en bra lång lågfärg och invit. Syd har bara 15 hp och passar. Tolv stick! Längden gjorde mer än poängen visade.",
-     "tip": "Med en mycket lång färg kan handen vara värd mer än poängen.",
-     "forAuction": "1NT Pass 3D Pass Pass Pass"
+     "title": "Lång ruter – på till utgång",
+     "text": "Nord inviterar med 3♦ på åtta ruter och 9 hp. Syd har 15 hp med ♦A och accepterar med 3NT. Klövern är den svaga punkten, och med bästa försvar blir det åtta stick, en bet.",
+     "tip": "Innan du bjuder 3NT: vilken färg kan motståndarna ta stick i?",
+     "forAuction": "1NT Pass 3D Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "C8"
+   "openingLead": "CJ"
   },
   {
    "id": "G3-15",
@@ -1368,41 +1398,51 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3D",
-    "declarer": "N",
-    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♦: invit med bra sexkorts ruter.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). 3♦ går hem med 9 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 3♦: invit med bra sexkorts ruter.\nSyd: 3NT: accepterar inviten – färgen bör löpa i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "1NT – invit och utgång",
     "difficulty": "lätt",
     "seed": 1042243,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 8,
     "rules": [
      "O-PASS",
      "O-1NT",
      "MH-PASS-STARK",
      "NT-3LAG",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "NT-3LAG-3NT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Ruterinvit och avslag",
-     "text": "Nord har sex ruter och 8 hp och inviterar med 3♦. Syd har 15 hp och passar. Nio stick precis.",
-     "tip": "Lågfärgsinvit: öppnaren behöver maximum och stöd för att gå vidare.",
-     "forAuction": "Pass 1NT Pass 3D Pass Pass Pass"
+     "title": "Ruterinvit och accept",
+     "text": "Nord inviterar med 3♦ på sex ruter och 8 hp. Syd har 15 hp med ♦A och bjuder 3NT. Med bästa försvar blir det åtta stick, en bet.",
+     "tip": "15 hp och honnör i färgen räcker för att acceptera.",
+     "forAuction": "Pass 1NT Pass 3D Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "HK"
+   "openingLead": "SK"
   },
   {
    "id": "G3-16",

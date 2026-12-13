@@ -653,32 +653,24 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2NT",
+    "contract": "2H",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: tvåfärgshand, 12–17 hp.\nSyd: 2♥: tillsammans 20–25 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\nNord: 2NT: tillsammans 20–25 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2NT en straff om alla spelar perfekt (7 stick)."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: tvåfärgshand, 12–17 hp.\nSyd: 2♥: tillsammans 20–25 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Preferens och reserv",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1250842,
     "engine": "budmotor-2",
-    "ddTricks": 7,
+    "ddTricks": 9,
     "rules": [
      "O-PASS",
      "O-PASS",
@@ -691,13 +683,11 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-PREFERENS",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
-     "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "C8"
+   "openingLead": "H7"
   },
   {
    "id": "G32-7",
@@ -1296,32 +1286,24 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2NT",
+    "contract": "2C",
     "declarer": "N",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 2♣: tillsammans 20–22 hp – preferens till partnerns färg.\nNord: 2NT: tillsammans 20–26 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2NT en straff om alla spelar perfekt (7 stick)."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 2♣: tillsammans 20–22 hp – preferens till partnerns färg.\n\nSlutkontrakt: 2♣ av Nord (Nord–Syd). 2♣ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Preferens och reserv",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1258377,
     "engine": "budmotor-2",
-    "ddTricks": 7,
+    "ddTricks": 9,
     "rules": [
      "O-1F",
      "MH-PASS",
@@ -1330,8 +1312,6 @@
      "OH3-1NT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PREFERENS",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
@@ -1868,32 +1848,24 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2NT",
+    "contract": "2H",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: tvåfärgshand, 12–17 hp.\nSyd: 2♥: tillsammans 20–25 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\nNord: 2NT: tillsammans 20–25 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 8 stick om alla spelar perfekt."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: tvåfärgshand, 12–17 hp.\nSyd: 2♥: tillsammans 20–25 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Preferens och reserv",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1261137,
     "engine": "budmotor-2",
-    "ddTricks": 8,
+    "ddTricks": 9,
     "rules": [
      "O-PASS",
      "O-PASS",
@@ -1906,13 +1878,11 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-PREFERENS",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
-     "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "D3"
+   "openingLead": "SA"
   },
   {
    "id": "G32-18",
@@ -3331,32 +3301,24 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2NT",
+    "contract": "2H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 2♥: tillsammans 19–21 hp – preferens till partnerns färg.\nNord: 2NT: tillsammans 19–25 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 8 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 1NT: 12–14 hp och balanserad hand utan stöd.\nSyd: 2♥: tillsammans 19–21 hp – preferens till partnerns färg.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Preferens och reserv",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1651135,
     "engine": "budmotor-2",
-    "ddTricks": 8,
+    "ddTricks": 9,
     "rules": [
      "O-1F",
      "MH-PASS",
@@ -3365,8 +3327,6 @@
      "OH3-1NT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PREFERENS",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
@@ -3987,17 +3947,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2NT",
+    "contract": "3NT",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: tvåfärgshand, 12–17 hp.\nSyd: 2♥: tillsammans 21–26 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\nNord: 2NT: tillsammans 21–26 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 8 stick om alla spelar perfekt."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: tvåfärgshand, 12–17 hp.\nSyd: 2♥: tillsammans 21–26 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\nNord: 2NT: tillsammans 21–25 hp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 24–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Preferens och reserv",
@@ -4018,7 +3986,9 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ]
    },

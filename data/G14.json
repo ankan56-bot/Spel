@@ -863,22 +863,6 @@
     },
     {
      "seat": "S",
-     "call": "3H"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "3S"
-    },
-    {
-     "seat": "S",
      "call": "Pass"
     },
     {
@@ -891,13 +875,13 @@
     }
    ],
    "answer": {
-    "contract": "3S",
+    "contract": "2S",
     "declarer": "W",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nNord: 2♥: fyrkortsstöd och 6–9 stödpoäng.\nÖst: 2♠: tillsammans 21–28 stp – konkurrerar med 10 gemensamma trumf.\nSyd: 3♥: tillsammans 23–26 stp – konkurrerar med 9 gemensamma trumf.\nNord: pass: tillsammans 20–26 stp – stannar i nuvarande kontrakt.\nÖst: 3♠: tillsammans 21–28 stp – konkurrerar med 10 gemensamma trumf.\nSyd: pass: tillsammans 23–26 stp – inget mer att bjuda.\n\nSlutkontrakt: 3♠ av Väst (Öst–Väst). 3♠ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nNord: 2♥: minst trekortsstöd och 6–9 stödpoäng.\nÖst: 2♠: enkelhöjning, 6–9 hp och trekortsstöd (NS).\nSyd: pass: tillsammans 22–25 stp – inget mer att bjuda.\n\nSlutkontrakt: 2♠ av Väst (Öst–Väst). 2♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar efter inkliv",
-    "difficulty": "medel",
+    "difficulty": "lätt",
     "seed": 901431538,
     "engine": "budmotor-2",
     "ddTricks": 10,
@@ -907,20 +891,16 @@
      "O-1F",
      "MH-INKLIV",
      "STORD-A-ENKELHOJ",
-     "STORD-KONKURRENS",
-     "STORD-KONKURRENS",
-     "STORD-PASS",
-     "MALVAL-STOPP-PASS",
-     "STORD-KONKURRENS",
+     "MH-A-HOJ1",
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
     ],
     "comment": {
-     "title": "Tävling om delkontraktet",
-     "text": "Syd öppnar 1♥ och Väst kliver in med 1♠. Nord höjer till 2♥. Öst–Väst har tio spader och tävlar, Syd konkurrerar till 3♥, men Öst får sista ordet med 3♠ som går hem. Nord–Syd försvarar.",
-     "tip": "Tio trumf hos motståndarna gör dem svåra att stoppa.",
-     "forAuction": "Pass Pass 1H 1S 2H 2S 3H Pass Pass 3S Pass Pass Pass"
+     "title": "Stöd efter inklivet",
+     "text": "Syd öppnar 1♥ och Väst kliver in med 1♠. Nord höjer till 2♥ med fyra hjärter trots bara 6 hp. Öst stöder med 2♠, som passas ut. Väst tar tio stick, så Öst–Väst missade utgången.",
+     "tip": "Visa stödet direkt, även med svag hand.",
+     "forAuction": "Pass Pass 1H 1S 2H 2S Pass Pass Pass"
     }
    },
    "openingLead": "H7"

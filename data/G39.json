@@ -55,7 +55,7 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "2NT"
     },
     {
      "seat": "W",
@@ -71,9 +71,9 @@
     }
    ],
    "answer": {
-    "contract": "3NT",
+    "contract": "2NT",
     "declarer": "S",
-    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1NT-inkliv: 15–17 hp med håll i hjärter (NS).\nNord: 2♦: sexkortsfärg, svag hand.\nSyd: 3NT: 18–19 hp och balanserad hand.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1NT-inkliv: 15–17 hp med håll i hjärter (NS).\nNord: 2♦: sexkortsfärg, svag hand.\nSyd: 2NT: tillsammans 23–27 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). 2NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar när motståndarna kliver in med 1NT",
@@ -86,7 +86,7 @@
      "MH-1NT",
      "STORD-C-NY",
      "STORD-PASS",
-     "OH4-2O1-3NT",
+     "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
@@ -153,22 +153,6 @@
     },
     {
      "seat": "S",
-     "call": "2NT"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "3H"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
      "call": "Pass"
     },
     {
@@ -177,13 +161,13 @@
     }
    ],
    "answer": {
-    "contract": "3H",
+    "contract": "2H",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nVäst: 1NT-inkliv: 15–17 hp med håll i spader (NS).\nNord: 2♥: sexkortsfärg, svag hand.\nSyd: 2NT: 12–14 hp och balanserad hand.\nNord: 3♥: tillsammans 23–25 stp – billigaste bud i fitfärgen.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♥ en straff om alla spelar perfekt (8 stick)."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nVäst: 1NT-inkliv: 15–17 hp med håll i spader (NS).\nNord: 2♥: sexkortsfärg, svag hand.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 8 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar när motståndarna kliver in med 1NT",
-    "difficulty": "medel",
+    "difficulty": "lätt",
     "seed": 1304743,
     "engine": "budmotor-2",
     "ddTricks": 8,
@@ -193,10 +177,6 @@
      "O-1F",
      "MH-1NT",
      "STORD-C-NY",
-     "STORD-PASS",
-     "OH4-2O1-2NT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
@@ -340,22 +320,6 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3H"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
      "call": "Pass"
     },
     {
@@ -364,13 +328,13 @@
     }
    ],
    "answer": {
-    "contract": "3H",
+    "contract": "2H",
     "declarer": "S",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1NT-inkliv: 15–17 hp med håll i spader (NS).\nSyd: 2♥: sexkortsfärg, svag hand.\nNord: 2NT: 12–14 hp och balanserad hand.\nSyd: 3♥: tillsammans 22–24 stp – billigaste bud i fitfärgen.\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1NT-inkliv: 15–17 hp med håll i spader (NS).\nSyd: 2♥: sexkortsfärg, svag hand.\n\nSlutkontrakt: 2♥ av Syd (Nord–Syd). 2♥ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar när motståndarna kliver in med 1NT",
-    "difficulty": "medel",
+    "difficulty": "lätt",
     "seed": 1308868,
     "engine": "budmotor-2",
     "ddTricks": 9,
@@ -378,10 +342,6 @@
      "O-1F",
      "MH-1NT",
      "STORD-C-NY",
-     "STORD-PASS",
-     "OH4-2O1-2NT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
@@ -1063,22 +1023,6 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
      "call": "Pass"
     },
     {
@@ -1087,13 +1031,13 @@
     }
    ],
    "answer": {
-    "contract": "3C",
+    "contract": "2C",
     "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1NT-inkliv: 15–17 hp med håll i spader (NS).\nSyd: 2♣: sexkortsfärg, svag hand.\nNord: 2NT: 12–14 hp och balanserad hand.\nSyd: 3♣: tillsammans 21–23 stp – billigaste bud i fitfärgen.\n\nSlutkontrakt: 3♣ av Syd (Nord–Syd). 3♣ går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1NT-inkliv: 15–17 hp med håll i spader (NS).\nSyd: 2♣: sexkortsfärg, svag hand.\n\nSlutkontrakt: 2♣ av Syd (Nord–Syd). 2♣ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar när motståndarna kliver in med 1NT",
-    "difficulty": "medel",
+    "difficulty": "lätt",
     "seed": 1316757,
     "engine": "budmotor-2",
     "ddTricks": 9,
@@ -1103,10 +1047,6 @@
      "O-1F",
      "MH-1NT",
      "STORD-C-NY",
-     "STORD-PASS",
-     "OH4-2O1-2NT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
      "STORD-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
@@ -1458,32 +1398,24 @@
     },
     {
      "seat": "N",
-     "call": "2NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2NT",
-    "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1NT-inkliv: 15–17 hp med håll i hjärter (NS).\nSyd: 2♣: sexkortsfärg, svag hand.\nNord: 2NT: 12–14 hp och balanserad hand.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). 2NT går hem med 8 stick om alla spelar perfekt."
+    "contract": "2C",
+    "declarer": "S",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1NT-inkliv: 15–17 hp med håll i hjärter (NS).\nSyd: 2♣: sexkortsfärg, svag hand.\n\nSlutkontrakt: 2♣ av Syd (Nord–Syd). 2♣ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar när motståndarna kliver in med 1NT",
-    "difficulty": "medel",
+    "difficulty": "lätt",
     "seed": 1320122,
     "engine": "budmotor-2",
-    "ddTricks": 8,
+    "ddTricks": 9,
     "rules": [
      "O-PASS",
      "O-PASS",
@@ -1491,13 +1423,11 @@
      "MH-1NT",
      "STORD-C-NY",
      "STORD-PASS",
-     "OH4-2O1-2NT",
-     "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
-     "STORD-PASS"
+     "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "DJ"
+   "openingLead": "S2"
   },
   {
    "id": "G39-17",
@@ -1554,45 +1484,21 @@
     },
     {
      "seat": "S",
-     "call": "2NT"
+     "call": "Pass"
     },
     {
      "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "3H"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "4H"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "4H",
+    "contract": "2H",
     "declarer": "N",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nVäst: 1NT-inkliv: 15–17 hp med håll i spader (NS).\nNord: 2♥: sexkortsfärg, svag hand.\nSyd: 2NT: 12–14 hp och balanserad hand.\nNord: 3♥: tillsammans 25–27 stp – utgång möjlig men inte säker, invit.\nSyd: 4♥: tillsammans 26–27 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nVäst: 1NT-inkliv: 15–17 hp med håll i spader (NS).\nNord: 2♥: sexkortsfärg, svag hand.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar när motståndarna kliver in med 1NT",
-    "difficulty": "svår",
+    "difficulty": "lätt",
     "seed": 1320910,
     "engine": "budmotor-2",
     "ddTricks": 10,
@@ -1602,14 +1508,8 @@
      "MH-1NT",
      "STORD-C-NY",
      "STORD-PASS",
-     "OH4-2O1-2NT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
-     "STORD-PASS",
-     "MALVAL-UTGANG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
-     "STORD-PASS"
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
     ]
    },
    "openingLead": "D2"
@@ -2395,7 +2295,7 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "2NT"
     },
     {
      "seat": "W",
@@ -2411,9 +2311,9 @@
     }
    ],
    "answer": {
-    "contract": "3NT",
+    "contract": "2NT",
     "declarer": "S",
-    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1NT-inkliv: 15–17 hp med håll i hjärter (NS).\nNord: 2♦: sexkortsfärg, svag hand.\nSyd: 3NT: 18–19 hp och balanserad hand.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1NT-inkliv: 15–17 hp med håll i hjärter (NS).\nNord: 2♦: sexkortsfärg, svag hand.\nSyd: 2NT: tillsammans 23–27 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). 2NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar när motståndarna kliver in med 1NT",
@@ -2426,9 +2326,9 @@
      "MH-1NT",
      "STORD-C-NY",
      "STORD-PASS",
-     "OH4-2O1-3NT",
+     "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-I-UTGANG",
+     "MALVAL-STOPP-PASS",
      "STORD-PASS"
     ]
    },
@@ -3075,7 +2975,7 @@
     },
     {
      "seat": "S",
-     "call": "3S"
+     "call": "4S"
     },
     {
      "seat": "W",
@@ -3083,25 +2983,17 @@
     },
     {
      "seat": "N",
-     "call": "4S"
+     "call": "Pass"
     },
     {
      "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4S",
     "declarer": "N",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1NT-inkliv: 15–17 hp med håll i klöver (NS).\nNord: 2♠: sexkortsfärg, svag hand.\nSyd: 3♠: tillsammans 25–29 stp – utgång möjlig men inte säker, invit.\nNord: 4♠: tillsammans 26–28 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1NT-inkliv: 15–17 hp med håll i klöver (NS).\nNord: 2♠: sexkortsfärg, svag hand.\nSyd: 4♠: tillsammans 25–29 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar när motståndarna kliver in med 1NT",
@@ -3114,12 +3006,10 @@
      "MH-1NT",
      "STORD-C-NY",
      "STORD-PASS",
-     "MALVAL-INVIT",
-     "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
-     "STORD-PASS",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
-     "MH-PASS-TYST-PARTNER"
+     "STORD-PASS"
     ]
    },
    "openingLead": "DJ"
