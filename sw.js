@@ -11,7 +11,9 @@ self.addEventListener("push", (e) => {
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   const view = (e.notification.data || {}).view || "";
-  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+  // iOS tappar ofta adressen och meddelandet, så vart man ska sparas också där appen kan läsa det
+  const save = view ? caches.open("spel-notis").then((c) => c.put("./visa", new Response(JSON.stringify({ view, t: Date.now() })))) : Promise.resolve();
+  e.waitUntil(save.catch(() => {}).then(() => self.clients.matchAll({ type: "window", includeUncontrolled: true })).then((list) => {
     const open = list.find((c) => c.url.startsWith(self.registration.scope));
     if (!open) return self.clients.openWindow(view ? "./?visa=" + view : "./");
     open.postMessage({ view });

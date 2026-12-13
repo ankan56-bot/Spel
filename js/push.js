@@ -53,7 +53,22 @@
     wanted = "";
     if (home) document.querySelector(to).click();
   }
-  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.view) { wanted = e.data.view; go(); } });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.view) { wanted = e.data.view; forgetTap(); go(); } });
+  async function forgetTap() { try { await (await caches.open("spel-notis")).delete("./visa"); } catch (e) {} }
+  async function readTap() {
+    try {
+      const c = await caches.open("spel-notis"), r = await c.match("./visa");
+      if (!r) return;
+      const m = await r.json(); await c.delete("./visa");
+      if (Date.now() - m.t < 60000) { wanted = m.view; go(); }
+    } catch (e) {}
+  }
+  // trycket kan registreras strax efter att appen kommit fram, därför några försök
+  const lookForTap = () => { if (!document.hidden && window.caches) [0, 800, 2500].forEach((ms) => setTimeout(readTap, ms)); };
+  document.addEventListener("visibilitychange", lookForTap);
+  addEventListener("pageshow", lookForTap);
+  addEventListener("focus", lookForTap);
+  lookForTap();
   document.querySelector("#go-utmana").addEventListener("click", () => clear("utmana"));
   document.querySelector("#go-room").addEventListener("click", () => clear("spela"));
 

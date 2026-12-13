@@ -166,6 +166,12 @@
       $("#back-home").textContent = solo ? "← Tillbaka" : "Byt rum";
     }
     if (p !== "players" && p !== "themes" && p !== "game") document.body.classList.remove("solo");
+    if (p === "home" || p === "game") s.fromGame = false;
+    $("#to-table").classList.toggle("hidden", !(p === "players" && s.fromGame && s.deal));
+    if (p === "game") { // knapparna säger vad de gör i just det här läget
+      $("#change-room").textContent = s.invite ? "Lämna bordet" : document.body.classList.contains("solo") ? "Startsidan" : "Byt rum";
+      $("#change-seat").classList.toggle("hidden", s.count < 2);
+    }
     return basePage(p);
   };
   $("#go-room").onclick = () => { document.body.classList.remove("solo"); homeView("room"); };
@@ -180,7 +186,12 @@
   };
   // Träna själv hoppar över sidan för antal spelare, så Tillbaka från temavalet går till startsidan
   const backPlayers = $("#back-players").onclick;
-  $("#back-players").onclick = function () { if (document.body.classList.contains("solo")) root.page("home"); else backPlayers.apply(this, arguments); };
+  $("#back-players").onclick = function () {
+    if (thCat) { thCat = null; drawBooks(); window.scrollTo(0, 0); return; }
+    if (s.fromGame && s.deal) return root.page("game");
+    if (document.body.classList.contains("solo")) root.page("home"); else backPlayers.apply(this, arguments);
+  };
+  $("#to-table").onclick = () => root.page("game");
   $("#go-utmana").onclick = () => showHub();
   const toThemes = $("#to-themes").onclick;
   $("#to-themes").onclick = function () { toThemes.apply(this, arguments); if (document.body.classList.contains("solo")) $("#theme-line").textContent = "Träna själv"; };
