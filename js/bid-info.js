@@ -69,18 +69,48 @@
     return own || fromShows(calls[i], note.shows || {});
   }
 
-  let box = null;
-  function show(calls, i, dealer, who) {
-    if (!box) {
-      box = document.createElement("div"); box.id = "bid-info"; box.className = "bid-info hidden";
-      box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
-      box.innerHTML = '<div class="bid-info-card"><h3></h3><p></p><button type="button" class="primary">Stäng</button></div>';
-      box.onclick = (e) => { if (e.target === box || e.target.closest("button")) box.classList.add("hidden"); };
-      document.body.append(box);
-    }
+  /* Rutan ligger intill budrutan utan att täcka den, så att man kan byta bud direkt.
+     Ett tryck utanför stänger den (och gör inget annat). */
+  let box = null, current = null;
+  function hide() {
+    if (!box) return;
+    box.classList.add("hidden");
+    if (current) current.classList.remove("info-open");
+    current = null;
+  }
+  const isOpen = () => !!box && !box.classList.contains("hidden");
+  function create() {
+    box = document.createElement("div"); box.id = "bid-info"; box.className = "bid-info hidden";
+    box.setAttribute("role", "dialog");
+    box.innerHTML = '<button type="button" class="bid-info-x" aria-label="Stäng">✕</button><h3></h3><p></p>';
+    box.querySelector("button").onclick = hide;
+    document.body.append(box);
+    document.addEventListener("click", (e) => {
+      if (!isOpen() || box.contains(e.target) || e.target.closest(".auction-call.tappable")) return;
+      e.stopPropagation(); e.preventDefault(); hide();
+    }, true);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+    root.addEventListener("scroll", (e) => { if (e.target !== box) hide(); }, true);
+    root.addEventListener("resize", hide);
+  }
+  /* Under budrutan om det får plats, annars över den, annars längst ned på skärmen */
+  function place(item) {
+    const r = (item.closest(".auction-history") || item).getBoundingClientRect(), vw = root.innerWidth, vh = root.innerHeight;
+    const w = box.offsetWidth, h = box.offsetHeight, pad = 8;
+    const left = Math.max(pad, Math.min(vw - w - pad, r.left + r.width / 2 - w / 2));
+    let top = r.bottom + 12;
+    if (top + h > vh - pad) top = r.top - h - 12;
+    if (top < pad) top = vh - h - pad;
+    box.style.left = left + "px"; box.style.top = top + "px";
+  }
+  function show(item, calls, i, dealer, who) {
+    if (!box) create();
+    if (current) current.classList.remove("info-open");
+    current = item; item.classList.add("info-open");
     box.querySelector("h3").innerHTML = redSuits(esc(callName(calls[i]))) + (who ? " <small>" + esc(who) + "</small>" : "");
     box.querySelector("p").innerHTML = redSuits(esc(explain(calls, i, dealer)));
     box.classList.remove("hidden");
+    place(item);
   }
 
   /* Gör en budruta tryckbar. bids = [{seat, call}] i ordning från givaren. */
@@ -89,7 +119,7 @@
     item.classList.add("tappable");
     item.setAttribute("role", "button");
     item.tabIndex = 0;
-    item.onclick = (e) => { e.stopPropagation(); show(calls, i, dealer, who); };
+    item.onclick = (e) => { e.stopPropagation(); show(item, calls, i, dealer, who); };
     item.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); item.onclick(e); } };
   }
 
