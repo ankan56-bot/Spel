@@ -14,7 +14,7 @@
     const set = new Set(list), save = () => { try { root[store].setItem(key, JSON.stringify([...set].slice(-20))); } catch (e) {} };
     return { has: (x) => set.has(x), add(x) { set.add(x); save(); }, delete(x) { set.delete(x); save(); } };
   };
-  const picked = new Set(), waiting = stored("sessionStorage", "spel-vantar"), seated = stored("localStorage", "spel-bord");
+  const picked = new Set(), waiting = stored("sessionStorage", "spel-vantar"), seated = stored("localStorage", "spel-bord"), shownOnce = stored("sessionStorage", "spel-visad");
   let invites = [], watching = "", stop = null, note = "", busy = false, before = new Map(); // id → väntande inbjudan jag har sett
 
   const view = () => !$("#home").classList.contains("hidden") && !$("#home-room").classList.contains("hidden");
@@ -37,7 +37,7 @@
     if (id) stop = c.fs.onSnapshot(c.fs.query(c.fs.collection(c.db, "invites"), c.fs.where("uids", "array-contains", id)), (q) => {
       note = "";
       invites = q.docs.map((d) => Object.assign({ id: d.id }, d.data())).sort((a, b) => b.created - a.created);
-      gone(); autoEnter(); draw();
+      gone(); autoEnter(); autoShow(); draw();
     }, fail("Kunde inte läsa inbjudningarna"));
     draw();
   }
@@ -65,6 +65,12 @@
     waiting.delete(v.id); enterTable(v);
   }
 
+  function autoShow() {
+    const v = invites.find((x) => mine(x) > 0 && open(x) && !seat(x, mine(x)) && !shownOnce.has(x.id));
+    if (!v || $("#home").classList.contains("hidden") || $("#home-main").classList.contains("hidden")) return;
+    shownOnce.add(v.id); $("#go-room").click();
+  }
+
   function enterTable(v) {
     seated.add(v.id);
     const k = mine(v), people = sitting(v);
@@ -73,6 +79,7 @@
     s.room = v.room; s.name = v.names[k]; s.count = people.length;
     s.mySeat = seat(v, k); s.seats = [s.mySeat]; s.linked = false; s.autoOn = false;
     s.invite = people.map((i) => v.names[i] + " (" + SEAT[seat(v, i)] + ")").join(" · ");
+    s.table = {}; people.forEach((i) => { s.table[seat(v, i)] = v.names[i]; });
     connectRoom(); sendHello(false);
     $("#roomline").textContent = s.invite;
     page("players");
@@ -205,6 +212,24 @@
     else if (act === "cancel") { waiting.delete(id); before.delete(id); c.fs.deleteDoc(ref(id)).catch(fail("Kunde inte ta bort")); }
     else if (act === "start") { t.disabled = true; waiting.add(id); c.fs.updateDoc(ref(id), { started: Date.now() }).catch(fail("Kunde inte starta")); }
   });
+
+  /* Vem sitter var vid bordet (platsvalen är dolda när man kommit via en inbjudan). */
+  function drawTable() {
+    let list = $("#tg-table");
+    if (!list) { list = document.createElement("ul"); list.id = "tg-table"; list.className = "tg-people"; $("#seat-status").before(list); }
+    list.classList.toggle("hidden", !s.invite);
+    if (!s.invite) return;
+    $("#back-home").textContent = "Lämna bordet";
+    const here = Object.values(s.peers || {}).map((p) => p.seat);
+    list.innerHTML = ["N", "E", "S", "W"].map((x) => {
+      const who = s.table[x], me = x === s.mySeat, on = !!who && (me || here.includes(x));
+      return '<li class="' + (on ? "in" : "") + '"><span>' + SEAT[x] + " · " + esc(who || "Buddie") + (me ? " (du)" : "") + "</span><span>" + (!who ? "Datorn" : on ? "✓ Ansluten" : "Väntar …") + "</span></li>";
+    }).join("");
+  }
+  const baseSeats = root.drawSeats;
+  root.drawSeats = function () { baseSeats.apply(this, arguments); drawTable(); };
+  const basePage = root.page;
+  root.page = function (p) { const r = basePage.apply(this, arguments); if (p === "players") drawTable(); return r; };
 
   /* Lämnar man bordet, byter till rumskod eller tränar själv gäller inte inbjudan längre. */
   const baseLeave = root.leaveRoom;
