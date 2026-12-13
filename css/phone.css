@@ -1,0 +1,51 @@
+/* iPhone, stående. Allt hänger på body.phone, som js/phone.js sätter. Utanför den klassen syns inget av detta. */
+#ph-back,#ph-more,#ph-bids{display:none}
+
+body.phone .game-toolbar{flex-wrap:wrap;gap:6px;padding:8px 10px;align-items:center}
+body.phone .game-toolbar>button,body.phone .game-toolbar .tb-right{display:none}
+body.phone .game-toolbar>#ph-back,body.phone .game-toolbar>#ph-more{display:grid;place-items:center;width:40px;height:40px;min-height:0;padding:0;border-radius:12px;font-size:1.5rem;line-height:1}
+body.phone #ph-back{order:-3}
+body.phone .game-toolbar .deal-chip{order:-2;flex:1;text-align:center;border:0;background:none}
+body.phone .game-toolbar #sync-chip,body.phone .game-toolbar #ch-chip{order:-1;font-size:.75rem;padding:4px 8px}
+body.phone .game-toolbar>#ph-more{order:0}
+body.phone .game-toolbar.menu-open>button:not(#ph-back):not(#ph-more):not(#fullscreen){display:block;order:1;flex:1 1 40%}
+body.phone .game-toolbar.menu-open .tb-right{display:contents}
+body.phone .game-toolbar.menu-open .tb-right button{order:2;flex:1 1 40%}
+/* Nästa giv och liknande syns direkt när given är slut eller i en utmaning */
+body.phone #game.analysis .game-toolbar .tb-right{display:flex;order:1;width:100%;gap:6px}
+body.phone #game.analysis .game-toolbar .tb-right button{flex:1}
+body.phone.challenge #game .game-toolbar .tb-right{display:flex;order:1;width:100%}
+body.phone.challenge #game .game-toolbar #ch-pause{display:none}
+
+body.phone #game:not(.analysis) .game-layout{display:block;padding:0 6px 6px}
+body.phone #game:not(.analysis) .table-area{display:flex;flex-direction:column;min-height:calc(100dvh - 64px);padding:8px 6px}
+body.phone #game:not(.analysis) .center-board{flex:1;grid-template-rows:auto 1fr auto}
+body.phone #game:not(.analysis) .center-board:not(.wide-sides) .center-stack{grid-column:1/-1;width:100%}
+body.phone #game:not(.analysis) .center-stack{align-self:stretch;justify-content:center}
+body.phone #game:not(.analysis) .center-board:not(.wide-sides) :is(.dummy.west,.dummy.east):not(.show-hand){grid-row:2;align-self:center;z-index:1;pointer-events:none}
+body.phone #game:not(.analysis) .center-board:not(.wide-sides) .dummy.west:not(.show-hand){grid-column:1;justify-self:start}
+body.phone #game:not(.analysis) .center-board:not(.wide-sides) .dummy.east:not(.show-hand){grid-column:3;justify-self:end}
+body.phone #game:not(.analysis):not(.play-mode) :is(.dummy.west,.dummy.east){display:none}
+body.phone #game:not(.analysis) :is(.dummy.west,.dummy.east) .backs{display:none}
+body.phone #game:not(.analysis) :is(.dummy.west,.dummy.east) strong{min-width:0;font-size:.72rem;padding:4px 6px}
+body.phone #game:not(.analysis) :is(.player-last-bid:not(.role),.player-prev-bids){display:none}
+body.phone #game:not(.analysis) :is(.dummy.north,.dummy.south) .seat-hand:has(.backs){display:none}
+
+/* budhistoriken på bordet */
+body.phone #game:not(.analysis) .center-stack #history-box{background:none;border:0;box-shadow:none;padding:0;margin:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+body.phone #game.play-mode:not(.ph-showbids):not(.analysis) .center-stack #history-box{display:none}
+body.phone #game.play-mode.ph-showbids .center-stack #history-box{flex:none;background:#0d3b30;border-radius:14px;padding:8px}
+body.phone #game:not(.analysis):not(.play-mode) #contract{display:none}
+
+/* handen i en rad */
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand){--w:min(66px,9.2dvh);flex-wrap:nowrap;padding:8px 0 4px;min-width:0}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand):empty{padding:0;min-height:0}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup{display:contents}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .card{flex:none;margin:0 0 0 var(--ph-ov,-40px)!important}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand)>.sgroup:first-child>.card:first-child{margin-left:0!important}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .card .r{font-size:calc(var(--w)*.31);letter-spacing:-.1em;left:calc(var(--w)*.05)}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup:not(:last-child) .card .pip{display:none}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup:last-child .card:not(:last-child) .pip{display:none}
+body.phone #game .game-toolbar.menu-open::after{content:"";order:0;flex-basis:100%;height:0}
+body.phone #game:not(.analysis) .center-stack #history-box{padding:0 8px;position:relative;z-index:2}
+body.phone #game.play-mode.ph-showbids .center-stack #history-box{padding:8px}
