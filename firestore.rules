@@ -13,6 +13,12 @@ service cloud.firestore {
         allow read, write: if me(uid);
       }
     }
+    // Spelarlistan: bara namn, syns för dem som har ett konto med e-post
+    match /players/{uid} {
+      allow read: if signedIn() && request.auth.token.email != null;
+      allow write: if me(uid) && request.resource.data.keys().hasOnly(['name'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20;
+    }
     // Vänkoder kan slås upp en i taget men inte listas
     match /codes/{code} {
       allow get: if signedIn();
@@ -20,13 +26,15 @@ service cloud.firestore {
       allow update: if me(resource.data.uid) && me(request.resource.data.uid);
     }
     match /challenges/{id} {
+      function mine(i) { return resource.data.uids.size() > i && me(resource.data.uids[i]); }
+      function only(f) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly([f]); }
       allow read, delete: if signedIn() && request.auth.uid in resource.data.uids;
-      allow create: if signedIn() && request.resource.data.uids.size() == 2
-        && request.resource.data.uids[0] == request.auth.uid
-        && request.resource.data.uids[1] != request.auth.uid;
-      // Var och en får bara skriva sina egna resultat
-      allow update: if (me(resource.data.uids[0]) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r0']))
-        || (me(resource.data.uids[1]) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['r1']));
+      allow create: if signedIn() && request.resource.data.uids.size() >= 1
+        && request.resource.data.uids.size() <= 4
+        && request.resource.data.uids[0] == request.auth.uid;
+      // Var och en får bara skriva sina egna resultat. Utmanaren skriver Buddies resultat, en gång.
+      allow update: if (mine(0) && only('r0')) || (mine(1) && only('r1')) || (mine(2) && only('r2')) || (mine(3) && only('r3'))
+        || (mine(0) && only('rb') && resource.data.rb == '');
     }
   }
 }

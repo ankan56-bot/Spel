@@ -1045,6 +1045,35 @@
     const all = pl.st.history.flatMap((x) => x.cards).concat(pl.st.trick);
     for (let n = from; n < all.length; n++) Sync.send("play", { suit: all[n].suit, rank: all[n].rank, n });
   };
+  /* Datorn spelar en hel giv på alla fyra platser (Buddie i Utmana), i en egen worker så att bordet inte störs.
+     Samma regler som i vanligt spel: ärlig dator och bokens kortspelsregler. */
+  window.simulateDeal = async function (deal, bids) {
+    const fc = Engine.finalContract(bids), ans = deal.answer || {}, worker = makeWorker();
+    const st = Engine.newPlay({ hands: deal.hands, contract: fc.call, declarer: fc.declarer });
+    let lead = null;
+    try {
+      while (!st.done) {
+        if (st.pending) { Engine.finishTrick(st); continue; }
+        const legal = Engine.legalCards(st, st.turn);
+        let card = legal.length === 1 ? legal[0] : null;
+        const first = !st.history.length && !st.trick.length;
+        if (!card && first && deal.openingLead && fc.call === String(ans.contract).toUpperCase() && fc.declarer === ans.declarer) {
+          const l = Engine.parseCard(deal.openingLead);
+          card = legal.find((c) => c.suit === l.suit && c.rank === l.rank) || null;
+        }
+        if (!card && first && typeof PlayRules !== "undefined") card = PlayRules.openingLead(st.hands[st.turn], st.trump, bids, st.turn);
+        if (!card) {
+          let h = 2166136261;
+          for (const ch of String(deal.id || "") + ":" + st.history.length + ":" + st.trick.length + ":" + st.turn) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+          const r = await worker.ask({ kind: "single", st: snapshot(st), opts: { seed: h >>> 0, budget: 1200, min: 16, max: 32, bids } });
+          card = (typeof PlayRules !== "undefined" && PlayRules.pickCard(r.cards, st)) || choose(r.cards, st);
+        }
+        if (first) lead = Engine.SUITS[card.suit] + Engine.RANKS[card.rank];
+        Engine.playCard(st, card);
+      }
+    } finally { worker.stop(); }
+    return { call: fc.call, dbl: fc.dbl || "", decl: fc.declarer, tricks: st.tricks[Engine.side(st.declarer)], lead };
+  };
   window.startPlay = startPlay;
   window.stopPlay = stopPlay;
   window.revealHands = revealHands;
