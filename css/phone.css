@@ -83,3 +83,15 @@ body.phone #game:not(.analysis) .dummy.show-hand .rchip{flex:0 1 30px;min-width:
 body.phone #game:not(.analysis) :is(.dummy.north,.dummy.south) .seat-hand:has(.backs){display:none}
 body.phone #game.play-mode.ph-showbids:not(.analysis) .center-stack #history-box{position:absolute;left:8px;right:8px;top:34%;z-index:25}
 body.phone #game:not(.analysis) :is(#north-hand,#south-hand):has(.backs){display:none}
+
+/* Nord-rutan liten till vänster, stickräkningen uppe till höger */
+body.phone #game:not(.analysis) .north-head{grid-template-columns:auto minmax(0,1fr) auto;column-gap:6px;row-gap:6px;align-items:center;width:100%}
+body.phone #game:not(.analysis) .north-head strong{grid-column:1;grid-row:1;justify-self:start;align-self:center;width:auto;min-width:0;font-size:.72rem;padding:4px 8px;gap:5px}
+body.phone #game:not(.analysis) .north-head strong *{font-size:.72rem}
+body.phone #game:not(.analysis) .north-head .play-score{grid-column:3;grid-row:1;justify-content:flex-end;flex-wrap:nowrap;gap:4px}
+body.phone #game:not(.analysis) .north-head .play-score .pchip{font-size:.72rem;padding:3px 7px}
+body.phone #game:not(.analysis) .north-head .play-info:first-child{grid-column:1/-1;grid-row:2;justify-content:center}
+body.phone #game:not(.analysis) .last-trick-btn{top:44px}
+/* inget ska skjuta korten upp och ner under spelet */
+body.phone #game.play-mode:not(.analysis) .play-msg{min-height:22px;margin:0;font-size:.85rem;line-height:22px;white-space:nowrap}
+body.phone #game:not(.analysis) .dummy.show-hand .side-hand{min-height:195px;justify-content:flex-start}
