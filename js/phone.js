@@ -24,13 +24,17 @@
     const groups = [...hand.querySelectorAll(".sgroup")];
     if (!groups.length || !hand.clientWidth) return clearFit(hand);
     const w = groups[0].querySelector(".card").offsetWidth, h = w * 1.4, W = hand.clientWidth;
+    const now = [...hand.querySelectorAll(".card")].map((c) => c.getAttribute("aria-label"));
+    let base = hand._base;
+    if (!base || base.W !== W || base.w !== w || !now.every((c) => base.cards.has(c))) base = hand._base = { W, w, cards: new Set(now) };
+    const length = (su) => [...base.cards].filter((c) => c.endsWith(su)).length;
     ROWS.forEach((pair, row) => {
       const g = pair.map((su) => groups.find((x) => x.querySelector(".card").getAttribute("aria-label").endsWith(su)));
-      const need = g.map((x) => (x ? w + (x.childElementCount - 1) * STEP : 0));
+      const full = pair.map(length), need = full.map((n) => (n ? w + (n - 1) * STEP : 0));
       const split = !need[1] ? W : Math.max(W / 2, need[0]) + need[1] <= W ? Math.max(W / 2, need[0]) : need[0] + need[1] <= W ? W - need[1] : (W * need[0]) / (need[0] + need[1]);
       g.forEach((x, i) => {
         if (!x) return;
-        const room = (i ? W - split : split) - GAP, n = x.childElementCount;
+        const room = (i ? W - split : split) - GAP, n = full[i];
         x.style.left = (i ? split : 0) + "px";
         x.style.top = 8 + row * (h + 8) + "px";
         x.style.setProperty("--ph-ov", (n > 1 ? Math.min(w * 0.62, (room - w) / (n - 1)) : 0) - w + "px");
@@ -38,6 +42,8 @@
     });
     hand.style.height = 2 * h + 22 + "px";
   }
+  /* Spelkoden anropar direkt efter att handen ritats om, innan korten börjar glida. */
+  window.PhoneFit = (hand) => { if (narrow.matches && hands.includes(hand)) fit(hand); };
   function clearFit(hand) {
     hand.style.height = "";
     hand.querySelectorAll(".sgroup").forEach((x) => { x.style.left = x.style.top = ""; x.style.removeProperty("--ph-ov"); });
@@ -58,8 +64,10 @@
   }
   let queued = false;
   const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; update(); }); } };
+  // körs före nästa bildruta, så korten syns aldrig på fel plats
+  const moved = new MutationObserver(() => { if (narrow.matches) hands.forEach(fit); });
+  hands.forEach((h) => moved.observe(h, { childList: true, subtree: true }));
   const watch = new MutationObserver(later);
-  hands.forEach((h) => watch.observe(h, { childList: true, subtree: true }));
   watch.observe(game, { attributes: true, attributeFilter: ["class"] });
   narrow.addEventListener("change", update);
   addEventListener("resize", later);

@@ -214,6 +214,7 @@
       root.append(grp);
     }
     fitFan(root);
+    if (window.PhoneFit) window.PhoneFit(root);
   }
   function fillSide(root, st, seat) {
     root.replaceChildren();
