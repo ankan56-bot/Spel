@@ -25,6 +25,18 @@ service cloud.firestore {
       allow create: if me(request.resource.data.uid);
       allow update: if me(resource.data.uid) && me(request.resource.data.uid);
     }
+    // Inbjudningar till Spela tillsammans. Värden är uids[0]; övriga väljer bara sin egen plats före start.
+    match /invites/{id} {
+      function mine(i) { return resource.data.uids.size() > i && me(resource.data.uids[i]); }
+      function only(f) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly([f]); }
+      function seat(f) { return resource.data.started == 0 && only(f) && request.resource.data[f] in ['', 'N', 'E', 'W', 'no']; }
+      allow read: if signedIn() && request.auth.uid in resource.data.uids;
+      allow create: if signedIn() && request.resource.data.uids.size() >= 2
+        && request.resource.data.uids.size() <= 4
+        && request.resource.data.uids[0] == request.auth.uid;
+      allow update: if (mine(0) && only('started')) || (mine(1) && seat('s1')) || (mine(2) && seat('s2')) || (mine(3) && seat('s3'));
+      allow delete: if mine(0);
+    }
     match /challenges/{id} {
       function mine(i) { return resource.data.uids.size() > i && me(resource.data.uids[i]); }
       function only(f) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly([f]); }
