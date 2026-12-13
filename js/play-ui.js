@@ -435,14 +435,25 @@
       if (i === st.trick.length - 1) flyEl = { el, c };
     });
     // kortet glider från handen till bordet (inte när ett tvingat kort redan glidit in). Render körs flera gånger i följd, så glidningen återupptas i varje ny kortbild.
+    // iPhone: kortet lyfter från sin riktiga plats i handen, i samma storlek, och glider lugnt ner på bordet
+    const phone = document.body.classList.contains("phone"), flyMs = phone ? 460 : 420;
     if (flyEl && total > prevTotal && !pl.flown) {
-      const from = pl.src && pl.src.seat === flyEl.c.seat ? pl.src.rect : (document.querySelector(".dummy." + P(flyEl.c.seat)) || document.body).getBoundingClientRect();
+      const held = phone ? before.get(P(flyEl.c.seat) + "-hand|" + flyEl.el.getAttribute("aria-label")) : null;
+      const card = pl.src && pl.src.seat === flyEl.c.seat ? pl.src.rect : held;
+      const from = card || (document.querySelector(".dummy." + P(flyEl.c.seat)) || document.body).getBoundingClientRect();
       const to = flyEl.el.getBoundingClientRect();
-      pl.fly = { suit: flyEl.c.suit, rank: flyEl.c.rank, t0: performance.now(), dx: from.left + from.width / 2 - (to.left + to.width / 2), dy: from.top + from.height / 2 - (to.top + to.height / 2) };
+      const size = phone && card && to.width ? Math.min(1.5, Math.max(.5, card.width / to.width)) : .85;
+      pl.fly = { suit: flyEl.c.suit, rank: flyEl.c.rank, t0: performance.now(), size, dx: from.left + from.width / 2 - (to.left + to.width / 2), dy: from.top + from.height / 2 - (to.top + to.height / 2) };
     }
     if (flyEl && pl.fly && pl.fly.suit === flyEl.c.suit && pl.fly.rank === flyEl.c.rank) {
       const used = performance.now() - pl.fly.t0;
-      if (used < 420) { try { flyEl.el.animate([{ transform: "translate(" + pl.fly.dx + "px," + pl.fly.dy + "px) scale(.85)" }, { transform: "translate(0,0) scale(1)" }], { duration: 420, delay: -used, easing: "cubic-bezier(.2,.8,.2,1)" }); } catch (e) {} }
+      if (used < flyMs) {
+        const cell = flyEl.el.parentElement;
+        try {
+          const anim = flyEl.el.animate([{ transform: "translate(" + pl.fly.dx + "px," + pl.fly.dy + "px) scale(" + pl.fly.size + ")" }, { transform: "translate(0,0) scale(1)" }], { duration: flyMs, delay: -used, easing: phone ? "cubic-bezier(.4,0,.2,1)" : "cubic-bezier(.2,.8,.2,1)" });
+          if (phone) { cell.classList.add("flying"); anim.onfinish = anim.oncancel = () => cell.classList.remove("flying"); } // ovanpå handens kort under färden
+        } catch (e) {}
+      }
     }
     if (total > prevTotal) { pl.flown = false; pl.src = null; }
     pl.animTotal = total;
@@ -825,7 +836,7 @@
             const seat = st.turn, n = st.history.length * 4 + st.trick.length;
             pl.autoCard = lg[0]; pl.thinking = false; render();
             await delay(LIFT_MS);
-            if (alive(id)) flyIn(seat);
+            if (alive(id) && !document.body.classList.contains("phone")) flyIn(seat); // på iPhone glider kortet som alla andra
             await delay(AUTO_MS - LIFT_MS);
             pl.autoCard = null;
             if (!alive(id) || pl.ended) return;

@@ -95,3 +95,7 @@ body.phone #game:not(.analysis) .last-trick-btn{top:44px}
 /* inget ska skjuta korten upp och ner under spelet */
 body.phone #game.play-mode:not(.analysis) .play-msg{min-height:22px;margin:0;font-size:.85rem;line-height:22px;white-space:nowrap}
 body.phone #game:not(.analysis) .dummy.show-hand .side-hand{min-height:195px;justify-content:flex-start}
+
+/* kort på väg till bordet ligger överst */
+body.phone #trick-grid .tc.flying{z-index:60}
+body.phone #trick-grid .trick-card{will-change:transform}
