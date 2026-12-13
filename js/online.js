@@ -372,10 +372,10 @@
 
     const seen = seenList(), all = Object.values(items).sort((a, b) => b.created - a.created);
     all.forEach((c) => { if (raw[c.id]) take(c.id, raw[c.id]); }); // tiden kan ha gått ut
-    const open = all.filter((c) => c.status !== "done").sort((a, b) => (a.status === "p1" ? 0 : 1) - (b.status === "p1" ? 0 : 1));
+    const open = all.filter((c) => c.status !== "done" && c.status !== "no").sort((a, b) => (a.status === "p1" ? 0 : 1) - (b.status === "p1" ? 0 : 1));
     const done = all.filter((c) => c.status === "done");
     const part = (title, list) => (list.length ? "<h2>" + title + "</h2>" + list.map((c) => row(c, seen)).join("") : "");
-    $("#on-list").innerHTML = part("Pågående utmaningar", open);
+    $("#on-list").innerHTML = part("Pågående utmaningar", open) || '<h2>Pågående utmaningar</h2><p class="note">Inga</p>';
     // Vinster och förluster mot varje motståndare. Avslutade utmaningar ligger under respektive namn.
     const tally = {};
     done.forEach((c) => {

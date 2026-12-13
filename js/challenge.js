@@ -178,6 +178,9 @@
     root.page("players");
     const one = document.querySelector('[data-count="1"]'); if (one) one.click();
   };
+  // Träna själv hoppar över sidan för antal spelare, så Tillbaka från temavalet går till startsidan
+  const backPlayers = $("#back-players").onclick;
+  $("#back-players").onclick = function () { if (document.body.classList.contains("solo")) root.page("home"); else backPlayers.apply(this, arguments); };
   $("#go-utmana").onclick = () => showHub();
   const toThemes = $("#to-themes").onclick;
   $("#to-themes").onclick = function () { toThemes.apply(this, arguments); if (document.body.classList.contains("solo")) $("#theme-line").textContent = "Träna själv"; };
