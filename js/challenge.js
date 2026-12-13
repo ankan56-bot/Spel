@@ -119,8 +119,13 @@
   async function pickDeals() {
     const gi = books.findIndex((b) => b.prefix === "G");
     const bk = books[gi], total = bk.sizes.reduce((a, b) => a + b, 0), picks = new Set();
-    while (picks.size < N_DEALS) picks.add(Math.floor(Math.random() * total));
-    const where = [...picks].map((n) => { let j = 0; while (n >= bk.sizes[j]) { n -= bk.sizes[j]; j++; } return [j, n]; });
+    const locate = (n) => { let j = 0; while (n >= bk.sizes[j]) { n -= bk.sizes[j]; j++; } return [j, n]; };
+    // Hellre givar som jag inte har spelat
+    const seen = (n) => { const [j, k] = locate(n); return !!(root.Account && root.Account.has(bk.prefix + (j + 1) + "-" + (k + 1))); };
+    let pool = [...Array(total).keys()].filter((n) => !seen(n));
+    if (pool.length < N_DEALS) pool = [...Array(total).keys()];
+    while (picks.size < N_DEALS) picks.add(pool[Math.floor(Math.random() * pool.length)]);
+    const where = [...picks].map(locate);
     const files = [...new Set(where.map((w) => w[0]))];
     const data = {};
     await Promise.all(files.map(async (j) => {
@@ -163,8 +168,6 @@
     const one = document.querySelector('[data-count="1"]'); if (one) one.click();
   };
   $("#go-utmana").onclick = () => showHub();
-  // QR-länk med rumskod: gå direkt till rumsvyn
-  if ($("#room").value) homeView("room");
   const toThemes = $("#to-themes").onclick;
   $("#to-themes").onclick = function () { toThemes.apply(this, arguments); if (document.body.classList.contains("solo")) $("#theme-line").textContent = "Träna själv"; };
 
