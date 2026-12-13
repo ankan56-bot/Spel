@@ -37,18 +37,14 @@ body.phone #game.play-mode:not(.ph-showbids):not(.analysis) .center-stack #histo
 body.phone #game.play-mode.ph-showbids .center-stack #history-box{flex:none;background:#0d3b30;border-radius:14px;padding:8px}
 body.phone #game:not(.analysis):not(.play-mode) #contract{display:none}
 
-/* handen i en rad */
-body.phone #game:not(.analysis) :is(#north-hand,#south-hand){--w:min(66px,9.2dvh);flex-wrap:nowrap;padding:8px 0 4px;min-width:0}
-body.phone #game:not(.analysis) :is(#north-hand,#south-hand):empty{padding:0;min-height:0}
-body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup{display:contents}
-body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .card{flex:none;margin:0 0 0 var(--ph-ov,-40px)!important}
-body.phone #game:not(.analysis) :is(#north-hand,#south-hand)>.sgroup:first-child>.card:first-child{margin-left:0!important}
-body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .card .r{font-size:calc(var(--w)*.31);letter-spacing:-.1em;left:calc(var(--w)*.05)}
-body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup:not(:last-child) .card .pip{display:none}
-body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup:last-child .card:not(:last-child) .pip{display:none}
-body.phone #game .game-toolbar.menu-open::after{content:"";order:0;flex-basis:100%;height:0}
-body.phone #game:not(.analysis) .center-stack #history-box{padding:0 8px;position:relative;z-index:2}
-body.phone #game.play-mode.ph-showbids .center-stack #history-box{padding:8px}
+/* handen på två rader (platserna räknas ut i js/phone.js) */
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand){--w:min(62px,7.2dvh);display:block;position:relative;width:100%;min-width:0;padding:0}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand):empty{min-height:0}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup{position:absolute;display:flex;margin:0;padding:0;border:0;background:none;border-radius:8px}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup.active{box-shadow:0 0 0 2px var(--brass),0 0 14px rgba(210,180,90,.55)}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup .card{flex:none;margin:0 0 0 var(--ph-ov,-40px)!important}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .sgroup .card:first-child{margin-left:0!important}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand) .card .r{font-size:calc(var(--w)*.33);letter-spacing:-.1em;left:calc(var(--w)*.05)}
 
 /* lugnare textstorlekar */
 body.phone #game:not(.analysis) .play-btn{min-height:44px;font-size:1rem;border-radius:12px;max-width:260px;align-self:center}
@@ -82,3 +78,8 @@ body.phone #game:not(.analysis) .dummy.show-hand .suitrow{flex-wrap:nowrap;gap:1
 body.phone #game:not(.analysis) .dummy.east.show-hand .suitrow{justify-content:flex-end}
 body.phone #game:not(.analysis) .dummy.show-hand .sgl{flex:none;width:16px;font-size:1.05rem;text-align:center}
 body.phone #game:not(.analysis) .dummy.show-hand .rchip{flex:0 1 30px;min-width:0;width:auto;height:40px;padding:0;margin:0;font-size:.92rem;letter-spacing:-.06em;overflow:hidden}
+
+/* dold hand tar ingen plats, och budgivningen som visas under spelet läggs ovanpå bordet */
+body.phone #game:not(.analysis) :is(.dummy.north,.dummy.south) .seat-hand:has(.backs){display:none}
+body.phone #game.play-mode.ph-showbids:not(.analysis) .center-stack #history-box{position:absolute;left:8px;right:8px;top:34%;z-index:25}
+body.phone #game:not(.analysis) :is(#north-hand,#south-hand):has(.backs){display:none}
