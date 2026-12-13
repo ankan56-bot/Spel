@@ -356,26 +356,36 @@
       return '<div class="ch-row"><div><b>' + esc(p.name) + '</b></div><div class="ch-row-btns"><button type="button" class="on-pick' + (on ? " on" : "") + '" data-pick="' + esc(p.uid) + '" aria-pressed="' + on + '"' + (!on && full ? " disabled" : "") + ">" + (on ? "✓ Vald" : "Välj") + "</button></div></div>";
     }).join("") || '<p class="note">Ingen spelare heter så.</p>';
   }
+  let listOpen = false; // rullmenyn med alla spelare
   function drawPlayers() {
     const box = $("#on-players"); if (!box) return;
+    const top = box.scrollTop;
     box.innerHTML = playerRows();
+    box.classList.toggle("hidden", !listOpen);
+    box.scrollTop = top;
+    $("#on-toggle").setAttribute("aria-expanded", listOpen);
+    $("#on-toggle").textContent = listOpen ? "▴" : "▾";
+    $("#on-chips").innerHTML = [...picked].map((id) => {
+      const p = id === BUDDIE ? { name: "Buddie" } : players.find((x) => x.uid === id);
+      return p ? '<button type="button" data-pick="' + esc(id) + '" aria-label="Ta bort ' + esc(p.name) + '">' + esc(p.name) + " ✕</button>" : "";
+    }).join("");
     const go = $("#on-go");
     go.disabled = !picked.size; go.textContent = picked.size ? "Utmana " + (picked.size + 1 > 2 ? "(" + (picked.size + 1) + " spelare)" : "") : "Välj vem du vill utmana";
   }
   function draw() {
     const box = $("#on-friends");
     if (!box || $("#utmana").classList.contains("hidden")) return;
-    if (!$("#on-search")) box.innerHTML = '<h2>Ny utmaning</h2><p class="note">1 giv under testfasen. Välj upp till tre motståndare. Alla har 48 timmar på sig.</p><input id="on-search" type="search" placeholder="Sök spelare" autocomplete="off" aria-label="Sök spelare"><div id="on-players" class="on-players"></div><button type="button" class="primary" id="on-go">Utmana</button><p class="note warn-msg" id="on-note" aria-live="polite"></p>';
+    if (!$("#on-search")) box.innerHTML = '<h2>Ny utmaning</h2><p class="note">1 giv under testfasen. Välj upp till tre motståndare. Alla har 48 timmar på sig.</p><div id="on-dd"><div class="on-field"><input id="on-search" type="search" placeholder="Sök eller välj spelare" autocomplete="off" aria-label="Sök spelare"><button type="button" id="on-toggle" aria-label="Visa alla spelare" aria-expanded="false">▾</button></div><div id="on-players" class="on-players hidden"></div></div><div id="on-chips" class="on-chips"></div><button type="button" class="primary" id="on-go">Utmana</button><p class="note warn-msg" id="on-note" aria-live="polite"></p>';
     $("#on-search").value = query;
     drawPlayers();
     $("#on-note").textContent = note || listNote || (me ? "" : "Kontaktar servern …");
 
     const seen = seenList(), all = Object.values(items).sort((a, b) => b.created - a.created);
     all.forEach((c) => { if (raw[c.id]) take(c.id, raw[c.id]); }); // tiden kan ha gått ut
-    const open = all.filter((c) => c.status !== "done").sort((a, b) => (a.status === "p1" ? 0 : 1) - (b.status === "p1" ? 0 : 1));
+    const open = all.filter((c) => c.status !== "done" && c.status !== "no").sort((a, b) => (a.status === "p1" ? 0 : 1) - (b.status === "p1" ? 0 : 1));
     const done = all.filter((c) => c.status === "done");
     const part = (title, list) => (list.length ? "<h2>" + title + "</h2>" + list.map((c) => row(c, seen)).join("") : "");
-    $("#on-list").innerHTML = part("Pågående utmaningar", open);
+    $("#on-list").innerHTML = part("Pågående utmaningar", open) || '<h2>Pågående utmaningar</h2><p class="note">Inga</p>';
     // Vinster och förluster mot varje motståndare. Avslutade utmaningar ligger under respektive namn.
     const tally = {};
     done.forEach((c) => {
@@ -397,11 +407,15 @@
     }).join("") : "";
   }
 
-  $("#utmana").addEventListener("input", (e) => { if (e.target.id === "on-search") { query = e.target.value; drawPlayers(); } });
+  $("#utmana").addEventListener("input", (e) => { if (e.target.id === "on-search") { query = e.target.value; listOpen = true; drawPlayers(); } });
+  $("#utmana").addEventListener("focusin", (e) => { if (e.target.id === "on-search" && !listOpen) { listOpen = true; drawPlayers(); } });
+  // Tryck utanför stänger rullmenyn (pointerdown: innan listan hinner ritas om)
+  document.addEventListener("pointerdown", (e) => { if (listOpen && !e.target.closest("#on-dd, #on-chips")) { listOpen = false; drawPlayers(); } });
   $("#utmana").addEventListener("click", (e) => {
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
     if (d.opp) { if (!opened.delete(d.opp)) opened.add(d.opp); draw(); }
+    else if (t.id === "on-toggle") { listOpen = !listOpen; drawPlayers(); }
     else if (d.pick) { if (picked.has(d.pick)) picked.delete(d.pick); else if (picked.size < 3) picked.add(d.pick); drawPlayers(); }
     else if (t.id === "on-go") { note = ""; t.disabled = true; t.textContent = "Laddar …"; challenge([...picked]); }
     else if (d.play) Challenge.showPass(d.play);
