@@ -37,11 +37,22 @@
   const send = (device, type, name) => fetch(SERVER + "/send", { method: "POST", headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ endpoint: device.e, p256dh: device.p, auth: device.a, type, name }) });
 
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch((e) => console.warn("sw", e));
+  /* Siffran på ikonen följer de notiser som ligger kvar. */
+  async function badge() {
+    try {
+      if (!navigator.setAppBadge || !supported()) return;
+      const reg = await navigator.serviceWorker.getRegistration();
+      const n = reg && reg.getNotifications ? (await reg.getNotifications()).length : 0;
+      await (n ? navigator.setAppBadge(n) : navigator.clearAppBadge());
+    } catch (e) { console.warn("push", e); }
+  }
   /* Ta bort notiser som redan är sedda, när man öppnar rätt sida. */
   async function clear(view) {
     try {
       const reg = supported() && (await navigator.serviceWorker.getRegistration());
       if (reg && reg.getNotifications) (await reg.getNotifications()).filter((n) => String(n.tag).startsWith(view + ":")).forEach((n) => n.close());
+      await badge();
     } catch (e) { console.warn("push", e); }
   }
   /* Tryck på en notis: öppna rätt sida, men bara från startsidan så att inget pågående spel avbryts. */
@@ -64,7 +75,7 @@
     } catch (e) {}
   }
   // trycket kan registreras strax efter att appen kommit fram, därför några försök
-  const lookForTap = () => { if (!document.hidden && window.caches) [0, 800, 2500].forEach((ms) => setTimeout(readTap, ms)); };
+  const lookForTap = () => { if (document.hidden) return; badge(); if (window.caches) [0, 800, 2500].forEach((ms) => setTimeout(readTap, ms)); };
   document.addEventListener("visibilitychange", lookForTap);
   addEventListener("pageshow", lookForTap);
   addEventListener("focus", lookForTap);
@@ -111,6 +122,7 @@
       const sub = reg && (await reg.pushManager.getSubscription());
       if (sub) await c.fs.setDoc(ref(c, c.uid), { devices: (await devices(c, c.uid)).filter((x) => unpack(x).e !== sub.endpoint) });
       registered = "";
+      if (navigator.clearAppBadge) navigator.clearAppBadge().catch(() => {});
     },
   };
 
