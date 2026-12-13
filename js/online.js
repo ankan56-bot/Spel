@@ -1,9 +1,9 @@
 /* Konto och utmaningar mellan två iPads via Firebase (e-postinloggning + Firestore, se firestore.rules).
    users/{uid}             = { name, code, played:[givnummer] }
-   users/{uid}/friends/{f} = { name, code }
-   codes/{vänkod}          = { uid, name }
-   challenges/{id}         = { v, created, deadline, uids[2], names[2], codes[2], deals, r0, r1 }
-   deals, r0 och r1 är JSON-text (Firestore tillåter inte listor i listor). Varje spelare får bara skriva sitt eget r. */
+   players/{uid}           = { name }   – spelarlistan
+   challenges/{id}         = { v:2, created, deadline, uids[1–4], names[], buddy, deals, r0–r3, rb }
+   deals och r* är JSON-text (Firestore tillåter inte listor i listor), r* kan också vara "no" (avböjt).
+   Varje spelare får bara skriva sitt eget r; utmanaren skriver Buddies (rb) en gång. */
 (function () {
   "use strict";
   const root = window;
@@ -11,11 +11,11 @@
   const DAY = 24 * 60 * 60 * 1000;
   const $ = (q) => document.querySelector(q);
   const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const empty = () => Array(Challenge.N_DEALS).fill(null);
   const count = (r) => r.filter(Boolean).length;
 
-  let fs, db, uid, fbAuth, au, email = "", me = null, friends = [], starting = null, note = "";
-  const items = {}; // id → utmaning i samma form som de lokala
+  let fs, db, uid, fbAuth, au, email = "", me = null, players = [], starting = null, note = "", listNote = "", query = "";
+  const picked = new Set(), BUDDIE = "buddie"; // valda motståndare till nästa utmaning
+  const items = {}, raw = {}; // id → utmaning i samma form som de lokala, och serverns dokument
 
   /* Egna resultat sparas också på iPaden, så att de kan skickas om nätet saknas just då. */
   const KEY = "spel-online-mina";
@@ -51,47 +51,86 @@
     me = profile;
     if (email) signedIn();
     fs.onSnapshot(fs.doc(db, "users", uid), (d) => { if (d.exists()) { me = d.data(); if (email) signedIn(); } }, fail("Kunde inte läsa kontot"));
-    fs.onSnapshot(fs.collection(db, "users", uid, "friends"), (q) => {
-      friends = q.docs.map((d) => Object.assign({ uid: d.id }, d.data())).sort((x, y) => x.name.localeCompare(y.name, "sv"));
-      draw();
-    }, fail("Kunde inte läsa vänlistan"));
     fs.onSnapshot(fs.query(fs.collection(db, "challenges"), fs.where("uids", "array-contains", uid)), (q) => {
       const seen = new Set();
-      q.docs.forEach((d) => { seen.add(d.id); take(d.id, d.data()); });
-      Object.keys(items).forEach((id) => { if (!seen.has(id)) { delete items[id]; forget(id); } });
+      q.docs.forEach((d) => { seen.add(d.id); raw[d.id] = d.data(); take(d.id, raw[d.id]); });
+      Object.keys(items).forEach((id) => { if (!seen.has(id)) { delete items[id]; delete raw[id]; forget(id); } });
       draw(); badge();
     }, fail("Kunde inte läsa utmaningarna"));
   }
 
+  /* Spelarlistan: alla med konto, bara namnet (players/{uid}). */
+  let listed = false, shownName = "";
+  const LIST_HELP = "Spelarlistan är inte påslagen ännu (databasreglerna behöver uppdateras).";
+  function publish() {
+    if (!email || !me) return;
+    if (shownName !== me.name) { shownName = me.name; fs.setDoc(fs.doc(db, "players", uid), { name: me.name }).catch((e) => { shownName = ""; console.warn("players", e); }); }
+    if (listed) return;
+    listed = true;
+    fs.onSnapshot(fs.collection(db, "players"), (q) => {
+      listNote = "";
+      players = q.docs.filter((d) => d.id !== uid).map((d) => ({ uid: d.id, name: d.data().name })).sort((x, y) => x.name.localeCompare(y.name, "sv"));
+      draw();
+    }, (e) => { console.warn("players", e); listed = false; listNote = e.code === "permission-denied" ? LIST_HELP : "Kunde inte läsa spelarlistan."; draw(); });
+  }
+
+  /* Utmaningen: uids = människorna (den första utmanar), r0–r3 deras resultat ("no" = avböjt), rb = Buddies. */
   function take(id, d) {
-    const p = d.uids.indexOf(uid);
-    const results = [d.r0, d.r1].map((t) => { try { return t ? JSON.parse(t) : empty(); } catch (e) { return empty(); } });
+    const p = d.uids.indexOf(uid), deals = items[id] ? items[id].deals : JSON.parse(d.deals), n = deals.length;
+    const parse = (t) => { try { const r = t && t !== "no" ? JSON.parse(t) : null; return r || Array(n).fill(null); } catch (e) { return Array(n).fill(null); } };
+    const results = d.uids.map((_, k) => parse(d["r" + k]));
+    const declined = d.uids.map((_, k) => k).filter((k) => d["r" + k] === "no");
     const local = mine()[id];
-    if (local && count(local) > count(results[p])) { results[p] = local; send(id, p, local); }
-    const done = results.every((r) => count(r) === Challenge.N_DEALS);
-    const finished = done ? Math.max(...results.flat().map((r) => r.at || d.created)) : 0;
-    const old = items[id];
-    const ch = old || { id, mode: "online" };
-    Object.assign(ch, { v: d.v, created: d.created, deadline: d.deadline, uids: d.uids, codes: d.codes,
-      players: d.names.map((n) => ({ name: n })), deals: old ? old.deals : JSON.parse(d.deals),
-      results, turn: p, finished, status: done ? "done" : count(results[p]) === Challenge.N_DEALS ? "waiting" : "p1" });
+    if (local && !declined.includes(p) && count(local) > count(results[p])) { results[p] = local; send(id, p, local); }
+    const names = d.names.slice();
+    if (d.buddy) { names.push("Buddie"); results.push(parse(d.rb)); }
+    const full = (r) => count(r) === n;
+    const done = Date.now() > d.deadline || results.every((r, k) => declined.includes(k) || full(r));
+    const finished = !done ? 0 : Math.min(d.deadline, Math.max(d.created, ...results.flat().filter(Boolean).map((r) => r.at || 0)));
+    const ch = items[id] || { id, mode: "online" };
+    Object.assign(ch, { v: d.v, created: d.created, deadline: d.deadline, uids: d.uids, buddy: !!d.buddy, declined, deals,
+      players: names.map((x) => ({ name: x })), results, turn: p, finished,
+      counted: results.filter((r) => r.some(Boolean)).length > 1,
+      status: done ? "done" : declined.includes(p) ? "no" : full(results[p]) ? "waiting" : "p1" });
     items[id] = ch;
-    // Den som utmanar mig hamnar i min vänlista
-    const f = d.uids[1 - p];
-    if (p === 1 && !friends.some((x) => x.uid === f)) fs.setDoc(fs.doc(db, "users", uid, "friends", f), { name: d.names[0], code: d.codes[0] }).catch(() => {});
+    if (d.buddy && p === 0 && full(results[0]) && !d.rb) buddyPlay(ch);
   }
   function send(id, p, results) {
     fs.updateDoc(fs.doc(db, "challenges", id), { ["r" + p]: JSON.stringify(results) }).catch(fail("Resultatet kunde inte skickas, försöker igen nästa gång"));
   }
 
+  /* Buddie spelar given på utmanarens enhet, i bakgrunden, när utmanaren själv har spelat. */
+  const buddyBusy = new Set();
+  let buddyQueue = Promise.resolve();
+  function buddyPlay(ch) {
+    if (buddyBusy.has(ch.id)) return;
+    buddyBusy.add(ch.id);
+    buddyQueue = buddyQueue.then(async () => {
+      const out = [];
+      for (const deal of ch.deals) {
+        const bids = window.botAuction(deal);
+        if (!bids) throw new Error("budmotorn kunde inte bjuda given");
+        const res = Engine.finalContract(bids) ? await window.simulateDeal(deal, bids) : { call: "PASS", dbl: "", decl: "", tricks: 0, lead: null };
+        res.bids = bids.map((b) => b.call); res.score = Challenge.nsScore(deal, res); res.at = Date.now();
+        out.push(res);
+      }
+      await fs.updateDoc(fs.doc(db, "challenges", ch.id), { rb: JSON.stringify(out) });
+    }).catch((e) => { buddyBusy.delete(ch.id); fail("Buddie kunde inte spela given")(e); });
+  }
+
+  /* Sedda resultat (för siffran på Utmana) */
+  const SEEN = "spel-sedda";
+  const seenList = () => read(SEEN, []);
+
   Challenge.remote = {
     get: (id) => items[id] || null,
     put(c) { keep(c.id, c.results[c.turn]); send(c.id, c.turn, c.results[c.turn]); return c; },
     hubOpened() { note = ""; draw(); start().then(draw, fail("Ingen kontakt med servern")); },
-    rematch(ch) { const i = 1 - ch.turn; challenge({ uid: ch.uids[i], name: ch.players[i].name, code: ch.codes[i] }); },
+    seen(id) { const l = seenList(); if (!l.includes(id)) { write(SEEN, l.concat(id).slice(-200)); badge(); } },
+    rematch(ch) { challenge(ch.uids.filter((u, k) => k !== ch.turn).concat(ch.buddy ? [BUDDIE] : [])); },
   };
 
-  /* ---------- Vänkod, vänner och nya utmaningar ---------- */
+  /* ---------- Konton och nya utmaningar ---------- */
   const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => ABC[n % ABC.length]).join("");
   async function createProfile(name) {
@@ -106,31 +145,28 @@
       }));
       if (ok) return listen({ name, code });
     }
-    throw new Error("hittade ingen ledig vänkod");
+    throw new Error("kunde inte skapa kontot, försök igen");
   }
-  async function addFriend(text) {
-    const code = text.toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (code.length !== 6) throw new Error("vänkoden har 6 tecken");
-    if (code === me.code) throw new Error("det är din egen kod");
-    const d = await limit(fs.getDoc(fs.doc(db, "codes", code)));
-    if (!d.exists()) throw new Error("ingen har den koden");
-    await limit(fs.setDoc(fs.doc(db, "users", uid, "friends", d.data().uid), { name: d.data().name, code }));
-  }
+  const DURATION = 2 * DAY;
+  const nameOf = (id) => (players.find((p) => p.uid === id) || {}).name || Object.values(items).map((c) => c.players[c.uids.indexOf(id)]).filter(Boolean).map((p) => p.name)[0] || "Spelare";
   let busy = false;
-  async function challenge(friend) {
-    if (busy) return;
+  async function challenge(ids) {
+    if (busy || !ids.length) return;
     busy = true;
     try {
       await start();
-      const deals = await Challenge.pickDeals(), now = Date.now();
+      const deals = await Challenge.pickDeals(), now = Date.now(), humans = ids.filter((x) => x !== BUDDIE);
       const ref = fs.doc(fs.collection(db, "challenges"));
-      const data = { v: 1, created: now, deadline: now + DAY, uids: [uid, friend.uid], names: [me.name, friend.name],
-        codes: [me.code, friend.code], deals: JSON.stringify(deals), r0: "", r1: "" };
+      const data = { v: 2, created: now, deadline: now + DURATION, uids: [uid].concat(humans), names: [me.name].concat(humans.map(nameOf)),
+        buddy: ids.includes(BUDDIE), deals: JSON.stringify(deals), r0: "", r1: "", r2: "", r3: "", rb: "" };
       await limit(fs.setDoc(ref, data));
+      picked.clear(); raw[ref.id] = data;
       take(ref.id, data);
       Challenge.showPass(ref.id);
-    } catch (e) { fail("Kunde inte starta utmaningen")(e); Challenge.showHub(); }
-    finally { busy = false; }
+    } catch (e) {
+      fail("Kunde inte starta utmaningen")(e.code === "permission-denied" ? new Error("databasreglerna behöver uppdateras") : e);
+      Challenge.showHub();
+    } finally { busy = false; }
   }
 
   /* ---------- Konto: alias, e-post och lösenord ----------
@@ -167,6 +203,7 @@
     server.forEach((id) => played.add(id));
     write(playedKey(), [...played]);
     upload([...played].filter((id) => !server.has(id))); // det som spelats utan nät
+    publish();
     drawHome(); badge();
   }
   function signedOut() {
@@ -185,12 +222,14 @@
     },
   };
 
-  /* Röd siffra på Utmana: utmaningar där det är din tur */
+  /* Röd siffra på Utmana: din tur, eller ett nytt resultat som du inte har tittat på */
+  const fresh = (c, seen) => c.v > 1 && c.status === "done" && c.counted && !seen.includes(c.id) && count(c.results[c.turn]) > 0;
   function badge() {
-    const n = account ? Object.values(items).filter((c) => c.status === "p1" && c.deadline > Date.now()).length : 0;
+    const seen = seenList();
+    const n = account ? Object.values(items).filter((c) => (c.status === "p1" && c.deadline > Date.now()) || fresh(c, seen)).length : 0;
     const b = $("#utmana-badge");
     b.textContent = n; b.classList.toggle("hidden", !n);
-    b.setAttribute("aria-label", n + " utmaningar väntar");
+    b.setAttribute("aria-label", n + " saker väntar på Utmana");
   }
 
   /* ---------- Förstasidan: välkommen eller inloggning ---------- */
@@ -279,66 +318,84 @@
 
   /* ---------- Utmana-sidan ---------- */
   const fmtLeft = (ms) => { const h = Math.floor(ms / 3600000); return h >= 1 ? h + " tim kvar" : Math.max(1, Math.ceil(ms / 60000)) + " min kvar"; };
-  function row(c) {
-    const other = c.players[1 - c.turn].name, left = c.deadline - Date.now(), played = count(c.results[c.turn]);
+  const others = (c) => c.players.filter((p, k) => k !== c.turn).map((p) => p.name).join(", ");
+  function row(c, seen) {
+    const left = c.deadline - Date.now(), played = count(c.results[c.turn]);
     let text, btn = "";
     if (c.status === "done") {
-      const sm = Challenge.summary(c), a = c.turn === 0 ? sm.pa : sm.pb, b = c.turn === 0 ? sm.pb : sm.pa;
-      text = (a > b ? "Du vann " : a < b ? "Du förlorade " : "Oavgjort ") + a + "–" + b + " IMP";
-      btn = '<button type="button" data-res="' + c.id + '">Resultat</button>';
-    } else if (left <= 0) {
-      text = "Tiden har gått ut";
-      btn = '<button type="button" class="ch-ghost" data-drop="' + c.id + '">Ta bort</button>';
-    } else if (c.status === "waiting") {
-      text = "Väntar på " + esc(other) + " · " + fmtLeft(left);
+      if (!c.counted) text = "Räknas inte – bara en spelade";
+      else {
+        const sm = Challenge.summary(c), w = sm.winner;
+        text = (fresh(c, seen) ? "<b>Nytt resultat</b> · " : "") + (w < 0 ? "Oavgjort" : w === c.turn ? "Du vann" : esc(c.players[w].name) + " vann");
+        btn = '<button type="button" data-res="' + c.id + '">Resultat</button>';
+      }
+      btn += '<button type="button" class="ch-ghost" data-again="' + c.id + '">Utmana igen</button>';
+    } else if (c.status === "no") text = "Du avböjde";
+    else if (c.status === "waiting") {
+      const wait = c.players.filter((p, k) => k !== c.turn && !c.declined.includes(k) && count(c.results[k]) < c.deals.length).map((p) => p.name);
+      text = (wait.join() === "Buddie" ? "Buddie spelar given …" : "Väntar på " + esc(wait.join(", ")) + " · " + fmtLeft(left));
     } else {
-      text = "<b>Din tur</b> · " + played + " av " + Challenge.N_DEALS + " spelade · " + fmtLeft(left);
-      btn = '<button type="button" class="primary" data-play="' + c.id + '">' + (played ? "Fortsätt" : "Spela") + "</button>";
+      text = "<b>Din tur</b> · " + fmtLeft(left) + (left < DAY ? " – glöm inte att spela!" : "");
+      btn = (c.turn > 0 && !played ? '<button type="button" class="ch-ghost" data-no="' + c.id + '">Avböj</button>' : "") +
+        '<button type="button" class="primary" data-play="' + c.id + '">' + (played ? "Fortsätt" : "Spela") + "</button>";
     }
-    return '<div class="ch-row"><div><b>Mot ' + esc(other) + "</b><small>" + text + '</small></div><div class="ch-row-btns">' + btn + "</div></div>";
+    return '<div class="ch-row"><div><b>Mot ' + esc(others(c)) + "</b><small>" + text + '</small></div><div class="ch-row-btns">' + btn + "</div></div>";
+  }
+  function playerRows() {
+    const full = picked.size >= 3, q = query.trim().toLocaleLowerCase("sv");
+    const list = [{ uid: BUDDIE, name: "Buddie (datorn)" }].concat(players).filter((p) => !q || p.name.toLocaleLowerCase("sv").includes(q));
+    return list.map((p) => {
+      const on = picked.has(p.uid);
+      return '<div class="ch-row"><div><b>' + esc(p.name) + '</b></div><div class="ch-row-btns"><button type="button" class="on-pick' + (on ? " on" : "") + '" data-pick="' + esc(p.uid) + '" aria-pressed="' + on + '"' + (!on && full ? " disabled" : "") + ">" + (on ? "✓ Vald" : "Välj") + "</button></div></div>";
+    }).join("") || '<p class="note">Ingen spelare heter så.</p>';
+  }
+  function drawPlayers() {
+    const box = $("#on-players"); if (!box) return;
+    box.innerHTML = playerRows();
+    const go = $("#on-go");
+    go.disabled = !picked.size; go.textContent = picked.size ? "Utmana " + (picked.size + 1 > 2 ? "(" + (picked.size + 1) + " spelare)" : "") : "Välj vem du vill utmana";
   }
   function draw() {
     const box = $("#on-friends");
     if (!box || $("#utmana").classList.contains("hidden")) return;
-    const typed = {}; box.querySelectorAll("input").forEach((i) => { typed[i.id] = i.value; });
-    const focus = document.activeElement && box.contains(document.activeElement) ? document.activeElement.id : "";
-    let h = "<h2>Mot en vän på en annan iPad</h2>";
-    if (!uid) h += '<p class="note">' + (note ? "" : "Kontaktar servern …") + "</p>";
-    else if (!me) h += '<p class="note">Hämtar ditt konto …</p>';
-    else {
-      h += '<p class="note">' + esc(me.name) + ", din vänkod är</p><div class=\"on-code\">" + esc(me.code) + "</div>" +
-        friends.map((f) => '<div class="ch-row"><div><b>' + esc(f.name) + '</b></div><div class="ch-row-btns"><button type="button" class="primary" data-ch="' + f.uid + '">Utmana</button></div></div>').join("") +
-        '<div class="on-add"><div class="field"><label for="on-code">Lägg till en vän med vänkod</label><input id="on-code" maxlength="8" autocomplete="off" autocapitalize="characters"></div><button type="button" id="on-addbtn">Lägg till</button></div>';
-    }
-    if (note) h += '<p class="note warn-msg">' + esc(note) + "</p>";
-    box.innerHTML = h;
-    Object.keys(typed).forEach((id) => { const i = $("#" + id); if (i) i.value = typed[id]; });
-    if (focus && $("#" + focus)) $("#" + focus).focus();
+    if (!$("#on-search")) box.innerHTML = '<h2>Ny utmaning</h2><p class="note">1 giv under testfasen. Välj upp till tre motståndare. Alla har 48 timmar på sig.</p><input id="on-search" type="search" placeholder="Sök spelare" autocomplete="off" aria-label="Sök spelare"><div id="on-players" class="on-players"></div><button type="button" class="primary" id="on-go">Utmana</button><p class="note warn-msg" id="on-note" aria-live="polite"></p>';
+    $("#on-search").value = query;
+    drawPlayers();
+    $("#on-note").textContent = note || listNote || (me ? "" : "Kontaktar servern …");
 
-    const all = Object.values(items).sort((a, b) => b.created - a.created);
-    const rank = (c) => (c.status === "p1" && c.deadline > Date.now() ? 0 : c.status === "waiting" ? 1 : 2);
-    $("#on-list").innerHTML = all.length ? "<h2>Utmaningar mot vänner</h2>" + all.sort((a, b) => rank(a) - rank(b)).slice(0, 20).map(row).join("") : "";
-    // Vinster och förluster per vän
+    const seen = seenList(), all = Object.values(items).sort((a, b) => b.created - a.created);
+    all.forEach((c) => { if (raw[c.id]) take(c.id, raw[c.id]); }); // tiden kan ha gått ut
+    const open = all.filter((c) => c.status !== "done").sort((a, b) => (a.status === "p1" ? 0 : 1) - (b.status === "p1" ? 0 : 1));
+    const done = all.filter((c) => c.status === "done");
+    const part = (title, list) => (list.length ? "<h2>" + title + "</h2>" + list.map((c) => row(c, seen)).join("") : "");
+    $("#on-list").innerHTML = part("Pågående utmaningar", open) + part("Tidigare utmaningar", done.slice(0, 20));
+    // Vinster och förluster mot varje motståndare
     const tally = {};
-    all.filter((c) => c.status === "done").forEach((c) => {
-      const f = c.uids[1 - c.turn], t = tally[f] || (tally[f] = { name: c.players[1 - c.turn].name, w: 0, d: 0, l: 0 });
-      const w = Challenge.summary(c).winner;
-      if (w < 0) t.d++; else if (w === c.turn) t.w++; else t.l++;
+    done.filter((c) => c.counted).forEach((c) => {
+      const sm = Challenge.summary(c);
+      c.players.forEach((p, k) => {
+        if (k === c.turn || !count(c.results[k]) || !count(c.results[c.turn])) return;
+        const key = c.uids[k] || BUDDIE, t = tally[key] || (tally[key] = { name: p.name, w: 0, d: 0, l: 0 }), diff = sm.totals[c.turn] - sm.totals[k];
+        if (diff > 0) t.w++; else if (diff < 0) t.l++; else t.d++;
+      });
     });
     const st = Object.values(tally);
-    $("#on-stats").innerHTML = st.length ? "<h2>Ställning mot vänner</h2>" + st.map((t) => '<div class="ch-row"><div><b>' + esc(t.name) + "</b><small>" + t.w + " vinster · " + t.d + " oavgjorda · " + t.l + " förluster</small></div></div>").join("") : "";
+    $("#on-stats").innerHTML = st.length ? "<h2>Din ställning mot andra</h2>" + st.map((t) => '<div class="ch-row"><div><b>' + esc(t.name) + "</b><small>" + t.w + " vinster · " + t.d + " oavgjorda · " + t.l + " förluster</small></div></div>").join("") : "";
   }
 
-  $("#utmana").addEventListener("click", async (e) => {
+  $("#utmana").addEventListener("input", (e) => { if (e.target.id === "on-search") { query = e.target.value; drawPlayers(); } });
+  $("#utmana").addEventListener("click", (e) => {
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
-    if (t.id === "on-addbtn") {
-      note = "";
-      addFriend($("#on-code").value).then(() => { $("#on-code").value = ""; draw(); }, fail("Kunde inte lägga till"));
-    } else if (d.ch) { note = ""; t.disabled = true; t.textContent = "Laddar …"; challenge(friends.find((f) => f.uid === d.ch)); }
+    if (d.pick) { if (picked.has(d.pick)) picked.delete(d.pick); else if (picked.size < 3) picked.add(d.pick); drawPlayers(); }
+    else if (t.id === "on-go") { note = ""; t.disabled = true; t.textContent = "Laddar …"; challenge([...picked]); }
     else if (d.play) Challenge.showPass(d.play);
     else if (d.res) Challenge.showResult(d.res);
-    else if (d.drop) fs.deleteDoc(fs.doc(db, "challenges", d.drop)).catch(fail("Kunde inte ta bort"));
+    else if (d.again) { note = ""; t.disabled = true; t.textContent = "Laddar …"; Challenge.remote.rematch(items[d.again]); }
+    else if (d.no) {
+      if (!d.sure) { t.dataset.sure = "1"; t.textContent = "Säker?"; return; }
+      fs.updateDoc(fs.doc(db, "challenges", d.no), { ["r" + items[d.no].turn]: "no" }).catch(fail("Kunde inte avböja"));
+    }
   });
 
   drawHome();
