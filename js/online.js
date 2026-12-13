@@ -1,11 +1,12 @@
-/* Utmana mellan två iPads via Firebase (anonym inloggning + Firestore, se firestore.rules).
-   users/{uid}             = { name, code }
+/* Konto och utmaningar mellan två iPads via Firebase (e-postinloggning + Firestore, se firestore.rules).
+   users/{uid}             = { name, code, played:[givnummer] }
    users/{uid}/friends/{f} = { name, code }
    codes/{vänkod}          = { uid, name }
    challenges/{id}         = { v, created, deadline, uids[2], names[2], codes[2], deals, r0, r1 }
    deals, r0 och r1 är JSON-text (Firestore tillåter inte listor i listor). Varje spelare får bara skriva sitt eget r. */
 (function () {
   "use strict";
+  const root = window;
   const SDK = "https://www.gstatic.com/firebasejs/10.12.2/";
   const DAY = 24 * 60 * 60 * 1000;
   const $ = (q) => document.querySelector(q);
@@ -13,7 +14,7 @@
   const empty = () => Array(Challenge.N_DEALS).fill(null);
   const count = (r) => r.filter(Boolean).length;
 
-  let fs, db, uid, fbAuth, au, email = "", showLogin = false, me = null, friends = [], starting = null, note = "";
+  let fs, db, uid, fbAuth, au, email = "", me = null, friends = [], starting = null, note = "";
   const items = {}; // id → utmaning i samma form som de lokala
 
   /* Egna resultat sparas också på iPaden, så att de kan skickas om nätet saknas just då. */
@@ -32,11 +33,14 @@
       const a = app.getApps()[0] || app.initializeApp(firebaseConfig);
       fbAuth = auth; au = auth.getAuth(a);
       if (au.authStateReady) await au.authStateReady(); // behåll den sparade inloggningen
-      const user = au.currentUser || (await auth.signInAnonymously(au)).user;
-      uid = user.uid; email = user.email || "";
       db = fs.getFirestore(a);
+      const user = au.currentUser; // inget konto skapas förrän man väljer att göra ett
+      if (!user) return signedOut();
+      uid = user.uid; email = user.email || "";
       const u = await fs.getDoc(fs.doc(db, "users", uid));
       if (u.exists()) listen(u.data());
+      else if (email) await createProfile(email.split("@")[0].slice(0, 20));
+      if (!email) signedOut(); // gammalt anonymt konto: vänkod och vänner följer med när man skapar användare
     })()).catch((e) => { starting = null; throw e; });
     return starting;
   }
@@ -45,6 +49,8 @@
   function listen(profile) {
     if (me) return;
     me = profile;
+    if (email) signedIn();
+    fs.onSnapshot(fs.doc(db, "users", uid), (d) => { if (d.exists()) { me = d.data(); if (email) signedIn(); } }, fail("Kunde inte läsa kontot"));
     fs.onSnapshot(fs.collection(db, "users", uid, "friends"), (q) => {
       friends = q.docs.map((d) => Object.assign({ uid: d.id }, d.data())).sort((x, y) => x.name.localeCompare(y.name, "sv"));
       draw();
@@ -53,7 +59,7 @@
       const seen = new Set();
       q.docs.forEach((d) => { seen.add(d.id); take(d.id, d.data()); });
       Object.keys(items).forEach((id) => { if (!seen.has(id)) { delete items[id]; forget(id); } });
-      draw();
+      draw(); badge();
     }, fail("Kunde inte läsa utmaningarna"));
   }
 
@@ -89,7 +95,6 @@
   const ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (n) => ABC[n % ABC.length]).join("");
   async function createProfile(name) {
-    await start();
     for (let tries = 0; tries < 5; tries++) {
       const code = newCode();
       const ok = await limit(fs.runTransaction(db, async (t) => {
@@ -128,45 +133,149 @@
     finally { busy = false; }
   }
 
-  /* ---------- Konto med e-post ----------
-     Det anonyma kontot kopplas till e-posten, så att uid, vänkod, vänner och utmaningar följer med. */
+  /* ---------- Konto: alias, e-post och lösenord ----------
+     Ett gammalt anonymt konto kopplas till e-posten, så att uid, vänkod, vänner och utmaningar följer med. */
   const ERR = {
     "auth/email-already-in-use": "det finns redan ett konto med den adressen – välj Logga in",
     "auth/invalid-email": "e-postadressen ser fel ut",
+    "auth/missing-email": "skriv din e-postadress",
     "auth/weak-password": "lösenordet behöver minst 6 tecken",
     "auth/invalid-credential": "fel e-post eller lösenord",
     "auth/too-many-requests": "för många försök, vänta en stund",
     "auth/operation-not-allowed": "inloggning med e-post är inte påslagen i Firebase",
+    "auth/network-request-failed": "ingen kontakt med servern",
   };
-  async function account(what, mail, pw) {
-    await start();
+  const ACC = "spel-konto";
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  let account = read(ACC, null); // { uid, alias } – visas direkt, även innan servern har svarat
+  let mode = "login", msg = "", registering = false;
+
+  /* Spelade givar: sparas på kontot (users/{uid}.played) och på enheten. */
+  const played = new Set();
+  const playedKey = () => "spel-spelade-" + (account ? account.uid : "");
+  if (account) read(playedKey(), []).forEach((id) => played.add(id));
+  function upload(ids) {
+    if (db && email && ids.length) fs.updateDoc(fs.doc(db, "users", uid), { played: fs.arrayUnion(...ids) }).catch((e) => console.warn("Kunde inte spara spelade givar", e));
+  }
+  function signedIn() {
+    if (registering) return;
+    const fresh = !account || account.uid !== uid;
+    account = { uid, alias: me.name }; write(ACC, account);
+    if (fresh) { played.clear(); read(playedKey(), []).forEach((id) => played.add(id)); }
+    const server = new Set(me.played || []);
+    server.forEach((id) => played.add(id));
+    write(playedKey(), [...played]);
+    upload([...played].filter((id) => !server.has(id))); // det som spelats utan nät
+    drawHome(); badge();
+  }
+  function signedOut() {
+    if (registering) return;
+    account = null; played.clear();
+    try { localStorage.removeItem(ACC); } catch (e) {}
+    drawHome(); badge();
+  }
+  root.Account = {
+    loggedIn: () => !!account,
+    has: (id) => !!account && played.has(id),
+    markPlayed(deal) {
+      const id = deal && deal.id;
+      if (!account || !id || played.has(id)) return;
+      played.add(id); write(playedKey(), [...played]); upload([id]);
+    },
+  };
+
+  /* Röd siffra på Utmana: utmaningar där det är din tur */
+  function badge() {
+    const n = account ? Object.values(items).filter((c) => c.status === "p1" && c.deadline > Date.now()).length : 0;
+    const b = $("#utmana-badge");
+    b.textContent = n; b.classList.toggle("hidden", !n);
+    b.setAttribute("aria-label", n + " utmaningar väntar");
+  }
+
+  /* ---------- Förstasidan: välkommen eller inloggning ---------- */
+  let drawn = "", wantRoom = !!$("#room").value;
+  const input = (id, label, type, auto, extra) => '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + type + '" autocomplete="' + auto + '"' + (extra || "") + "></div>";
+  function drawHome() {
+    const open = !!account;
+    ["#go-room", "#go-utmana"].forEach((q) => {
+      const b = $(q), small = b.querySelector("small");
+      if (!small.dataset.text) small.dataset.text = small.textContent;
+      b.disabled = !open; b.classList.toggle("locked", !open);
+      small.textContent = open ? small.dataset.text : "Logga in för att spela";
+    });
+    const box = $("#home-account"), state = open ? "in:" + account.alias : mode;
+    if (state !== drawn) {
+      drawn = state;
+      if (open) box.innerHTML = '<p class="welcome">Välkommen <b>' + esc(account.alias) + '</b></p><button type="button" class="acc-link" id="acc-logout">Logga ut</button>';
+      else {
+        const create = mode === "create";
+        box.innerHTML = '<form class="panel acc-form' + (create ? " create" : "") + '" novalidate><h2>' + (create ? "Skapa ny användare" : "Logga in") + '</h2><div class="acc-fields">' +
+          (create ? input("acc-alias", "Namn (alias)", "text", "nickname", ' maxlength="20"') : "") +
+          input("acc-mail", "E-post", "email", create ? "email" : "username", ' autocapitalize="off"') +
+          input("acc-pw", create ? "Lösenord (minst 6 tecken)" : "Lösenord", "password", create ? "new-password" : "current-password") +
+          '<button type="submit" class="primary">' + (create ? "Skapa användare" : "Logga in") + "</button></div>" +
+          '<div class="acc-links">' + (create ? '<button type="button" class="acc-link" data-mode="login">← Jag har redan ett konto</button>'
+            : '<button type="button" class="acc-link" id="acc-reset">Glömt lösenord?</button><button type="button" class="acc-link" data-mode="create">Skapa ny användare</button>') +
+          '</div><p class="note warn-msg" id="acc-msg" aria-live="polite"></p></form>';
+      }
+    }
+    if ($("#acc-msg")) $("#acc-msg").textContent = msg;
+    if (open && wantRoom) { wantRoom = false; $("#go-room").click(); } // QR-länk till ett rum
+  }
+  const val = (id) => ($("#" + id) ? $("#" + id).value.trim() : "");
+  function busyForm(on) { document.querySelectorAll("#home-account button").forEach((b) => { b.disabled = on; }); }
+  async function submit(what) {
+    const alias = val("acc-alias"), mail = val("acc-mail"), pw = $("#acc-pw").value;
+    if (what === "create" && !alias) throw new Error("skriv ett namn (alias)");
     if (!mail) throw new Error("skriv din e-postadress");
+    if (what !== "reset" && !pw) throw new Error("skriv ett lösenord");
+    await start();
     if (what === "reset") {
       await limit(fbAuth.sendPasswordResetEmail(au, mail));
-      note = "Om det finns ett konto får du ett mejl om nytt lösenord.";
-      return draw();
+      msg = "Om det finns ett konto får du ett mejl om nytt lösenord. Titta även i skräpposten.";
+    } else if (what === "login") {
+      await limit(fbAuth.signInWithEmailAndPassword(au, mail, pw));
+      location.reload(); // enklast: börja om som den inloggade spelaren
+    } else {
+      registering = true;
+      try {
+        const old = au.currentUser;
+        const cred = old
+          ? await limit(fbAuth.linkWithCredential(old, fbAuth.EmailAuthProvider.credential(mail, pw)))
+          : await limit(fbAuth.createUserWithEmailAndPassword(au, mail, pw));
+        uid = cred.user.uid; email = mail;
+        if (!me) await createProfile(alias);
+        else {
+          await limit(fs.updateDoc(fs.doc(db, "users", uid), { name: alias }));
+          await limit(fs.setDoc(fs.doc(db, "codes", me.code), { uid, name: alias }));
+          me = Object.assign({}, me, { name: alias });
+        }
+      } finally { registering = false; }
+      if (me) signedIn();
     }
-    if (!pw) throw new Error("skriv ett lösenord");
-    if (what === "save") {
-      await limit(fbAuth.linkWithCredential(au.currentUser, fbAuth.EmailAuthProvider.credential(mail, pw)));
-      email = mail;
-      return draw();
+  }
+  function run(what) {
+    msg = ""; drawHome(); busyForm(true);
+    submit(what).catch((e) => { msg = "Det gick inte: " + (ERR[e.code] || e.message); })
+      .then(() => { busyForm(false); drawHome(); });
+  }
+  $("#home-account").addEventListener("submit", (e) => { e.preventDefault(); run(mode === "create" ? "create" : "login"); });
+  $("#home-account").addEventListener("click", (e) => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.mode) {
+      const mail = val("acc-mail");
+      mode = t.dataset.mode; msg = ""; drawHome();
+      $("#acc-mail").value = mail;
+    } else if (t.id === "acc-reset") run("reset");
+    else if (t.id === "acc-logout") {
+      t.disabled = true;
+      start().then(() => fbAuth.signOut(au)).then(() => {
+        try { localStorage.removeItem(ACC); localStorage.removeItem(KEY); } catch (er) {}
+        location.reload();
+      }, () => { t.disabled = false; t.textContent = "Kunde inte logga ut – försök igen"; });
     }
-    await limit(fbAuth.signInWithEmailAndPassword(au, mail, pw));
-    location.reload(); // enklast: börja om som den inloggade spelaren
-  }
-  function accountHtml() {
-    if (email) return '<p class="note">Inloggad som ' + esc(email) + '</p><button type="button" class="ch-ghost" id="on-logout">Logga ut</button>';
-    const login = showLogin || !me;
-    if (!me && !showLogin) return '<button type="button" class="ch-ghost" id="on-showlogin">Jag har redan ett konto</button>';
-    return "<h3>" + (login ? "Logga in" : "Spara ditt konto") + "</h3>" +
-      (login ? "" : '<p class="note">Då behåller du vänkod, vänner och resultat även på en ny iPad.</p>') +
-      '<div class="field"><label for="on-mail">E-post</label><input id="on-mail" type="email" autocomplete="email" autocapitalize="off"></div>' +
-      '<div class="field"><label for="on-pw">Lösenord (minst 6 tecken)</label><input id="on-pw" type="password" autocomplete="' + (login ? "current-password" : "new-password") + '"></div>' +
-      '<div class="actions">' + (login
-        ? '<button type="button" class="ch-ghost" id="on-reset">Glömt lösenordet</button><button type="button" class="ch-ghost" id="on-hidelogin">Avbryt</button><button type="button" class="primary" id="on-login">Logga in</button>'
-        : '<button type="button" class="ch-ghost" id="on-showlogin">Jag har redan ett konto</button><button type="button" class="primary" id="on-save">Spara konto</button>') + "</div>";
-  }
+  });
 
   /* ---------- Utmana-sidan ---------- */
   const fmtLeft = (ms) => { const h = Math.floor(ms / 3600000); return h >= 1 ? h + " tim kvar" : Math.max(1, Math.ceil(ms / 60000)) + " min kvar"; };
@@ -195,14 +304,12 @@
     const focus = document.activeElement && box.contains(document.activeElement) ? document.activeElement.id : "";
     let h = "<h2>Mot en vän på en annan iPad</h2>";
     if (!uid) h += '<p class="note">' + (note ? "" : "Kontaktar servern …") + "</p>";
-    else if (!me) {
-      h += '<p class="note">Välj det namn dina vänner ska se. Du får en vänkod att ge till dem.</p><div class="on-add"><div class="field"><label for="on-name">Ditt namn</label><input id="on-name" maxlength="20" autocomplete="off"></div><button type="button" class="primary" id="on-create">Skapa vänkod</button></div>';
-    } else {
+    else if (!me) h += '<p class="note">Hämtar ditt konto …</p>';
+    else {
       h += '<p class="note">' + esc(me.name) + ", din vänkod är</p><div class=\"on-code\">" + esc(me.code) + "</div>" +
         friends.map((f) => '<div class="ch-row"><div><b>' + esc(f.name) + '</b></div><div class="ch-row-btns"><button type="button" class="primary" data-ch="' + f.uid + '">Utmana</button></div></div>').join("") +
         '<div class="on-add"><div class="field"><label for="on-code">Lägg till en vän med vänkod</label><input id="on-code" maxlength="8" autocomplete="off" autocapitalize="characters"></div><button type="button" id="on-addbtn">Lägg till</button></div>';
     }
-    if (uid) h += accountHtml();
     if (note) h += '<p class="note warn-msg">' + esc(note) + "</p>";
     box.innerHTML = h;
     Object.keys(typed).forEach((id) => { const i = $("#" + id); if (i) i.value = typed[id]; });
@@ -225,18 +332,7 @@
   $("#utmana").addEventListener("click", async (e) => {
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
-    const what = { "on-save": "save", "on-login": "login", "on-reset": "reset" }[t.id];
-    if (what) {
-      note = ""; t.disabled = true;
-      account(what, $("#on-mail").value.trim(), $("#on-pw").value).then(() => { t.disabled = false; }, (err) => { note = "Det gick inte: " + (ERR[err.code] || err.message); draw(); });
-    } else if (t.id === "on-showlogin" || t.id === "on-hidelogin") { showLogin = t.id === "on-showlogin"; note = ""; draw(); }
-    else if (t.id === "on-logout") fbAuth.signOut(au).then(() => location.reload(), fail("Kunde inte logga ut"));
-    else if (t.id === "on-create") {
-      const name = $("#on-name").value.trim();
-      if (!name) { note = "Skriv ditt namn."; return draw(); }
-      note = ""; t.disabled = true;
-      createProfile(name).then(draw, fail("Kunde inte skapa vänkod"));
-    } else if (t.id === "on-addbtn") {
+    if (t.id === "on-addbtn") {
       note = "";
       addFriend($("#on-code").value).then(() => { $("#on-code").value = ""; draw(); }, fail("Kunde inte lägga till"));
     } else if (d.ch) { note = ""; t.disabled = true; t.textContent = "Laddar …"; challenge(friends.find((f) => f.uid === d.ch)); }
@@ -244,4 +340,7 @@
     else if (d.res) Challenge.showResult(d.res);
     else if (d.drop) fs.deleteDoc(fs.doc(db, "challenges", d.drop)).catch(fail("Kunde inte ta bort"));
   });
+
+  drawHome();
+  start().catch((e) => console.warn("Ingen kontakt med servern", e));
 })();

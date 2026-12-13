@@ -161,6 +161,19 @@ html{scrollbar-gutter:stable}
 #home .panel{margin:12px 0 0;padding:clamp(12px,2dvh,18px)}#home .field{margin:8px 0}#home .field input{padding:clamp(10px,1.8dvh,16px)}#home .actions{margin-top:12px}#home .note{margin:8px 0 0}#home .field label{font-size:1.15rem}
 .theme-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .theme-head>div{grid-column:1}.theme-head #start{grid-column:2;grid-row:1}
+.home-btn{position:relative}.home-btn.locked{opacity:.4;filter:grayscale(1);cursor:default;box-shadow:none}
+.home-badge{position:absolute;top:-8px;right:-8px;min-width:30px;height:30px;padding:0 8px;border-radius:999px;background:#d9323c;color:#fff;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+#home-room:not(.hidden)~#home-account,#home-main.hidden~#home-account{display:none}
+.home-account{width:min(900px,94vw);margin:16px auto 0;text-align:center}
+.welcome{margin:6px 0;font:700 1.7rem Georgia,serif}.welcome b{color:var(--brass)}
+.acc-link{background:none;border:0;padding:8px 10px;color:var(--muted);text-decoration:underline;font-weight:600}
+#home .acc-form{margin:0;text-align:left}#home .acc-form h2{margin:0 0 4px;font-size:1.2rem}
+.acc-fields{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}.acc-form.create .acc-fields{grid-template-columns:1fr 1fr 1fr}
+#home .acc-fields .field{margin:4px 0;gap:4px}#home .acc-fields .field label{font-size:.95rem}#home .acc-fields .field input{padding:11px 12px;font-size:16px;border-radius:12px}
+.acc-fields button[type=submit]{margin-bottom:4px;padding:12px 26px}.acc-form.create .acc-fields button[type=submit]{grid-column:1/-1}
+.acc-links{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:4px}#home .acc-form .note{margin:4px 0 0}#home .acc-form .note:empty{display:none}
+@media(max-width:760px){.acc-fields,.acc-form.create .acc-fields{grid-template-columns:1fr}.home-account{width:100%}}
+@media(max-width:760px){#home .home-main{width:100%;gap:10px}#home .home-btn{display:grid;grid-template-columns:52px 1fr;column-gap:14px;row-gap:2px;align-items:center;justify-items:start;text-align:left;padding:12px 14px}#home .hb-ic{grid-row:1/3;width:52px;height:52px;font-size:1.8rem;margin:0}#home .home-btn small{text-align:left}.home-account{margin-top:12px}.home-badge{right:-4px}}
 #start{position:sticky;top:10px;min-width:min(360px,100%);min-height:78px;padding:18px 44px;border-radius:20px;background:var(--brass);border:0;color:#14251e;font:800 1.6rem Georgia,serif;box-shadow:0 8px 22px rgba(0,0,0,.4)}
 @media(max-width:700px){.theme-head{grid-template-columns:1fr}.theme-head>div,.theme-head #start{grid-column:1}.theme-head #start{grid-row:2;width:100%}}
 /* v7 */
@@ -420,7 +433,7 @@ body.challenge .auction-call.c-bad .suit-symbol.red{color:var(--card-red)!import
 <body>
 <section id="home" class="wrap">
 <div class="brand-space"><img src="./assets/logo.webp" width="1318" height="756" alt="Jonas Bridge budgivning – Nordisk standard" decoding="async" fetchpriority="high"></div>
-<div id="home-main" class="home-main"><button id="go-solo" class="home-btn" type="button"><span class="hb-ic">♠</span><b>Träna själv</b><small>Budgivning och spel mot datorn</small></button><button id="go-room" class="home-btn" type="button"><span class="hb-ic red">♥</span><b>Spela med andra</b><small>Flera iPads med en rumskod</small></button><button id="go-utmana" class="home-btn" type="button"><span class="hb-ic red">♦</span><b>Utmana</b><small>Samma 6 givar – vem får flest IMP?</small></button></div>
+<div id="home-main" class="home-main"><button id="go-solo" class="home-btn" type="button"><span class="hb-ic">♠</span><b>Träna själv</b><small>Budgivning och spel mot datorn</small></button><button id="go-room" class="home-btn" type="button"><span class="hb-ic red">♥</span><b>Spela med andra</b><small>Flera iPads med en rumskod</small></button><button id="go-utmana" class="home-btn" type="button"><span class="hb-ic red">♦</span><b>Utmana</b><small>Samma 6 givar – vem får flest IMP?</small><span id="utmana-badge" class="home-badge hidden"></span></button></div><div id="home-account" class="home-account"></div>
 <div id="home-room" class="hidden"><button id="room-back" class="th-back home-back" type="button">← Tillbaka</button><section class="panel"><div class="field"><label for="room">Rumskod</label><input id="room" placeholder="T.EX. SKVIS 47" maxlength="12" autocomplete="off"></div><div class="field"><label for="name">Namn (valfritt)</label><input id="name" placeholder="Ditt namn" maxlength="24"></div><div class="actions"><button id="make">Skapa ny kod</button><button id="qr-btn">Bjud in med QR-kod</button><button id="join" class="primary">Anslut</button></div><p id="home-msg" class="note">Skriv samma rumskod på enheterna för att spela tillsammans.</p></section></div>
 </section>
 <section id="utmana" class="wrap hidden"><div class="ch-head"><button id="ch-back" class="th-back" type="button">← Tillbaka</button><h1 class="page-title">Utmana</h1></div>
@@ -467,22 +480,22 @@ const Full=(function(){
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
 <script>/* Ingen zoom vid dubbeltryck eller nypning (iPad) */(function(){let last=0;document.addEventListener("touchend",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select"))return;const now=Date.now();if(now-last<350){e.preventDefault();if(t&&t.click&&t.closest&&t.closest("button,.card"))t.closest("button,.card").click()}last=now},{passive:false});["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false})})();</script>
-<script src="./js/engine.js?v=2026-12-12v"></script>
-<script src="./js/dds.js?v=2026-12-12v"></script>
-<script src="./js/sync.js?v=2026-12-12v"></script>
-<script src="./js/qr.js?v=2026-12-12v"></script>
-<script src="./js/deal-rotate.js?v=2026-12-12v"></script>
-<script src="./js/play-analysis.js?v=2026-12-12v"></script>
-<script src="./js/play-rules.js?v=2026-12-12v"></script>
-<script src="./js/bid/core.js?v=2026-12-12v"></script>
-<script src="./js/bid/delar.js?v=2026-12-12v"></script>
-<script src="./js/bid/bas.js?v=2026-12-12v"></script>
-<script src="./js/bid/noder.js?v=2026-12-12v"></script>
-<script src="./js/bid/slam.js?v=2026-12-12v"></script>
-<script src="./js/bid/malval.js?v=2026-12-12v"></script>
-<script src="./js/bid/stord.js?v=2026-12-12v"></script>
-<script src="./js/bid/mothand.js?v=2026-12-12v"></script>
-<script src="./js/bid/ostord.js?v=2026-12-12v"></script>
+<script src="./js/engine.js?v=2026-12-13a"></script>
+<script src="./js/dds.js?v=2026-12-13a"></script>
+<script src="./js/sync.js?v=2026-12-13a"></script>
+<script src="./js/qr.js?v=2026-12-13a"></script>
+<script src="./js/deal-rotate.js?v=2026-12-13a"></script>
+<script src="./js/play-analysis.js?v=2026-12-13a"></script>
+<script src="./js/play-rules.js?v=2026-12-13a"></script>
+<script src="./js/bid/core.js?v=2026-12-13a"></script>
+<script src="./js/bid/delar.js?v=2026-12-13a"></script>
+<script src="./js/bid/bas.js?v=2026-12-13a"></script>
+<script src="./js/bid/noder.js?v=2026-12-13a"></script>
+<script src="./js/bid/slam.js?v=2026-12-13a"></script>
+<script src="./js/bid/malval.js?v=2026-12-13a"></script>
+<script src="./js/bid/stord.js?v=2026-12-13a"></script>
+<script src="./js/bid/mothand.js?v=2026-12-13a"></script>
+<script src="./js/bid/ostord.js?v=2026-12-13a"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game","utmana","ch-pass","ch-result"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -572,7 +585,7 @@ function spinDeal(d,seed){let h=2166136261;for(const ch of seed+":"+d.id)h=Math.
 /* Vänt bord: vrid ett steg men behåll texterna och zonen i riktiga väderstreck */
 function viewDeal(d){const r=DealRotate.rotateDeal(d,s.view);r.defense=d.defense;r.realVul=d.vulnerability;if(d.answer){r.answer.explanation=d.answer.explanation;r.answer.play=d.answer.play}r.auction=r.auction.map((b,i)=>Object.assign({},b,{alert:d.auction[i].alert,annotation:d.auction[i].annotation}));if(d.notes)r.notes=d.notes;if(d.meta)r.meta=d.meta;return r}
 /* Startknappen visar direkt att trycket tagits */function startBusy(on){const b=$("#start");if(!b)return;if(on){b.dataset.txt=b.dataset.txt||b.textContent;b.textContent="Laddar givar …";b.classList.add("busy");b.disabled=true}else{if(b.dataset.txt)b.textContent=b.dataset.txt;b.classList.remove("busy");b.disabled=false}}
-async function startTraining(seed){if(seed===undefined)seed=Math.floor(Math.random()*2147483647);if(!s.topics.size){$("#theme-line").textContent="Markera minst ett tema för att börja.";return}if(hasDeals()){let deals=[];startBusy(true);try{/* Alla filer hämtas samtidigt (tidigare en i taget, långsamt med många teman) */const keys=[...s.topics].filter(k=>dealFiles[k]).sort((x,y)=>+x.split("-")[1]-+y.split("-")[1]);const parts=await Promise.all(keys.map(async key=>{const res=await fetch(dealFiles[key],{cache:"no-cache"});if(!res.ok)throw Error("HTTP "+res.status+" vid laddning av "+dealFiles[key]);return (await res.json()).deals.map(x=>books[+key.split("-")[0]].forceDefense?Object.assign({},x,{_fd:1}):x)}));deals=parts.flat()}catch(e){startBusy(false);$("#theme-line").textContent="Kunde inte läsa givarna: "+(e?.message||String(e));return}startBusy(false);if(s.competitive){deals=deals.filter(hasCompetition);if(!deals.length){$("#theme-line").textContent="Inga givar med motbudgivning i de valda temana. Prova t.ex. Bok B tema 7–8 eller Bok C tema 10.";return}}setView();if(s.count>=3)deals=deals.map(d=>spinDeal(d,seed));else deals=deals.map(d=>!(s.defense||d._fd)?d:d.answer&&"EW".includes(d.answer.declarer)?Object.assign({},d,{defense:true}):DealRotate.rotateDeal(d));if(s.view)deals=deals.map(viewDeal);s.b4data={deals:shuffled(deals,seed)};s.dealIndex=0;try{beginB4()}catch(e){console.error("Startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}else{try{s.deal=null;drawHand();drawBids();page("game")}catch(e){console.error("Startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}}
+async function startTraining(seed){if(seed===undefined)seed=Math.floor(Math.random()*2147483647);if(!s.topics.size){$("#theme-line").textContent="Markera minst ett tema för att börja.";return}if(hasDeals()){let deals=[];startBusy(true);try{/* Alla filer hämtas samtidigt (tidigare en i taget, långsamt med många teman) */const keys=[...s.topics].filter(k=>dealFiles[k]).sort((x,y)=>+x.split("-")[1]-+y.split("-")[1]);const parts=await Promise.all(keys.map(async key=>{const res=await fetch(dealFiles[key],{cache:"no-cache"});if(!res.ok)throw Error("HTTP "+res.status+" vid laddning av "+dealFiles[key]);return (await res.json()).deals.map(x=>books[+key.split("-")[0]].forceDefense?Object.assign({},x,{_fd:1}):x)}));deals=parts.flat()}catch(e){startBusy(false);$("#theme-line").textContent="Kunde inte läsa givarna: "+(e?.message||String(e));return}startBusy(false);if(s.competitive){deals=deals.filter(hasCompetition);if(!deals.length){$("#theme-line").textContent="Inga givar med motbudgivning i de valda temana. Prova t.ex. Bok B tema 7–8 eller Bok C tema 10.";return}}/* Ensam: redan spelade givar kommer inte igen förrän alla valda är spelade (med flera iPads måste listan vara lika på alla). */if(s.count<2&&window.Account){const fresh=deals.filter(d=>!Account.has(d.id));if(fresh.length)deals=fresh}setView();if(s.count>=3)deals=deals.map(d=>spinDeal(d,seed));else deals=deals.map(d=>!(s.defense||d._fd)?d:d.answer&&"EW".includes(d.answer.declarer)?Object.assign({},d,{defense:true}):DealRotate.rotateDeal(d));if(s.view)deals=deals.map(viewDeal);s.b4data={deals:shuffled(deals,seed)};s.dealIndex=0;try{beginB4()}catch(e){console.error("Startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}else{try{s.deal=null;drawHand();drawBids();page("game")}catch(e){console.error("Startfel:",e);$("#theme-line").textContent="Felet när spelbordet startade: "+(e?.message||String(e));return}}}
 $("#start").onclick=()=>{try{localStorage.setItem("spel-senast",JSON.stringify([...s.topics]))}catch(e){}const seed=Math.floor(Math.random()*2147483647);if(s.count>=2&&s.topics.size)Sync.send("start",{topics:[...s.topics],seed,defense:!!s.defense,competitive:!!s.competitive});s.startedAt=Date.now();startTraining(seed)};
 /* Handnummer för felrapporter: givens id i datafilen, t.ex. G10-2 eller B3-1 */
 function dealNo(d){return d.id||((d.section||"B").replace(":","")+"-"+d.board)}
@@ -626,6 +639,7 @@ function fillHistory(root,bids,markLatest){
 }
 function renderBidHistory(){const root=$("#history");if(root)fillHistory(root,s.bids,true)}
 function renderAuctionState(){
+  if(s.ended&&s.deal&&window.Account)Account.markPlayed(s.deal);
   const turn=auctionSeat();
   renderBidHistory();
   ["N","E","S","W"].forEach(seat=>{
@@ -783,4 +797,4 @@ function requestCatchUp(){if(s.count<2||!s.deal||!s.linked)return;const pc=windo
 Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bids.length>m.bids)Sync.send("have",{deal:m.deal,calls:s.bids.map(b=>b.call)});if(window.sendPlaysFrom)window.sendPlaysFrom(Math.max(0,m.plays),m.plays>=0)});
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){if(seatOwner(auctionSeat())!=="peer")break;const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
-<script src="./js/play-ui.js?v=2026-12-12v"></script><script src="./js/challenge.js?v=2026-12-12v"></script><script src="./js/online.js?v=2026-12-12v"></script><div class="build" id="build">v2026-12-12v</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-13a"></script><script src="./js/challenge.js?v=2026-12-13a"></script><script src="./js/online.js?v=2026-12-13a"></script><div class="build" id="build">v2026-12-13a</div></body></html>
