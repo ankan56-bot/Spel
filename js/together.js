@@ -95,6 +95,7 @@
       await Promise.all(invites.filter((v) => v.uids[0] === c.uid).map((v) => c.fs.deleteDoc(ref(v.id))));
       const r = c.fs.doc(c.fs.collection(c.db, "invites"));
       await c.fs.setDoc(r, data);
+      if (window.Push) Push.notify(ids, "invite");
       waiting.add(r.id); picked.clear(); busy = false; draw();
     } catch (e) { fail("Kunde inte bjuda in")(e); }
   }

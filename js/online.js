@@ -97,7 +97,7 @@
     if (d.buddy && p === 0 && full(results[0]) && !d.rb) buddyPlay(ch);
   }
   function send(id, p, results) {
-    fs.updateDoc(fs.doc(db, "challenges", id), { ["r" + p]: JSON.stringify(results) }).catch(fail("Resultatet kunde inte skickas, försöker igen nästa gång"));
+    return fs.updateDoc(fs.doc(db, "challenges", id), { ["r" + p]: JSON.stringify(results) }).then(() => true, (e) => { fail("Resultatet kunde inte skickas, försöker igen nästa gång")(e); return false; });
   }
 
   /* Buddie spelar given på utmanarens enhet, i bakgrunden, när utmanaren själv har spelat. */
@@ -125,7 +125,14 @@
 
   Challenge.remote = {
     get: (id) => items[id] || null,
-    put(c) { keep(c.id, c.results[c.turn]); send(c.id, c.turn, c.results[c.turn]); return c; },
+    put(c) {
+      keep(c.id, c.results[c.turn]);
+      const sent = send(c.id, c.turn, c.results[c.turn]);
+      if (window.Push && count(c.results[c.turn]) === c.deals.length) sent.then((ok) => ok && c.uids.forEach((u, k) => {
+        if (k !== c.turn && !c.declined.includes(k)) Push.notify([u], count(c.results[k]) === c.deals.length ? "result" : "turn");
+      }));
+      return c;
+    },
     hubOpened() { note = ""; draw(); start().then(draw, fail("Ingen kontakt med servern")); },
     seen(id) { const l = seenList(); if (!l.includes(id)) { write(SEEN, l.concat(id).slice(-200)); badge(); } },
     rematch(ch) { challenge(ch.uids.filter((u, k) => k !== ch.turn).concat(ch.buddy ? [BUDDIE] : [])); },
@@ -161,6 +168,7 @@
       const data = { v: 2, created: now, deadline: now + DURATION, uids: [uid].concat(humans), names: [me.name].concat(humans.map(nameOf)),
         buddy: ids.includes(BUDDIE), deals: JSON.stringify(deals), r0: "", r1: "", r2: "", r3: "", rb: "" };
       await limit(fs.setDoc(ref, data));
+      if (window.Push) Push.notify(humans, "challenge");
       picked.clear(); raw[ref.id] = data;
       take(ref.id, data);
       Challenge.showPass(ref.id);
@@ -310,7 +318,7 @@
     } else if (t.id === "acc-reset") run("reset");
     else if (t.id === "acc-logout") {
       t.disabled = true;
-      start().then(() => fbAuth.signOut(au)).then(() => {
+      start().then(() => window.Push && limit(Push.forget()).catch((er) => console.warn("push", er))).then(() => fbAuth.signOut(au)).then(() => {
         try { localStorage.removeItem(ACC); localStorage.removeItem(KEY); } catch (er) {}
         location.reload();
       }, () => { t.disabled = false; t.textContent = "Kunde inte logga ut – försök igen"; });

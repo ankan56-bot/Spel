@@ -16,6 +16,37 @@ async function vapid(jwk, endpoint) {
   return "vapid t=" + data + "." + b64(sig) + ", k=" + publicKey(jwk);
 }
 
+/* Texterna ligger här, så att ingen kan skicka egna meddelanden – bara välja slag och namn. */
+const DAY = 86400;
+const KINDS = {
+  invite: { ttl: 900, view: "spela", body: (n) => n + " vill spela tillsammans med dig" },
+  challenge: { ttl: 2 * DAY, view: "utmana", body: (n) => n + " har utmanat dig" },
+  turn: { ttl: 2 * DAY, view: "utmana", body: (n) => n + " har spelat. Nu är det din tur." },
+  result: { ttl: 2 * DAY, view: "utmana", body: (n) => n + " har spelat. Se resultatet!" },
+  test: { ttl: 900, view: "spela", body: () => "Notiserna fungerar." },
+};
+
+/* Kryptering för webbpush (RFC 8291, aes128gcm): bara mottagarens enhet kan läsa texten. */
+const join = (...a) => new Uint8Array(a.flatMap((x) => [...new Uint8Array(x)]));
+async function hkdf(salt, ikm, info, length) {
+  const key = await crypto.subtle.importKey("raw", ikm, "HKDF", false, ["deriveBits"]);
+  return new Uint8Array(await crypto.subtle.deriveBits({ name: "HKDF", hash: "SHA-256", salt, info }, key, length * 8));
+}
+async function encrypt(text, p256dh, auth) {
+  const DH = { name: "ECDH", namedCurve: "P-256" };
+  const theirs = unb64(p256dh);
+  const pair = await crypto.subtle.generateKey(DH, true, ["deriveBits"]);
+  const mine = new Uint8Array(await crypto.subtle.exportKey("raw", pair.publicKey));
+  const other = await crypto.subtle.importKey("raw", theirs, DH, false, []);
+  const shared = await crypto.subtle.deriveBits({ name: "ECDH", public: other }, pair.privateKey, 256);
+  const ikm = await hkdf(unb64(auth), shared, join(enc.encode("WebPush: info\0"), theirs, mine), 32);
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const key = await crypto.subtle.importKey("raw", await hkdf(salt, ikm, enc.encode("Content-Encoding: aes128gcm\0"), 16), "AES-GCM", false, ["encrypt"]);
+  const iv = await hkdf(salt, ikm, enc.encode("Content-Encoding: nonce\0"), 12);
+  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, join(enc.encode(text), [2]));
+  return join(salt, [0, 0, 16, 0], [mine.length], mine, data);
+}
+
 export default {
   async fetch(req, env) {
     const path = new URL(req.url).pathname;
@@ -32,10 +63,20 @@ export default {
     if (path === "/key") return reply(publicKey(jwk));
     if (path === "/send" && req.method === "POST") {
       if (req.headers.get("Origin") !== APP) return reply("nej", 403);
-      let url;
-      try { url = new URL((await req.json()).endpoint); } catch (e) { return reply("fel anrop", 400); }
+      let url, m;
+      try { m = await req.json(); url = new URL(m.endpoint); } catch (e) { return reply("fel anrop", 400); }
       if (url.protocol !== "https:" || !HOSTS.test(url.hostname)) return reply("okänd mottagare", 400);
-      const res = await fetch(url.href, { method: "POST", headers: { Authorization: await vapid(jwk, url.href), TTL: "900", Urgency: "high" } });
+      const kind = KINDS[m.type] || KINDS.test;
+      const headers = { Authorization: await vapid(jwk, url.href), TTL: String(kind.ttl), Urgency: "high" };
+      let body;
+      if (m.p256dh && m.auth) {
+        const name = String(m.name || "Någon").slice(0, 20);
+        const message = { body: kind.body(name), view: kind.view, tag: kind.view + ":" + name };
+        try { body = await encrypt(JSON.stringify(message), m.p256dh, m.auth); } catch (e) { return reply("fel nyckel", 400); }
+        headers["Content-Encoding"] = "aes128gcm";
+        headers["Content-Type"] = "application/octet-stream";
+      }
+      const res = await fetch(url.href, { method: "POST", headers, body });
       return reply(String(res.status), res.ok ? 200 : 502);
     }
     return reply("Spel-push är igång.");
