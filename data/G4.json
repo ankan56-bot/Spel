@@ -1900,22 +1900,6 @@
     },
     {
      "seat": "N",
-     "call": "3S"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3NT"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
      "call": "4S"
     },
     {
@@ -1934,11 +1918,11 @@
    "answer": {
     "contract": "4S",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 3♥: överföring – minst femkorts spader.\nNord: 3♠: fullföljer överföringen.\nSyd: 3NT: exakt fem spader och utgångsstyrka – öppnaren väljer.\nNord: 4♠: trekortsstöd – högfärgsutgång före 3NT.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 2NT: 20–21 hp och balanserad hand.\nSyd: 3♥: överföring – minst femkorts spader.\nNord: 4♠: superaccept – maximum och fyrkortsstöd.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "2NT-öppning",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1029002,
     "engine": "budmotor-2",
     "ddTricks": 12,
@@ -1949,20 +1933,16 @@
      "MH-PASS-STARK",
      "NT-OVERFORING",
      "MH-PASS-TYST-PARTNER",
-     "NT-FULLFOLJ",
+     "NT-SUPERACC-2NT",
      "MH-PASS-TYST-PARTNER",
-     "TRF-R-3NT",
-     "MH-PASS-TYST-PARTNER",
-     "TRF-O-4M-3NT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "TRF-R-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Renons och 5–5 – låt öppnaren välja",
-     "text": "Syd har fem spader, fem klöver och renons i hjärter. Efter överföringen visar 3NT exakt fem spader, och Nord väljer 4♠ med fyra spader. Tolv stick – fördelningen gjorde underverk.",
-     "tip": "Med obalanserad hand är trumfkontrakt nästan alltid bättre.",
-     "forAuction": "Pass Pass 2NT Pass 3H Pass 3S Pass 3NT Pass 4S Pass Pass Pass"
+     "title": "Överföring och superaccept",
+     "text": "Nord öppnar 2NT och Syd överför till spader med 3♥. Nord har maximum och fyra spader och hoppar till 4♠, som Syd passar. Tolv stick: nio trumf och renonsen i hjärter gör kortet mycket starkare än poängen visar.",
+     "tip": "Renons och nio trumf är värt mycket mer än honnörspoängen.",
+     "forAuction": "Pass Pass 2NT Pass 3H Pass 4S Pass Pass Pass"
     }
    },
    "openingLead": "D2"

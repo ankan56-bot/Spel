@@ -1753,96 +1753,91 @@
    "id": "G29-21",
    "section": "G:29",
    "board": 21,
-   "dealer": "E",
+   "dealer": "N",
    "vulnerability": "NS",
    "hands": {
     "N": {
-     "S": "AQT653",
-     "H": "A3",
-     "D": "A9764",
-     "C": ""
+     "S": "853",
+     "H": "AKJ8763",
+     "D": "J3",
+     "C": "3"
     },
     "E": {
-     "S": "K42",
-     "H": "T8542",
-     "D": "JT",
-     "C": "984"
+     "S": "2",
+     "H": "Q9",
+     "D": "T9542",
+     "C": "76542"
     },
     "S": {
-     "S": "87",
-     "H": "6",
-     "D": "Q53",
-     "C": "AQJT762"
+     "S": "AKJ764",
+     "H": "",
+     "D": "76",
+     "C": "AQJT9"
     },
     "W": {
-     "S": "J9",
-     "H": "KQJ97",
-     "D": "K82",
-     "C": "K53"
+     "S": "QT9",
+     "H": "T542",
+     "D": "AKQ8",
+     "C": "K8"
     }
    },
    "auction": [
     {
+     "seat": "N",
+     "call": "3H"
+    },
+    {
      "seat": "E",
      "call": "Pass"
     },
     {
      "seat": "S",
-     "call": "3C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
      "call": "3S"
     },
     {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "4S"
-    },
-    {
      "seat": "W",
      "call": "Pass"
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4S"
     },
     {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4S",
-    "declarer": "N",
-    "explanation": "Syd: 3♣: spärr, 6–10 hp och bra sjukortsfärg.\nNord: 3♠: egen femkortsfärg och 14+ hp – krav, öppnaren stöder med tre kort.\nSyd: 4♠: tillsammans minst 23 hp – preferens till partnerns färg.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+    "declarer": "S",
+    "explanation": "Nord: 3♥: spärr, 6–10 hp och bra sjukortsfärg.\nSyd: 3♠: egen femkortsfärg och 14+ hp – krav, öppnaren stöder med tre kort.\nNord: 4♠: tillsammans minst 26 stp – utgång.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Spärr på trenivå – svar",
     "difficulty": "medel",
-    "seed": 1282971,
+    "seed": 903813025,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 10,
     "rules": [
-     "O-PASS",
      "O-3",
      "MH-PASS",
      "SP3-NY",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PREFERENS",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "DJ"
+   "openingLead": "DA"
   },
   {
    "id": "G29-22",

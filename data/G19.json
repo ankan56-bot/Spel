@@ -1585,45 +1585,21 @@
     },
     {
      "seat": "N",
-     "call": "3H"
+     "call": "Pass"
     },
     {
      "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "4D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5D"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5D",
+    "contract": "3D",
     "declarer": "S",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: fyrkortsstöd och 12–15 stödpoäng.\nSyd: 3♦: tillsammans 23–26 stp – utgång möjlig men inte säker, invit.\nNord: 3♥: tillsammans 28–30 stp – saknar håll i hjärter: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).\nSyd: 4♦: tillsammans 23–26 stp – billigaste bud i fitfärgen.\nNord: 5♦: tillsammans 28–30 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en straff om alla spelar perfekt (10 stick)."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: fyrkortsstöd och 12–15 stödpoäng.\nSyd: 3♦: tillsammans 23–26 stp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 3♦ av Syd (Nord–Syd). 3♦ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens höjning efter ett-över-ett",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1143836,
     "engine": "budmotor-2",
     "ddTricks": 10,
@@ -1637,13 +1613,7 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-FJARDE-FARG-UTAN-HALL",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ]
    },

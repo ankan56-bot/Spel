@@ -55,3 +55,7 @@ Mätning (3000 slumpgivar, 2026-12-08): ca 2,4 % av givarna har en tvåfärgshan
 - [ ] **Försvar mot motståndarnas 1NT och starka 2♣:** i dag passar motorn (`MH-PASS-STARK`). Behövs: Landy eller motsvarande, dubbling av 1NT och inkliv i färg.
 - [ ] **Tvåfärgsbud direkt över ett 1-bud:** överbud som visar 5-5 i två färger och 2NT för de två lägsta färgerna.
 - [ ] **Utspelsdubbling, svarsdubbling och Lightner.**
+
+## Givar att titta på senare (sparade 2026-12-13)
+- [ ] **G3-11, G3-13, G3-14, G3-15 – 1NT–3♣/3♦–3NT:** öppnaren accepterar inviten och alla fyra går en bet med bästa försvar. Accepterar motorn för lätt? (regeln NT-3LAG-3NT i js/bid/noder.js)
+- [ ] **G7-18 – 1♥–1♠–2♥–3♥, pass:** Nord passar inviten med 12 hp, sex hjärter och singel, fast 4♥ går hem (11 stick).

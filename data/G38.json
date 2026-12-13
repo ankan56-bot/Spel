@@ -485,7 +485,7 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "2C"
     },
     {
      "seat": "W",
@@ -515,7 +515,7 @@
    "answer": {
     "contract": "3H",
     "declarer": "E",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 1♥: tillsammans 17–25 stp – konkurrerar med egen 6-kortsfärg.\nSyd: Pass: överlåter till partnern, som har visat 10+ hp.\nVäst: 2♥: tillsammans 14–22 stp – billigaste bud i fitfärgen.\nNord: pass: tillsammans 23–31 hp – inget mer att bjuda.\nÖst: 3♥: tillsammans 18–26 stp – utgång möjlig men inte säker, invit.\nSyd: pass: tillsammans 21–29 hp – inget mer att bjuda.\n\nSlutkontrakt: 3♥ av Öst (Öst–Väst). Budgivningen följer systemet, men med den här kortsittningen går 3♥ en straff om alla spelar perfekt (8 stick)."
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 1♥: tillsammans 17–25 stp – konkurrerar med egen 6-kortsfärg.\nSyd: 2♣: sexkortsfärg, ingen straffdubbling – visar formen.\nVäst: 2♥: tillsammans 14–22 stp – konkurrerar med 8 gemensamma trumf.\nNord: pass: tillsammans 24–27 hp – inget mer att bjuda.\nÖst: 3♥: tillsammans 18–26 stp – utgång möjlig men inte säker, invit.\nSyd: pass: tillsammans 21–29 hp – inget mer att bjuda.\n\nSlutkontrakt: 3♥ av Öst (Öst–Väst). Budgivningen följer systemet, men med den här kortsittningen går 3♥ en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Redubbling",
@@ -528,8 +528,8 @@
      "MH-UD",
      "STORD-B-RD",
      "STORD-KONKURRENS",
-     "STORD-B-OH-PASS",
-     "MALVAL-STOPP-FIT",
+     "STORD-B-OH-OMBUD",
+     "STORD-KONKURRENS",
      "STORD-PASS",
      "MALVAL-INVIT",
      "STORD-PASS",
@@ -713,38 +713,46 @@
    "id": "G38-9",
    "section": "G:38",
    "board": 9,
-   "dealer": "S",
+   "dealer": "N",
    "vulnerability": "ÖV",
    "hands": {
     "N": {
-     "S": "Q63",
-     "H": "AQJT8",
-     "D": "K",
-     "C": "8642"
+     "S": "KJ753",
+     "H": "K8",
+     "D": "QT",
+     "C": "J542"
     },
     "E": {
-     "S": "J97542",
-     "H": "5",
-     "D": "A53",
-     "C": "T73"
+     "S": "4",
+     "H": "QT7",
+     "D": "KJ987652",
+     "C": "8"
     },
     "S": {
-     "S": "K",
-     "H": "K974",
-     "D": "QT9874",
-     "C": "K9"
+     "S": "Q82",
+     "H": "J6432",
+     "D": "",
+     "C": "AKQ93"
     },
     "W": {
-     "S": "AT8",
-     "H": "632",
-     "D": "J62",
-     "C": "AQJ5"
+     "S": "AT96",
+     "H": "A95",
+     "D": "A43",
+     "C": "T76"
     }
    },
    "auction": [
     {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
      "seat": "S",
-     "call": "1D"
+     "call": "1H"
     },
     {
      "seat": "W",
@@ -756,7 +764,7 @@
     },
     {
      "seat": "E",
-     "call": "1S"
+     "call": "2D"
     },
     {
      "seat": "S",
@@ -764,7 +772,7 @@
     },
     {
      "seat": "W",
-     "call": "2S"
+     "call": "3D"
     },
     {
      "seat": "N",
@@ -772,7 +780,7 @@
     },
     {
      "seat": "E",
-     "call": "3S"
+     "call": "5D"
     },
     {
      "seat": "S",
@@ -788,17 +796,19 @@
     }
    ],
    "answer": {
-    "contract": "3S",
+    "contract": "5D",
     "declarer": "E",
-    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 1♠: tillsammans 19–27 stp – konkurrerar med egen 6-kortsfärg.\nSyd: Pass: överlåter till partnern, som har visat 10+ hp.\nVäst: 2♠: tillsammans 12–20 hp – preferens till partnerns färg.\nNord: pass: tillsammans 23–31 hp – inget mer att bjuda.\nÖst: 3♠: tillsammans 20–28 stp – utgång möjlig men inte säker, invit.\nSyd: pass: tillsammans 21–29 hp – inget mer att bjuda.\n\nSlutkontrakt: 3♠ av Öst (Öst–Väst). 3♠ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 2♦: tillsammans 22–30 stp – konkurrerar med egen 8-kortsfärg.\nSyd: Pass: överlåter till partnern, som har visat 10+ hp.\nVäst: 3♦: tillsammans 12–20 hp – preferens till partnerns färg.\nNord: pass: tillsammans 21–29 hp – inget mer att bjuda.\nÖst: 5♦: tillsammans 30–38 stp – utgång (accepterar inviten).\nSyd: pass: tillsammans 22–23 hp – inget mer att bjuda.\n\nSlutkontrakt: 5♦ av Öst (Öst–Väst). 5♦ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Redubbling",
     "difficulty": "svår",
-    "seed": 1310373,
+    "seed": 903959171,
     "engine": "budmotor-2",
-    "ddTricks": 10,
+    "ddTricks": 11,
     "rules": [
+     "O-PASS",
+     "O-PASS",
      "O-1F",
      "MH-UD",
      "STORD-B-RD",
@@ -806,13 +816,13 @@
      "STORD-B-OH-PASS",
      "MALVAL-STOPP-PREFERENS",
      "STORD-PASS",
-     "MALVAL-INVIT",
+     "MALVAL-UTGANG",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
     ]
    },
-   "openingLead": "D9"
+   "openingLead": "CA"
   },
   {
    "id": "G38-10",
@@ -955,15 +965,15 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "2S"
     },
     {
      "seat": "W",
-     "call": "3H"
+     "call": "Pass"
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4S"
     },
     {
      "seat": "E",
@@ -972,32 +982,37 @@
     {
      "seat": "S",
      "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3H",
-    "declarer": "E",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 2♥: tillsammans 17–25 stp – konkurrerar med egen 6-kortsfärg.\nSyd: Pass: överlåter till partnern, som har visat 10+ hp.\nVäst: 3♥: tillsammans 15–23 stp – billigaste bud i fitfärgen.\nNord: pass: tillsammans 23–31 hp – inget mer att bjuda.\n\nSlutkontrakt: 3♥ av Öst (Öst–Väst). Budgivningen följer systemet, men med den här kortsittningen går 3♥ en straff om alla spelar perfekt (8 stick)."
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 2♥: tillsammans 17–25 stp – konkurrerar med egen 6-kortsfärg.\nSyd: 2♠: sexkortsfärg, ingen straffdubbling – visar formen.\nNord: 4♠: tillsammans 25–28 stp – utgång.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Redubbling",
     "difficulty": "svår",
     "seed": 1314297,
     "engine": "budmotor-2",
-    "ddTricks": 8,
+    "ddTricks": 12,
     "rules": [
      "O-1F",
      "MH-UD",
      "STORD-B-RD",
      "STORD-KONKURRENS",
-     "STORD-B-OH-PASS",
-     "MALVAL-STOPP-FIT",
+     "STORD-B-OH-OMBUD",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
     ]
    },
-   "openingLead": "SK"
+   "openingLead": "HA"
   },
   {
    "id": "G38-12",
@@ -1155,15 +1170,15 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "2S"
     },
     {
      "seat": "W",
-     "call": "3C"
+     "call": "Pass"
     },
     {
      "seat": "N",
-     "call": "3S"
+     "call": "4S"
     },
     {
      "seat": "E",
@@ -1171,25 +1186,17 @@
     },
     {
      "seat": "S",
-     "call": "4S"
+     "call": "Pass"
     },
     {
      "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4S",
     "declarer": "S",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 2♣: tillsammans 20–28 stp – konkurrerar med egen 8-kortsfärg.\nSyd: Pass: överlåter till partnern, som har visat 10+ hp.\nVäst: 3♣: tillsammans 13–21 stp – billigaste bud i fitfärgen.\nNord: 3♠: tillsammans 25–33 stp – konkurrerar med 9 gemensamma trumf.\nSyd: 4♠: tillsammans 29–32 stp – utgång.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 2♣: tillsammans 20–28 stp – konkurrerar med egen 8-kortsfärg.\nSyd: 2♠: sexkortsfärg, ingen straffdubbling – visar formen.\nNord: 4♠: tillsammans 28–31 stp – utgång.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Redubbling",
@@ -1202,9 +1209,7 @@
      "MH-UD",
      "STORD-B-RD",
      "STORD-KONKURRENS",
-     "STORD-B-OH-PASS",
-     "MALVAL-STOPP-FIT",
-     "STORD-KONKURRENS",
+     "STORD-B-OH-OMBUD",
      "STORD-PASS",
      "MALVAL-UTGANG",
      "STORD-PASS",
@@ -2050,41 +2055,33 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "2S"
     },
     {
      "seat": "E",
-     "call": "3H"
-    },
-    {
-     "seat": "S",
      "call": "Pass"
     },
     {
-     "seat": "W",
-     "call": "4H"
-    },
-    {
-     "seat": "N",
+     "seat": "S",
      "call": "4S"
     },
     {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
      "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4S",
     "declarer": "N",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 2♥: tillsammans 20–28 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 3♥: tillsammans 12–20 stp – billigaste bud i fitfärgen.\nSyd: pass: tillsammans 23–31 stp – inget mer att bjuda.\nVäst: 4♥: tillsammans 22–30 stp – utgång (accepterar inviten).\nNord: 4♠: tillsammans 27–35 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick)."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 2♥: tillsammans 20–28 stp – konkurrerar med egen 6-kortsfärg.\nNord: 2♠: sexkortsfärg, ingen straffdubbling – visar formen.\nSyd: 4♠: tillsammans 26–29 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (9 stick)."
    },
    "meta": {
     "theme": "Redubbling",
@@ -2097,10 +2094,8 @@
      "MH-UD",
      "STORD-B-RD",
      "STORD-KONKURRENS",
-     "STORD-B-OH-PASS",
-     "MALVAL-STOPP-FIT",
+     "STORD-B-OH-OMBUD",
      "STORD-PASS",
-     "MALVAL-UTGANG",
      "MALVAL-UTGANG",
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
@@ -2285,15 +2280,15 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "2S"
     },
     {
      "seat": "E",
-     "call": "3H"
+     "call": "Pass"
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "4S"
     },
     {
      "seat": "W",
@@ -2301,25 +2296,17 @@
     },
     {
      "seat": "N",
-     "call": "4S"
+     "call": "Pass"
     },
     {
      "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4S",
     "declarer": "N",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 2♥: tillsammans 14–22 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 3♥: tillsammans 16–24 stp – billigaste bud i fitfärgen.\nSyd: pass: tillsammans 21–29 hp – inget mer att bjuda.\nNord: 4♠: tillsammans 28–36 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 2♥: tillsammans 14–22 stp – konkurrerar med egen 6-kortsfärg.\nNord: 2♠: sexkortsfärg, ingen straffdubbling – visar formen.\nSyd: 4♠: tillsammans 25–28 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Redubbling",
@@ -2332,10 +2319,8 @@
      "MH-UD",
      "STORD-B-RD",
      "STORD-KONKURRENS",
-     "STORD-B-OH-PASS",
-     "MALVAL-STOPP-FIT",
+     "STORD-B-OH-OMBUD",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS",
      "MALVAL-UTGANG",
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
@@ -2524,41 +2509,33 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "2H"
     },
     {
      "seat": "W",
-     "call": "1NT"
-    },
-    {
-     "seat": "N",
      "call": "Pass"
     },
     {
-     "seat": "E",
-     "call": "2S"
-    },
-    {
-     "seat": "S",
+     "seat": "N",
      "call": "4H"
     },
     {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4H",
     "declarer": "S",
-    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 1♠: tillsammans 16–24 stp – konkurrerar med egen 6-kortsfärg.\nSyd: Pass: överlåter till partnern, som har visat 10+ hp.\nVäst: 1NT: tillsammans 12–20 hp – billigaste bud i sang.\nNord: pass: tillsammans 24–32 hp – inget mer att bjuda.\nÖst: 2♠: tillsammans 16–24 stp – billigaste bud i fitfärgen.\nSyd: 4♥: tillsammans 26–34 stp – utgång.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nNord: Redubbelt: 10+ hp och intresse för straff.\nÖst: 1♠: tillsammans 16–24 stp – konkurrerar med egen 6-kortsfärg.\nSyd: 2♥: sexkortsfärg, ingen straffdubbling – visar formen.\nNord: 4♥: tillsammans 26–29 stp – utgång.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Redubbling",
@@ -2572,10 +2549,8 @@
      "MH-UD",
      "STORD-B-RD",
      "STORD-KONKURRENS",
-     "STORD-B-OH-PASS",
-     "MALVAL-STOPP-FIT",
+     "STORD-B-OH-OMBUD",
      "STORD-PASS",
-     "MALVAL-STOPP-FIT",
      "MALVAL-UTGANG",
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
@@ -2888,33 +2863,25 @@
     },
     {
      "seat": "S",
-     "call": "3H"
-    },
-    {
-     "seat": "W",
-     "call": "3S"
-    },
-    {
-     "seat": "N",
      "call": "4H"
     },
     {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
      "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♠: tillsammans 16–24 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 2♠: tillsammans 15–23 hp – preferens till partnerns färg.\nSyd: 3♥: tillsammans 25–33 stp – konkurrerar med 10 gemensamma trumf.\nVäst: 3♠: tillsammans 17–25 stp – konkurrerar med 9 gemensamma trumf.\nNord: 4♥: tillsammans 26–29 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♠: tillsammans 16–24 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 2♠: tillsammans 15–23 hp – preferens till partnerns färg.\nSyd: 4♥: tillsammans 25–33 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
    },
    "meta": {
     "theme": "Redubbling",
@@ -2929,8 +2896,6 @@
      "STORD-KONKURRENS",
      "STORD-B-OH-PASS",
      "MALVAL-STOPP-PREFERENS",
-     "STORD-KONKURRENS",
-     "STORD-KONKURRENS",
      "MALVAL-UTGANG",
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
@@ -3124,19 +3089,19 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "2H"
     },
     {
      "seat": "E",
-     "call": "2S"
-    },
-    {
-     "seat": "S",
      "call": "Pass"
     },
     {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
      "seat": "W",
-     "call": "3S"
+     "call": "Pass"
     },
     {
      "seat": "N",
@@ -3158,7 +3123,7 @@
    "answer": {
     "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♠: tillsammans 18–26 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 2♠: tillsammans 12–20 hp – preferens till partnerns färg.\nSyd: pass: tillsammans 22–30 hp – inget mer att bjuda.\nVäst: 3♠: tillsammans 19–27 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 28–36 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♠: tillsammans 18–26 stp – konkurrerar med egen 6-kortsfärg.\nNord: 2♥: sexkortsfärg, ingen straffdubbling – visar formen.\nSyd: 3♥: tillsammans 24–27 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 31–33 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Redubbling",
@@ -3172,10 +3137,10 @@
      "MH-UD",
      "STORD-B-RD",
      "STORD-KONKURRENS",
-     "STORD-B-OH-PASS",
-     "MALVAL-STOPP-PREFERENS",
+     "STORD-B-OH-OMBUD",
      "STORD-PASS",
      "MALVAL-INVIT",
+     "STORD-PASS",
      "MALVAL-UTGANG",
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
@@ -3483,33 +3448,25 @@
     },
     {
      "seat": "S",
-     "call": "3H"
-    },
-    {
-     "seat": "W",
-     "call": "3S"
-    },
-    {
-     "seat": "N",
      "call": "4H"
     },
     {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
      "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♠: tillsammans 16–24 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 2♠: tillsammans 15–23 hp – preferens till partnerns färg.\nSyd: 3♥: tillsammans 25–33 stp – konkurrerar med 10 gemensamma trumf.\nVäst: 3♠: tillsammans 17–25 stp – konkurrerar med 9 gemensamma trumf.\nNord: 4♥: tillsammans 27–30 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♠: tillsammans 16–24 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 2♠: tillsammans 15–23 hp – preferens till partnerns färg.\nSyd: 4♥: tillsammans 25–33 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Redubbling",
@@ -3524,8 +3481,6 @@
      "STORD-KONKURRENS",
      "STORD-B-OH-PASS",
      "MALVAL-STOPP-PREFERENS",
-     "STORD-KONKURRENS",
-     "STORD-KONKURRENS",
      "MALVAL-UTGANG",
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",
@@ -3589,7 +3544,7 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "2H"
     },
     {
      "seat": "E",
@@ -3615,7 +3570,7 @@
    "answer": {
     "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♠: tillsammans 19–27 stp – konkurrerar med egen 6-kortsfärg.\nNord: Pass: överlåter till partnern, som har visat 10+ hp.\nÖst: 2♠: tillsammans 13–21 stp – billigaste bud i fitfärgen.\nSyd: 4♥: tillsammans 27–35 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 1♠: tillsammans 19–27 stp – konkurrerar med egen 6-kortsfärg.\nNord: 2♥: sexkortsfärg, ingen straffdubbling – visar formen.\nÖst: 2♠: tillsammans 13–21 stp – konkurrerar med 8 gemensamma trumf.\nSyd: 4♥: tillsammans 30–33 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Redubbling",
@@ -3629,8 +3584,8 @@
      "MH-UD",
      "STORD-B-RD",
      "STORD-KONKURRENS",
-     "STORD-B-OH-PASS",
-     "MALVAL-STOPP-FIT",
+     "STORD-B-OH-OMBUD",
+     "STORD-KONKURRENS",
      "MALVAL-UTGANG",
      "STORD-PASS",
      "MALVAL-RESPEKT-SLUTBUD",

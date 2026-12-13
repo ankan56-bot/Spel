@@ -2428,47 +2428,35 @@
    "id": "G30-21",
    "section": "G:30",
    "board": 21,
-   "dealer": "E",
+   "dealer": "N",
    "vulnerability": "NS",
    "hands": {
     "N": {
-     "S": "J6",
-     "H": "QT6",
-     "D": "84",
-     "C": "AKQ852"
+     "S": "QJ8",
+     "H": "AJ",
+     "D": "42",
+     "C": "AT9876"
     },
     "E": {
-     "S": "AQT85",
-     "H": "932",
-     "D": "Q96",
-     "C": "43"
+     "S": "AT974",
+     "H": "987",
+     "D": "865",
+     "C": "J5"
     },
     "S": {
-     "S": "32",
-     "H": "AK854",
-     "D": "AT52",
-     "C": "T9"
+     "S": "62",
+     "H": "K52",
+     "D": "KQJ7",
+     "C": "KQ42"
     },
     "W": {
-     "S": "K974",
-     "H": "J7",
-     "D": "KJ73",
-     "C": "J76"
+     "S": "K53",
+     "H": "QT643",
+     "D": "AT93",
+     "C": "3"
     }
    },
    "auction": [
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
     {
      "seat": "N",
      "call": "1C"
@@ -2479,7 +2467,7 @@
     },
     {
      "seat": "S",
-     "call": "1H"
+     "call": "1D"
     },
     {
      "seat": "W",
@@ -2495,7 +2483,7 @@
     },
     {
      "seat": "S",
-     "call": "3C"
+     "call": "2S"
     },
     {
      "seat": "W",
@@ -2503,7 +2491,7 @@
     },
     {
      "seat": "N",
-     "call": "3D"
+     "call": "2NT"
     },
     {
      "seat": "E",
@@ -2511,7 +2499,7 @@
     },
     {
      "seat": "S",
-     "call": "4D"
+     "call": "3NT"
     },
     {
      "seat": "W",
@@ -2519,47 +2507,34 @@
     },
     {
      "seat": "N",
-     "call": "5C"
+     "call": "Pass"
     },
     {
      "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5C",
+    "contract": "3NT",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: sexkortsfärg, 12–14 hp.\nSyd: 3♣: tillsammans 24–26 stp – utgång möjlig men inte säker, invit.\nNord: 3♦: tillsammans 28–29 stp – saknar håll i ruter: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).\nSyd: 4♦: tillsammans 25–27 stp – billigaste bud i fitfärgen.\nNord: 5♣: tillsammans 28–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♣ av Nord (Nord–Syd). 5♣ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: sexkortsfärg, 12–14 hp.\nSyd: 2♠: tillsammans 29–31 stp – saknar håll i spader: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).\nNord: 2NT: tillsammans minst 18 hp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 26–28 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Håll – sang eller färg",
     "difficulty": "svår",
-    "seed": 1245942,
+    "seed": 903200913,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 10,
     "rules": [
-     "O-PASS",
-     "O-PASS",
-     "O-PASS",
      "O-1F",
      "MH-PASS",
      "R1-1OVER1",
      "MH-R-PASS",
      "OH3-OMBUD",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
-     "MH-PASS-TYST-PARTNER",
      "MALVAL-FJARDE-FARG-UTAN-HALL",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
+     "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
@@ -2567,7 +2542,7 @@
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "C4"
+   "openingLead": "S9"
   },
   {
    "id": "G30-22",
@@ -3548,47 +3523,35 @@
    "id": "G30-30",
    "section": "G:30",
    "board": 30,
-   "dealer": "W",
+   "dealer": "S",
    "vulnerability": "Ingen",
    "hands": {
     "N": {
-     "S": "K9",
-     "H": "T98",
-     "D": "984",
-     "C": "AK862"
+     "S": "KQ2",
+     "H": "65",
+     "D": "A986",
+     "C": "AQJ5"
     },
     "E": {
-     "S": "QJT8",
-     "H": "QJ65",
-     "D": "J",
-     "C": "QJT5"
+     "S": "A875",
+     "H": "42",
+     "D": "Q2",
+     "C": "T9872"
     },
     "S": {
-     "S": "763",
-     "H": "AK7",
-     "D": "KQT732",
-     "C": "7"
+     "S": "3",
+     "H": "AQJT7",
+     "D": "KJT743",
+     "C": "4"
     },
     "W": {
-     "S": "A542",
-     "H": "432",
-     "D": "A65",
-     "C": "943"
+     "S": "JT964",
+     "H": "K983",
+     "D": "5",
+     "C": "K63"
     }
    },
    "auction": [
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
     {
      "seat": "S",
      "call": "1D"
@@ -3599,7 +3562,7 @@
     },
     {
      "seat": "N",
-     "call": "1NT"
+     "call": "2NT"
     },
     {
      "seat": "E",
@@ -3607,7 +3570,7 @@
     },
     {
      "seat": "S",
-     "call": "2D"
+     "call": "3C"
     },
     {
      "seat": "W",
@@ -3615,7 +3578,7 @@
     },
     {
      "seat": "N",
-     "call": "3D"
+     "call": "3H"
     },
     {
      "seat": "E",
@@ -3623,23 +3586,7 @@
     },
     {
      "seat": "S",
-     "call": "3S"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "4D"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5D"
+     "call": "4H"
     },
     {
      "seat": "W",
@@ -3655,31 +3602,24 @@
     }
    ],
    "answer": {
-    "contract": "5D",
-    "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nSyd: 2♦: sexkortsfärg.\nNord: 3♦: tillsammans 24–26 stp – utgång möjlig men inte säker, invit.\nSyd: 3♠: tillsammans 28–29 stp – saknar håll i spader: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).\nNord: 4♦: tillsammans 24–26 stp – billigaste bud i fitfärgen.\nSyd: 5♦: tillsammans 28–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). 5♦ går hem med 11 stick om alla spelar perfekt."
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nSyd: 3♣: kortfärg (singelton eller renons) i klöver.\nNord: 3♥: tillsammans 29–36 stp – saknar håll i hjärter: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).\nSyd: 4♥: tillsammans minst 29 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Håll – sang eller färg",
     "difficulty": "svår",
-    "seed": 1296214,
+    "seed": 903271227,
     "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
-     "O-PASS",
-     "O-PASS",
-     "O-PASS",
      "O-1F",
      "MH-PASS",
-     "R1-1NT",
+     "R1-STENBERG-LAG",
      "MH-R-PASS",
-     "OH4-OMBUD",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
+     "STEN-KORT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-FJARDE-FARG-UTAN-HALL",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
@@ -3687,7 +3627,7 @@
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "C3"
+   "openingLead": "CT"
   },
   {
    "id": "G30-31",
