@@ -156,6 +156,40 @@
   const extraText = (n, weDeclare) => (weDeclare ? (n === 1 ? "ett överstick till" : n + " överstick till") : (n === 1 ? "en bet till" : n + " betar till"));
 
 
+  /** Får man byta motspelarnas höga kort i färgen så att det spelade kortet blir rätt i stället för det bättre?
+      Ger en mening om hur korten hade behövt ligga, annars null. */
+  function whenRight(solver, p, alt, side, goal) {
+    const s = p.card.suit;
+    if (alt.suit !== s) return null;
+    const opp = [0, 1, 2, 3].filter((x) => E.side(x) !== side), low = Math.min(p.card.rank, alt.rank);
+    const has = (h, r) => (h[s] >> r) & 1;
+    const honors = [];
+    for (let r = 12; r > low; r--) for (const o of opp) if (has(p.st.hands[o], r)) honors.push({ r, o });
+    if (!honors.length || honors.length > 3) return null;
+    const sets = [];
+    for (let m = 1; m < 1 << honors.length; m++) sets.push(honors.filter((_, i) => m >> i & 1));
+    sets.sort((a, b) => a.length - b.length);
+    for (const set of sets) {
+      const st = clone(p.st);
+      let ok = true;
+      for (const h of set) {
+        const other = opp.find((x) => x !== h.o);
+        let back = 0; // lägsta kortet i färgen går åt andra hållet, så att antalet stämmer
+        while (back < low && !has(st.hands[other], back)) back++;
+        if (back >= low) { ok = false; break; }
+        st.hands[h.o][s] = (st.hands[h.o][s] & ~(1 << h.r)) | (1 << back);
+        st.hands[other][s] = (st.hands[other][s] & ~(1 << back)) | (1 << h.r);
+      }
+      if (!ok) continue;
+      const q = { st, seat: p.seat, dd: solver.solve(st.hands, st.trump, st.trick, p.seat).cards };
+      if (!q.dd.some((x) => same(x, p.card)) || !q.dd.some((x) => same(x, alt))) continue;
+      if (tricksWith(q, p.card, side) < goal || tricksWith(q, alt, side) >= goal) continue;
+      const where = honors.map((h) => ({ r: h.r, o: opp.find((x) => st.hands[x][s] >> h.r & 1) }));
+      return txt(p.card) + " hade varit rätt om " + where.map((h) => NAME[h.o] + " hade haft " + txt({ suit: s, rank: h.r })).join(" och ") + ".";
+    }
+    return null;
+  }
+
   /** Hela analysen. opts: {bids, controlled, seed, deep, budget, onProgress(klara, totalt)} */
   function analyse(solver, deal, contract, declarer, history, opts) {
     const o = Object.assign({ seed: 1, deep: 200, budget: 3500 }, opts || {});
@@ -164,7 +198,7 @@
     const goalWord = weDeclare ? "hemgång" : "bet";
     // Dömt: inte ens med perfekt spel, och motparten gav aldrig någon chans
     if (tl.start < tl.goal && !tl.steps.some((p) => p.gift))
-      return { points: [], summary: weDeclare ? "Kontraktet gick inte att ta hem, inte ens med perfekt spel." : "Kontraktet gick inte att beta, inte ens med perfekt spel." };
+      return { points: [], summary: (weDeclare ? "Kontraktet gick inte att ta hem, inte ens med perfekt spel." : "Kontraktet gick inte att beta, inte ens med perfekt spel.") + played(history, contract, side, weDeclare) };
     const last = tl.steps[tl.steps.length - 1];
     const made = !!last && last.after >= tl.goal;
     const sample = (p) => SD().decide(solver, p.st, { seed: (o.seed + p.trick * 97 + p.pos * 13) >>> 0, min: 40, max: o.deep, budget: o.budget, bids: o.bids, detail: true });
@@ -193,16 +227,22 @@
     const missed = points.length > 0;
     if (!made && !missed && key) {
       const p = key.p, c = key.c;
-      points.push(Object.assign(base(p, c.best), c.diff < 0.05 ?
-        { kind: "luck", title: "Nyckelsticket", text: ["Du tänkte rätt: " + txt(p.card) + " var lika bra som något annat utifrån vad du kunde se. Korten satt emot."] } :
-        { kind: "close", title: "Nyckelsticket", text: ["Skillnaden var liten: både " + txt(c.best) + " och " + txt(p.card) + " var rimliga val utifrån vad du kunde se."] }));
+      const good = bestDD(p, c);
+      const even = c.diff < 0.05;
+      const text = [even ? "Du tänkte rätt: " + txt(p.card) + " var lika bra som " + txt(good) + " utifrån vad du kunde se. Korten satt emot." :
+        "Skillnaden var liten: både " + txt(good) + " och " + txt(p.card) + " var rimliga val utifrån vad du kunde se.",
+        "Det gick att ta hem" + (weDeclare ? "" : " beten") + ": hade du " + verb(p, good) + txt(good) + " hade " + (weDeclare ? "kontraktet gått hem." : "ni betat kontraktet.")];
+      const when = whenRight(solver, p, good, side, tl.goal);
+      if (when) text.push(when);
+      points.push(Object.assign(base(p, good), { kind: even ? "luck" : "close", title: "Nyckelsticket", text }));
     }
     if (made) points.push(...overtricks(tl, sample, weDeclare, last.after, base).slice(0, 3));
     const praise = points.length < 3 ? goodCard(tl, sample, goalWord, weDeclare, made) : null;
     if (praise) points.push(Object.assign(base(praise.p, praise.p.card), praise.point));
     points.splice(3);
     points.sort((x, y) => x.trick - y.trick || x.pos - y.pos);
-    return { points, summary: summary(tl, deal, contract, declarer, weDeclare, made, missed, points) };
+    const sum = summary(tl, deal, contract, declarer, weDeclare, made, missed, points);
+    return { points, summary: made ? sum : sum + played(history, contract, side, weDeclare) };
   }
   /** Stick som gick förlorade fast kontraktet höll. Bara sådana som gick att se: det bättre kortet ska
       även över många slumpade givar ge fler stick utan att äventyra kontraktet. Senaste först, högst tre. */
@@ -255,6 +295,15 @@
     const top = Math.max(...p.dd.map((x) => x.score)), good = p.dd.filter((x) => x.score === top);
     const x = (c && good.find((y) => same(y, c.best))) || good[good.length - 1];
     return { suit: x.suit, rank: x.rank };
+  }
+
+  /** Hur det faktiskt gick (bara när alla tretton sticken spelades). */
+  function played(history, contract, side, weDeclare) {
+    if (history.length !== 13) return "";
+    const ours = history.filter((t) => E.side(t.winner) === side).length, level = E.parseContract(contract).level;
+    const need = weDeclare ? level + 6 : 8 - level;
+    if (ours >= need) return "";
+    return weDeclare ? " Ni spelade hem " + ours + " stick och gick " + (need - ours) + " bet." : " Ni tog " + ours + " stick, det behövdes " + need + " för bet.";
   }
 
   /** Inledningen: hur given gick. */

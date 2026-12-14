@@ -314,11 +314,11 @@
     new MutationObserver(syncAnalysisCenter).observe(c, { childList: true, subtree: true, attributes: true });
   })();
   /* Rutorna läggs i tre spalter: given och buden, det viktiga om spelet, bakgrunden. På smala skärmar löses spalterna upp (display:contents). */
-  const COLS = [["analysis-hands", "history-box", "history-correct-box", "dds-box"], ["explanation-box", "story-box"], ["moments-box", "lead-box", "play-result"]];
+  const COLS = [["analysis-hands", "history-box", "history-correct-box", "dds-box", "lead-box"], ["explanation-box", "story-box"], ["moments-box", "play-result"]];
   // Ordningen i sidopanelen utanför analysen
-  const HOME = ["history-box", "lt-side", "lead-box", "moments-box", "dds-box", "play-result", "history-correct-box", "explanation-box", "story-box", "answer"];
+  const HOME = ["history-box", "peek-box", "lt-side", "lead-box", "moments-box", "dds-box", "play-result", "history-correct-box", "explanation-box", "story-box", "answer"];
   function trimExplanation() {
-    const el = $("#explanation"); if (!el || el.children.length) return;
+    const el = $("#explanation"); if (!el || el.querySelector(":scope > :not(.sw)")) return;
     const t = el.textContent.replace(/\n+Slutkontrakt:[\s\S]*$/, "").replace(/ \((vid två lika|sang annars)[^()]*\)/g, "");
     if (t !== el.textContent) el.textContent = t;
   }
@@ -552,7 +552,8 @@
         add("span", "cm-title", pc.title); add("span", "cm-text", pc.text);
         if (pc.tip) add("span", "cm-tip", "Tips: " + pc.tip);
       }
-      pr.classList.remove("hidden");
+      // Resultatet står under händerna och i Viktiga ögonblick – rutan visas bara när det finns en skriven kommentar
+      pr.classList.toggle("hidden", !pr.querySelector(".book").textContent);
       ddsReady().then((ok) => { if (ok) startDds(pl); });
     }
     else pr.classList.add("hidden");
@@ -821,7 +822,7 @@
   }
   function waitTrick(pl) {
     return new Promise((resolve) => {
-      const t = setTimeout(resolve, 1500);
+      const t = setTimeout(resolve, 1000);
       pl.skip = () => { clearTimeout(t); resolve(); };
     });
   }
