@@ -322,7 +322,7 @@
     const t = el.textContent.replace(/\n+Slutkontrakt:[\s\S]*$/, "").replace(/ \((vid två lika|sang annars)[^()]*\)/g, "");
     if (t !== el.textContent) el.textContent = t;
   }
-  /* Historien om spelet (data/historier.json) gäller bara datorns budgivning och utspel – annars visas den vanliga analysen */
+  /* Historien om spelet (historier.json) gäller bara datorns budgivning och utspel – annars visas den vanliga analysen */
   let stories = null;
   async function showStory() {
     const box = $("#story-box"); if (!box) return;
@@ -331,7 +331,7 @@
     const first = st && ((st.history[0] && st.history[0].cards[0]) || st.trick[0]);
     if (!deal || !first) return;
     const bids = (s.bids || []).map((b) => b.call).join(" "), lead = Engine.cardName(first);
-    if (!stories) stories = fetch("./data/historier.json").then((r) => (r.ok ? r.json() : {})).catch(() => { stories = null; return {}; });
+    if (!stories) stories = fetch("./historier.json").then((r) => (r.ok ? r.json() : {})).catch(() => { stories = null; return {}; });
     const h = (await stories)[deal.id];
     // Man kan ha hunnit byta giv eller lämna analysen medan filen hämtades
     if (!h || s.deal !== deal || !$("#game").classList.contains("analysis") || h.bud.join(" ") !== bids || h.utspel !== lead) return;
