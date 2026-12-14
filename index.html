@@ -427,12 +427,25 @@ button.box-x{width:40px;height:40px;padding:0;border-radius:50%;border:0;backgro
 #game.analysis .side{display:flex;flex-direction:column;gap:10px}
 #game.analysis .side .an-col>*{min-width:0;margin:0}
 #game.analysis .play-result .book{max-height:none;overflow:visible}
+/* Låga budrutor i analysen */
+#game.analysis .side .auction-history{gap:3px 6px}
+#game.analysis .side .auction-call{min-height:25px;height:25px;padding-top:0;padding-bottom:0;font-size:.85rem}
 /* iPad liggande: tre spalter som rullar var för sig, inget kan hamna ovanpå något annat */
 @media(min-width:1000px){
 #game.analysis .game-layout{padding:10px 16px}
 #game.analysis .side{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr) minmax(0,1fr);gap:12px;height:calc(100dvh - 72px);overflow:hidden}
 #game.analysis .an-col{display:flex;flex-direction:column;gap:10px;min-height:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #game.analysis .an-col>*{flex:none}
+/* Vänsterspalten tätare, så att kontraktstabellen ryms under given och buden */
+#game.analysis #history-box{padding:6px 10px}
+#game.analysis .ah{padding:4px 9px}
+#game.analysis .ah-row{font-size:.9rem;line-height:1.12}
+#game.analysis .ah-head{margin-bottom:1px}
+#game.analysis .dds-box{padding:8px 12px}
+#game.analysis .dds-box h2{margin-bottom:2px}
+#game.analysis .dds-box th,#game.analysis .dds-box td{padding-top:1px;padding-bottom:1px;height:auto;line-height:1.3}
+#game.analysis .dds-best{margin-top:3px;font-size:.85rem}
+#game.analysis .dds-best div{margin-top:0}
 }
 /* iPad stående: given och buden bredvid varandra, resten under */
 @media(min-width:700px) and (max-width:999px){
@@ -467,7 +480,7 @@ button.box-x{width:40px;height:40px;padding:0;border-radius:50%;border:0;backgro
 .moments-box .mm-sum{margin:0 0 8px;font-size:.95rem;line-height:1.4}.mm .mm-k{font-size:.78rem;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.03em}
 .mm .mm-t{font-weight:700;font-size:.95rem}.mm .mm-d{font-size:.9rem;line-height:1.35;margin:2px 0 6px;opacity:.92}.mm .mm-d .suit{font-size:1em}
 .mm button{font:inherit;font-size:.88rem;font-weight:700;padding:7px 12px;border-radius:999px;border:0;background:var(--gold,#d9b45a);color:#1b1b12}
-</style><link rel="stylesheet" href="./css/phone.css?v=2026-12-14j"></head>
+</style><link rel="stylesheet" href="./css/phone.css?v=2026-12-14k"></head>
 <body>
 <section id="home" class="wrap">
 <div class="brand-space"><img src="./assets/logo.webp" width="1318" height="756" alt="Jonas Bridge budgivning – Nordisk standard" decoding="async" fetchpriority="high"></div>
@@ -518,22 +531,22 @@ const Full=(function(){
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
 <script>/* Ingen zoom vid dubbeltryck eller nypning (iPad) */(function(){let last=0;document.addEventListener("touchend",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select"))return;const now=Date.now();if(now-last<350){e.preventDefault();if(t&&t.click&&t.closest&&t.closest("button,.card"))t.closest("button,.card").click()}last=now},{passive:false});["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false})})();</script>
-<script src="./js/engine.js?v=2026-12-14j"></script>
-<script src="./js/dds.js?v=2026-12-14j"></script>
-<script src="./js/sync.js?v=2026-12-14j"></script>
-<script src="./js/qr.js?v=2026-12-14j"></script>
-<script src="./js/mix.js?v=2026-12-14j"></script><script src="./js/deal-rotate.js?v=2026-12-14j"></script>
-<script src="./js/play-rules.js?v=2026-12-14j"></script>
-<script src="./js/bid/core.js?v=2026-12-14j"></script>
-<script src="./js/bid/delar.js?v=2026-12-14j"></script>
-<script src="./js/bid/bas.js?v=2026-12-14j"></script>
-<script src="./js/bid/noder.js?v=2026-12-14j"></script>
-<script src="./js/bid/slam.js?v=2026-12-14j"></script>
-<script src="./js/bid/malval.js?v=2026-12-14j"></script>
-<script src="./js/bid/stord.js?v=2026-12-14j"></script>
-<script src="./js/bid/mothand.js?v=2026-12-14j"></script>
-<script src="./js/bid/ostord.js?v=2026-12-14j"></script>
-<script src="./js/bid-info.js?v=2026-12-14j"></script>
+<script src="./js/engine.js?v=2026-12-14k"></script>
+<script src="./js/dds.js?v=2026-12-14k"></script>
+<script src="./js/sync.js?v=2026-12-14k"></script>
+<script src="./js/qr.js?v=2026-12-14k"></script>
+<script src="./js/mix.js?v=2026-12-14k"></script><script src="./js/deal-rotate.js?v=2026-12-14k"></script>
+<script src="./js/play-rules.js?v=2026-12-14k"></script>
+<script src="./js/bid/core.js?v=2026-12-14k"></script>
+<script src="./js/bid/delar.js?v=2026-12-14k"></script>
+<script src="./js/bid/bas.js?v=2026-12-14k"></script>
+<script src="./js/bid/noder.js?v=2026-12-14k"></script>
+<script src="./js/bid/slam.js?v=2026-12-14k"></script>
+<script src="./js/bid/malval.js?v=2026-12-14k"></script>
+<script src="./js/bid/stord.js?v=2026-12-14k"></script>
+<script src="./js/bid/mothand.js?v=2026-12-14k"></script>
+<script src="./js/bid/ostord.js?v=2026-12-14k"></script>
+<script src="./js/bid-info.js?v=2026-12-14k"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game","utmana","ch-pass","ch-result"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -871,5 +884,5 @@ function requestCatchUp(){if(s.count<2||!s.deal||!s.linked)return;const pc=windo
 Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bids.length>m.bids)Sync.send("have",{deal:m.deal,calls:s.bids.map(b=>b.call)});if(window.sendPlaysFrom)window.sendPlaysFrom(Math.max(0,m.plays),m.plays>=0)});
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
-<script src="./js/play-ui.js?v=2026-12-14j"></script><script src="./js/challenge.js?v=2026-12-14j"></script><script src="./js/online.js?v=2026-12-14j"></script><script src="./js/together.js?v=2026-12-14j"></script><script>/* bildkorten hämtas direkt, så att de finns när de behövs */window.kortbilder=["A","K","Q","J"].flatMap(r=>["C","D","H","S"].map(x=>{const i=new Image();i.src="./assets/cards/"+r+x+".jpg";return i}));</script>
-<script src="./js/push.js?v=2026-12-14j"></script><script src="./js/phone.js?v=2026-12-14j"></script><div class="build" id="build">v2026-12-14j</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-14k"></script><script src="./js/challenge.js?v=2026-12-14k"></script><script src="./js/online.js?v=2026-12-14k"></script><script src="./js/together.js?v=2026-12-14k"></script><script>/* bildkorten hämtas direkt, så att de finns när de behövs */window.kortbilder=["A","K","Q","J"].flatMap(r=>["C","D","H","S"].map(x=>{const i=new Image();i.src="./assets/cards/"+r+x+".jpg";return i}));</script>
+<script src="./js/push.js?v=2026-12-14k"></script><script src="./js/phone.js?v=2026-12-14k"></script><div class="build" id="build">v2026-12-14k</div></body></html>
