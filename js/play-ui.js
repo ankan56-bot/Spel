@@ -336,7 +336,7 @@
     // Man kan ha hunnit byta giv eller lämna analysen medan filen hämtades
     if (!h || s.deal !== deal || !$("#game").classList.contains("analysis") || h.bud.join(" ") !== bids || h.utspel !== lead) return;
     $("#story-text").textContent = h.text;
-    $("#story-def").textContent = h.forsvar ? "Försvaret: " + h.forsvar : "";
+    $("#story-def").textContent = [h.varning && "Varning: " + h.varning, h.tur && "Extra: " + h.tur, h.forsvar && "Försvaret: " + h.forsvar].filter(Boolean).join("\n");
     box.classList.remove("hidden");
   }
   function enterAnalysis() {
