@@ -187,7 +187,7 @@
   // Träna själv hoppar över sidan för antal spelare, så Tillbaka från temavalet går till startsidan
   const backPlayers = $("#back-players").onclick;
   $("#back-players").onclick = function () {
-    if (thCat) { thCat = null; drawBooks(); window.scrollTo(0, 0); return; }
+    if (thCat) { thUp(); return; }
     if (s.fromGame && s.deal) return root.page("game");
     if (document.body.classList.contains("solo")) root.page("home"); else backPlayers.apply(this, arguments);
   };
