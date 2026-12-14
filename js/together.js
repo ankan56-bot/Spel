@@ -14,6 +14,7 @@
     const set = new Set(list), save = () => { try { root[store].setItem(key, JSON.stringify([...set].slice(-20))); } catch (e) {} };
     return { has: (x) => set.has(x), add(x) { set.add(x); save(); }, delete(x) { set.delete(x); save(); } };
   };
+  let query = "";
   const picked = new Set(), waiting = stored("sessionStorage", "spel-vantar"), seated = stored("localStorage", "spel-bord"), shownOnce = stored("sessionStorage", "spel-visad");
   let invites = [], watching = "", stop = null, note = "", busy = false, before = new Map(); // id → väntande inbjudan jag har sett
 
@@ -187,10 +188,12 @@
     const asked = list.some((v) => open(v)); // en öppen inbjudan i taget räcker på skärmen
     $("#tg-new").classList.toggle("hidden", hosting || asked || !c.loggedIn);
     const others = c.players || [], full = picked.size >= 3;
-    $("#tg-players").innerHTML = others.map((p) => {
+    const q = query.trim().toLocaleLowerCase("sv"), found = others.filter((p) => !q || p.name.toLocaleLowerCase("sv").includes(q));
+    $("#tg-search").classList.toggle("hidden", !others.length);
+    $("#tg-players").innerHTML = found.map((p) => {
       const on = picked.has(p.uid);
       return '<div class="ch-row"><div><b>' + esc(p.name) + '</b></div><div class="ch-row-btns"><button type="button" class="on-pick' + (on ? " on" : "") + '" data-act="pick" data-id="' + esc(p.uid) + '" aria-pressed="' + on + '"' + (!on && full ? " disabled" : "") + ">" + (on ? "✓ Vald" : "Välj") + "</button></div></div>";
-    }).join("") || '<p class="note">' + (c.db ? "Inga andra spelare har konto ännu." : "Kontaktar servern …") + "</p>";
+    }).join("") || '<p class="note">' + (others.length ? "Ingen spelare heter så." : c.db ? "Inga andra spelare har konto ännu." : "Kontaktar servern …") + "</p>";
     const go = $("#tg-go");
     go.disabled = !picked.size || busy;
     go.textContent = busy ? "Skickar …" : picked.size ? "Bjud in" + (picked.size > 1 ? " (" + picked.size + " spelare)" : "") : "Välj vem du vill bjuda in";
@@ -212,6 +215,8 @@
     else if (act === "cancel") { waiting.delete(id); before.delete(id); c.fs.deleteDoc(ref(id)).catch(fail("Kunde inte ta bort")); }
     else if (act === "start") { t.disabled = true; waiting.add(id); c.fs.updateDoc(ref(id), { started: Date.now() }).catch(fail("Kunde inte starta")); }
   });
+
+  $("#tg-search").addEventListener("input", (e) => { query = e.target.value; draw(); });
 
   /* Vem sitter var vid bordet (platsvalen är dolda när man kommit via en inbjudan). */
   function drawTable() {

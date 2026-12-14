@@ -71,10 +71,8 @@ body:not(.phone) #home:has(.acc-form) .acc-fields,body:not(.phone) #home:has(.ac
 body:not(.phone) #home:has(.acc-form) .acc-fields button[type=submit]{grid-column:auto}
 
 body:not(.phone) #home:not(.hidden):has(#home-room:not(.hidden)){max-width:1180px}
-body:not(.phone) #home #home-room:not(.hidden){width:min(1100px,94vw);display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:20px;align-content:start;align-items:start;grid-auto-flow:row dense}
-body:not(.phone) #home-room>.ch-head{grid-column:1/-1}
-body:not(.phone) #home-room>:is(#tg-cards,#tg-new,#tg-note){grid-column:1}
-body:not(.phone) #home-room>:is(.push-box,.tg-code){grid-column:2}
+body:not(.phone) #home #home-room:not(.hidden){width:min(1100px,94vw)}
+body:not(.phone) #home-room .tg-cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:20px;align-items:start}
 
 body:not(.phone) .th-home.th-main{max-width:1100px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:24px;row-gap:12px;grid-auto-rows:min-content}
 body:not(.phone) .th-main>.th-play{grid-column:1;grid-row:1/span 5;align-self:stretch;--f:96px}
@@ -111,3 +109,12 @@ body.phone #players .choice{min-height:64px;font-size:1.1rem}
 body.phone #home-room .th-back{white-space:nowrap}
 body.phone #home-room .page-title{font-size:1.6rem;margin:0}
 body.phone #home .brand-space img{max-height:22dvh;width:auto;max-width:100%}
+.tg-main,.tg-side{min-width:0}
+#home-room #tg-search{width:100%;padding:11px 12px;font-size:16px;margin:4px 0}
+#home-room #tg-search.hidden,#home-room #push-test.hidden{display:none}
+#home-room #push-note:empty{display:none}
+#home-room .tg-code{margin-top:0}
+/* samma rubrikstorlek på alla sidor, och avstängda knappar ser avstängda ut */
+:is(#players,#utmana,#ch-result,#home-room,#themes) .page-title{font-size:2.3rem}
+:is(#home,#utmana,#players) button.primary:disabled{opacity:.45}
+#home-room .push-box:has(#push-test.hidden):has(#push-note:empty){margin:0}
