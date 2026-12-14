@@ -47,7 +47,7 @@
     },
     {
      "seat": "S",
-     "call": "2C"
+     "call": "2D"
     },
     {
      "seat": "W",
@@ -55,7 +55,7 @@
     },
     {
      "seat": "N",
-     "call": "2S"
+     "call": "2H"
     },
     {
      "seat": "E",
@@ -63,7 +63,7 @@
     },
     {
      "seat": "S",
-     "call": "4S"
+     "call": "4H"
     },
     {
      "seat": "W",
@@ -79,9 +79,9 @@
     }
    ],
    "answer": {
-    "contract": "4S",
+    "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♠: fyra spader, inte fyra hjärter.\nSyd: 4♠: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♦: överföring – minst femkorts hjärter.\nNord: 2♥: fullföljer överföringen.\nSyd: 4♥: sexkortsfärg och utgångsstyrka – slutbud.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stayman – invit och utgång med fit",
@@ -92,22 +92,22 @@
     "rules": [
      "O-1NT",
      "MH-PASS-STARK",
-     "NT-STAYMAN-54",
+     "NT-OVERFORING",
      "MH-PASS-TYST-PARTNER",
-     "NT-ST-SP",
+     "NT-FULLFOLJ",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-UTGANG",
+     "TRF-R-4M",
      "MH-PASS-TYST-PARTNER",
-     "ST-O-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Stayman hittar spaderfiten",
-     "text": "Nord öppnar 1NT med 15 hp. Syd har fyra spader, sex hjärter och 11 hp och frågar med 2♣. Svaret 2♠ ger fyrkortsfit, och Syd bjuder 4♠.",
-     "forAuction": "1NT Pass 2C Pass 2S Pass 4S Pass Pass Pass"
+     "title": "Sexkortsfärg – för över direkt",
+     "text": "Nord öppnar 1NT med 15 hp. Syd har sex hjärter och för över med 2♦, trots fyra spader. Nord har minst två hjärter, så fiten finns redan. Efter 2♥ bjuder Syd 4♥.",
+     "forAuction": "1NT Pass 2D Pass 2H Pass 4H Pass Pass Pass"
     }
    },
-   "openingLead": "H4"
+   "openingLead": "S3"
   },
   {
    "id": "G41-2",

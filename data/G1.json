@@ -2221,7 +2221,7 @@
     },
     {
      "seat": "N",
-     "call": "2C"
+     "call": "2D"
     },
     {
      "seat": "E",
@@ -2229,7 +2229,7 @@
     },
     {
      "seat": "S",
-     "call": "2D"
+     "call": "2H"
     },
     {
      "seat": "W",
@@ -2237,7 +2237,7 @@
     },
     {
      "seat": "N",
-     "call": "2H"
+     "call": "4H"
     },
     {
      "seat": "E",
@@ -2253,9 +2253,9 @@
     }
    ],
    "answer": {
-    "contract": "2H",
-    "declarer": "N",
-    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 2♥: svag hand med femkortsfärg – slutbud.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 11 stick om alla spelar perfekt."
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♦: överföring – minst femkorts hjärter.\nSyd: 2♥: fullföljer överföringen.\nNord: 4♥: sexkortsfärg och utgångsstyrka – slutbud.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "1NT – Stayman",
@@ -2266,23 +2266,22 @@
     "rules": [
      "O-1NT",
      "MH-PASS-STARK",
-     "NT-STAYMAN-54",
+     "NT-OVERFORING",
      "MH-PASS-TYST-PARTNER",
-     "NT-ST-NEJ",
+     "NT-FULLFOLJ",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-SVAG54",
+     "TRF-R-4M",
      "MH-PASS-TYST-PARTNER",
-     "ST-O-PASS-SVAG",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Svag hand med lång hjärter – stanna lågt",
-     "text": "Nord har bara 7 hp men sex hjärter och fyra spader. Stayman ger 2♦, och då avslutar Nord i 2♥. Det är ett slutbud, så Syd passar. Elva stick hade gått hem med den här kortsittningen, men med 7 hp mittemot 15–17 är utgång normalt inte rätt.",
-     "tip": "Stayman och sedan två i högfärg = svag hand, passa.",
-     "forAuction": "1NT Pass 2C Pass 2D Pass 2H Pass Pass Pass"
+     "title": "Lång hjärter och renons – bjud utgång",
+     "text": "Nord har bara 7 hp men sex hjärter, fyra spader och renons i klöver. Med sexkortsfärg förs det över direkt, eftersom Syd har minst två hjärter. Efter 2♥ bjuder Nord 4♥.",
+     "forAuction": "1NT Pass 2D Pass 2H Pass 4H Pass Pass Pass"
     }
    },
-   "openingLead": "CK"
+   "openingLead": "DK"
   }
  ]
 }

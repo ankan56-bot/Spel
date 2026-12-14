@@ -12,6 +12,11 @@ const expect = (hand, calls, want, msg) => {
   return r;
 };
 
+// Sexkorts högfärg förs över direkt, även med fyra i den andra; 5–4 frågar med Stayman
+expect("KJT5 KJT865 T6 K", ["1NT", "Pass"], "2D", "4–6 för över i hjärter");
+expect("KJT865 KJT5 T6 K", ["1NT", "Pass"], "2H", "6–4 för över i spader");
+expect("KJT5 KJT86 T65 K", ["1NT", "Pass"], "2C", "4–5 frågar med Stayman");
+
 // Kärnan
 const h = C.hand(H("AK52 KQ3 Q74 J52"));
 assert.strictEqual(h.hp, 15); assert.ok(h.balanced); assert.ok(h.stopper(3)); assert.ok(!h.stopper(0), "J52 är inte håll"); assert.ok(C.hand(H("J852 Q32 K2 A32")).stopper(0) && C.hand(H("J852 Q32 K2 A32")).stopper(3) && C.hand(H("J852 Q32 K2 A32")).stopper(1) && C.hand(H("J852 Q32 K2 A32")).stopper(2), "A, Kx, Dxx, Knxxx");
