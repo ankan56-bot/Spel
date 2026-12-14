@@ -21,7 +21,7 @@
 
   /** Vilka givfiler (namn utan .json) som behövs. Spela hämtar ett urval kapitel så att det går snabbt. */
   function files(mode, seed) {
-    if (mode === "mix:def") return [...FALLOR, ...range("C", 1, 10)];
+    if (mode === "mix:def") return [...FALLOR, ...shuffle(PLAIN, random(seed)).slice(0, 8)];
     if (mode === "mix:comp") return COMP.slice();
     const rnd = random(seed);
     return [...shuffle(PLAIN, rnd).slice(0, 8), ...shuffle(COMP, rnd).slice(0, 3), ...FALLOR];
@@ -34,7 +34,7 @@
     const fresh = (list) => { const f = seen ? list.filter((d) => !seen(d.id)) : list; return shuffle(f.length ? f : list, rnd); };
     const defend = (list) => list.map((d) => Object.assign({}, d, { _fd: 1 }));
     const names = files(mode, seed), take = (test) => names.filter(test).flatMap((n) => data[n] || []);
-    if (mode === "mix:def") return defend(fresh(take(() => true)));
+    if (mode === "mix:def") return defend([...fresh(take((n) => n[0] === "F")), ...fresh(take((n) => n[0] === "G").filter((d) => !disturbed(d)))]);
     if (mode === "mix:comp") return fresh(take(() => true).filter(disturbed));
     const bidding = take((n) => n[0] === "G"), quiet = fresh(bidding.filter((d) => !disturbed(d)));
     // Försvar: försvarsfällorna plus var fjärde vanlig giv, vriden

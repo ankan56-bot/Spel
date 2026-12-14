@@ -16,7 +16,8 @@ for (let seed = 1; seed <= 50; seed++) {
   assert.deepStrictEqual(Mix.build("mix:all", load(names), seed).map((d) => d.id), deals.map((d) => d.id), "samma slumptal, samma givar");
 }
 const def = Mix.build("mix:def", load(Mix.files("mix:def", 1)), 1);
-assert(def.length === 139 && def.every((d) => d._fd));
+assert(def.length > 150 && def.every((d) => d._fd && /^[FG]/.test(d.id)));
+assert(def.slice(0, 19).every((d) => d.id[0] === "F"), "försvarsfällorna först");
 const comp = Mix.build("mix:comp", load(Mix.files("mix:comp", 1)), 1);
 assert(comp.length > 250 && comp.every(Mix.disturbed));
 // spelade givar sorteras bort, men tar de slut kommer alla tillbaka
