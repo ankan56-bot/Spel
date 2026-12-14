@@ -313,8 +313,29 @@
     const c = $("#center-result"); if (!c || typeof MutationObserver === "undefined") return;
     new MutationObserver(syncAnalysisCenter).observe(c, { childList: true, subtree: true, attributes: true });
   })();
-  function enterAnalysis() { $("#game").classList.add("analysis"); buildAnalysisHands(); }
-  function exitAnalysis() { $("#game").classList.remove("analysis"); const b = $("#analysis-hands"); if (b) b.remove(); }
+  /* Rutorna läggs i tre spalter: given och buden, det viktiga om spelet, bakgrunden. På smala skärmar löses spalterna upp (display:contents). */
+  const COLS = [["analysis-hands", "history-box", "history-correct-box", "dds-box"], ["explanation-box"], ["moments-box", "lead-box", "play-result"]];
+  // Ordningen i sidopanelen utanför analysen
+  const HOME = ["history-box", "lt-side", "lead-box", "moments-box", "dds-box", "play-result", "history-correct-box", "explanation-box", "answer"];
+  function enterAnalysis() {
+    $("#game").classList.add("analysis");
+    buildAnalysisHands();
+    const side = document.querySelector(".side");
+    if (!side || side.querySelector(".an-col")) return;
+    for (const ids of COLS) {
+      const col = document.createElement("div"); col.className = "an-col";
+      for (const id of ids) { const e = document.getElementById(id); if (e) col.append(e); }
+      side.append(col);
+    }
+  }
+  function exitAnalysis() {
+    $("#game").classList.remove("analysis");
+    const b = $("#analysis-hands"); if (b) b.remove();
+    const side = document.querySelector(".side");
+    if (!side || !side.querySelector(".an-col")) return;
+    for (const id of HOME) { const e = document.getElementById(id); if (e && side.contains(e)) side.append(e); }
+    side.querySelectorAll(".an-col").forEach((c) => c.remove());
+  }
   function revealHands() {
     if (!s.deal || !s.deal.hands) return;
     s.revealed = true;

@@ -1,4 +1,4 @@
-// Spel – skickar notiser (Cloudflare Worker)
+// Spel – skickar notiser och tar emot givrapporter (Cloudflare Worker)
 const APP = "https://ankan56-bot.github.io";
 const HOSTS = /(^|\.)(push\.apple\.com|fcm\.googleapis\.com|push\.services\.mozilla\.com|notify\.windows\.com)$/;
 const enc = new TextEncoder();
@@ -47,12 +47,38 @@ async function encrypt(text, p256dh, auth) {
   return join(salt, [0, 0, 16, 0], [mine.length], mine, data);
 }
 
+/* Givrapporter blir ärenden (issues) i GitHub. Nyckeln ligger bara här, som Secret med namnet GITHUB_TOKEN. */
+const REPO = "ankan56-bot/Spel";
+async function report(req, env, reply) {
+  if (req.headers.get("Origin") !== APP) return reply("nej", 403);
+  if (!env.GITHUB_TOKEN) return reply("nyckel saknas", 503);
+  let data;
+  try {
+    const text = await req.text();
+    if (text.length > 8000) return reply("för stor", 413);
+    data = JSON.parse(text);
+  } catch (e) { return reply("fel anrop", 400); }
+  if (!data || typeof data.giv !== "string") return reply("fel anrop", 400);
+  const giv = data.giv.replace(/[^A-Za-zÅÄÖåäö0-9 _.-]/g, "").slice(0, 40);
+  const note = String(data.kommentar || "").replace(/`/g, "'").slice(0, 500);
+  delete data.kommentar;
+  // Allt som skickats in står i kodblock, så att inget i det kan pinga någon på GitHub
+  const body = "Kommentar:\n```\n" + (note || "(ingen)") + "\n```\nGiven:\n```json\n" + JSON.stringify(data).replace(/`/g, "'") + "\n```\n";
+  const res = await fetch("https://api.github.com/repos/" + REPO + "/issues", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + env.GITHUB_TOKEN, Accept: "application/vnd.github+json", "User-Agent": "spel-push" },
+    body: JSON.stringify({ title: "Rapport: giv " + giv, body }),
+  });
+  return res.ok ? reply("tack") : reply("github " + res.status, 502);
+}
+
 export default {
   async fetch(req, env) {
     const path = new URL(req.url).pathname;
     const cors = { "Access-Control-Allow-Origin": APP, "Access-Control-Allow-Methods": "GET, POST", "Access-Control-Allow-Headers": "Content-Type" };
     const reply = (body, status = 200) => new Response(body, { status, headers: { ...cors, "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
     if (req.method === "OPTIONS") return reply(null, 204);
+    if (path === "/rapport" && req.method === "POST") return report(req, env, reply);
 
     if (!env.VAPID_KEY) {
       const pair = await crypto.subtle.generateKey(EC, true, ["sign"]);
