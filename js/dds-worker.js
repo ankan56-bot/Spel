@@ -2,6 +2,8 @@
    annars den gamla JS-lösaren i js/dds.js.
    Meddelanden in:  {id, kind:"solve", hands, trump, trick, turn}
                     {id, kind:"tricks", hands, trump, leader}
+//                    {id, kind:"analyse", deal, contract, declarer, history, opts} – spelanalysen (js/play-analysis.js):
+//                      ut {id, progress:[klara, totalt]} under tiden och sist {id, result}.
                     {id, kind:"single", st, opts}  – ärlig dator (js/single-dummy.js): ut {id, cards, samples, engine}.
                       Med den långsamma JS-lösaren blir det i stället vanlig dubbeldummy (cards = de optimala korten).
    Meddelanden ut:  {id, value, optimal?, engine:"dds"|"js"} eller {id, error} */
@@ -9,7 +11,7 @@ const V = (self.location.search.match(/[?&]v=([^&]*)/) || [])[1] || "";
 const q = V ? "?v=" + V : "";
 let solver = null, engine = "js";
 try { importScripts(...["core", "delar", "bas", "noder", "slam", "malval", "stord", "mothand", "ostord"].map((f) => "./bid/" + f + ".js" + q)); } catch (e) { console.warn("Budmotorn kunde inte laddas – den ärliga datorn använder bara öppningsbuden.", e && e.message); }
-try { importScripts("./play-rules.js" + q, "./single-dummy.js" + q); } catch (e) { console.warn("js/single-dummy.js kunde inte laddas – bara dubbeldummy.", e && e.message); }
+try { importScripts("./engine.js" + q, "./play-rules.js" + q, "./single-dummy.js" + q, "./play-analysis.js" + q); } catch (e) { console.warn("js/single-dummy.js kunde inte laddas – bara dubbeldummy.", e && e.message); }
 
 const ready = (async () => {
   try {
@@ -34,6 +36,11 @@ self.onmessage = async (e) => {
   await ready;
   try {
     if (m.kind === "tricks") postMessage({ id: m.id, value: solver.tricksNS(m.hands, m.trump, m.leader), engine });
+    else if (m.kind === "analyse") {
+      if (engine !== "dds" || typeof PlayAnalysis === "undefined") throw new Error("analysen kräver DDS");
+      const opts = Object.assign({}, m.opts, { onProgress: (k, n) => postMessage({ id: m.id, progress: [k, n] }) });
+      postMessage({ id: m.id, result: PlayAnalysis.analyse(solver, m.deal, m.contract, m.declarer, m.history, opts), engine });
+    }
     else if (m.kind === "single") {
       const st = m.st;
       if (engine === "dds" && typeof SingleDummy !== "undefined") {
