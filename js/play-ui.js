@@ -25,7 +25,7 @@
     const fail = (err) => { broken = true; w = null; for (const p of waiting.values()) p.reject(err); waiting.clear(); };
     return {
       get broken() { return broken; },
-      ask(msg) {
+      ask(msg, progress) {
         return new Promise((resolve, reject) => {
           try {
             if (!w) {
@@ -33,13 +33,14 @@
               w.onmessage = (e) => {
                 const d = e.data, p = waiting.get(d.id);
                 if (!p) return;
+                if (d.progress) { if (p.progress) p.progress(d.progress[0], d.progress[1]); return; }
                 waiting.delete(d.id);
                 if (d.error) p.reject(new Error(d.error)); else { if (d.engine) s.ddsEngine = d.engine; p.resolve(d); }
               };
               w.onerror = (err) => fail(err);
             }
             const id = nextId++;
-            waiting.set(id, { resolve, reject });
+            waiting.set(id, { resolve, reject, progress });
             w.postMessage(Object.assign({}, msg, { id }));
           } catch (e) { reject(e); }
         });
@@ -514,54 +515,42 @@
   }
 
 
-  /* ---------- Viktiga ögonblick: ärligt spel jämför varje val du gjort med övriga lagliga kort ---------- */
+  /* ---------- Viktiga ögonblick: var given avgjordes, om du kunde veta det och varför (js/play-analysis.js) ---------- */
+  let anWorker = null; // egen worker, så att en pågående analys kan avbrytas när given byts
+  function stopAnalysis() { if (anWorker) { anWorker.stop(); anWorker = null; } }
+  const suitText = (t) => t.replace(/[♠♥♦♣]/g, (g) => suitHtml("♠♥♦♣".indexOf(g)));
   async function analysePlay(pl) {
     pl.analysed = true;
     const box = $("#moments-box"), st = pl.st, id = pl.id;
-    if (!box || typeof PlayAnalysis === "undefined" || !st.history.length) return;
+    stopAnalysis();
+    if (!box || !st.history.length) return;
     s.lastPlayed = st.history.map((t) => ({ winner: t.winner, cards: t.cards.map((c) => ({ seat: c.seat, suit: c.suit, rank: c.rank })) }));
     const fc = Engine.finalContract(s.bids);
     if (!fc || !s.deal) return;
     const hist = s.lastPlayed, deal = s.deal;
     const live = () => s.pl === pl && pl.id === id && s.deal === deal;
+    const add = (parent, tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; parent.append(e); return e; };
     box.innerHTML = "<h2>Viktiga ögonblick</h2><p class=\"mm-prog\">Analyserar …</p>";
     box.classList.remove("hidden");
-    if (!(await ddsReady())) { if (live()) box.classList.add("hidden"); return; }
-    let pos;
-    try { pos = PlayAnalysis.positions(deal.hands, fc.call, fc.declarer, hist, (seat) => controlled(st, seat)); } catch (e) { box.classList.add("hidden"); return; }
-    const found = [];
-    for (let i = 0; i < pos.length; i++) {
-      if (!live()) return;
-      box.querySelector(".mm-prog").textContent = "Analyserar spelet … " + (i + 1) + " av " + pos.length;
-      const p = pos[i];
-      try {
-        const r = await playWorker.ask({ kind: "single", full: true, st: snapshot(p.st), opts: { seed: seedFor(p.st), budget: 450, min: 12, max: 28, bids: s.bids } });
-        if (!r.stats || r.samples < 6) continue;
-        const j = PlayAnalysis.judge(r.stats, p.card);
-        if (j) found.push(Object.assign({ trick: p.trick, pos: p.pos, seat: p.seat }, j));
-      } catch (e) { break; }
-    }
+    let result;
+    try {
+      anWorker = makeWorker();
+      const req = anWorker.ask({ kind: "analyse", deal: { hands: deal.hands }, contract: fc.call, declarer: fc.declarer, history: hist,
+        opts: { bids: s.bids, seed: seedFor(st), controlled: [0, 1, 2, 3].map((seat) => controlled(st, seat)) } },
+        (k, n) => { const e = box.querySelector(".mm-prog"); if (e && live()) e.textContent = "Analyserar spelet … " + Math.round(100 * k / Math.max(1, n)) + " %"; });
+      result = (await req).result;
+    } catch (e) { console.warn("Analysen misslyckades", e && e.message); if (live()) box.classList.add("hidden"); return; }
     if (!live()) return;
-    const list = PlayAnalysis.pick(found);
-    const declSide = Engine.side(fc.declarer);
-    const pct = (x) => Math.round(x * 100) + " %";
-    const goalTxt = (seat) => (Engine.side(seat) === declSide ? "kontraktet går hem" : "ni slår kontraktet");
+    stopAnalysis();
     box.innerHTML = "<h2>Viktiga ögonblick</h2>";
-    if (!list.length) { const p = document.createElement("p"); p.className = "mm-prog"; p.textContent = "Inga större misstag i spelet – bra spelat."; box.append(p); return; }
-    for (const m of list) {
-      const d = document.createElement("div"); d.className = "mm " + m.kind;
-      const t = document.createElement("div"); t.className = "mm-t";
-      t.innerHTML = "Stick " + m.trick + " · " + seatName[Engine.SEATS[m.seat]] + " " + (m.kind === "miss" ? "spelade " : "spelade rätt ") + cardHtml(m.mine);
-      const x = document.createElement("div"); x.className = "mm-d";
-      if (m.kind === "miss") x.innerHTML = cardHtml(m.best) + " var bättre: " + goalTxt(m.seat) + " i " + pct(m.best.hit) + " av fallen mot " + pct(m.mine.hit) + ".";
-      else x.innerHTML = "Det enda kortet som håller: " + goalTxt(m.seat) + " i " + pct(m.mine.hit) + " av fallen, mot " + pct(m.other.hit) + " med t.ex. " + cardHtml(m.other) + ".";
-      d.append(t, x);
-      if (m.trick > 1 || true) {
-        const b = document.createElement("button"); b.type = "button"; b.textContent = "Spela om från stick " + m.trick;
-        b.onclick = () => replayHand(false, m.trick - 1);
-        d.append(b);
-      }
-      box.append(d);
+    add(box, "p", "mm-sum", suitText(result.summary));
+    for (const m of result.points) {
+      const d = add(box, "div", "mm " + m.kind, "");
+      add(d, "div", "mm-k", "Stick " + m.trick + " · " + m.title);
+      add(d, "div", "mm-t", seatName[Engine.SEATS[m.seat]] + " spelade " + cardHtml(m.mine) + (m.kind !== "luck" && m.kind !== "close" ? " – bättre var " + cardHtml(m.best) : ""));
+      for (const line of m.text) add(d, "p", "mm-d", suitText(line));
+      const b = add(d, "button", "", "Spela om från stick " + m.trick);
+      b.type = "button"; b.onclick = () => replayHand(false, m.trick - 1);
     }
   }
 
@@ -949,6 +938,7 @@
     if (s.pl) s.pl.id++; // avbryter pågående drag
     s.pl = null;
     stopDds();
+    stopAnalysis();
     $("#end-deal").classList.add("hidden");
     const rh = $("#replay-hand"); if (rh) rh.classList.add("hidden");
     $("#play-result").classList.add("hidden");

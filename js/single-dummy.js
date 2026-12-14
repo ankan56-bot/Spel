@@ -266,6 +266,7 @@
     const goal = side === declSide ? need - st.tricks[side] : 14 - need - st.tricks[side];
     const left = st.hands[st.turn].reduce((a, m) => a + pop(m), 0);
     const tot = cards.map(() => ({ hit: 0, tricks: 0 }));
+    const per = o.detail ? cards.map(() => ({ hit: [], tricks: [] })) : null;
     const t0 = now();
     let n = 0;
     while (n < o.max && (n < o.min || now() - t0 < o.budget)) {
@@ -282,6 +283,7 @@
         }
         tot[i].tricks += t;
         if (t >= goal) tot[i].hit++;
+        if (per) { per[i].hit.push(t >= goal ? 1 : 0); per[i].tricks.push(t); }
       });
       n++;
     }
@@ -289,7 +291,7 @@
     // Först: hur ofta kortet når målet (hemgång resp. straff). Sedan: flest stick i snitt.
     const val = (x) => x.hit * 100 + x.tricks;
     const best = Math.max(...tot.map(val));
-    const stats = cards.map((c, i) => ({ suit: c.suit, rank: c.rank, hit: tot[i].hit / n, tricks: tot[i].tricks / n }));
+    const stats = cards.map((c, i) => Object.assign({ suit: c.suit, rank: c.rank, hit: tot[i].hit / n, tricks: tot[i].tricks / n }, per && { hits: per[i].hit, all: per[i].tricks }));
     return { cards: cards.filter((c, i) => val(tot[i]) === best), samples: n, stats, relaxed: !!v.relaxed };
   }
 
