@@ -52,7 +52,7 @@
   function place() {
     const onTable = narrow.matches && !game.classList.contains("analysis");
     if (onTable && box.parentNode !== stack) stack.insertBefore(box, stack.querySelector(".bid-panel"));
-    else if (!onTable && box.parentNode !== side) side.prepend(box);
+    else if (!onTable && !side.contains(box)) side.prepend(box);
   }
   function update() {
     document.body.classList.toggle("phone", narrow.matches);
