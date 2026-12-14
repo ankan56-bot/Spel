@@ -314,12 +314,36 @@
     new MutationObserver(syncAnalysisCenter).observe(c, { childList: true, subtree: true, attributes: true });
   })();
   /* Rutorna läggs i tre spalter: given och buden, det viktiga om spelet, bakgrunden. På smala skärmar löses spalterna upp (display:contents). */
-  const COLS = [["analysis-hands", "history-box", "history-correct-box", "dds-box"], ["explanation-box"], ["moments-box", "lead-box", "play-result"]];
+  const COLS = [["analysis-hands", "history-box", "history-correct-box", "dds-box"], ["explanation-box", "story-box"], ["moments-box", "lead-box", "play-result"]];
   // Ordningen i sidopanelen utanför analysen
-  const HOME = ["history-box", "lt-side", "lead-box", "moments-box", "dds-box", "play-result", "history-correct-box", "explanation-box", "answer"];
+  const HOME = ["history-box", "lt-side", "lead-box", "moments-box", "dds-box", "play-result", "history-correct-box", "explanation-box", "story-box", "answer"];
+  function trimExplanation() {
+    const el = $("#explanation"); if (!el || el.children.length) return;
+    const t = el.textContent.replace(/\n+Slutkontrakt:[\s\S]*$/, "").replace(/ \((vid två lika|sang annars)[^()]*\)/g, "");
+    if (t !== el.textContent) el.textContent = t;
+  }
+  /* Historien om spelet (historier.json) gäller bara datorns budgivning och utspel – annars visas den vanliga analysen */
+  let stories = null;
+  async function showStory() {
+    const box = $("#story-box"); if (!box) return;
+    box.classList.add("hidden");
+    const deal = s.deal, st = s.pl && s.pl.st;
+    const first = st && ((st.history[0] && st.history[0].cards[0]) || st.trick[0]);
+    if (!deal || !first) return;
+    const bids = (s.bids || []).map((b) => b.call).join(" "), lead = Engine.cardName(first);
+    if (!stories) stories = fetch("./historier.json").then((r) => (r.ok ? r.json() : {})).catch(() => { stories = null; return {}; });
+    const h = (await stories)[deal.id];
+    // Man kan ha hunnit byta giv eller lämna analysen medan filen hämtades
+    if (!h || s.deal !== deal || !$("#game").classList.contains("analysis") || h.bud.join(" ") !== bids || h.utspel !== lead) return;
+    $("#story-text").textContent = h.text;
+    $("#story-def").textContent = [h.varning && "Varning: " + h.varning, h.tur && "Extra: " + h.tur, h.forsvar && "Försvaret: " + h.forsvar].filter(Boolean).join("\n");
+    box.classList.remove("hidden");
+  }
   function enterAnalysis() {
     $("#game").classList.add("analysis");
     buildAnalysisHands();
+    showStory();
+    trimExplanation();
     const side = document.querySelector(".side");
     if (!side || side.querySelector(".an-col")) return;
     for (const ids of COLS) {
@@ -330,6 +354,7 @@
   }
   function exitAnalysis() {
     $("#game").classList.remove("analysis");
+    { const sb = $("#story-box"); if (sb) sb.classList.add("hidden"); }
     const b = $("#analysis-hands"); if (b) b.remove();
     const side = document.querySelector(".side");
     if (!side || !side.querySelector(".an-col")) return;
