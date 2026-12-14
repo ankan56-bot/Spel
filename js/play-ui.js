@@ -314,7 +314,7 @@
     new MutationObserver(syncAnalysisCenter).observe(c, { childList: true, subtree: true, attributes: true });
   })();
   /* Rutorna läggs i tre spalter: given och buden, det viktiga om spelet, bakgrunden. På smala skärmar löses spalterna upp (display:contents). */
-  const COLS = [["analysis-hands", "history-box", "history-correct-box", "dds-box"], ["moments-box", "lead-box", "play-result"], ["explanation-box"]];
+  const COLS = [["analysis-hands", "history-box", "history-correct-box", "dds-box"], ["explanation-box"], ["moments-box", "lead-box", "play-result"]];
   // Ordningen i sidopanelen utanför analysen
   const HOME = ["history-box", "lt-side", "lead-box", "moments-box", "dds-box", "play-result", "history-correct-box", "explanation-box", "answer"];
   function enterAnalysis() {
