@@ -84,7 +84,8 @@
   document.querySelector("#go-room").addEventListener("click", () => clear("spela"));
 
   function label() {
-    btn.textContent = supported() && Notification.permission === "granted" ? "🔔 Notiser på – testa" : "🔔 Slå på notiser";
+    // när notiserna är på behövs ingen knapp
+    btn.classList.toggle("hidden", supported() && Notification.permission === "granted");
   }
   btn.addEventListener("click", async () => {
     if (ios && !installed()) return say("Lägg först appen på hemskärmen (Dela → Lägg till på hemskärmen) och öppna den därifrån.");
@@ -96,9 +97,7 @@
       if ((await Notification.requestPermission()) !== "granted") return say("Notiser är inte tillåtna. Slå på dem för appen i Inställningar → Notiser.");
       const sub = await subscribe();
       await save(sub);
-      const res = await send(unpack(pack(sub)), "test");
-      if (!res.ok) throw new Error("servern svarar " + res.status);
-      say("Notiser är på för den här enheten. En testnotis är skickad.");
+      say("Notiser är på för den här enheten.");
     } catch (e) {
       console.warn("push", e);
       say(e.code === "permission-denied" ? "Notiser är inte påslagna ännu (databasreglerna behöver uppdateras)." : "Det gick inte: " + (e.message || e));
