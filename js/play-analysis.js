@@ -1,8 +1,10 @@
-/* Spelanalys. Visar bara stora misstag som kostade kontraktet (eller beten). Ren logik utan DOM – körs i
+/* Spelanalys. Visar stora misstag som kostade kontraktet (eller beten), nyckelsticket när det
+   missades utan stort misstag, och beröm för bra spel. Ren logik utan DOM – körs i
    lösarens Web Worker och i Node.
    1. Facit: dubbeldummy på den verkliga given visar vid vilka kort hemgången (eller beten) försvann.
       Gick det inte ens med perfekt spel sägs bara det.
-   2. Kunde du veta det? Bara de korten prövas ärligt med många slumpade givar (js/single-dummy.js). */
+   2. Kunde du veta det? Bara de korten prövas ärligt med många slumpade givar (js/single-dummy.js).
+      Beröm prövas likadant: kortet ska vara klart bättre än de flesta andra utifrån vad du kunde se. */
 (function (root) {
   const node = typeof require !== "undefined";
   const E = root.Engine || (node ? require("./engine.js") : null);
@@ -151,29 +153,64 @@
     if (tl.start < tl.goal && !tl.steps.some((p) => p.gift))
       return { points: [], summary: weDeclare ? "Kontraktet gick inte att ta hem, inte ens med perfekt spel." : "Kontraktet gick inte att beta, inte ens med perfekt spel." };
     const last = tl.steps[tl.steps.length - 1];
-    if (last && last.after >= tl.goal) return { points: [], summary: weDeclare ? "Kontraktet gick hem." : "Ni betade kontraktet." };
-
+    const made = !!last && last.after >= tl.goal;
+    const sample = (p) => SD().decide(solver, p.st, { seed: (o.seed + p.trick * 97 + p.pos * 13) >>> 0, min: 40, max: o.deep, budget: o.budget, bids: o.bids, detail: true });
+    const base = (p, best) => ({ trick: p.trick, pos: p.pos, seat: p.seat, mine: p.card, best: { suit: best.suit, rank: best.rank } });
+    const opening = (p) => p.trick === 1 && p.pos === 0;
     // utspelet rättas för sig (utspelsrutan), tvingade kort har inget val. Senaste tappet väger tyngst.
-    const cand = tl.steps.filter((p) => p.user && p.lost && p.choices >= 2 && !(p.trick === 1 && p.pos === 0)).reverse().slice(0, 5);
+    const cand = made ? [] : tl.steps.filter((p) => p.user && p.lost && p.choices >= 2 && !opening(p)).reverse().slice(0, 5);
     const points = [];
+    let key = null; // det avgörande kortet om inget stort misstag hittas
     for (let i = 0; i < cand.length && points.length < 2; i++) {
       const p = cand[i];
-      const r = SD().decide(solver, p.st, { seed: (o.seed + p.trick * 97 + p.pos * 13) >>> 0, min: 40, max: o.deep, budget: o.budget, bids: o.bids, detail: true });
+      const r = sample(p);
       if (o.onProgress) o.onProgress(i + 1, cand.length);
       if (!r || r.stats.length < 2 || r.samples < 24) continue;
       const c = compare(r.stats, p.card);
-      if (!clearly(c)) continue;
+      if (!clearly(c)) { if (!key) key = { p, c }; continue; }
       const good = bestDD(p, c);
-      points.push({
-        trick: p.trick, pos: p.pos, seat: p.seat, mine: p.card, best: { suit: c.best.suit, rank: c.best.rank }, n: c.n,
+      points.push(Object.assign(base(p, c.best), {
         kind: "miss", title: "Här försvann " + goalWord + "en",
         text: ["Tanken: " + idea(p.st, p.seat, c.best, p.card) + ".",
           "Utifrån vad du kunde se gav " + txt(c.best) + " " + goalWord + " i ungefär " + pct(c.best.hit) + ", " + txt(p.card) + " i " + pct(c.mine.hit) + ".",
           "Så låg korten: efter " + txt(p.card) + " får motparten " + theyText(solver, p, p.card, side) + ", men efter " + txt(good) + " får den " + theyText(solver, p, good, side) + "."],
-      });
+      }));
     }
     points.reverse();
-    return { points, summary: summary(deal, contract, declarer, weDeclare, points) };
+    const missed = points.length > 0;
+    if (!made && !missed && key) {
+      const p = key.p, c = key.c;
+      points.push(Object.assign(base(p, c.best), c.diff < 0.05 ?
+        { kind: "luck", title: "Nyckelsticket", text: ["Du tänkte rätt: " + txt(p.card) + " var lika bra som något annat utifrån vad du kunde se. Korten satt emot."] } :
+        { kind: "close", title: "Nyckelsticket", text: ["Skillnaden var liten: " + txt(c.best) + " gav " + goalWord + " i ungefär " + pct(c.best.hit) + ", " + txt(p.card) + " i " + pct(c.mine.hit) + "."] }));
+    }
+    const praise = points.length < 2 ? goodCard(tl, sample, goalWord) : null;
+    if (praise) points.push(Object.assign(base(praise.p, praise.p.card), praise.point));
+    points.sort((x, y) => x.trick - y.trick || x.pos - y.pos);
+    return { points, summary: summary(tl, deal, contract, declarer, weDeclare, made, missed, points) };
+  }
+  /** Ett eget kort att berömma: det höll kontraktet, de flesta andra kort hade tappat det, och det var
+      även utifrån vad spelaren såg klart bäst. Självklarheter (sista kortet, rent toppstick) räknas inte. */
+  function goodCard(tl, sample, goalWord) {
+    const master = (p) => {
+      const gone = new Set();
+      for (const t of p.st.history) for (const c of t.cards) if (c.suit === p.card.suit) gone.add(c.rank);
+      for (let r = 12; r > p.card.rank; r--) if (!gone.has(r) && !(p.st.hands[p.seat][p.card.suit] >> r & 1)) return false;
+      return true;
+    };
+    const share = (p) => p.dd.filter((x) => p.st.tricks[tl.side] + x.score < tl.goal).length / p.dd.length;
+    const cand = tl.steps.filter((p) => p.user && p.choices >= 3 && p.after >= tl.goal && p.pos !== 3 && p.trick <= 11 && !(p.trick === 1 && p.pos === 0) && !master(p) && share(p) >= 0.5)
+      .sort((a, b) => share(b) - share(a)).slice(0, 3);
+    for (const p of cand) {
+      const r = sample(p);
+      if (!r || r.stats.length < 2 || r.samples < 24) continue;
+      const mine = r.stats.find((x) => same(x, p.card));
+      const others = r.stats.filter((x) => x !== mine).sort((a, b) => b.hit - a.hit);
+      const typical = others[Math.floor(others.length / 2)].hit;
+      if (mine.hit < others[0].hit - 0.03 || mine.hit - typical < 0.25) continue;
+      return { p, point: { kind: "good", title: "Bra spelat", text: ["Du valde att " + idea(p.st, p.seat, p.card, others[0]) + ". Det gav " + goalWord + " i ungefär " + pct(mine.hit) + ", mot " + pct(typical) + " för ett vanligt alternativ."] } };
+    }
+    return null;
   }
   // Det bästa kortet på den riktiga given; finns det ärligt bästa bland dem väljs det
   function bestDD(p, c) {
@@ -182,12 +219,23 @@
     return { suit: x.suit, rank: x.rank };
   }
 
-  /** Inledningen när kontraktet missades fast det gick. */
-  function summary(deal, contract, declarer, weDeclare, points) {
+  /** Inledningen: hur given gick. */
+  function summary(tl, deal, contract, declarer, weDeclare, made, missed, points) {
     const need = E.parseContract(contract).level + 6, top = topTricks(deal.hands, declarer);
+    if (made) {
+      const head = weDeclare ? "Kontraktet gick hem." : "Ni betade kontraktet.";
+      const gift = tl.steps.find((p) => p.gift);
+      if (tl.start < tl.goal && gift) return head + " Motspelet släppte till i stick " + gift.trick + ", och du tog vara på det. Snyggt!";
+      // beröm bara om det fanns något att göra fel
+      const traps = tl.steps.some((p) => p.user && p.choices >= 2 && p.dd.some((x) => p.st.tricks[tl.side] + x.score < tl.goal));
+      if (traps && !tl.steps.some((p) => p.user && p.lost)) return head + " Snyggt – du tappade aldrig greppet.";
+      return head;
+    }
     const head = weDeclare ? "Ni behövde " + need + " stick och hade " + (top === 1 ? "1 säkert högt stick" : top + " säkra höga stick") + " från början." :
       "Spelföraren behövde " + need + " stick, ni behövde " + (14 - need) + " för bet.";
-    return points.length ? head : head + " Jag hittar inget stort misstag utifrån vad du kunde se.";
+    if (missed || points.some((x) => x.kind === "luck" || x.kind === "close")) return head;
+    if (tl.steps.some((p) => p.user && p.lost && p.trick === 1 && p.pos === 0)) return head + " Det avgjordes redan i utspelet.";
+    return head + " Jag hittar inget stort misstag utifrån vad du kunde se.";
   }
 
   const api = { timeline, compare, clearly, topTricks, idea, line, analyse, clone, txt };
