@@ -141,7 +141,9 @@
 
   const pct = (x) => Math.round(x * 20) * 5 + " %";
 
-  /** Hela analysen. opts: {bids, controlled, seed, screen, deep, budget, onProgress(klara, totalt)} */
+  /** Hela analysen. opts: {bids, controlled, seed, screen, deep, budget, onProgress(klara, totalt), onPartial(resultat)}
+      Två steg: först korten som kostade stick med öppna kort (snabbt, lämnas via onPartial),
+      sedan övriga val, för att hitta risker som råkade gå bra. */
   function analyse(solver, deal, contract, declarer, history, opts) {
     const o = Object.assign({ seed: 1, screen: 48, deep: 200, budget: 3500 }, opts || {});
     const tl = timeline(solver, deal.hands, contract, declarer, history, o.controlled);
@@ -150,24 +152,11 @@
     // utspelet rättas för sig (utspelsrutan), tvingade kort har inget val
     const mine = tl.steps.filter((p) => p.user && p.choices >= 2 && !(p.trick === 1 && p.pos === 0));
     const sample = (p, n, budget) => SD().decide(solver, p.st, { seed: (o.seed + p.trick * 97 + p.pos * 13) >>> 0, min: Math.min(n, 40), max: n, budget, bids: o.bids, detail: true });
-    let done = 0, total = mine.length;
-    const tick = () => { done++; if (o.onProgress) o.onProgress(done, total); };
-    const cand = mine.filter((p) => {
-      let keep = p.lost;
-      if (!keep) {
-        const r = sample(p, o.screen, o.budget / 6);
-        if (r && r.stats.length > 1) { const c = compare(r.stats, p.card); keep = c.diff >= 0.12 || (c.tdiff >= 0.6 && c.diff > -0.02); p.screen = c; }
-      }
-      tick();
-      return keep;
-    }).sort((a, b) => (b.lost - a.lost) || ((b.screen ? b.screen.diff : 0) - (a.screen ? a.screen.diff : 0))).slice(0, 5);
-    total += cand.length;
-
     const points = [];
-    for (const p of cand) {
+    // En punkt (eller ingen) för ett val, prövat med det stora urvalet
+    const check = (p) => {
       const r = sample(p, o.deep, o.budget);
-      tick();
-      if (!r || r.stats.length < 2 || r.samples < 24) continue;
+      if (!r || r.stats.length < 2 || r.samples < 24) return;
       const c = compare(r.stats, p.card);
       const base = { trick: p.trick, pos: p.pos, seat: p.seat, mine: p.card, best: { suit: c.best.suit, rank: c.best.rank }, n: c.n };
       const why = () => "Tanken: " + idea(p.st, p.seat, c.best, p.card) + ".";
@@ -184,9 +173,30 @@
       } else if (clearly(c) && c.diff >= 0.2) points.push(Object.assign(base, { kind: "risk", rank: 60 + c.diff, title: "Onödig risk", text: [why(), odds, p.after >= tl.goal ? "Den här gången kostade det inget." : "Just så här korten låg gick det ändå inte, men valet var sämre."] }));
       else if (clearTricks(c)) points.push(Object.assign(base, { kind: "trickloss", rank: 20 + c.tdiff, title: "Ett stick lämnades kvar", text: [why(), txt(c.best) + " ger i snitt " + c.tdiff.toFixed(1).replace(".", ",") + " stick mer" + (c.mine.hit > 0.5 ? ", utan att äventyra " + goalWord + "en." : ".")] }));
     }
-    points.sort((a, b) => b.rank - a.rank);
-    const shown = points.slice(0, 2).sort((a, b) => a.trick - b.trick || a.pos - b.pos);
-    return { points: shown, summary: summary(tl, deal, contract, declarer, history, weDeclare, shown) };
+    const byRank = (a, b) => b.rank - a.rank, inOrder = (a, b) => a.trick - b.trick || a.pos - b.pos;
+    const result = (shown, final) => ({ points: shown.slice().sort(inOrder), summary: summary(tl, deal, contract, declarer, history, weDeclare, shown, final) });
+
+    // Steg 1: korten som kostade minst ett stick på den riktiga given
+    const costly = mine.filter((p) => p.after < p.before).sort((a, b) => (b.lost - a.lost) || (b.before - b.after) - (a.before - a.after)).slice(0, 5);
+    costly.forEach((p, i) => { check(p); if (o.onProgress) o.onProgress(i + 1, costly.length); });
+    const first = points.splice(0).sort(byRank).slice(0, 2);
+    if (o.onPartial) o.onPartial(result(first, false));
+
+    // Steg 2: övriga val – först en snabb sållning, sedan det stora urvalet på det som sticker ut
+    mine.filter((p) => !(p.after < p.before)).filter((p) => {
+      const r = sample(p, o.screen, o.budget / 6);
+      if (!r || r.stats.length < 2) return false;
+      const c = p.screen = compare(r.stats, p.card);
+      return c.diff >= 0.12 || (c.tdiff >= 0.6 && c.diff > -0.02);
+    }).sort((a, b) => b.screen.diff - a.screen.diff).slice(0, 5).forEach(check);
+    // Det som redan visats ligger kvar; bara ett mindre överstick får ge plats åt något viktigare
+    const shown = first.slice();
+    for (const x of points.sort(byRank)) {
+      if (shown.length < 2) { shown.push(x); continue; }
+      const k = shown.findIndex((y) => y.kind === "trickloss" && x.rank > y.rank);
+      if (k >= 0) shown[k] = x;
+    }
+    return result(shown, true);
   }
   // Det bästa kortet på den riktiga given; finns det ärligt bästa bland dem väljs det
   function bestDD(p, c) {
@@ -196,7 +206,7 @@
   }
 
   /** Inledningen: vad som behövdes och hur given gick. */
-  function summary(tl, deal, contract, declarer, history, weDeclare, points) {
+  function summary(tl, deal, contract, declarer, history, weDeclare, points, final) {
     const need = E.parseContract(contract).level + 6, out = [];
     let decl = 0;
     const d = E.side(E.seatIndex(declarer));
@@ -209,9 +219,9 @@
     if (full && (weDeclare ? made : !made)) {
       out.push(weDeclare ? "Kontraktet gick hem." : "Ni betade kontraktet.");
       if (tl.start < tl.goal && gifts.length) out.push("Med bästa spel från alla hade det inte gått – chansen kom i stick " + gifts[0].trick + " och ni tog vara på den.");
-      else if (!points.some((x) => x.kind === "risk")) out.push("Inget avgörande att anmärka på.");
+      else if (final && !points.some((x) => x.kind === "risk")) out.push("Inget avgörande att anmärka på.");
     } else if (tl.start < tl.goal && !gifts.length) out.push((weDeclare ? "Så som korten låg kunde kontraktet inte gå hem mot bästa motspel." : "Så som korten låg gick kontraktet inte att beta mot bästa spelföring."));
-    else if (!points.length && full) out.push("Jag hittar inget val som säkert var fel utifrån vad du kunde se.");
+    else if (final && !points.length && full) out.push("Jag hittar inget val som säkert var fel utifrån vad du kunde se.");
     return out.join(" ");
   }
 

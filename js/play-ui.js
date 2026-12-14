@@ -33,7 +33,7 @@
               w.onmessage = (e) => {
                 const d = e.data, p = waiting.get(d.id);
                 if (!p) return;
-                if (d.progress) { if (p.progress) p.progress(d.progress[0], d.progress[1]); return; }
+                if (d.progress || d.partial) { if (p.progress) p.progress(d); return; }
                 waiting.delete(d.id);
                 if (d.error) p.reject(new Error(d.error)); else { if (d.engine) s.ddsEngine = d.engine; p.resolve(d); }
               };
@@ -532,26 +532,40 @@
     const add = (parent, tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; parent.append(e); return e; };
     box.innerHTML = "<h2>Viktiga ögonblick</h2><p class=\"mm-prog\">Analyserar …</p>";
     box.classList.remove("hidden");
-    let result;
+    // Ritas först efter steg 1 (kort som kostade stick) och igen när sökningen efter onödiga risker är klar
+    const draw = (result, more) => {
+      box.innerHTML = "<h2>Viktiga ögonblick</h2>";
+      add(box, "p", "mm-sum", suitText(result.summary));
+      for (const m of result.points) {
+        const d = add(box, "div", "mm " + m.kind, "");
+        add(d, "div", "mm-k", "Stick " + m.trick + " · " + m.title);
+        add(d, "div", "mm-t", seatName[Engine.SEATS[m.seat]] + " spelade " + cardHtml(m.mine) + (m.kind !== "luck" && m.kind !== "close" ? " – bättre var " + cardHtml(m.best) : ""));
+        for (const line of m.text) add(d, "p", "mm-d", suitText(line));
+        const b = add(d, "button", "", "Spela om från stick " + m.trick);
+        b.type = "button"; b.onclick = () => replayHand(false, m.trick - 1);
+      }
+      if (more) add(box, "p", "mm-prog", "Letar efter onödiga risker …");
+    };
+    let result, early = false;
     try {
       anWorker = makeWorker();
       const req = anWorker.ask({ kind: "analyse", deal: { hands: deal.hands }, contract: fc.call, declarer: fc.declarer, history: hist,
         opts: { bids: s.bids, seed: seedFor(st), controlled: [0, 1, 2, 3].map((seat) => controlled(st, seat)) } },
-        (k, n) => { const e = box.querySelector(".mm-prog"); if (e && live()) e.textContent = "Analyserar spelet … " + Math.round(100 * k / Math.max(1, n)) + " %"; });
+        (d) => {
+          if (!live()) return;
+          if (d.partial) { early = true; draw(d.partial, true); return; }
+          const e = box.querySelector(".mm-prog");
+          if (e && !early) e.textContent = "Analyserar spelet … " + Math.round(100 * d.progress[0] / Math.max(1, d.progress[1])) + " %";
+        });
       result = (await req).result;
-    } catch (e) { console.warn("Analysen misslyckades", e && e.message); if (live()) box.classList.add("hidden"); return; }
+    } catch (e) {
+      console.warn("Analysen misslyckades", e && e.message);
+      if (live()) { const p = box.querySelector(".mm-prog"); if (early && p) p.remove(); else box.classList.add("hidden"); }
+      return;
+    }
     if (!live()) return;
     stopAnalysis();
-    box.innerHTML = "<h2>Viktiga ögonblick</h2>";
-    add(box, "p", "mm-sum", suitText(result.summary));
-    for (const m of result.points) {
-      const d = add(box, "div", "mm " + m.kind, "");
-      add(d, "div", "mm-k", "Stick " + m.trick + " · " + m.title);
-      add(d, "div", "mm-t", seatName[Engine.SEATS[m.seat]] + " spelade " + cardHtml(m.mine) + (m.kind !== "luck" && m.kind !== "close" ? " – bättre var " + cardHtml(m.best) : ""));
-      for (const line of m.text) add(d, "p", "mm-d", suitText(line));
-      const b = add(d, "button", "", "Spela om från stick " + m.trick);
-      b.type = "button"; b.onclick = () => replayHand(false, m.trick - 1);
-    }
+    draw(result, false);
   }
 
   /* ---------- Utspelsrättning: utspelet jämfört med bokens rekommendation ---------- */

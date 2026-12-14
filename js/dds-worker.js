@@ -3,7 +3,7 @@
    Meddelanden in:  {id, kind:"solve", hands, trump, trick, turn}
                     {id, kind:"tricks", hands, trump, leader}
 //                    {id, kind:"analyse", deal, contract, declarer, history, opts} – spelanalysen (js/play-analysis.js):
-//                      ut {id, progress:[klara, totalt]} under tiden och sist {id, result}.
+//                      ut {id, progress:[klara, totalt]} och {id, partial} (steg 1) under tiden och sist {id, result}.
                     {id, kind:"single", st, opts}  – ärlig dator (js/single-dummy.js): ut {id, cards, samples, engine}.
                       Med den långsamma JS-lösaren blir det i stället vanlig dubbeldummy (cards = de optimala korten).
    Meddelanden ut:  {id, value, optimal?, engine:"dds"|"js"} eller {id, error} */
@@ -38,7 +38,8 @@ self.onmessage = async (e) => {
     if (m.kind === "tricks") postMessage({ id: m.id, value: solver.tricksNS(m.hands, m.trump, m.leader), engine });
     else if (m.kind === "analyse") {
       if (engine !== "dds" || typeof PlayAnalysis === "undefined") throw new Error("analysen kräver DDS");
-      const opts = Object.assign({}, m.opts, { onProgress: (k, n) => postMessage({ id: m.id, progress: [k, n] }) });
+      const opts = Object.assign({}, m.opts, { onProgress: (k, n) => postMessage({ id: m.id, progress: [k, n] }),
+        onPartial: (partial) => postMessage({ id: m.id, partial }) });
       postMessage({ id: m.id, result: PlayAnalysis.analyse(solver, m.deal, m.contract, m.declarer, m.history, opts), engine });
     }
     else if (m.kind === "single") {
