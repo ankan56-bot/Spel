@@ -109,6 +109,7 @@
     current = item; item.classList.add("info-open");
     box.querySelector("h3").innerHTML = redSuits(esc(callName(calls[i]))) + (who ? " <small>" + esc(who) + "</small>" : "");
     box.querySelector("p").innerHTML = redSuits(esc(explain(calls, i, dealer)));
+    if (root.colorSuits) root.colorSuits(box.querySelector("p"));
     box.classList.remove("hidden");
     place(item);
   }
