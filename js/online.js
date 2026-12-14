@@ -268,7 +268,7 @@
           '</div><p class="note warn-msg" id="acc-msg" aria-live="polite"></p></form>';
       }
     }
-    if ($("#acc-msg")) $("#acc-msg").textContent = msg;
+    if ($("#acc-msg")) $("#acc-msg").textContent = msg || (wantRoom ? "Logga in för att gå med i rummet." : "");
     if (open && wantRoom) { wantRoom = false; $("#go-room").click(); } // QR-länk till ett rum eller en delad inbjudan
   }
   const val = (id) => ($("#" + id) ? $("#" + id).value.trim() : "");
@@ -385,7 +385,7 @@
     const done = all.filter((c) => c.status === "done");
     const part = (title, list) => (list.length ? '<div class="on-part"><h2>' + title + "</h2>" + list.map((c) => row(c, seen)).join("") + "</div>" : "");
     const mine = open.filter((c) => c.status === "p1"), theirs = open.filter((c) => c.status !== "p1");
-    $("#on-list").innerHTML = part("Din tur", mine) + part("Väntar på motståndaren", theirs) || '<h2>Pågående utmaningar</h2><p class="note">Inga</p>';
+    $("#on-list").innerHTML = part("Din tur", mine) + part("Väntar på motståndaren", theirs) || (Challenge.Store.list().some((c) => c.mode !== "online" && c.status !== "done") ? "" : '<h2>Pågående utmaningar</h2><p class="note">Inga</p>');
     // Vinster och förluster mot varje motståndare. Avslutade utmaningar ligger under respektive namn.
     const tally = {};
     done.forEach((c) => {
