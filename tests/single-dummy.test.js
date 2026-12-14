@@ -113,4 +113,9 @@ for (let k = 0; k < 100; k++) {
   assert.strictEqual(R.leadCard(rs, false).rank, 6, "väst spelar ut ♦8 enligt regeln");
 }
 
+// 6. Likvärdiga kort: ingen slumpning behövs
+const h6 = { hands: [[0, 0, 0, 0], [1 << 1 | 1 << 0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]], turn: 1, trick: [], history: [] };
+const r6 = SD.decide(solver, h6, opts);
+assert.ok(r6.samples === 0 && r6.cards.length === 2, "3 och 2 är likvärdiga");
+
 console.log("single-dummy: alla tester gick igenom");

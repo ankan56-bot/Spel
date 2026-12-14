@@ -254,13 +254,24 @@
     return true;
   }
 
+  // Alla lagliga kort i samma färg och inget kort emellan finns kvar hos någon annan (inte heller i pågående stick):
+  // då spelar det ingen roll vilket som läggs, och det går att se utan att kika på de dolda händerna.
+  function equivalent(st, cards) {
+    const s = cards[0].suit;
+    if (cards.some((c) => c.suit !== s)) return false;
+    let mine = st.hands[st.turn][s];
+    for (const t of st.history) for (const c of t.cards) if (c.suit === s) mine |= 1 << c.rank;
+    for (let r = cards[cards.length - 1].rank + 1; r < cards[0].rank; r++) if (!(mine >> r & 1)) return false;
+    return true;
+  }
+
   /** Väljer kortet för st.turn utan att titta på de dolda händerna.
       solver.solve(hands, trump, trick, turn) -> {value, optimal, cards?} (DDS ger cards med stick för varje kort).
       opts: {seed, budget (ms), min, max, bids (budgivningen, för slutsatser om de dolda händerna)}. Returnerar {cards: de bästa korten, samples, stats: [{suit,rank,hit,tricks}]}. */
   function decide(solver, st, opts) {
     const o = Object.assign({ seed: 1, budget: 1200, min: 4, max: 24 }, opts || {});
     const cards = legal(st);
-    if (cards.length <= 1) return { cards, samples: 0, stats: [] };
+    if (cards.length <= 1 || (!o.detail && equivalent(st, cards))) return { cards, samples: 0, stats: [] };
     const v = view(st, o.bids), rnd = rng(o.seed);
     const side = st.turn & 1, declSide = st.declarer & 1, need = st.level + 6;
     const goal = side === declSide ? need - st.tricks[side] : 14 - need - st.tricks[side];

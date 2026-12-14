@@ -854,9 +854,8 @@
         }
         if (!card) {
           pl.thinking = true; render();
-          await delay(350);
-          if (!alive(id)) return;
-          const best = await bestCards(st);
+          // Datorn söker under pausen, inte efter den
+          const [best] = await Promise.all([bestCards(st), delay(350)]);
           if (!alive(id)) return;
           // Bland korten som lösaren anser lika bra tar datorn det som boken föreskriver (js/play-rules.js)
           card = (typeof PlayRules !== "undefined" && PlayRules.pickCard(best, st)) || choose(best, st);
