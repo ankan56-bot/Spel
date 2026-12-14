@@ -593,7 +593,7 @@
     for (const m of result.points) {
       const d = add(box, "div", "mm " + m.kind, "");
       add(d, "div", "mm-k", "Stick " + m.trick + " · " + m.title);
-      add(d, "div", "mm-t", seatName[Engine.SEATS[m.seat]] + " spelade " + cardHtml(m.mine) + (m.kind === "miss" ? " – bättre var " + cardHtml(m.best) : ""));
+      add(d, "div", "mm-t", seatName[Engine.SEATS[m.seat]] + " spelade " + cardHtml(m.mine) + (m.kind === "miss" || m.kind === "over" ? " – bättre var " + cardHtml(m.best) : ""));
       for (const line of m.text) add(d, "p", "mm-d", suitText(line));
       const b = add(d, "button", "", "Spela om från stick " + m.trick);
       b.type = "button"; b.onclick = () => replayHand(false, m.trick - 1);
