@@ -118,3 +118,15 @@ body.phone #home .brand-space img{max-height:22dvh;width:auto;max-width:100%}
 :is(#players,#utmana,#ch-result,#home-room,#themes) .page-title{font-size:2.3rem}
 :is(#home,#utmana,#players) button.primary:disabled{opacity:.45}
 #home-room .push-box:has(#push-test.hidden):has(#push-note:empty){margin:0}
+
+/* iPhone: ny utmaning direkt efter det som pågår, och rader som får plats */
+body.phone #utmana .ch-main,body.phone #utmana .ch-side{display:contents}
+body.phone #utmana #on-list{order:1}body.phone #utmana #ch-open{order:2}body.phone #utmana #on-friends{order:3}body.phone #utmana .ch-newbox{order:4}
+body.phone #utmana #on-stats,body.phone #utmana #ch-stats,body.phone #utmana #ch-hist{order:5}
+body.phone #utmana .ch-cols{align-items:center}
+body.phone #utmana .ch-row button{white-space:nowrap}body.phone #utmana .ch-row-btns button{padding-left:12px;padding-right:12px}
+body.phone #utmana .ch-histrow{grid-template-columns:minmax(0,auto) minmax(0,1fr) auto minmax(0,1fr) 12px;column-gap:8px;font-size:.9rem}
+body.phone #task-line{margin-left:14px;margin-right:14px}
+body.phone.in-game .build{display:none}
+/* knappen för budens betydelse ska inte ligga över "Du"-skylten */
+body.phone:has(#peek-toggle:not(.hidden)) #game:not(.analysis) .table-area{padding-bottom:44px}

@@ -194,7 +194,7 @@
   $("#to-table").onclick = () => root.page("game");
   $("#go-utmana").onclick = () => showHub();
   const toThemes = $("#to-themes").onclick;
-  $("#to-themes").onclick = function () { toThemes.apply(this, arguments); if (document.body.classList.contains("solo")) $("#theme-line").textContent = "Träna själv"; };
+  $("#to-themes").onclick = function () { toThemes.apply(this, arguments); if (document.body.classList.contains("solo")) $("#theme-line").textContent = ""; /* rubriken säger redan Träna */ };
 
   /* ---------- Utmana: navet ---------- */
   function showHub(msg) {
@@ -206,7 +206,7 @@
     $("#ch-msg").textContent = msg || "";
     // Pågående
     const open = list.filter((c) => c.status !== "done");
-    $("#ch-open").innerHTML = open.length ? "<h2>Pågående</h2>" + open.map((c) => {
+    $("#ch-open").innerHTML = open.length ? "<h2>På den här iPaden</h2>" + open.map((c) => {
       const p = c.turn, i = nextIndex(c, p);
       return '<div class="ch-row"><div><b>' + esc(c.players[0].name) + " mot " + esc(c.players[1].name) + '</b><small>' + esc(c.players[p].name) + " spelar · giv " + (i + 1) + " av " + c.deals.length + " · " + fmtDate(c.created) + '</small></div><div class="ch-row-btns"><button data-del="' + c.id + '" class="ch-ghost">Ta bort</button><button data-cont="' + c.id + '" class="primary">Fortsätt</button></div></div>';
     }).join("") : "";
