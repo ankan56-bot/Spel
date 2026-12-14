@@ -280,6 +280,7 @@
     s.room = ""; s.count = 1; s.seats = ["S"]; s.mySeat = null; s.defense = false; s.competitive = false; s.name = ch.players[p].name;
     setView();
     s.b4data = { deals: ch.deals }; s.dealIndex = i;
+    document.body.classList.remove("ch-report");
     document.body.classList.add("challenge");
     $("#ch-next").classList.add("hidden");
     beginB4();
@@ -324,6 +325,12 @@
       else { ch.status = "done"; ch.finished = Date.now(); }
     }
     Store.put(ch);
+    /* Mot andra på egna iPads: hela rapporten visas när given är spelad. På en delad iPad förblir facit dolt, så att nästa spelare inte ser det. */
+    if (online) {
+      document.body.classList.add("ch-report");
+      if (typeof renderBidHistory === "function") renderBidHistory();
+      if (s.revealed && typeof showB4Answer === "function") showB4Answer();
+    }
     const nb = $("#ch-next");
     nb.textContent = more ? "Nästa giv →" : online ? (ch.status === "done" ? "Se resultatet →" : "Klar – skicka →") : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
     nb.classList.remove("hidden");
@@ -347,7 +354,7 @@
     if (!cur) return;
     cur = null;
     if (typeof stopPlay === "function") try { stopPlay(); } catch (e) {}
-    document.body.classList.remove("challenge");
+    document.body.classList.remove("challenge", "ch-report");
     $("#ch-next").classList.add("hidden");
     s.deal = null; s.b4data = null;
     { s.name = saved.name; s.count = saved.count || 0; s.seats = saved.seats || []; s.mySeat = saved.mySeat; s.defense = saved.defense; if (saved.topics) s.topics = saved.topics; }

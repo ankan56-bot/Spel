@@ -377,9 +377,9 @@ body.solo #roomline{display:none}
 .pass-card #ch-go{color:#fff;min-width:260px;padding:14px 22px;font-size:1.15rem}.pass-card .ch-ghost{border-color:rgba(0,0,0,.25)}
 #ch-chip{display:none}body.challenge #ch-chip{display:inline-flex;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(255,206,84,.18);color:#ffe7a6;font-size:.92rem}
 #ch-pause{display:none}body.challenge #ch-pause{display:inline-block}
-body.challenge #change-theme,body.challenge #change-seat,body.challenge #change-room,body.challenge #rebid,body.challenge #new-deal,body.challenge #replay-hand,body.challenge #end-deal,body.challenge #end-hand,body.challenge #deal-chip,body.challenge #history-correct-box,body.challenge #explanation-box,body.challenge #answer,body.challenge #bid-result,body.challenge #dds-box,body.challenge #lead-box,body.challenge #play-result,body.challenge #engine-notes,body.challenge #story-box{display:none!important}
-body.challenge .auction-call.c-ok,body.challenge .auction-call.c-bad{background:linear-gradient(180deg,#eaf1ed,#d3dfd8);border-color:rgba(255,255,255,.55);color:#16201b}
-body.challenge .auction-call.c-bad .suit-symbol.red{color:var(--card-red)!important}body.challenge .auction-call.c-bad .suit-symbol.black{color:var(--ink)!important}
+body.challenge #change-theme,body.challenge #change-seat,body.challenge #change-room,body.challenge #rebid,body.challenge #new-deal,body.challenge #replay-hand,body.challenge #end-deal,body.challenge #end-hand,body.challenge #deal-chip,body.challenge:not(.ch-report) #history-correct-box,body.challenge:not(.ch-report) #explanation-box,body.challenge:not(.ch-report) #answer,body.challenge:not(.ch-report) #bid-result,body.challenge:not(.ch-report) #dds-box,body.challenge:not(.ch-report) #lead-box,body.challenge:not(.ch-report) #play-result,body.challenge:not(.ch-report) #engine-notes,body.challenge:not(.ch-report) #story-box{display:none!important}
+body.challenge:not(.ch-report) .auction-call.c-ok,body.challenge:not(.ch-report) .auction-call.c-bad{background:linear-gradient(180deg,#eaf1ed,#d3dfd8);border-color:rgba(255,255,255,.55);color:#16201b}
+body.challenge:not(.ch-report) .auction-call.c-bad .suit-symbol.red{color:var(--card-red)!important}body.challenge:not(.ch-report) .auction-call.c-bad .suit-symbol.black{color:var(--ink)!important}
 #ch-next{min-width:170px}
 .res-top{display:flex;align-items:center;justify-content:center;gap:22px;padding:6px 0 2px}.rt-p{display:flex;align-items:center;gap:12px;font-size:1.2rem}.rt-p b{font-size:2.4rem}.rt-p.win b{color:#7fe0a5}.rt-mid{opacity:.6;font-weight:800}
 .res-verdict{text-align:center;margin:0 0 14px;font-weight:700}
@@ -723,7 +723,7 @@ function fillHistory(root,bids,markLatest){
   for(let cell=0;cell<cells;cell++){
     const seat=seats[cell%4],i=cell-offset,item=document.createElement("div");
     item.className="auction-call";item.setAttribute("aria-label",names[seat]);
-    if(i>=0&&i<bids.length){item.className+=(markLatest&&!s.ended&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call)+bidMarks(bids,i);const w=markLatest?bidWait(i):0;if(w>0){item.classList.add("incoming");item.style.setProperty("--d",w+"ms")}if(window.BidInfo&&!document.body.classList.contains("challenge"))BidInfo.attach(item,bids,i,s.deal?.dealer||"N",seats[cell%4]===localSeat(bids[i].seat)?names[seat]:"");const ck=markLatest&&s.ended&&(!s.playing||(s.pl&&(s.pl.st.done||s.pl.ended)))&&s.revealed&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
+    if(i>=0&&i<bids.length){item.className+=(markLatest&&!s.ended&&i===bids.length-1?" latest ":" ")+bidSuitClass(bids[i].call);item.innerHTML=formatCallHtml(bids[i].call)+bidMarks(bids,i);const w=markLatest?bidWait(i):0;if(w>0){item.classList.add("incoming");item.style.setProperty("--d",w+"ms")}if(window.BidInfo&&(!document.body.classList.contains("challenge")||document.body.classList.contains("ch-report")))BidInfo.attach(item,bids,i,s.deal?.dealer||"N",seats[cell%4]===localSeat(bids[i].seat)?names[seat]:"");const ck=markLatest&&s.ended&&(!s.playing||(s.pl&&(s.pl.st.done||s.pl.ended)))&&s.revealed&&s.checks.find(x=>x.i===i);if(ck)item.classList.add(ck.ok?"c-ok":"c-bad")}
     else{item.style.visibility="hidden";item.textContent="—"}
     root.append(item)
   }
