@@ -183,7 +183,8 @@
     const stay = bid(b + 1, 0), trH = bid(b + 1, 1), trS = bid(b + 1, 2);
     const nt = (n) => bid(n, 4);
     const R = [
-      K("NT-STAYMAN-54", stay, (h) => h.len[2] >= 4 && h.len[3] >= 4 && Math.max(h.len[2], h.len[3]) >= 5 && (h.hp + hi >= 25 || (b === 1 && h.hp >= 7)),
+      // Sexkorts högfärg förs alltid över (Jonas 2026-12-14): öppnaren har minst två, så fiten finns redan
+      K("NT-STAYMAN-54", stay, (h) => h.len[2] >= 4 && h.len[3] >= 4 && Math.max(h.len[2], h.len[3]) === 5 && (h.hp + hi >= 25 || (b === 1 && h.hp >= 7)),
         { pts: [b === 1 ? 7 : 25 - hi, 37], force: "R", art: true }, `${pretty(stay)}: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).`),
       K("NT-OVERFORING", (h) => { const m = h.len[3] >= 5 && h.len[3] >= h.len[2] ? 3 : h.len[2] >= 5 ? 2 : null; return m == null ? null : m === 2 ? trH : trS; }, () => true,
         (c) => ({ len: len(c === trH ? 2 : 3, 5), art: true, force: "R" }),

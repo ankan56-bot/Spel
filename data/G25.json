@@ -372,7 +372,7 @@
     },
     {
      "seat": "S",
-     "call": "2C"
+     "call": "2H"
     },
     {
      "seat": "W",
@@ -380,7 +380,7 @@
     },
     {
      "seat": "N",
-     "call": "2S"
+     "call": "3S"
     },
     {
      "seat": "E",
@@ -406,7 +406,7 @@
    "answer": {
     "contract": "4S",
     "declarer": "N",
-    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♠: fyra spader, inte fyra hjärter.\nSyd: 4♠: fyrkortsfit och utgångsstyrka.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♥: överföring – minst femkorts spader.\nNord: 3♠: superaccept – 16–17 hp och fyrkortsstöd.\nSyd: 4♠: tillsammans 31–32 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stayman med 5–4 och superaccept",
@@ -417,13 +417,13 @@
     "rules": [
      "O-1NT",
      "MH-PASS-STARK",
-     "NT-STAYMAN-54",
+     "NT-OVERFORING",
      "MH-PASS-TYST-PARTNER",
-     "NT-ST-SP",
+     "NT-SUPERACC",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-UTGANG",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "ST-O-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ]
    },
@@ -4324,7 +4324,7 @@
     },
     {
      "seat": "N",
-     "call": "2C"
+     "call": "2H"
     },
     {
      "seat": "E",
@@ -4332,67 +4332,57 @@
     },
     {
      "seat": "S",
-     "call": "2D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
      "call": "2S"
     },
     {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3NT"
-    },
-    {
      "seat": "W",
      "call": "Pass"
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4S"
     },
     {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3NT",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nSyd: 2♦: ingen fyrkortshögfärg.\nNord: 2♠: femkortsfärg och fyra i andra högfärgen, 7–9 hp – invit.\nSyd: 3NT: accepterar inviten utan stöd.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 2♠: fullföljer överföringen.\nNord: 4♠: sexkortsfärg och utgångsstyrka – slutbud.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stayman med 5–4 och superaccept",
     "difficulty": "svår",
     "seed": 1592989,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-PASS",
      "O-PASS",
      "O-1NT",
      "MH-PASS-STARK",
-     "NT-STAYMAN-54",
+     "NT-OVERFORING",
      "MH-PASS-TYST-PARTNER",
-     "NT-ST-NEJ",
+     "NT-FULLFOLJ",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-SVAG54",
-     "MH-PASS-TYST-PARTNER",
-     "ST-O-54-3NT",
+     "TRF-R-4M",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "H4"
+   "openingLead": "DJ"
   }
  ]
 }
