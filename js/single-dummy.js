@@ -306,6 +306,29 @@
     return { cards: cards.filter((c, i) => val(tot[i]) === best), samples: n, stats, relaxed: !!v.relaxed };
   }
 
-  const api = { view, sample, decide, legal, rng, inferences, fits, setBidEngine: (on) => { useBid = !!on; } };
+  /* Slår ihop svar från flera parallella räknare (decide med samma ställning men olika slumpfrön):
+     varje svar vägs efter antalet slumpningar, och bästa kort väljs på samma sätt som i decide. */
+  function combine(results) {
+    const full = results.filter((r) => r && r.samples > 0 && r.stats && r.stats.length);
+    if (full.length < 2) return full[0] || results[0];
+    const n = full.reduce((a, r) => a + r.samples, 0);
+    const sum = full[0].stats.map((c) => {
+      let hit = 0, tricks = 0;
+      for (const r of full) {
+        const x = r.stats.find((y) => y.suit === c.suit && y.rank === c.rank);
+        hit += Math.round(x.hit * r.samples); tricks += Math.round(x.tricks * r.samples);
+      }
+      return { suit: c.suit, rank: c.rank, hit, tricks };
+    });
+    const val = (x) => x.hit * 100 + x.tricks;
+    const best = Math.max(...sum.map(val));
+    return {
+      cards: sum.filter((x) => val(x) === best).map((x) => ({ suit: x.suit, rank: x.rank })),
+      samples: n,
+      stats: sum.map((x) => ({ suit: x.suit, rank: x.rank, hit: x.hit / n, tricks: x.tricks / n })),
+    };
+  }
+
+  const api = { combine, view, sample, decide, legal, rng, inferences, fits, setBidEngine: (on) => { useBid = !!on; } };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.SingleDummy = api;
 })(typeof self !== "undefined" ? self : this);
