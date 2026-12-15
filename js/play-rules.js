@@ -40,8 +40,16 @@
 
   /* ---------- Budgivningen: vad har partnern och motståndarna bjudit? (lektion 8) ---------- */
   const SEATIDX = { N: 0, E: 1, S: 2, W: 3 };
+  // Alertade bud (konstgjorda: Stayman, överföring, fjärde färg, håll-frågor, Stenberg, 2♣ …) visar ingen färg och räknas inte som någons färg.
+  function alertIndexes(bids) {
+    try {
+      const B = root.BidOstord || (typeof require !== "undefined" ? require("./bid/ostord.js") : null);
+      if (!B || !bids || !bids.length) return new Set();
+      return new Set(B.alerts(bids.map((x) => x.call), bids[0].seat));
+    } catch (e) { return new Set(); }
+  }
   function auctionInfo(bids, leader) {
-    const partner = [], opp = new Set();
+    const partner = [], opp = new Set(), alerted = alertIndexes(bids);
     let stayman = false, lastNT = -1;
     (bids || []).forEach((b, i) => {
       const seat = SEATIDX[b.seat], call = String(b.call || "").trim().toUpperCase();
@@ -52,7 +60,7 @@
       if (m[2] === "NT" || m[2] === "N") { if (sideOf(seat) !== sideOf(leader)) lastNT = i; return; }
       // 2♣ direkt efter partnerns 1NT räknas som Stayman även om det inte är märkt
       if (call === "2C" && lastNT >= 0 && sideOf(seat) !== sideOf(leader) && bids.slice(lastNT + 1, i).every((x) => !/^[1-7]/.test(String(x.call)))) { stayman = true; return; }
-      if (conv) return; // konventionella bud lovar inte färgen
+      if (conv || alerted.has(i)) return; // konventionella och alertade bud lovar inte färgen
       const suit = SUITCH.indexOf(m[2]);
       if (seat === partnerOf(leader)) { const k = partner.indexOf(suit); if (k >= 0) partner.splice(k, 1); partner.unshift(suit); }
       else if (sideOf(seat) !== sideOf(leader)) opp.add(suit);
@@ -91,19 +99,18 @@
       return make(best, info.opp.size && rs[best].length < 4 ? "objuden färg" : "längsta färgen");
     }
 
-    // Trumfkontrakt, i bokens rangordning
+    // Trumfkontrakt, i bokens rangordning (Nordisk standard, utspel mot trumfkontrakt):
+    // partnerns färg, singel för stöld, ess från ess-kung, sekvens, kort sekvens, trumf i brist på bättre, drag, dubbelton för stöld
     const trumps = rs[trump].length;
-    const ak = all.find((s) => rs[s][0] === A && rs[s][1] === K);
-    if (ak !== undefined) return make(ak, "ess från ess-kung");
-    // Partnerns färg – men inte om du själv har fem kort i den (då är partnern troligen kort)
-    if (partnerSuit !== undefined && rs[partnerSuit].length < 5) return make(partnerSuit, "partnerns färg");
+    if (partnerSuit !== undefined) return make(partnerSuit, "partnerns färg");
     const single = all.filter((s) => rs[s].length === 1 && rs[s][0] < K);
     if (single.length && trumps) return make(single.sort((a, b) => rs[a][0] - rs[b][0])[0], "singel – för stöld");
+    const ak = all.find((s) => rs[s][0] === A && rs[s][1] === K);
+    if (ak !== undefined) return make(ak, "ess från ess-kung");
     const seq = all.filter((s) => isSequence(rs[s])).sort((a, b) => rs[b][0] - rs[a][0] || solid(b) - solid(a));
     if (seq.length) return make(seq[0], "sekvens");
     const short = all.filter((s) => isShortSequence(rs[s])).sort((a, b) => rs[b][0] - rs[a][0]);
     if (short.length) return make(short[0], "kort sekvens");
-    if (partnerSuit !== undefined) return make(partnerSuit, "partnerns färg");
     // Trumf i brist på bättre (ofarligt från små trumf), annars drag i en objuden färg med minst tre kort – helst inte från ett ess
     const drag = side.filter((s) => rs[s].length >= 3)
       .sort((a, b) => (rs[a][0] === A) - (rs[b][0] === A) || rs[b].length - rs[a].length || rs[b][0] - rs[a][0]);

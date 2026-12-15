@@ -104,8 +104,8 @@
       lastShows[x.seat] = sh;
       notes.set(x.i, { id: r.id, text: r.text, shows: sh });
       if (sh.art) artFlags.set(x.i, true);
-      // Alert: konstgjorda bud, essfrågan (inte kvantitativ 4NT) och svaret på den, Stenberg och Herbert
-      if (sh.art || (sh.ask && !sh.quant) || r.id === "SLAM-SVAR" || /STENBERG|HERBERT/.test(r.id || "")) alertFlags.set(x.i, true);
+      // Alert: konstgjorda bud, essfrågan (inte kvantitativ 4NT) och svaret på den, Stenberg, Herbert och öppning 2♣
+      if (sh.art || (sh.ask && !sh.quant) || r.id === "SLAM-SVAR" || /STENBERG|HERBERT/.test(r.id || "") || r.id === "O-2C") alertFlags.set(x.i, true);
       if (sh.gf) side.gf = true;
       if (sh.twoOverOne) side.twoOverOne = true;
       if (sh.gfOff) side.gf = false;
