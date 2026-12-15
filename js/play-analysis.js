@@ -100,7 +100,11 @@
         const other = seen ? bits(seen[best.suit]) : [];
         if (decl && seen && !seen[best.suit] && best.suit !== t && t >= 0) return "spela en färg där den andra handen är renons";
         const own = st.hands[seat][best.suit];
-        if (decl && seen && best.rank < 9 && other.some((r) => (r === 11 || r === 10) && !(own >> 12 & 1) && !((own | seen[best.suit]) >> (r + 1) & 1))) return "spela mot honnören i den andra handen (maska)";
+        // ett högre kort som motspelarna fortfarande har: utan det finns inget att maska mot
+        const above = (r) => { for (let x = 12; x > r; x--) if (!((own | seen[best.suit] | gone) >> x & 1)) return true; return false; };
+        if (decl && seen && best.rank < 9 && other.some((r) => (r === 11 || r === 10) && !(own >> 12 & 1) && above(r))) return "spela mot honnören i den andra handen (maska)";
+        // säkert stick i den andra handen
+        if (decl && other.length && other[0] > best.rank && !above(other[0]) && !isMaster(best)) return "spela till " + txt({ suit: best.suit, rank: other[0] }) + " i den andra handen";
         if (isMaster(best)) return "ta toppsticket i " + GLYPH[best.suit] + " först";
         return (decl ? "börja på " : "byta till ") + GLYPH[best.suit] + " i stället för " + GLYPH[mine.suit];
       }
@@ -108,7 +112,12 @@
     }
     const led = st.trick[0].suit;
     if (best.suit !== led) {
-      if (best.suit === t) return "stjäla";
+      if (best.suit === t) {
+        if (mine.suit !== t) return "stjäla";
+        if (beats(best) && !beats(mine)) return "stjäla över med " + txt(best) + " i stället för att lägga under";
+        if (best.rank > mine.rank && st.trick.length < 3) return "stjäla högre, så att sticket inte går att stjäla över";
+        return "stjäla med " + txt(best) + " och spara " + txt(mine);
+      }
       if (mine.suit === t) return "saka i stället för att stjäla";
       return best.suit === mine.suit ? "saka " + txt(best) + " och behålla " + txt(mine) : "saka i " + GLYPH[best.suit] + " och behålla " + txt(mine);
     }
