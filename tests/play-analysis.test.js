@@ -29,3 +29,19 @@ const mk = (rank, n) => ({ suit: 0, rank, hit: n / 100, tricks: 8 + n / 100, hit
 assert.ok(PA.clearly(PA.compare([mk(12, 90), mk(2, 40)], { suit: 0, rank: 2 })));
 assert.ok(!PA.clearly(PA.compare([mk(12, 52), mk(2, 50)], { suit: 0, rank: 2 })));
 console.log("play-analysis ok");
+
+// idea: ingen mask när esset redan är spelat, och rätt råd vid överstöld
+{
+  const C = (suit, rank) => ({ suit, rank });
+  const h = (s, hh, d, c) => E.parseHand({ S: s, H: hh, D: d, C: c });
+  const hands = [h("32", "", "", ""), h("9", "8", "", ""), h("KQ", "", "", ""), h("T", "7", "", "")];
+  const lead = (gone) => ({ hands, trump: -1, declarer: 0, dummy: 2, trick: [], history: [{ cards: gone }] });
+  assert.ok(!/maska/.test(PA.idea(lead([C(0, 12)]), 0, C(0, 1), C(1, 0))), "esset borta: säkert stick, ingen mask");
+  assert.strictEqual(PA.idea(lead([C(0, 12)]), 0, C(0, 1), C(1, 0)), "spela till ♠K i den andra handen");
+  assert.ok(/maska/.test(PA.idea(lead([]), 0, C(0, 1), C(1, 0))), "esset kvar ute: mask");
+  const ruff = { hands, trump: 2, declarer: 0, dummy: 2, trick: [{ seat: 3, suit: 3, rank: 8 }], history: [] };
+  assert.strictEqual(PA.idea(ruff, 0, C(2, 10), C(2, 3)), "stjäla högre, så att sticket inte går att stjäla över");
+  ruff.trick.push({ seat: 0, suit: 2, rank: 6 });
+  assert.strictEqual(PA.idea(ruff, 1, C(2, 10), C(2, 3)), "stjäla över med ♦Q i stället för att lägga under");
+  console.log("play-analysis idea ok");
+}
