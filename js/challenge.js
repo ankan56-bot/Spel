@@ -280,7 +280,7 @@
     s.room = ""; s.count = 1; s.seats = ["S"]; s.mySeat = null; s.defense = false; s.competitive = false; s.name = ch.players[p].name;
     setView();
     s.b4data = { deals: ch.deals }; s.dealIndex = i;
-    document.body.classList.remove("ch-report");
+    document.body.classList.remove("ch-report", "ch-cover");
     document.body.classList.add("challenge");
     $("#ch-next").classList.add("hidden");
     beginB4();
@@ -331,6 +331,8 @@
       if (typeof renderBidHistory === "function") renderBidHistory();
       if (s.revealed && typeof showB4Answer === "function") showB4Answer();
     }
+    /* På en delad iPad spelar nästa spelare samma givar, så händerna döljs när spelare 1 är klar. */
+    document.body.classList.toggle("ch-cover", !online && cur.p === 0);
     const nb = $("#ch-next");
     nb.textContent = more ? "Nästa giv →" : online ? (ch.status === "done" ? "Se resultatet →" : "Klar – skicka →") : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
     nb.classList.remove("hidden");
@@ -354,7 +356,7 @@
     if (!cur) return;
     cur = null;
     if (typeof stopPlay === "function") try { stopPlay(); } catch (e) {}
-    document.body.classList.remove("challenge", "ch-report");
+    document.body.classList.remove("challenge", "ch-report", "ch-cover");
     $("#ch-next").classList.add("hidden");
     s.deal = null; s.b4data = null;
     { s.name = saved.name; s.count = saved.count || 0; s.seats = saved.seats || []; s.mySeat = saved.mySeat; s.defense = saved.defense; if (saved.topics) s.topics = saved.topics; }
