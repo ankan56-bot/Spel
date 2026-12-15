@@ -3644,17 +3644,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "4H"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3H",
+    "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 1NT-inkliv: 15–17 hp med håll i hjärter (NS).\nSyd: 2♥: fyrkortsstöd, 6–10 stödpoäng.\nNord: 3♥: tillsammans 24–28 stp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 1NT-inkliv: 15–17 hp med håll i hjärter (NS).\nSyd: 2♥: fyrkortsstöd, 6–10 stödpoäng.\nNord: 3♥: tillsammans 24–28 stp – utgång möjlig men inte säker, invit.\nSyd: 4♥: tillsammans 24–27 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
    },
    "meta": {
     "theme": "Svar när motståndarna kliver in med 1NT",
@@ -3669,8 +3677,10 @@
      "STORD-PASS",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
-     "STORD-PASS"
+     "MALVAL-UTGANG",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "MH-PASS-TYST-PARTNER"
     ]
    },
    "openingLead": "SA"

@@ -732,17 +732,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "4S"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3S",
+    "contract": "4S",
     "declarer": "N",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: 3♠: sexkortsfärg.\n\nSlutkontrakt: 3♠ av Nord (Nord–Syd). 3♠ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: 3♠: sexkortsfärg.\nSyd: 4♠: tillsammans 24–26 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnaren visar sexkortsfärg",
@@ -757,12 +765,15 @@
      "MH-R-PASS",
      "OH4-OMBUD",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
      "text": "Nord öppnar 1♠ med 15 hp och sju spader. Syd har 8 hp och svarar 1NT. Nord bjuder om sexkortsfärgen med hopp, 3♠, och Syd passar. Tillsammans blir det 23 hp. Nord har renons i hjärter, vilket ger stölder."
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "DA"
   },

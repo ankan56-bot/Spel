@@ -1996,21 +1996,29 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4H"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3H",
+    "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: sexkortsfärg, 12–14 hp.\nSyd: 3♥: tillsammans 23–25 stp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). 3♥ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: sexkortsfärg, 12–14 hp.\nSyd: 3♥: tillsammans 23–25 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 25–26 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens återbud",
-    "difficulty": "medel",
+    "difficulty": "svår",
     "seed": 1047763,
     "engine": "budmotor-2",
     "ddTricks": 11,
@@ -2024,7 +2032,9 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
@@ -2032,7 +2042,8 @@
      "text": "Nord öppnar 1♥ med 12 hp och sex hjärter. Syd har 11 hp och fyra spader och svarar 1♠, rondkrav. Nord bjuder om hjärtern, 2♥, med 12–14 hp. Syd bjuder 3♥, en invit. Nord har minimum och passar. Tillsammans blir det 23 hp.",
      "tip": "Med bra sexkortsfärg och singel kan ett minimum vara värt att acceptera med.",
      "forAuction": "Pass 1H Pass 1S Pass 2H Pass 3H Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "SA"
   },

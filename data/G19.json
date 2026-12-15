@@ -610,17 +610,25 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4H"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3H",
+    "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♥: fyrkortsstöd och 16–18 stödpoäng (invit).\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♥ en straff om alla spelar perfekt (8 stick)."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♥: fyrkortsstöd och 16–18 stödpoäng (invit).\nNord: 4♥: tillsammans 24–26 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Öppnarens höjning efter ett-över-ett",
@@ -637,12 +645,15 @@
      "MH-R-PASS",
      "OH3-HOJ3",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
      "text": "Syd öppnar 1♦ med 15 hp och fem ruter. Nord har 7 hp och fyra hjärter och bjuder 1♥. Syd har fyrkortsstöd och bjuder 3♥, en invit. Nord har minimum och passar. Tillsammans blir det 22 hp, men kontraktet går en bet."
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "SQ"
   },
@@ -1179,17 +1190,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "4H"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3H",
+    "contract": "4H",
     "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 3♥: fyrkortsstöd och 16–18 stödpoäng (invit).\n\nSlutkontrakt: 3♥ av Syd (Nord–Syd). 3♥ går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 3♥: fyrkortsstöd och 16–18 stödpoäng (invit).\nSyd: 4♥: tillsammans 24–26 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
    },
    "meta": {
     "theme": "Öppnarens höjning efter ett-över-ett",
@@ -1206,12 +1225,15 @@
      "MH-R-PASS",
      "OH3-HOJ3",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
      "text": "Nord öppnar 1♦ med 14 hp och sex ruter. Syd har 6 hp och fyra hjärter och bjuder 1♥. Nord har fyrkortsstöd och bjuder 3♥, en invit. Syd har minimum och passar. Tillsammans blir det 20 hp."
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "SA"
   },
@@ -2225,17 +2247,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "4S"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 3♠: fyrkortsstöd och 16–18 stödpoäng (invit).\n\nSlutkontrakt: 3♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♠ en straff om alla spelar perfekt (8 stick)."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 3♠: fyrkortsstöd och 16–18 stödpoäng (invit).\nSyd: 4♠: tillsammans 24–26 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Öppnarens höjning efter ett-över-ett",
@@ -2253,12 +2283,15 @@
      "MH-R-PASS",
      "OH3-HOJ3",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
      "text": "Nord öppnar 1♥ med 15 hp och fem hjärter. Syd har 7 hp och fyra spader och bjuder 1♠. Nord har fyrkortsstöd och bjuder 3♠, en invit. Syd har minimum och passar. Tillsammans blir det 22 hp, men kontraktet går en bet."
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "H4"
   },
