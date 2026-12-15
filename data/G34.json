@@ -3794,7 +3794,7 @@
     },
     {
      "seat": "N",
-     "call": "3H"
+     "call": "3D"
     },
     {
      "seat": "E",
@@ -3836,7 +3836,7 @@
    "answer": {
     "contract": "5D",
     "declarer": "S",
-    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nSyd: 3♣: kortfärg (singelton eller renons) i klöver.\nNord: 3♥: tillsammans 26–33 stp – tredje färg: rondkrav, minst 10 hp och bra trekortsfärg (håll) i hjärter.\nSyd: 4NT: essfråga med ruter som trumf – tillsammans minst 32 stp, slam kan finnas.\nNord: 5♣: svar på essfrågan med ruter som trumf.\nSyd: 5♦: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). 5♦ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nSyd: 3♣: kortfärg (singelton eller renons) i klöver.\nNord: 3♦: tillsammans 26–33 stp – inget håll i alla objudna färger, så sang bjuds inte: ruter i stället, partnern avgör.\nSyd: 4NT: essfråga med ruter som trumf – tillsammans 32–34 stp, slam kan finnas.\nNord: 5♣: svar på essfrågan med ruter som trumf.\nSyd: 5♦: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). 5♦ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Essfråga – stanna i femläget",
@@ -3851,7 +3851,7 @@
      "MH-R-PASS",
      "STEN-KORT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-TREDJE-FARG-HALL",
+     "MALVAL-STOD-UTAN-HALL",
      "MH-PASS-TYST-PARTNER",
      "SLAM-ESSFRAGA",
      "MH-PASS-TYST-PARTNER",
@@ -3863,7 +3863,7 @@
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "S6"
+   "openingLead": "H6"
   },
   {
    "id": "G34-33",
@@ -4056,7 +4056,7 @@
     },
     {
      "seat": "S",
-     "call": "2NT"
+     "call": "3H"
     },
     {
      "seat": "W",
@@ -4064,7 +4064,23 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "4NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "5C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5H"
     },
     {
      "seat": "E",
@@ -4080,9 +4096,9 @@
     }
    ],
    "answer": {
-    "contract": "3NT",
-    "declarer": "S",
-    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1NT: 12–14 hp och balanserad hand utan stöd.\nNord: 2♥: ny färg, krav – tillsammans 31–33 hp, söker rätt utgång.\nSyd: 2NT: tillsammans minst 17 hp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 31–33 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 11 stick om alla spelar perfekt."
+    "contract": "5H",
+    "declarer": "N",
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1NT: 12–14 hp och balanserad hand utan stöd.\nNord: 2♥: ny färg, krav – tillsammans 31–33 hp, söker rätt utgång.\nSyd: 3♥: tillsammans minst 19 stp – utgång möjlig men inte säker, invit.\nNord: 4NT: essfråga med hjärter som trumf – tillsammans 33–35 stp, slam kan finnas.\nSyd: 5♣: svar på essfrågan med hjärter som trumf.\nNord: 5♥: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♥ av Nord (Nord–Syd). 5♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Essfråga – stanna i femläget",
@@ -4102,9 +4118,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
+     "SLAM-ESSFRAGA",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "SLAM-SVAR",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
@@ -4112,7 +4132,7 @@
     },
     "commentNeedsReview": true
    },
-   "openingLead": "C4"
+   "openingLead": "D5"
   },
   {
    "id": "G34-35",
