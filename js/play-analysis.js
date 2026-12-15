@@ -238,7 +238,8 @@
 
   /** Hela analysen. opts: {bids, controlled, seed, deep, budget, claimed: {side, n} om resten av sticken godtogs,
       onProgress(klara, totalt), onPartial(det som är klart hittills)} */
-  function analyse(solver, deal, contract, declarer, history, opts) {
+  // Generator: varje slumpprov lämnas ut (yield), så att sidan kan räkna det på flera kärnor
+  function* run(solver, deal, contract, declarer, history, opts) {
     const o = Object.assign({ seed: 1, deep: 200, budget: 3500 }, opts || {});
     const tl = timeline(solver, deal.hands, contract, declarer, history, o.controlled);
     const side = tl.side, weDeclare = side === E.side(E.seatIndex(declarer));
@@ -247,7 +248,7 @@
     // Dömt: inte ens med perfekt spel, och motparten gav aldrig någon chans
     const doomed = tl.start < tl.goal && !tl.steps.some((p) => p.gift);
     const perfect = !tl.steps.some((p) => p.user && p.after < p.before);
-    const sample = (p) => SD().decide(solver, p.st, { seed: (o.seed + p.trick * 97 + p.pos * 13) >>> 0, min: 100, max: o.deep, budget: o.budget, bids: o.bids, detail: true });
+    const sample = (p) => ({ st: p.st, opts: { seed: (o.seed + p.trick * 97 + p.pos * 13) >>> 0, min: 100, max: o.deep, budget: o.budget, bids: o.bids, detail: true } });
     const base = (p, best) => ({ trick: p.trick, pos: p.pos, seat: p.seat, mine: p.card, best: { suit: best.suit, rank: best.rank } });
     const opening = (p) => p.trick === 1 && p.pos === 0;
 
@@ -265,7 +266,7 @@
     partial();
     for (let i = 0; i < cand.length && points.length < 3; i++) {
       const g = cand[i], p = g.p;
-      const r = sample(p);
+      const r = yield sample(p);
       if (o.onProgress) o.onProgress(i + 1, cand.length);
       const mine = r && r.stats.find((x) => same(x, p.card));
       if (!mine || r.samples < 24) { unsure = true; continue; }
@@ -286,7 +287,7 @@
     }
     const mistakes = points.length;
     partial();
-    const praise = mistakes < 3 ? goodCard(tl, sample, weDeclare ? "hemgång" : "bet", weDeclare, made) : null;
+    const praise = mistakes < 3 ? yield* goodCard(tl, sample, weDeclare ? "hemgång" : "bet", weDeclare, made) : null;
     if (praise && !points.some((x) => x.trick === praise.p.trick)) points.push(Object.assign(base(praise.p, praise.p.card), praise.point));
     points.sort((x, y) => x.trick - y.trick || x.pos - y.pos);
 
@@ -301,9 +302,24 @@
     }
     return { points, summary: sum + ending };
   }
+  /** Hela analysen i ett svep (en kärna). */
+  function analyse(solver, deal, contract, declarer, history, opts) {
+    const g = run(solver, deal, contract, declarer, history, opts);
+    let x = g.next();
+    while (!x.done) x = g.next(SD().decide(solver, x.value.st, x.value.opts));
+    return x.value;
+  }
+  /** Samma analys, men decide(st, opts) får svara senare (t.ex. med hjälp av fler workers). */
+  async function analyseAsync(solver, deal, contract, declarer, history, opts, decide) {
+    const g = run(solver, deal, contract, declarer, history, opts);
+    let x = g.next();
+    while (!x.done) x = g.next(await decide(x.value.st, x.value.opts));
+    return x.value;
+  }
+
   /** Ett eget kort att berömma: det höll kontraktet, de flesta andra kort hade tappat det, och det var
       även utifrån vad spelaren såg klart bäst. Självklarheter (sista kortet, rent toppstick) räknas inte. */
-  function goodCard(tl, sample, goalWord, weDeclare, made) {
+  function* goodCard(tl, sample, goalWord, weDeclare, made) {
     const master = (p) => {
       const gone = new Set();
       for (const t of p.st.history) for (const c of t.cards) if (c.suit === p.card.suit) gone.add(c.rank);
@@ -314,7 +330,7 @@
     const cand = tl.steps.filter((p) => p.user && p.choices >= 3 && p.after >= tl.goal && p.after >= p.before && p.pos !== 3 && p.trick <= 11 && !(p.trick === 1 && p.pos === 0) && !master(p) && share(p) >= 0.5)
       .sort((a, b) => share(b) - share(a)).slice(0, 3);
     for (const p of cand) {
-      const r = sample(p);
+      const r = yield sample(p);
       if (!r || r.stats.length < 2 || r.samples < 24) continue;
       const mine = r.stats.find((x) => same(x, p.card));
       const others = r.stats.filter((x) => x !== mine).sort((a, b) => b.hit - a.hit);
@@ -358,6 +374,6 @@
       "Spelföraren behövde " + need + " stick, ni behövde " + (14 - need) + " för bet.";
   }
 
-  const api = { timeline, compare, clearly, grade, tricksWith, topTricks, idea, line, analyse, clone, txt };
+  const api = { timeline, compare, clearly, grade, tricksWith, topTricks, idea, line, analyse, analyseAsync, clone, txt };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.PlayAnalysis = api;
 })(typeof self !== "undefined" ? self : this);

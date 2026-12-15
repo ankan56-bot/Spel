@@ -4,6 +4,7 @@
                     {id, kind:"tricks", hands, trump, leader}
 //                    {id, kind:"analyse", deal, contract, declarer, history, opts} – spelanalysen (js/play-analysis.js):
 //                      ut {id, progress:[klara, totalt]} och {id, partial} under tiden och sist {id, result}.
+                    {id, kind:"helper"} med en port – workern hjälper en pågående analys med slumpprov
                     {id, kind:"single", st, opts}  – ärlig dator (js/single-dummy.js): ut {id, cards, samples, engine}.
                       Med den långsamma JS-lösaren blir det i stället vanlig dubbeldummy (cards = de optimala korten).
    Meddelanden ut:  {id, value, optimal?, engine:"dds"|"js"} eller {id, error} */
@@ -31,16 +32,60 @@ const ready = (async () => {
   }
 })();
 
+/* Flera kärnor: analys-workern delar varje slumpprov med hjälp-workers, kopplade med en MessagePort var.
+   En hjälpare som inte hunnit starta eller inte svarar räknas inte med, och då räknar analys-workern själv. */
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+function connect(ports) {
+  const up = new Set(), waiting = new Map();
+  let next = 0;
+  ports.forEach((port) => {
+    port.onmessage = (e) => {
+      if (e.data.ready) return void up.add(port);
+      const done = waiting.get(e.data.id);
+      if (done) { waiting.delete(e.data.id); done(e.data.r); }
+    };
+  });
+  const ask = (port, st, opts) => new Promise((resolve) => {
+    const id = ++next, timer = setTimeout(() => { up.delete(port); waiting.delete(id); resolve(null); }, opts.budget + 1500);
+    waiting.set(id, (r) => { clearTimeout(timer); resolve(r); });
+    port.postMessage({ id, st, opts });
+  });
+  return {
+    async start() { for (let i = 0; i < 20 && up.size < ports.length; i++) await wait(25); },
+    async decide(st, opts) {
+      await wait(0); // släpp in svar från hjälpare som blivit klara sedan sist
+      const helpers = [...up], parts = SingleDummy.split(opts, helpers.length + 1);
+      const far = helpers.map((port, i) => ask(port, st, parts[i + 1]));
+      const own = SingleDummy.decide(solver, st, parts[0]);
+      const got = await Promise.all(far);
+      // en del som uteblev räknas här, så att antalet givar håller
+      return SingleDummy.merge([own].concat(got.map((r, i) => r || SingleDummy.decide(solver, st, parts[i + 1]))));
+    },
+  };
+}
+function help(port) {
+  if (engine !== "dds") return;
+  port.onmessage = (e) => {
+    let r = null;
+    try { r = SingleDummy.decide(solver, e.data.st, e.data.opts); } catch (err) { console.warn("Hjälp-workern misslyckades", err && err.message); }
+    port.postMessage({ id: e.data.id, r });
+  };
+  port.postMessage({ ready: true });
+}
+
 self.onmessage = async (e) => {
   const m = e.data;
   await ready;
   try {
-    if (m.kind === "tricks") postMessage({ id: m.id, value: solver.tricksNS(m.hands, m.trump, m.leader), engine });
+    if (m.kind === "helper") help(e.ports[0]);
+    else if (m.kind === "tricks") postMessage({ id: m.id, value: solver.tricksNS(m.hands, m.trump, m.leader), engine });
     else if (m.kind === "analyse") {
       if (engine !== "dds" || typeof PlayAnalysis === "undefined") throw new Error("analysen kräver DDS");
       const opts = Object.assign({}, m.opts, { onProgress: (k, n) => postMessage({ id: m.id, progress: [k, n] }) });
       opts.onPartial = (partial) => postMessage({ id: m.id, partial });
-      postMessage({ id: m.id, result: PlayAnalysis.analyse(solver, m.deal, m.contract, m.declarer, m.history, opts), engine });
+      const pool = connect(e.ports);
+      await pool.start();
+      postMessage({ id: m.id, result: await PlayAnalysis.analyseAsync(solver, m.deal, m.contract, m.declarer, m.history, opts, pool.decide), engine });
     }
     else if (m.kind === "single") {
       const st = m.st;

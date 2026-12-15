@@ -119,3 +119,17 @@ const r6 = SD.decide(solver, h6, opts);
 assert.ok(r6.samples === 0 && r6.cards.length === 2, "3 och 2 är likvärdiga");
 
 console.log("single-dummy: alla tester gick igenom");
+
+// split och merge: delarna blir ett prov med alla givar
+{
+  const assert = require("assert"), SD = require("../js/single-dummy.js");
+  const parts = SD.split({ seed: 1, min: 100, max: 200 }, 3);
+  assert.deepStrictEqual(parts.map((p) => [p.min, p.max]), [[34, 67], [34, 67], [34, 67]]);
+  assert.strictEqual(new Set(parts.map((p) => p.seed)).size, 3);
+  const part = (a, b) => ({ samples: a.length, stats: [{ suit: 0, rank: 12, hits: a, all: a }, { suit: 0, rank: 2, hits: b, all: b }] });
+  const m = SD.merge([part([1, 0], [0, 0]), null, part([1], [1])]);
+  assert.strictEqual(m.samples, 3);
+  assert.strictEqual(m.stats[0].hit, 2 / 3);
+  assert.deepStrictEqual(m.cards, [{ suit: 0, rank: 12 }]);
+  console.log("single-dummy split/merge ok");
+}

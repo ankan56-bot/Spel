@@ -306,6 +306,24 @@
     return { cards: cards.filter((c, i) => val(tot[i]) === best), samples: n, stats, relaxed: !!v.relaxed };
   }
 
-  const api = { view, sample, decide, legal, rng, inferences, fits, setBidEngine: (on) => { useBid = !!on; } };
+  /** Delar ett slumpprov i k delar med olika frön, en per worker. */
+  function split(o, k) {
+    return Array.from({ length: k }, (_, i) => Object.assign({}, o, { seed: (o.seed + i * 104729) >>> 0, min: Math.ceil(o.min / k), max: Math.ceil(o.max / k) }));
+  }
+  /** Slår ihop delarnas svar (kräver detail: true) till ett, som om alla givar räknats på samma ställe. */
+  function merge(parts) {
+    const got = parts.filter((p) => p && p.stats.length);
+    if (got.length < 2) return got[0] || parts[0];
+    const n = got.reduce((a, p) => a + p.samples, 0), sum = (a) => a.reduce((x, y) => x + y, 0);
+    const stats = got[0].stats.map((c) => {
+      const same = got.map((p) => p.stats.find((x) => x.suit === c.suit && x.rank === c.rank));
+      const hits = [].concat(...same.map((x) => x.hits)), all = [].concat(...same.map((x) => x.all));
+      return { suit: c.suit, rank: c.rank, hit: sum(hits) / n, tricks: sum(all) / n, hits, all };
+    });
+    const val = (x) => x.hit * 100 + x.tricks, best = Math.max(...stats.map(val));
+    return { cards: stats.filter((x) => val(x) === best).map((x) => ({ suit: x.suit, rank: x.rank })), samples: n, stats, relaxed: got.some((p) => p.relaxed) };
+  }
+
+  const api = { split, merge, view, sample, decide, legal, rng, inferences, fits, setBidEngine: (on) => { useBid = !!on; } };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.SingleDummy = api;
 })(typeof self !== "undefined" ? self : this);

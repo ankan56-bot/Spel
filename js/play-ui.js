@@ -25,7 +25,7 @@
     const fail = (err) => { broken = true; w = null; for (const p of waiting.values()) p.reject(err); waiting.clear(); };
     return {
       get broken() { return broken; },
-      ask(msg, progress, partial) {
+      ask(msg, progress, partial, ports) {
         return new Promise((resolve, reject) => {
           try {
             if (!w) {
@@ -42,7 +42,7 @@
             }
             const id = nextId++;
             waiting.set(id, { resolve, reject, progress, partial });
-            w.postMessage(Object.assign({}, msg, { id }));
+            w.postMessage(Object.assign({}, msg, { id }), ports || []);
           } catch (e) { reject(e); }
         });
       },
@@ -567,7 +567,22 @@
   let anWorker = null; // egen worker, så att en pågående analys kan avbrytas när given byts
   let anJob = null;
   const AN_MAX_MS = 5000; // längsta väntan från det att analysrutan öppnas
-  function stopAnalysis() { anJob = null; if (anWorker) { anWorker.stop(); anWorker = null; } }
+  let anHelpers = []; // extra workers så att analysen kan använda flera kärnor
+  function stopAnalysis() {
+    anJob = null;
+    if (anWorker) { anWorker.stop(); anWorker = null; }
+    anHelpers.forEach((w) => w.stop()); anHelpers = [];
+  }
+  /** Startar upp till två hjälpare (lämnar en kärna åt sidan) och ger analysens ändar av kanalerna. */
+  function startHelpers() {
+    const n = Math.max(0, Math.min(2, (navigator.hardwareConcurrency || 2) - 2));
+    return Array.from({ length: n }, () => {
+      const ch = new MessageChannel(), w = makeWorker();
+      w.ask({ kind: "helper" }, null, null, [ch.port2]).catch(() => {}); // får inget svar här, avslutas med stop()
+      anHelpers.push(w);
+      return ch.port1;
+    });
+  }
   const suitText = (t) => t.replace(/[♠♥♦♣]/g, (g) => suitHtml("♠♥♦♣".indexOf(g)));
   const playedCards = (st) => st.history.map((t) => ({ winner: t.winner, cards: t.cards.map((c) => ({ seat: c.seat, suit: c.suit, rank: c.rank })) }));
   /** Startar analysen, eller ger den som redan räknar på samma kort. claimed = {side, n} om resten godtas. */
@@ -582,7 +597,7 @@
     job.done = anWorker.ask({ kind: "analyse", deal: { hands: s.deal.hands }, contract: fc.call, declarer: fc.declarer, history: hist,
       opts: { claimed, bids: s.bids, seed: seedFor(st), controlled: [0, 1, 2, 3].map((seat) => controlled(st, seat)) } },
       (k, n) => { job.pct = Math.round(100 * k / Math.max(1, n)); if (job.onPct) job.onPct(); },
-      (partial) => { job.latest = partial; }).then((d) => d.result);
+      (partial) => { job.latest = partial; }, startHelpers()).then((d) => d.result);
     job.done.catch(() => {}); // avbruten innan någon väntar på den
     return job;
   }
