@@ -49,6 +49,26 @@
     };
   }
   const playWorker = makeWorker();
+
+  /* Ärlig dator på flera kärnor: slumpningarna delas mellan högst tre workers och svaren slås ihop.
+     Taket är tre för att spara minne (varje worker har en egen DDS). */
+  const SAMPLES = { min: 16, max: 64 }, CORES = Math.max(1, Math.min(3, navigator.hardwareConcurrency || 2));
+  function makeThinker(first) {
+    const workers = [first || makeWorker()];
+    while (workers.length < CORES) workers.push(makeWorker());
+    return {
+      async single(st, seed, bids) {
+        const n = workers.length;
+        const asks = workers.map((w, i) => w.ask({ kind: "single", full: true, st, opts: { seed: (seed + Math.imul(i, 0x9e3779b1)) >>> 0, budget: 1200, min: Math.ceil(SAMPLES.min / n), max: Math.ceil(SAMPLES.max / n), bids } }));
+        const done = await Promise.allSettled(asks);
+        const ok = done.filter((r) => r.status === "fulfilled").map((r) => r.value);
+        if (!ok.length) throw done[0].reason;
+        return SingleDummy.combine(ok);
+      },
+      stop() { for (const w of workers) w.stop(); },
+    };
+  }
+  const playThinker = makeThinker(playWorker);
   let fallback = null;
   async function solve(msg) {
     if (!playWorker.broken) { try { return await playWorker.ask(Object.assign({ kind: "solve" }, msg)); } catch (e) { if (!playWorker.broken) throw e; } }
@@ -72,7 +92,7 @@
   async function bestCards(st) {
     if (!playWorker.broken) {
       try {
-        const r = await playWorker.ask({ kind: "single", st: snapshot(st), opts: { seed: seedFor(st), budget: 1200, min: 16, max: 32, bids: s.bids } });
+        const r = await playThinker.single(snapshot(st), seedFor(st), s.bids);
         if (r.cards && r.cards.length) return r.cards;
       } catch (e) { console.warn("Ärlig dator misslyckades – använder dubbeldummy.", e && e.message); }
     }
@@ -1107,7 +1127,7 @@
   /* Datorn spelar en hel giv på alla fyra platser (Buddie i Utmana), i en egen worker så att bordet inte störs.
      Samma regler som i vanligt spel: ärlig dator och bokens kortspelsregler. */
   window.simulateDeal = async function (deal, bids) {
-    const fc = Engine.finalContract(bids), ans = deal.answer || {}, worker = makeWorker();
+    const fc = Engine.finalContract(bids), ans = deal.answer || {}, thinker = makeThinker();
     const st = Engine.newPlay({ hands: deal.hands, contract: fc.call, declarer: fc.declarer });
     let lead = null;
     try {
@@ -1124,13 +1144,13 @@
         if (!card) {
           let h = 2166136261;
           for (const ch of String(deal.id || "") + ":" + st.history.length + ":" + st.trick.length + ":" + st.turn) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
-          const r = await worker.ask({ kind: "single", st: snapshot(st), opts: { seed: h >>> 0, budget: 1200, min: 16, max: 32, bids } });
+          const r = await thinker.single(snapshot(st), h >>> 0, bids);
           card = (typeof PlayRules !== "undefined" && PlayRules.pickCard(r.cards, st)) || choose(r.cards, st);
         }
         if (first) lead = Engine.SUITS[card.suit] + Engine.RANKS[card.rank];
         Engine.playCard(st, card);
       }
-    } finally { worker.stop(); }
+    } finally { thinker.stop(); }
     return { call: fc.call, dbl: fc.dbl || "", decl: fc.declarer, tricks: st.tricks[Engine.side(st.declarer)], lead };
   };
   window.startPlay = startPlay;

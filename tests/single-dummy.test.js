@@ -119,3 +119,19 @@ const r6 = SD.decide(solver, h6, opts);
 assert.ok(r6.samples === 0 && r6.cards.length === 2, "3 och 2 är likvärdiga");
 
 console.log("single-dummy: alla tester gick igenom");
+
+// Parallella räknare: svaren vägs efter antalet slumpningar och bästa kort väljs som i decide
+{
+  const SD2 = require("../js/single-dummy.js");
+  const c = (suit, rank, hit, tricks) => ({ suit, rank, hit, tricks });
+  const a = { cards: [], samples: 10, stats: [c(0, 14, 0.8, 9), c(0, 2, 0.6, 9)] };
+  const b = { cards: [], samples: 30, stats: [c(0, 14, 0.4, 9), c(0, 2, 0.6, 9)] };
+  const r = SD2.combine([a, b]);
+  require("assert").strictEqual(r.samples, 40);
+  require("assert").deepStrictEqual(r.cards, [{ suit: 0, rank: 2 }]); // 0,6 mot 0,5
+  const tie = SD2.combine([a, a]);
+  require("assert").deepStrictEqual(tie.cards, [{ suit: 0, rank: 14 }]);
+  const none = { cards: [{ suit: 1, rank: 3 }], samples: 0, stats: [] };
+  require("assert").strictEqual(SD2.combine([none, none]), none);
+  console.log("single-dummy.test.js: parallella svar slås ihop rätt");
+}
