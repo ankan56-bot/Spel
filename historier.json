@@ -105,8 +105,7 @@
    "Pass"
   ],
   "utspel": "CT",
-  "text": "Väst spelar ut ♣10. Spelföraren avstår från att maska, tar ♣A och stjäl sedan klöver på handen. ♣Q, ♥A, ♦A och trumfens ess och kung ger sex stick. Fyra stölder ger resten. Tio stick – precis hem!",
-  "varning": "Lägger Nord ♣Q i första sticket får Öst för kungen, och då räcker det bara till nio stick."
+  "text": "Väst spelar ut ♣10 (högst från sekvens), och Nord vinner med esset. Nord spelar ♣3, och Syd stjäl med ♠6. Syd stjäl fem gånger sammanlagt. Försvaret får bara tre stick, bland annat ♥8 och ♥K. Spader ger sex stick, ruter två, hjärter ett och klöver ett. Tio stick: 4♠ går hem precis."
  },
  "G26-1": {
   "bud": [
@@ -122,7 +121,7 @@
    "Pass"
   ],
   "utspel": "DQ",
-  "text": "Väst spelar ut ♦Q. Nord tar esset och spelar ♣10, som Väst tar med kungen. Sedan spelas spader så att Nord kan stjäla. Försvaret får bara för ♣K, ♠K och ♥K. Tio stick – precis hem!"
+  "text": "Väst spelar ut ♦Q (högst från kort sekvens), och Nord vinner med esset. Nord spelar ♠3, och Öst tar ♠K. Väst tar ♣K. Försvaret får också ♥K, tre stick. Syd stjäl tre gånger. Hjärtern ger fem stick, klöver tre och ruter två. Tio stick: 4♥ går hem precis."
  },
  "G27-1": {
   "bud": [
@@ -156,7 +155,7 @@
    "Pass"
   ],
   "utspel": "S3",
-  "text": "Öst spelar ut ♠3. ♠10 vinner direkt. Trumfen sitter 4–1 och dras i fyra ronder. Sedan står spadern, och på ♠A försvinner Syds ♣K. Försvaret får bara två stick. Hemgång med ett överstick!"
+  "text": "Öst spelar ut ♠3 (tredje högsta), och Syd vinner med ♠10. Syd spelar ♥5, och Nord vinner med ♥A. Försvaret får bara två ruterstick. Två stick är stölder. Hjärter ger sex stick och spader fem. Elva stick: 4♥ går hem med ett överstick."
  },
  "G9-1": {
   "bud": [
@@ -2784,5 +2783,2828 @@
   "utspel": "C9",
   "text": "Väst spelar ut ♣9 (högst i mellansekvensen), och Nord stjäl med ♥5. Nord spelar ♦Q, och Väst tar ♦A. Därefter tar Öst ♠A, och Väst tar ♥K. Försvaret får tre stick. Hjärtern ger nio stick och ruter ett. Tio stick: 4♥ går hem precis.",
   "forsvar": "Inget utspel och inget försvarsspel kan hindra kontraktet."
+ },
+ "G17-14": {
+  "bud": [
+   "Pass",
+   "1S",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H5",
+  "text": "Väst spelar ut ♥5 (tredje högsta), och Öst vinner med kungen och tar ♥A. Försvaret får också två klöverstick och två trumfstick. Nord vinner ♣K och Syd ♦K. Spader ger fyra stick, ruter två och klöver ett. Sju stick: 2♠ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G18-7": {
+  "bud": [
+   "Pass",
+   "1D",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3S",
+   "Pass",
+   "5D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SQ",
+  "text": "Väst spelar ut ♠Q (högst från kort sekvens), och Nord vinner med kungen. Nord spelar ♦10, och Syd vinner med kungen och tar ♦A. Därefter stjäl Syd en spader i dummy. Försvaret får bara ♥A. Ruter ger sex stick, klöver tre, spader två och hjärter ett. Tolv stick: 5♦ går hem med ett överstick."
+ },
+ "G18-14": {
+  "bud": [
+   "Pass",
+   "1D",
+   "Pass",
+   "3D",
+   "Pass",
+   "3S",
+   "Pass",
+   "4D",
+   "Pass",
+   "5D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C3",
+  "text": "Öst spelar ut ♣3 (femte högsta), och Väst vinner med ♣K. Väst fortsätter med ♣A, och Nord stjäl med ♦2. Nord tar ♦K, och trumf spelas. Försvaret får ♣K, ♥A och ♠K, tre stick. Ruter ger sex stick, hjärter två och spader två. Tio stick: 5♦ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G18-27": {
+  "bud": [
+   "1D",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3S",
+   "Pass",
+   "5D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HJ",
+  "text": "Öst spelar ut ♥J (högst från sekvens), och Syd vinner med esset. Syd spelar ♦3, och Nord vinner med kungen. Hjärtern ger tre stick, ruter sex och klöver två. Försvaret får bara ♠A och ♣A. Elva stick: 5♦ går hem precis."
+ },
+ "G17-11": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1D",
+   "Pass",
+   "1NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H2",
+  "text": "Väst spelar ut ♥2 (femte högsta), och Öst vinner med esset. Öst fortsätter med hjärter, och Syd vinner med ♥J. Nord tar ♠A, och ruter ger två stick. Försvaret får sex stick, bland annat ♥A, ♦Q och ♦A. Sju stick: 1NT går hem precis."
+ },
+ "G17-31": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1S",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H5",
+  "text": "Öst spelar ut ♥5 (femte högsta), och Väst vinner med esset. Väst spelar klöver, och Öst tar ♣A. Försvaret får också ♠A och ♦A, fyra stick. Spader ger fyra stick, ruter tre och klöver två. Nio stick: 2♠ går hem med ett överstick."
+ },
+ "G18-4": {
+  "bud": [
+   "Pass",
+   "1C",
+   "Pass",
+   "2C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HA",
+  "text": "Öst spelar ut ♥A (ess från ess-kung) och fortsätter med ♥K. Nord stjäl nästa hjärter med ♣3. Nord tar ♣K, och trumf spelas. Försvaret får ♥A, ♥K, ♠Q och ♦A, fyra stick. Klöver ger sex stick, ruter två och spader ett. Nio stick: 2♣ går hem med ett överstick."
+ },
+ "G19-7": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "2S",
+   "Pass",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DT",
+  "text": "Väst spelar ut ♦10 (högst från sekvens), och Öst vinner med kungen. Syd vinner nästa stick med ♣K. Hjärtern ger fyra stick i dummy, och Nord stjäl tre gånger. Försvaret får ♦K, ♠K och ♠A, tre stick. Tio stick: 4♠ går hem precis."
+ },
+ "G19-14": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1C",
+   "Pass",
+   "1S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HQ",
+  "text": "Väst spelar ut ♥Q (högst från sekvens), och Nord vinner med kungen. Nord spelar ♠4, och Syd vinner med damen. Nord tar ♥A och ♦K, och trumf spelas. Försvaret får ♦A, ♣K och ett spaderstick, tre stick. Spader ger fem stick, hjärter tre och klöver två. Tio stick: 4♠ går hem precis."
+ },
+ "G19-27": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1S",
+   "Pass",
+   "4S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5S",
+   "Pass",
+   "7S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S6",
+  "text": "Väst spelar ut ♠6 (trumfutspel, högst från dubbelton), och Nord vinner med ♠10. Nord tar ♠A, och trumfen är klar. Syd tar ♣A, och ruter ger fyra stick. Försvaret får inget stick. Spader ger fem stick, ruter fyra, klöver tre och hjärter ett. Tretton stick: storslam går hem."
+ },
+ "G19-34": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1C",
+   "Pass",
+   "1D",
+   "Pass",
+   "4D",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "6D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CQ",
+  "text": "Öst spelar ut ♣Q (högst från kort sekvens), och Syd vinner med kungen. Syd spelar ♦3, och Nord vinner med kungen. Nord stjäl tre gånger. Försvaret får bara ♥A. Ruter ger sex stick, klöver tre, spader två och hjärter ett. Tolv stick: lillslam går hem precis."
+ },
+ "G20-1": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1S",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2S",
+   "Pass",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S9",
+  "text": "Väst spelar ut ♠9 (trumfutspel, högst från dubbelton), och Syd vinner med esset. Syd spelar ♠2, och Nord vinner med kungen. Trumfen är klar. Försvaret får ♥A och två klöverstick, tre stick. Spader ger sex stick, ruter två och hjärter två. Tio stick: 4♠ går hem precis."
+ },
+ "G20-7": {
+  "bud": [
+   "1S",
+   "Pass",
+   "1NT",
+   "Pass",
+   "3S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DA",
+  "text": "Öst spelar ut ♦A (ess från ess-kung), och Nord lägger ♦10. Öst spelar klöver, och Nord vinner med kungen. Syd tar ♣A, och Nord stjäl fem gånger. Försvaret får ♦A och två trumfstick, tre stick. Spader ger sju stick, klöver två och hjärter ett. Tio stick: 3♠ går hem med ett överstick."
+ },
+ "G20-21": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1C",
+   "Pass",
+   "1S",
+   "Pass",
+   "2C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CT",
+  "text": "Öst spelar ut ♣10 (trumfutspel, högst från dubbelton), och Nord vinner med damen. Nord tar ♣K och ♣A, och trumfen är klar. Försvaret får fem stick, bland annat ♥Q, ♥A och ♦K. Klöver ger fem stick, hjärter två och spader ett. Åtta stick: 2♣ går hem precis."
+ },
+ "G20-34": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1S",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S3",
+  "text": "Väst spelar ut ♠3 (trumfutspel, högst från dubbelton), och Öst vinner med kungen. Öst spelar spader, och Nord vinner med esset. Försvaret får fem stick: ♠K, ♣Q, ♦J, ♥A och ett klöverstick. Spader ger sex stick, ruter ett och hjärter ett. Åtta stick: 2♠ går hem precis."
+ },
+ "G21-7": {
+  "bud": [
+   "Pass",
+   "1S",
+   "Pass",
+   "1NT",
+   "Pass",
+   "3C",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H2",
+  "text": "Öst spelar ut ♥2 (tredje högsta), och Väst vinner med ♥A. Väst spelar klöver, och Öst tar ♣A. Försvaret får också ♠K, tre stick. Nord vinner med ♦A och stjäl två gånger. Spader ger fem stick, klöver tre, ruter ett och hjärter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G21-27": {
+  "bud": [
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "2D",
+   "Pass",
+   "3H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C6",
+  "text": "Väst spelar ut ♣6 (tredje högsta), och Öst vinner med ♣A. Öst spelar ♦2, och Syd vinner med esset. Syd tar ♥3, och Nord vinner med kungen. Trumf spelas, och Syd stjäl tre gånger. Försvaret får bara ♣A och ♦K. Hjärtern ger sex stick, spader två, ruter två och klöver ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G22-14": {
+  "bud": [
+   "1S",
+   "Pass",
+   "2H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "6H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H3",
+  "text": "Öst spelar ut ♥3 (trumfutspel, tredje högsta), och Nord vinner med ♥9. Nord spelar ♥2, och Syd vinner med ♥A. Syd tar ♠A, och Nord stjäl en spader. Försvaret får inget stick. Hjärtern ger sex stick, ruter tre, spader två och klöver två. Tretton stick: lillslam går hem med ett överstick."
+ },
+ "G23-34": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1C",
+   "Pass",
+   "1H",
+   "Pass",
+   "2S",
+   "Pass",
+   "3H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D7",
+  "text": "Väst spelar ut ♦7 (tredje högsta), och Nord vinner med esset. Nord spelar ♥K, och Öst vinner med ♥A. Försvaret får också tre spaderstick, fyra stick. Hjärtern ger fyra stick, ruter två, klöver två och spader ett. Nio stick: 3♥ går hem precis."
+ },
+ "G25-7": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2D",
+   "Pass",
+   "3H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DT",
+  "text": "Öst spelar ut ♦10 (högst från sekvens), och Nord vinner med esset. Nord spelar ♥Q, och Öst tar ♥A. Försvaret får också ♣A och ♦K, tre stick. Hjärtern ger fem stick, spader två och klöver två. Nord stjäl två gånger. Tio stick: 3♥ går hem med ett överstick."
+ },
+ "G18-11": {
+  "bud": [
+   "1D",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3D",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5D",
+   "Pass",
+   "6D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SJ",
+  "text": "Öst spelar ut ♠J (högst från kort sekvens), och Väst vinner med kungen och tar ♠A. Försvaret får bara de två sticken. Nord vinner nästa stick med ♣10. Ruter ger fem stick, klöver tre, hjärter två och spader ett. Elva stick: 6♦ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G18-17": {
+  "bud": [
+   "1C",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3C",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "6C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S2",
+  "text": "Öst spelar ut ♠2 (femte högsta), och Väst vinner med esset. Väst spelar ♠3, och Nord vinner med kungen. Syd tar ♣A, och trumfen är klar. Försvaret får ♠A och ♥Q, två stick. Klöver ger sex stick, hjärter två, ruter två och spader ett. Elva stick: 6♣ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G18-37": {
+  "bud": [
+   "Pass",
+   "1C",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H2",
+  "text": "Öst spelar ut ♥2 (femte högsta), och Nord vinner med ♥9. Nord spelar ♣Q, och klöver ger tre stick. Spader ger tre stick, ruter två och hjärter två. Försvaret får ♣A, ♥A och ♦K, tre stick. Tio stick: 3NT går hem med ett överstick."
+ },
+ "G26-7": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2D",
+   "Pass",
+   "2H",
+   "Pass",
+   "3NT",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S4",
+  "text": "Öst spelar ut ♠4 (femte högsta), och Syd vinner med damen. Syd spelar ♦K, och ruter ger tre stick. Försvaret får fyra stick, bland annat ♣K och ♥A. Hjärtern ger fyra stick. Nio stick: 4♥ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G19-17": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CA",
+  "text": "Öst spelar ut ♣A (ess från ess-kung) och fortsätter med ♣K. Syd stjäl nästa klöver med ♠2. Syd tar ♠A, och trumf spelas. Försvaret får bara de två klöverstick. Syd stjäl också två gånger till. Spader ger sju stick, ruter tre och hjärter ett. Elva stick: 4♠ går hem med ett överstick."
+ },
+ "G19-24": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "4S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5S",
+   "Pass",
+   "6S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CK",
+  "text": "Öst spelar ut ♣K (högst från sekvens), och Syd vinner med esset. Syd tar ♠K och ♠Q, och Nord tar ♠A. Trumfen är klar. Försvaret får bara ♦K. Spader ger åtta stick, hjärter två, klöver ett och ruter ett. Tolv stick: lillslam går hem precis."
+ },
+ "G19-31": {
+  "bud": [
+   "Pass",
+   "1C",
+   "Pass",
+   "1D",
+   "Pass",
+   "2D",
+   "Pass",
+   "3D",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S5",
+  "text": "Väst spelar ut ♠5 (tredje högsta), och Öst vinner med esset och tar ♠J. Nord vinner nästa stick med ♥K. Syd tar ♦K. Försvaret får också ♦A och ett stick i slutet, fyra stick. Ruter ger fyra stick, hjärter två, klöver två och spader ett. Nio stick: 3NT går hem precis."
+ },
+ "G20-17": {
+  "bud": [
+   "Pass",
+   "1S",
+   "Pass",
+   "1NT",
+   "Pass",
+   "3S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D6",
+  "text": "Väst spelar ut ♦6 (tredje högsta), och Syd vinner med damen. Syd tar ♠Q och ♠K, och trumfen är klar. Försvaret får ♥9, ♦A och ♥A, tre stick. Syd stjäl två gånger. Spader ger sex stick, klöver tre och ruter ett. Tio stick: 3♠ går hem med ett överstick."
+ },
+ "G20-31": {
+  "bud": [
+   "1D",
+   "Pass",
+   "1H",
+   "Pass",
+   "2D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C2",
+  "text": "Öst spelar ut ♣2 (femte högsta), och Väst vinner med ♣A. Väst spelar hjärter, och Öst tar ♥J. Nord vinner med ♥A. Försvaret får fem stick: ♣A, ♥J, ♦A, ♠A och ett hjärterstick. Ruter ger fem stick, spader två och hjärter ett. Åtta stick: 2♦ går hem precis."
+ },
+ "G21-24": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "2C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C5",
+  "text": "Väst spelar ut ♣5 (trumfutspel, högst från dubbelton), och Syd vinner med kungen. Syd spelar ♥10, och Väst tar ♥K. Väst tar ♠A. Försvaret får fyra stick. Fem stick är stölder. Klöver ger sju stick, ruter ett och spader ett. Nio stick: 2♣ går hem med ett överstick."
+ },
+ "G21-31": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1S",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HQ",
+  "text": "Öst spelar ut ♥Q (högst från sekvens), och Väst vinner med esset. Försvaret tar de fem hjärterstick. Spader ger fem stick, ruter två och klöver ett. Åtta stick: 2NT går hem precis."
+ },
+ "G26-27": {
+  "bud": [
+   "Pass",
+   "1NT",
+   "Pass",
+   "2H",
+   "Pass",
+   "2S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DJ",
+  "text": "Öst spelar ut ♦J (högst från dubbelton), och Nord vinner med damen. Nord spelar ♠J, och Öst tar ♠A. Väst tar ♠Q. Försvaret får också ett klöverstick, tre stick. Syd stjäl två gånger. Ruter ger fem stick, spader fyra och hjärter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G21-37": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1D",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "3C",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S6",
+  "text": "Väst spelar ut ♠6 (tredje högsta), och Syd vinner med damen. Syd spelar ♣A, och klöver ger tre stick. Hjärtern ger fyra stick, ruter ett och spader ett. Försvaret får fyra stick i slutet: ♦K, ♠K, ♠9 och ♠A. Nio stick: 3NT går hem precis."
+ },
+ "G22-31": {
+  "bud": [
+   "1H",
+   "Pass",
+   "2C",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D8",
+  "text": "Väst spelar ut ♦8 (tredje högsta), och Nord vinner med esset. Nord spelar ♣2, och Syd vinner med kungen och damen. Klöver ger fem stick, hjärter tre och ruter ett. Försvaret får fyra stick i slutet: ♠Q, ♦K, ♠A och ♦Q. Nio stick: 3NT går hem precis."
+ },
+ "G24-37": {
+  "bud": [
+   "Pass",
+   "1D",
+   "Pass",
+   "1S",
+   "Pass",
+   "2H",
+   "Pass",
+   "3D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CT",
+  "text": "Väst spelar ut ♣10 (högst från dubbelton), och Syd vinner med esset. Syd spelar ♥2, och Nord stjäl med ♦3. Nord stjäl fem gånger. Försvaret får bara tre stick. Ruter ger sju stick, klöver två och hjärter ett. Tio stick: 3♦ går hem med ett överstick."
+ },
+ "G25-11": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2D",
+   "Pass",
+   "2S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C9",
+  "text": "Väst spelar ut ♣9 (högst i mellansekvensen), och Nord vinner med esset. Nord spelar ♣7, och Syd stjäl med ♠8. Syd stjäl två gånger. Försvaret får ♥K, ♠A, ♣10 och ♣K, fyra stick. Spader ger fyra stick, hjärter två, ruter två och klöver ett. Nio stick: 4♠ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G25-17": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2H",
+   "Pass",
+   "3S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5C",
+   "Pass",
+   "6S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S3",
+  "text": "Öst spelar ut ♠3 (trumfutspel, tredje högsta), och Nord vinner med ♠6. Nord tar ♠A, och trumfen är klar. Försvaret får inget stick. Spader ger fem stick, klöver fyra, ruter två och hjärter två. Tretton stick: lillslam går hem med ett överstick."
+ },
+ "G25-24": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2H",
+   "Pass",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HA",
+  "text": "Öst spelar ut ♥A (ess från ess-kung) och fortsätter med ♥K. Nord vinner nästa stick med ♣A och tar ♠A. Trumf spelas. Försvaret får bara de två hjärterstick. Spader ger fem stick, ruter fem och klöver ett. Elva stick: 4♠ går hem med ett överstick."
+ },
+ "G25-31": {
+  "bud": [
+   "Pass",
+   "1NT",
+   "Pass",
+   "2H",
+   "Pass",
+   "3S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DA",
+  "text": "Väst spelar ut ♦A (ess från ess-kung), och Väst tar sticket. Väst spelar ♣J, och Syd vinner med esset. Syd stjäl tre gånger i dummy. Försvaret får fyra stick: ♦A, ♦K och två stick i slutet. Spader ger sex stick, hjärter två och klöver ett. Nio stick: 3♠ går hem precis."
+ },
+ "G27-4": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2H",
+   "Pass",
+   "2S",
+   "Pass",
+   "3NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S3",
+  "text": "Väst spelar ut ♠3 (trumfutspel, tredje högsta), och Öst vinner med kungen. Öst spelar ruter, och Väst tar ♦A. Försvaret får också ♥A, tre stick. Spader ger fyra stick, ruter två, hjärter två och klöver två. Tio stick: 4♠ går hem precis."
+ },
+ "G27-11": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2H",
+   "Pass",
+   "2S",
+   "Pass",
+   "3NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DT",
+  "text": "Öst spelar ut ♦10 (singel), och Nord vinner med kungen. Nord spelar ♠3, och Syd vinner med ♠10. Trumf spelas, och Öst tar ♠A. Väst tar ♥K, och Väst stjäl ett stick. Ruter ger tre stick, spader fyra, klöver två och hjärter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G27-27": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2D",
+   "Pass",
+   "2H",
+   "Pass",
+   "3NT",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H3",
+  "text": "Väst spelar ut ♥3 (trumfutspel, tredje högsta), och Syd vinner med ♥9. Syd tar ♥A och ♥J, och trumfen är klar. Försvaret får tre ruterstick. Hjärter ger fem stick, spader tre och klöver två. Tio stick: 4♥ går hem precis."
+ },
+ "G27-24": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2D",
+   "Pass",
+   "2H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D3",
+  "text": "Öst spelar ut ♦3 (femte högsta), och Syd vinner med damen. Syd spelar klöver, och Väst tar ♣A. Försvaret får fyra stick. Klöver ger tre stick, ruter två, spader två och hjärter två. Nio stick: 3NT går hem precis."
+ },
+ "G28-17": {
+  "bud": [
+   "Pass",
+   "2D",
+   "Pass",
+   "3D",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S9",
+  "text": "Väst spelar ut ♠9 (högst i mellansekvensen), och Öst tar ♠A. Försvaret får ♠A, ♠K, ♣A och ett hjärterstick, fyra stick. Ruter ger sex stick, hjärter två och spader ett. Nio stick: 3NT går hem precis."
+ },
+ "G29-4": {
+  "bud": [
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DT",
+  "text": "Öst spelar ut ♦10 (högst i mellansekvensen), och Syd vinner med damen. Syd tar ♦A, och Nord stjäl ett ruterstick. Två stick är stölder. Försvaret får ♠A, ♥A och ♣A, tre stick. Spader ger sex stick, ruter två och hjärter två. Tio stick: 4♠ går hem precis."
+ },
+ "G27-34": {
+  "bud": [
+   "Pass",
+   "1NT",
+   "Pass",
+   "2H",
+   "Pass",
+   "2S",
+   "Pass",
+   "2NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S4",
+  "text": "Väst spelar ut ♠4 (trumfutspel, högst från dubbelton), och Syd vinner med ♠K. Syd tar ♠A, och Nord vinner med ♠J. Trumfen är klar. Försvaret får ♥A, ♣Q, ♣A och ♦K, fyra stick. Spader ger fem stick, ruter tre och hjärter ett. Nio stick: 4♠ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G28-1": {
+  "bud": [
+   "Pass",
+   "2H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H5",
+  "text": "Väst spelar ut ♥5 (trumfutspel, högst från dubbelton), och Syd vinner med ♥J. Nord tar ♥K. Försvaret får ♦A, ♣K, ♣A och ♠A, fyra stick. Nord och Syd stjäl fyra gånger. Hjärter ger sju stick och ruter två. Nio stick: 4♥ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G28-7": {
+  "bud": [
+   "Pass",
+   "2H",
+   "Pass",
+   "3H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DA",
+  "text": "Öst spelar ut ♦A (ess från ess-kung) och fortsätter med ♦K. Öst spelar en tredje ruter, och Väst stjäl med ♥4. Väst tar också ♣A och ♣K. Försvaret får fem stick. Hjärter ger sex stick och spader två. Åtta stick: 3♥ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G28-21": {
+  "bud": [
+   "Pass",
+   "2D",
+   "Pass",
+   "3D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C9",
+  "text": "Öst spelar ut ♣9 (högst i mellansekvensen), och Väst tar ♣K. Väst spelar ♥J, och Syd vinner med ♥K. Syd tar ♠A och ♠J, och Nord stjäl med ♦J. Försvaret får fyra stick, bland annat ♣K och ♥A. Ruter ger sex stick, spader två och hjärter ett. Nio stick: 3♦ går hem precis."
+ },
+ "G29-11": {
+  "bud": [
+   "Pass",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HA",
+  "text": "Väst spelar ut ♥A (ess från ess-kung) och fortsätter med ♥K. Syd stjäl tredje hjärterrundan. Syd drar trumf, och Nord vinner ett stick med ♠Q. Försvaret får bara ♣K, tre stick. Spader ger sju stick, ruter två och klöver ett. Tio stick: 4♠ går hem precis."
+ },
+ "G28-34": {
+  "bud": [
+   "2H",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D4",
+  "text": "Öst spelar ut ♦4 (femte högsta), och Nord vinner med ♦K. Nord spelar klöver, och klöver ger sex stick. Hjärter ger ett stick, spader två och ruter ett. Försvaret får tre stick: ♦A, ♦Q och ♥K. Tio stick: 3NT går hem med ett överstick."
+ },
+ "G29-14": {
+  "bud": [
+   "Pass",
+   "3C",
+   "Pass",
+   "5C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C8",
+  "text": "Väst spelar ut ♣8 (trumfutspel, högst från dubbelton), och Öst tar ♣A. Öst spelar ♠4, och Väst tar ♠A. Försvaret får bara två stick. Klöver ger sex stick, ruter tre, hjärter ett och spader ett. Elva stick: 5♣ går hem precis."
+ },
+ "G29-21": {
+  "bud": [
+   "3H",
+   "Pass",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DA",
+  "text": "Väst spelar ut ♦A (ess från ess-kung) och fortsätter med ♦K. Väst byter till hjärter, och Nord vinner med ♥K. Syd tar ♣A. Försvaret får ♠Q som tredje stick. Spader ger sex stick, klöver tre och hjärter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G31-17": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1D",
+   "Pass",
+   "1S",
+   "Pass",
+   "2H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D3",
+  "text": "Väst spelar ut ♦3 (femte högsta), och Nord vinner med damen. Syd spelar klöver, och klöver ger fem stick. Spader ger två stick och ruter två. Försvaret får fyra stick: ♥Q, ♥A, ♠10 och ♦A. Nio stick: 3NT går hem precis."
+ },
+ "G30-7": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1D",
+   "Pass",
+   "2C",
+   "Pass",
+   "3C",
+   "Pass",
+   "3H",
+   "Pass",
+   "3S",
+   "Pass",
+   "5C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SA",
+  "text": "Väst spelar ut ♠A (ess från ess-kung), och Väst fortsätter med ♥7. Öst tar ♥A. Väst tar också ♦K. Försvaret får tre stick. Klöver ger fyra stick, ruter fyra och hjärter två. Tio stick: 5♣ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G30-21": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1D",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S9",
+  "text": "Öst spelar ut ♠9 (högst i mellansekvensen), och Väst tar ♠K. Väst spelar ♠5, och Öst tar ♠A. Öst spelar ♠4, och Nord vinner med ♠Q. Försvaret får ♦A som tredje stick. Klöver ger fem stick, hjärter två, ruter två och spader ett. Tio stick: 3NT går hem med ett överstick."
+ },
+ "G30-34": {
+  "bud": [
+   "1H",
+   "Pass",
+   "2D",
+   "Pass",
+   "3D",
+   "Pass",
+   "3S",
+   "Pass",
+   "5D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CA",
+  "text": "Öst spelar ut ♣A (esset, och man spelar inte ut under esset mot trumf), och Väst tar ♣K. Försvaret får bara två stick. Ruter ger sex stick, hjärter fyra och spader ett. Elva stick: 5♦ går hem precis."
+ },
+ "G31-27": {
+  "bud": [
+   "1H",
+   "Pass",
+   "2D",
+   "Pass",
+   "2S",
+   "Pass",
+   "3C",
+   "Pass",
+   "3H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SJ",
+  "text": "Öst spelar ut ♠J (högst från kort sekvens), och Nord vinner med ♠K. Nord spelar hjärter, och Syd tar ♥K. Nord stjäl tre gånger. Försvaret får bara två stick. Hjärter ger sju stick, spader tre och ruter ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G31-34": {
+  "bud": [
+   "Pass",
+   "1H",
+   "Pass",
+   "2D",
+   "Pass",
+   "2S",
+   "Pass",
+   "3C",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CJ",
+  "text": "Väst spelar ut ♣J (högst från sekvens), och Öst tar ♣K. Öst tar också ♣A. Försvaret får bara två stick. Syd stjäl två gånger. Hjärter ger sex stick, ruter fyra och spader ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G32-27": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1D",
+   "Pass",
+   "1H",
+   "Pass",
+   "3D",
+   "Pass",
+   "3S",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CK",
+  "text": "Väst spelar ut ♣K (högst från kort sekvens), och Syd tar ♣A. Syd spelar hjärter, och Nord vinner med ♥A. Försvaret får ♦A och ♣Q, två stick. Hjärter ger fem stick, ruter fyra, spader ett och klöver ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G33-1": {
+  "bud": [
+   "Pass",
+   "1NT",
+   "Pass",
+   "4NT",
+   "Pass",
+   "6NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CJ",
+  "text": "Öst spelar ut ♣J (högst från sekvens), och Nord vinner med ♣Q. Nord tar ♦A och ♦10. Syd tar ♣A. Försvaret får bara ♥A. Klöver ger fyra stick, ruter fyra, hjärter tre och spader ett. Tolv stick: 6NT går hem precis."
+ },
+ "G33-7": {
+  "bud": [
+   "Pass",
+   "2NT",
+   "Pass",
+   "4NT",
+   "Pass",
+   "6NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S7",
+  "text": "Öst spelar ut ♠7 (tredje högsta), och Syd vinner med ♠9. Syd tar ♦Q, och Nord tar ♣Q. Försvaret får bara ♥A. Klöver ger fyra stick, spader tre, ruter tre och hjärter två. Tolv stick: 6NT går hem precis."
+ },
+ "G33-14": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "2NT",
+   "Pass",
+   "4NT",
+   "Pass",
+   "6NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HQ",
+  "text": "Öst spelar ut ♥Q (högst från sekvens), och Nord vinner med ♥A. Nord tar ♣A. Försvaret får inget stick. Klöver ger fem stick, spader fyra, hjärter två och ruter två. Tretton stick: 6NT går hem med ett överstick."
+ },
+ "G33-21": {
+  "bud": [
+   "Pass",
+   "1NT",
+   "Pass",
+   "4NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H9",
+  "text": "Öst spelar ut ♥9 (högst i mellansekvensen), och Nord vinner med ♥J. Nord spelar spader, och Syd tar ♠K. Försvaret får ♦Q och ♦A, två stick. Spader ger fyra stick, hjärter tre, klöver tre och ruter ett. Elva stick: 4NT går hem med ett överstick."
+ },
+ "G33-27": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "2NT",
+   "Pass",
+   "4NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S6",
+  "text": "Väst spelar ut ♠6 (tredje högsta), och Nord vinner med ♠K. Syd tar ♣K och ♥Q i de första sticken. Försvaret får ♦K och ♠A, två stick. Spader ger tre stick, klöver tre, hjärter tre och ruter två. Elva stick: 4NT går hem med ett överstick."
+ },
+ "G34-1": {
+  "bud": [
+   "1S",
+   "Pass",
+   "3S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5C",
+   "Pass",
+   "5S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D2",
+  "text": "Väst spelar ut ♦2 (tredje högsta), och Syd vinner med ♦10. Syd spelar ♠3, och Nord vinner med damen. Syd stjäl två gånger. Försvaret får ♥A och ♥K, två stick. Spader ger sex stick, ruter fyra och klöver ett. Elva stick: 5♠ går hem precis."
+ },
+ "G34-7": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1S",
+   "Pass",
+   "3S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5D",
+   "Pass",
+   "5S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C4",
+  "text": "Öst spelar ut ♣4 (femte högsta), och Syd vinner med ♣A. Syd spelar ♠J, och Öst tar ♠K. Väst tar ♦A. Försvaret får två stick. Spader ger fem stick, hjärter fyra, ruter ett och klöver ett. Elva stick: 5♠ går hem precis."
+ },
+ "G34-14": {
+  "bud": [
+   "Pass",
+   "1C",
+   "Pass",
+   "1S",
+   "Pass",
+   "4S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "5S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D6",
+  "text": "Väst spelar ut ♦6 (singel), och Nord vinner med damen. Nord spelar ♠4, och Öst tar ♠A. Öst spelar ruter, och Väst stjäl med ♠8. Väst tar också ♠K. Försvaret får tre stick. Klöver ger tre stick, ruter tre, spader tre och hjärter ett. Tio stick: 5♠ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G34-21": {
+  "bud": [
+   "1S",
+   "Pass",
+   "2H",
+   "Pass",
+   "4H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S4",
+  "text": "Öst spelar ut ♠4 (singel), och Syd vinner med damen. Syd spelar hjärter, och trumfen dras. Försvaret får tre stick, bland annat ♣A och ♦A. Hjärter ger fem stick, spader tre, ruter ett och klöver ett. Tio stick: 5♥ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G34-27": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1H",
+   "Pass",
+   "3H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5D",
+   "Pass",
+   "5H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S3",
+  "text": "Väst spelar ut ♠3 (tredje högsta), och Öst tar ♠K. Öst spelar ♦8, och Väst tar ♦A. Försvaret får också ♥Q, tre stick. Fyra stick är stölder. Hjärter ger sex stick, klöver tre och ruter ett. Tio stick: 5♥ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G34-34": {
+  "bud": [
+   "Pass",
+   "1D",
+   "Pass",
+   "1S",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2H",
+   "Pass",
+   "3H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5C",
+   "Pass",
+   "5H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D5",
+  "text": "Öst spelar ut ♦5 (singel), och Syd vinner med ♦9. Syd spelar ♠J och tar sticket. Försvaret får ♥K och en stöld, två stick. Spader ger fem stick, hjärter fyra och ruter två. Elva stick: 5♥ går hem precis."
+ },
+ "G35-1": {
+  "bud": [
+   "1D",
+   "Pass",
+   "1S",
+   "Pass",
+   "4S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5S",
+   "Pass",
+   "7S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H2",
+  "text": "Öst spelar ut ♥2 (femte högsta), och Nord vinner med ♥J. Nord spelar ♠2, och Syd tar ♠K. Nord tar ♦A. Försvaret får inget stick. Spader ger sex stick, ruter fyra, hjärter två och klöver ett. Tretton stick: 7♠ går hem."
+ },
+ "G35-7": {
+  "bud": [
+   "Pass",
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "2D",
+   "Pass",
+   "7S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "ST",
+  "text": "Väst spelar ut ♠10 (trumfutspel, högst från dubbelton), och Nord vinner med damen. Nord tar ♥Q, och Syd tar ♦A. Försvaret får inget stick. Spader ger sex stick, hjärter tre, ruter två och klöver två. Tretton stick: 7♠ går hem."
+ },
+ "G35-14": {
+  "bud": [
+   "1S",
+   "Pass",
+   "2D",
+   "Pass",
+   "3D",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "7D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CQ",
+  "text": "Väst spelar ut ♣Q (högst från sekvens), och Syd vinner med ♣K. Syd drar trumf, och Öst saknar ruter. Försvaret får inget stick. Ruter ger sex stick, spader fyra, klöver två och hjärter ett. Tretton stick: 7♦ går hem."
+ },
+ "G35-21": {
+  "bud": [
+   "1D",
+   "Pass",
+   "1H",
+   "Pass",
+   "1NT",
+   "Pass",
+   "7H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C6",
+  "text": "Väst spelar ut ♣6 (singel), och Syd vinner med ♣10. Syd tar ♦K, och Nord tar ♠A. Försvaret får inget stick. Hjärter ger sex stick, klöver fem, ruter ett och spader ett. Tretton stick: 7♥ går hem."
+ },
+ "G35-27": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2H",
+   "Pass",
+   "3S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5S",
+   "Pass",
+   "7S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CJ",
+  "text": "Väst spelar ut ♣J (högst från kort sekvens), och Nord vinner med ♣Q. Nord spelar ♠4, och Syd tar ♠A. Öst saknar spader. Försvaret får inget stick. Spader ger sex stick, klöver fyra och hjärter tre. Tretton stick: 7♠ går hem."
+ },
+ "G35-34": {
+  "bud": [
+   "Pass",
+   "1H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "7H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HT",
+  "text": "Väst spelar ut ♥10 (trumfutspel, högst från dubbelton), och Nord vinner med ♥K. Nord tar ♥A, och trumfen är klar. Syd tar ♣A och ♣K. Försvaret får inget stick. Hjärter ger fem stick, klöver fyra, spader två och ruter två. Tretton stick: 7♥ går hem."
+ },
+ "G36-1": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1H",
+   "2S",
+   "2NT",
+   "3S",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DJ",
+  "text": "Väst spelar ut ♦J (högst från kort sekvens), och Nord vinner med ♦K. Nord spelar ♥4, och Syd tar ♥J. Syd tar också ♥A. Försvaret får bara ♣A och ♦Q, två stick. Hjärter ger fem stick, ruter tre, klöver två och spader ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G36-21": {
+  "bud": [
+   "1S",
+   "2C",
+   "2NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HA",
+  "text": "Öst spelar ut ♥A (ess från ess-kung) och fortsätter med ♣A och ♥K. Försvaret får tre stick. Spader ger sex stick, ruter två, hjärter ett och klöver ett. Tio stick: 4♠ går hem precis."
+ },
+ "G36-34": {
+  "bud": [
+   "Pass",
+   "1D",
+   "3C",
+   "4C",
+   "Pass",
+   "5D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S7",
+  "text": "Väst spelar ut ♠7 (högst från dubbelton), och Nord vinner med ♠10. Nord spelar ♣7, och Syd stjäl med ♦4. Syd stjäl två gånger. Försvaret får ♦A och ♥K, två stick. Ruter ger sex stick, spader tre och hjärter två. Elva stick: 5♦ går hem precis."
+ },
+ "G37-1": {
+  "bud": [
+   "Pass",
+   "1S",
+   "2H",
+   "2S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CQ",
+  "text": "Öst spelar ut ♣Q (högst från kort sekvens), och Väst tar ♣K. Väst spelar ♥8, och Öst tar ♥Q och ♥A. Öst spelar ♥4, och Väst stjäl med ♠9. Försvaret får fyra stick. Spader ger sju stick och ruter två. Nio stick: 2♠ går hem med ett överstick."
+ },
+ "G37-21": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1S",
+   "2D",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DA",
+  "text": "Väst spelar ut ♦A (ess från ess-kung) och fortsätter med ♦K. Syd stjäl med ♠3. Försvaret får ♦A, ♣A och ♣Q, tre stick. Tre stick är stölder. Spader ger sex stick, hjärter tre och ruter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G32-11": {
+  "bud": [
+   "1D",
+   "Pass",
+   "1H",
+   "Pass",
+   "2C",
+   "Pass",
+   "2D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "ST",
+  "text": "Väst spelar ut ♠10 (högst i mellansekvensen), och Väst tar sticket. Nord tar ♥K och ♥A. Försvaret får sex stick, bland annat ♣A. Ruter ger fyra stick, hjärter två och klöver ett. Sju stick: 2♦ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G32-17": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SA",
+  "text": "Öst spelar ut ♠A (ess från ess-kung), och Öst fortsätter med ♥4. Nord vinner med ♥A. Försvaret får ♠A, ♠Q, ♣K och ett klöverstick, fyra stick. Hjärter ger fem stick, ruter tre och klöver ett. Nio stick: 2♥ går hem med ett överstick."
+ },
+ "G32-24": {
+  "bud": [
+   "1D",
+   "Pass",
+   "1S",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2D",
+   "Pass",
+   "2S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C3",
+  "text": "Öst spelar ut ♣3 (tredje högsta), och Nord vinner med ♣K. Nord spelar ♠J, och Väst tar ♠A. Väst spelar ♥Q, och Öst tar ♥A. Försvaret får fyra stick. Klöver ger fem stick, spader tre och hjärter ett. Nio stick: 2♠ går hem med ett överstick."
+ },
+ "G37-34": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1H",
+   "2D",
+   "3H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C9",
+  "text": "Öst spelar ut ♣9 (högst i mellansekvensen), och Nord vinner med ♣J. Nord spelar ♥3, och Syd tar ♥A. Försvaret får fyra stick: ♠A, ♦A, ♠Q och ♠K. Hjärter ger fem stick, ruter två, klöver ett och spader ett. Nio stick: 3♥ går hem precis."
+ },
+ "G38-7": {
+  "bud": [
+   "1D",
+   "Double",
+   "Redouble",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D6",
+  "text": "Öst spelar ut ♦6 (trumfutspel, högst från dubbelton), och Väst tar ♦A. Väst spelar ♠3, och Öst tar ♠A. Försvaret får fem stick. Två stick är stölder. Ruter ger fyra stick, hjärter tre och spader ett. Åtta stick: 1♦ går hem med ett överstick."
+ },
+ "G38-21": {
+  "bud": [
+   "1S",
+   "Double",
+   "Redouble",
+   "2H",
+   "Pass",
+   "3H",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CA",
+  "text": "Väst spelar ut ♣A (ess från ess-kung) och fortsätter med ♣K. Öst tar ♥A. Försvaret får tre stick. Spader ger sex stick, klöver två, ruter ett och hjärter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G33-4": {
+  "bud": [
+   "Pass",
+   "1NT",
+   "Pass",
+   "4NT",
+   "Pass",
+   "6NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HJ",
+  "text": "Öst spelar ut ♥J (högst från kort sekvens), och Syd vinner med ♥K. Syd tar ♦A, och Nord tar ♣A. Försvaret får bara ett stick, ♣J. Hjärter ger två stick, ruter fyra, klöver tre och spader tre. Tolv stick: 6NT går hem precis."
+ },
+ "G33-17": {
+  "bud": [
+   "Pass",
+   "1NT",
+   "Pass",
+   "4NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S4",
+  "text": "Väst spelar ut ♠4 (tredje högsta), och Nord vinner med ♠Q. Nord spelar ♦4, och Syd tar ♦A. Nord tar ♦J och ♠A. Försvaret får bara två stick, ♥A och ett hjärterstick på slutet. Spader ger tre stick, ruter fem och klöver tre. Elva stick: 4NT går hem med ett överstick."
+ },
+ "G34-4": {
+  "bud": [
+   "Pass",
+   "1S",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D4",
+  "text": "Väst spelar ut ♦4 (tredje högsta), och Syd vinner med ♦A. Syd spelar ♠2, och Väst tar ♠K. Syd tar ♣A. Försvaret får bara ett stick. Spader ger fem stick, ruter tre, klöver tre och hjärter ett. Tolv stick: 5♠ går hem med ett överstick."
+ },
+ "G34-17": {
+  "bud": [
+   "Pass",
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "2S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5D",
+   "Pass",
+   "5S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D2",
+  "text": "Väst spelar ut ♦2 (singel), och Syd vinner med ♦Q. Syd spelar ♥7, och Nord vinner med damen. Öst tar ♠A. Väst stjäl en ruter med ♠5 och tar också ♠Q. Försvaret får tre stick. Spader ger fyra stick, ruter två, hjärter två och klöver två. Tio stick: 5♠ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G34-24": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1C",
+   "Pass",
+   "1H",
+   "Pass",
+   "4H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S4",
+  "text": "Väst spelar ut ♠4 (femte högsta), och Syd vinner med ♠Q. Syd spelar ♦2, och Nord tar ♦A. Nord tar ♠K. Nord spelar ♠A, och Öst stjäl med ♥J. Försvaret får bara två stick, ♥J och ♥K. Hjärter ger åtta stick, spader två och ruter ett. Elva stick: 5♥ går hem precis."
+ },
+ "G34-37": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1H",
+   "Pass",
+   "3H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S7",
+  "text": "Väst spelar ut ♠7 (tredje högsta), och Öst tar ♠A. Öst spelar ♠J, och Syd stjäl med ♥5. Väst tar ♦A. Försvaret får bara två stick. Tre stick är stölder. Hjärter ger sex stick, klöver fyra och spader ett. Elva stick: 5♥ går hem precis."
+ },
+ "G35-4": {
+  "bud": [
+   "Pass",
+   "2NT",
+   "Pass",
+   "3H",
+   "Pass",
+   "3S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "7S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D7",
+  "text": "Väst spelar ut ♦7 (singel), och Nord vinner med ♦9. Nord spelar ♠2, och Syd tar ♠Q. Syd tar också ♠J. Försvaret får inget stick. Spader ger sju stick, ruter tre och klöver tre. Tretton stick: 7♠ går hem."
+ },
+ "G39-14": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1H",
+   "1NT",
+   "2H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D7",
+  "text": "Öst spelar ut ♦7 (tredje högsta), och Väst tar ♦A. Väst spelar ♥8, och Öst tar ♥K. Försvaret får fem stick: ♦A, ♥K, ♠A, ♦J och ♣A. Hjärter ger sex stick, klöver ett och spader ett. Åtta stick: 2♥ går hem precis."
+ },
+ "G35-11": {
+  "bud": [
+   "1D",
+   "Pass",
+   "1H",
+   "Pass",
+   "4H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "7H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H9",
+  "text": "Väst spelar ut ♥9 (trumfutspel, högst från dubbelton), och Nord vinner med ♥A. Syd tar nästa hjärterstick, och trumfen är klar. Tre stick är stölder. Försvaret får inget stick. Hjärter ger sex stick, ruter fyra och spader tre. Tretton stick: 7♥ går hem."
+ },
+ "G35-17": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "7S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C6",
+  "text": "Öst spelar ut ♣6 (tredje högsta), och Nord vinner med ♣K. Nord spelar ♠3, och Syd tar ♠A. Syd tar också ♠Q. Försvaret får inget stick. Ruter ger fem stick, spader fyra, hjärter tre och klöver ett. Tretton stick: 7♠ går hem."
+ },
+ "G35-24": {
+  "bud": [
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "4S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "7S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S9",
+  "text": "Väst spelar ut ♠9 (trumfutspel, högst från dubbelton), och Nord vinner med damen. Syd drar trumf. Två stick är stölder. Försvaret får inget stick. Spader ger sex stick, klöver tre, ruter tre och hjärter ett. Tretton stick: 7♠ går hem."
+ },
+ "G35-31": {
+  "bud": [
+   "Pass",
+   "2NT",
+   "Pass",
+   "3C",
+   "Pass",
+   "3S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5C",
+   "Pass",
+   "7S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DT",
+  "text": "Öst spelar ut ♦10 (singel), och Nord vinner med ♦K. Nord spelar ♠3, och Syd tar ♠Q. Väst saknar spader. Försvaret får inget stick. Spader ger fem stick, hjärter fem, ruter två och klöver ett. Tretton stick: 7♠ går hem."
+ },
+ "G35-37": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1H",
+   "Pass",
+   "2C",
+   "Pass",
+   "7NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "ST",
+  "text": "Öst spelar ut ♠10 (högsta kortet), och Nord vinner med damen. Nord tar ♣A. Nord tar också ♦K. Försvaret får inget stick. Klöver ger sex stick, spader tre, ruter två och hjärter två. Tretton stick: 7NT går hem."
+ },
+ "G36-4": {
+  "bud": [
+   "Pass",
+   "1H",
+   "1S",
+   "2NT",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SA",
+  "text": "Öst spelar ut ♠A (ess från ess-kung) och fortsätter med ♠K. Väst tar ♣Q. Försvaret får tre stick. Tre stick är stölder. Hjärter ger sex stick, klöver två och ruter två. Tio stick: 4♥ går hem precis."
+ },
+ "G36-17": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1S",
+   "2D",
+   "2NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CJ",
+  "text": "Öst spelar ut ♣J (högst från dubbelton), och Nord vinner med ♣Q. Nord spelar ♠2, och Syd tar ♠Q. Öst tar ♠A, ♦A och ♥A. Försvaret får tre stick. Spader ger fyra stick, klöver tre, hjärter två och ruter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G36-24": {
+  "bud": [
+   "1H",
+   "1S",
+   "2NT",
+   "Pass",
+   "3S",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SK",
+  "text": "Väst spelar ut ♠K (högst från kort sekvens), och Väst tar sticket. Väst spelar ♦9, och Öst tar ♦K. Försvaret får bara två stick. Syd stjäl en spader. Hjärter ger åtta stick, ruter två och spader ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G36-31": {
+  "bud": [
+   "1S",
+   "2D",
+   "2NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DQ",
+  "text": "Väst spelar ut ♦Q (högst från sekvens), och Nord vinner med ♦A. Nord spelar ♥8, och Väst tar ♥A. Försvaret får bara två stick, ♥A och ♣A. Hjärter ger fem stick, spader fem och ruter ett. Elva stick: 4♠ går hem med ett överstick."
+ },
+ "G40-34": {
+  "bud": [
+   "Pass",
+   "1C",
+   "1D",
+   "Double",
+   "Pass",
+   "2C",
+   "Pass",
+   "3C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DA",
+  "text": "Väst spelar ut ♦A (ess från ess-kung) och fortsätter med ♦K och ♦Q. Väst spelar ♥5, och Syd vinner med ♥A. Försvaret får fyra stick: tre ruterstick och ♣A. Klöver ger fyra stick, spader tre och hjärter två. Nio stick: 3♣ går hem precis."
+ },
+ "G41-14": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C2",
+  "text": "Öst spelar ut ♣2 (femte högsta), och Syd vinner med ♣J. Syd spelar ♥2, och Nord vinner med ♥Q. Nord tar ♦K och ♥K. Försvaret får fyra stick, bland annat ♣A, ♠Q och ♠K. Klöver ger två stick, hjärter fyra och ruter tre. Nio stick: 3NT går hem precis."
+ },
+ "G41-21": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D5",
+  "text": "Väst spelar ut ♦5 (tredje högsta), och Syd vinner med ♦A. Syd spelar ♠6, och Väst tar ♠A. Väst tar också ♣A. Försvaret får bara två stick. Spader ger fyra stick, hjärter tre, ruter två och klöver två. Elva stick: 4♠ går hem med ett överstick."
+ },
+ "G41-34": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2D",
+   "Pass",
+   "3H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CJ",
+  "text": "Öst spelar ut ♣J (högst från sekvens), och Syd vinner med ♣A. Syd spelar ♣3, och Nord stjäl med ♥3. Nord tar ♠Q. Försvaret får bara två stick, ♥K och ett i slutspelet. Två stick är stölder. Klöver ger tre stick, hjärter fyra, spader tre och ruter ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G36-37": {
+  "bud": [
+   "Pass",
+   "1H",
+   "2D",
+   "2NT",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CA",
+  "text": "Öst spelar ut ♣A (ess från ess-kung) och fortsätter med ♦K. Nord vinner med ♦A. Nord tar ♥Q och ♥A. Försvaret får bara ♣A och ♦Q, två stick. Två stick är stölder. Hjärter ger fem stick, spader fem och ruter ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G37-4": {
+  "bud": [
+   "1H",
+   "Double",
+   "2H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DA",
+  "text": "Öst spelar ut ♦A (ess från ess-kung) och byter till ♥4. Nord vinner med ♥J. Öst tar ♠A och två klöverstick. Försvaret får fyra stick. Tre stick är stölder. Hjärter ger sju stick, spader ett och klöver ett. Nio stick: 4♥ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G37-11": {
+  "bud": [
+   "1C",
+   "1D",
+   "2C",
+   "2D",
+   "3C",
+   "3D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CT",
+  "text": "Syd spelar ut ♣10 (högst från sekvens), och Öst stjäl med ♦7. Syd tar ♠A, och Nord tar ♠K. Syd tar också ♥K. Försvaret får tre stick. Fyra stick är stölder. Ruter ger sju stick och hjärter tre. Tio stick: 3♦ går hem med ett överstick."
+ },
+ "G37-37": {
+  "bud": [
+   "1D",
+   "Double",
+   "2D",
+   "Pass",
+   "3D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CA",
+  "text": "Väst spelar ut ♣A (ess från ess-kung) och fortsätter med ♣K. Syd stjäl med ♦2. Väst saknar ruter. Försvaret får ♣A, ♠K och ♥K, tre stick. Fyra stick är stölder. Ruter ger sju stick, hjärter två och spader ett. Tio stick: 3♦ går hem med ett överstick."
+ },
+ "G38-24": {
+  "bud": [
+   "1S",
+   "Double",
+   "Redouble",
+   "2H",
+   "2S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HA",
+  "text": "Öst spelar ut ♥A (ess från ess-kung) och fortsätter med ♣A. Syd tar ♦A och ♠A. Försvaret får bara två stick. Spader ger sju stick och ruter fyra. Elva stick: 4♠ går hem med ett överstick."
+ },
+ "G38-37": {
+  "bud": [
+   "Pass",
+   "1H",
+   "Double",
+   "Redouble",
+   "1S",
+   "Pass",
+   "1NT",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S3",
+  "text": "Väst spelar ut ♠3 (tredje högsta), och Nord vinner med ♠A. Nord spelar ♥5, och Syd tar ♥K. Väst tar ♥A. Försvaret får tre stick: ♥A, ♦Q och ♣Q. Hjärter ger fem stick, spader två, klöver två och ruter ett. Tio stick: 4♥ går hem precis."
+ },
+ "G39-4": {
+  "bud": [
+   "1S",
+   "1NT",
+   "2H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D4",
+  "text": "Väst spelar ut ♦4 (tredje högsta), och Syd vinner med ♦A. Syd spelar ♥4, och Nord tar ♥A. Försvaret får fyra stick: ♠K, ♣A, ♥K och ♠A. Hjärter ger fem stick, ruter tre och klöver ett. Nio stick: 2♥ går hem med ett överstick."
+ },
+ "G39-11": {
+  "bud": [
+   "Pass",
+   "1D",
+   "1NT",
+   "2S",
+   "Pass",
+   "2NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HT",
+  "text": "Öst spelar ut ♥10 (högst från sekvens), och Väst tar ♥A. Väst spelar ♥J, och Syd tar ♥K. Nord stjäl tredje hjärterrundan. Väst tar ♠A. Försvaret får tre stick: ♥A, ♠A och ♦K. Spader ger sex stick, klöver två, hjärter ett och ruter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G39-17": {
+  "bud": [
+   "Pass",
+   "1S",
+   "1NT",
+   "2H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D2",
+  "text": "Öst spelar ut ♦2 (singel), och Nord vinner med ♦A. Nord spelar ♣J, och Syd tar ♣K och ♣A. Nord stjäl tredje klöverrundan. Försvaret får tre stick: ♥A, ♦K och ett till. Hjärter ger fem stick, ruter tre och klöver två. Tio stick: 2♥ går hem med två överstick."
+ },
+ "G39-31": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1S",
+   "1NT",
+   "2S",
+   "Pass",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HK",
+  "text": "Öst spelar ut ♥K (högst från kort sekvens), och Nord vinner med ♥A. Nord spelar ♣3, och Syd tar ♣A. Nord tar ♠A och ♦A. Försvaret får tre stick: ♠K, ♥Q och ♦Q. Spader ger fyra stick, ruter tre, hjärter två och klöver ett. Tio stick: 4♠ går hem precis."
+ },
+ "G40-24": {
+  "bud": [
+   "Pass",
+   "1D",
+   "1S",
+   "Double",
+   "Pass",
+   "2C",
+   "Pass",
+   "3D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SA",
+  "text": "Väst spelar ut ♠A (ess från ess-kung) och byter till ♥7. Nord vinner med ♥J. Nord tar ♦K. Försvaret får tre stick: ♠A, ♦Q och ♣A. Två stick är stölder. Hjärter ger fyra stick, ruter fem och klöver ett. Tio stick: 3♦ går hem med ett överstick."
+ },
+ "G41-4": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S4",
+  "text": "Väst spelar ut ♠4 (femte högsta), och Öst tar ♠K och ♠A. Väst tar ♣K. Försvaret får tre stick. Syd stjäl fjärde spaderrundan med ♥6. Hjärter ger fem stick, ruter fyra och klöver ett. Tio stick: 4♥ går hem precis."
+ },
+ "G41-11": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "3H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H7",
+  "text": "Väst spelar ut ♥7 (trumfutspel, högst från dubbelton), och Öst tar ♥A. Öst spelar ♣5, och Väst tar ♣Q. Försvaret får fyra stick, bland annat ♠K i slutet. Två stick är stölder. Hjärter ger fyra stick, ruter två, spader två och klöver ett. Nio stick: 4♥ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G27-39": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2D",
+   "Pass",
+   "2H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CT",
+  "text": "Öst spelar ut ♣10 (högst från sekvens), och Syd vinner med ♣K. Syd spelar ♥2, och Nord tar ♥A. Försvaret får fyra stick: tre i spader och ♦A. Hjärter ger sex stick, klöver två och ruter ett. Nio stick: 3♥ går hem precis."
+ },
+ "G24-10": {
+  "bud": [
+   "Pass",
+   "1C",
+   "Pass",
+   "1S",
+   "Pass",
+   "2D",
+   "Pass",
+   "3C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C7",
+  "text": "Väst spelar ut ♣7 (trumfutspel, högst från dubbelton), och Nord vinner med ♣J. Nord tar ♣K. Försvaret får fyra stick: ♦K, ♥A, ♥K och ♠K. Klöver ger fem stick, ruter tre och spader ett. Nio stick: 3♣ går hem precis."
+ },
+ "G41-40": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "3S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DQ",
+  "text": "Väst spelar ut ♦Q (högst från kort sekvens), och Öst tar ♦A. Öst spelar klöver, och Öst tar ♣K. Väst tar ett klöverstick till. Syd stjäl fjärde klöverrundan. Försvaret får tre stick. Spader ger fem stick, hjärter fyra och ruter ett. Tio stick: 3♠ går hem med ett överstick."
+ },
+ "G37-29": {
+  "bud": [
+   "1H",
+   "1NT",
+   "2H",
+   "Pass",
+   "3H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SA",
+  "text": "Öst spelar ut ♠A (ess från ess-kung) och fortsätter med ♠K. Syd vinner tredje spaderrundan med damen. Nord tar ♥A. Öst tar ♥K. Försvaret får tre stick. Tre stick är stölder. Hjärter ger sex stick, klöver tre och spader ett. Tio stick: 4♥ går hem precis."
+ },
+ "G21-13": {
+  "bud": [
+   "1S",
+   "Pass",
+   "2C",
+   "Pass",
+   "2D",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HA",
+  "text": "Väst spelar ut ♥A (esset, och man spelar inte ut under esset mot trumf), och Väst fortsätter med ♥5. Nord vinner med ♥J. Nord tar ♣A, och Syd tar ♠K. Försvaret får tre stick: ♥A, ♦Q och ♦K. Spader ger fem stick, hjärter två, ruter två och klöver ett. Tio stick: 4♠ går hem precis."
+ },
+ "G39-33": {
+  "bud": [
+   "1C",
+   "1NT",
+   "2S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DJ",
+  "text": "Öst spelar ut ♦J (högst från sekvens), och Väst tar ♦A. Väst spelar ♦6, och Nord vinner med ♦Q. Syd tar ♥K och ♥A. Försvaret får tre stick: ♦A, ♣A och ♠A. Tre stick är stölder. Spader ger fem stick, hjärter två, klöver två och ruter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G30-29": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1S",
+   "Pass",
+   "2D",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3D",
+   "Pass",
+   "3H",
+   "Pass",
+   "4D",
+   "Pass",
+   "5D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C6",
+  "text": "Öst spelar ut ♣6 (tredje högsta), och Syd vinner med ♣J. Syd tar ♣K. Väst tar ♦A och ♥A. Försvaret får bara två stick. Tre stick är stölder. Ruter ger sex stick, klöver tre, hjärter ett och spader ett. Elva stick: 5♦ går hem precis."
+ },
+ "G37-20": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1S",
+   "2C",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HA",
+  "text": "Öst spelar ut ♥A (ess från ess-kung) och fortsätter med ♥K. Nord tar ♣A, och Syd tar ♠A. Öst tar två ruterstick, ♦J och ♦A. Försvaret får fyra stick. Tre stick är stölder. Spader ger sju stick, klöver ett och hjärter ett. Nio stick: 4♠ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G32-32": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1C",
+   "Pass",
+   "1D",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CT",
+  "text": "Väst spelar ut ♣10 (trumfutspel, högst från dubbelton), och Nord vinner med ♣J. Nord spelar ♠2, och Syd vinner med ♠A. Nord stjäl tredje spaderrundan. Försvaret får fyra stick: ♦Q, ♥A, ♥J och ett till. Tre stick är stölder. Klöver ger sju stick, spader ett och ruter ett. Nio stick: 2♣ går hem med ett överstick."
+ },
+ "G18-35": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1D",
+   "Pass",
+   "3D",
+   "Pass",
+   "3H",
+   "Pass",
+   "4D",
+   "Pass",
+   "5D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S6",
+  "text": "Väst spelar ut ♠6 (tredje högsta), och Öst tar ♠A. Öst spelar ♠4, och Syd vinner med damen. Syd tar ♦K. Försvaret får bara ♠A och ♥A, två stick. Ruter ger fem stick, klöver fyra och spader två. Elva stick: 5♦ går hem precis."
+ },
+ "G24-30": {
+  "bud": [
+   "Pass",
+   "1C",
+   "Pass",
+   "1S",
+   "Pass",
+   "2D",
+   "Pass",
+   "2S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CT",
+  "text": "Öst spelar ut ♣10 (högst från sekvens), och Syd vinner med ♣K. Syd tar ♦J och ♦Q. Nord stjäl en klöver. Försvaret får bara ♠A och ♥A, två stick. Fem stick är stölder. Spader ger sex stick, ruter fyra och klöver ett. Elva stick: 4♠ går hem med ett överstick."
+ },
+ "G20-40": {
+  "bud": [
+   "Pass",
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "2H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C8",
+  "text": "Öst spelar ut ♣8 (tredje högsta), och Nord vinner med ♣Q. Nord spelar ♣2, och Syd tar ♣A. Syd spelar ♥3, och Öst tar ♥9. Försvaret får tre stick: ♥9, ♥K och ♠K. Tre stick är stölder. Hjärter ger fyra stick, klöver tre, spader två och ruter ett. Tio stick: 4♥ går hem precis."
+ },
+ "G25-38": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "3S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C4",
+  "text": "Öst spelar ut ♣4 (tredje högsta), och Nord vinner med ♣A. Nord spelar ♥Q, och Öst tar ♥A. Öst tar också ♦A. Väst tar ♣K. Försvaret får fyra stick, bland annat ♠J i slutet. Spader ger fyra stick, hjärter tre, ruter ett och klöver ett. Nio stick: 3♠ går hem precis."
+ },
+ "G29-22": {
+  "bud": [
+   "3D",
+   "Pass",
+   "3H",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S5",
+  "text": "Väst spelar ut ♠5 (tredje högsta), och Öst tar ♠A. Öst spelar klöver, och Väst tar ♣K. Öst tar ♣A. Försvaret får bara tre stick. Ruter ger sex stick, hjärter tre och klöver ett. Tio stick: 3NT går hem med ett överstick."
+ },
+ "G38-12": {
+  "bud": [
+   "1D",
+   "Double",
+   "Redouble",
+   "1S",
+   "Pass",
+   "2S",
+   "Pass",
+   "3S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HJ",
+  "text": "Syd spelar ut ♥J (högst från kort sekvens), och Öst vinner med ♥Q. Öst spelar ♠2, och Väst tar ♠A. Försvaret får fem stick: ♥10, ♦A och tre klöverstick. Två stick är stölder. Spader ger sex stick, hjärter ett och ruter ett. Åtta stick: 3♠ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G31-22": {
+  "bud": [
+   "Pass",
+   "1C",
+   "Pass",
+   "1D",
+   "Pass",
+   "1S",
+   "Pass",
+   "2H",
+   "Pass",
+   "3D",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H4",
+  "text": "Väst spelar ut ♥4 (tredje högsta), och Öst tar ♥K och ♥A. Försvaret tar fem hjärterstick. Klöver ger fem stick, spader två och ruter ett. Åtta stick: 3NT går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G37-6": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1D",
+   "2H",
+   "3D",
+   "Pass",
+   "5D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HQ",
+  "text": "Öst spelar ut ♥Q (högst från kort sekvens), och Syd stjäl med ♦5. Nord tar ♦A och ♦K. Försvaret får bara ♣A. Tre stick är stölder. Ruter ger sex stick, klöver tre, spader två och hjärter ett. Tolv stick: 5♦ går hem med ett överstick."
+ },
+ "G29-39": {
+  "bud": [
+   "3D",
+   "Pass",
+   "5D",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HJ",
+  "text": "Väst spelar ut ♥J (högst från sekvens) och fortsätter med ♥10. Öst tar ♥Q. Öst tar också ♦A. Försvaret får tre stick. Tre stick är stölder. Ruter ger sex stick, spader tre och klöver ett. Tio stick: 5♦ går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
+ },
+ "G27-16": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2D",
+   "Pass",
+   "2H",
+   "Pass",
+   "3NT",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CT",
+  "text": "Väst spelar ut ♣10 (högst från sekvens), och Syd vinner med ♣A. Syd spelar ♥10, och Väst tar ♥A. Öst tar ♠A och ♦K. Försvaret får tre stick. Hjärter ger fyra stick, klöver två, spader två och ruter två. Tio stick: 4♥ går hem precis."
+ },
+ "G41-9": {
+  "bud": [
+   "Pass",
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D6",
+  "text": "Öst spelar ut ♦6 (tredje högsta), och Väst tar ♦K. Väst spelar ♦8, och Öst tar ♦A. Nord vinner tredje ruterrundan med damen. Försvaret får fyra stick: ♦K, ♦A, ♠K och ett ruterstick. Hjärter ger fyra stick, spader tre, klöver ett och ruter ett. Nio stick: 3NT går hem precis."
+ },
+ "G21-40": {
+  "bud": [
+   "Pass",
+   "1S",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CA",
+  "text": "Väst spelar ut ♣A (ess från ess-kung) och fortsätter med ♣K. Väst spelar ♣6, och Syd stjäl med ♥4. Nord tar ♥A. Försvaret får tre stick: ♣A, ♣K och ♥Q. Fem stick är stölder. Hjärter ger sex stick, spader två och ruter två. Tio stick: 4♥ går hem precis."
+ },
+ "G26-9": {
+  "bud": [
+   "Pass",
+   "1NT",
+   "Pass",
+   "2D",
+   "Pass",
+   "2H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "6H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SK",
+  "text": "Väst spelar ut ♠K (högst från kort sekvens), och Nord stjäl med ♥2. Försvaret får inget stick. Hjärter ger nio stick, ruter två och klöver två. Tretton stick: 6♥ går hem med ett överstick."
+ },
+ "G41-26": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "3NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "6S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "S3",
+  "text": "Öst spelar ut ♠3 (trumfutspel, tredje högsta), och Nord vinner med ♠8. Syd tar ♥A, och Nord tar ♣A. Försvaret får inget stick. Spader ger fem stick, ruter tre, klöver tre och hjärter två. Tretton stick: 6♠ går hem med ett överstick."
+ },
+ "G19-40": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1S",
+   "Pass",
+   "3S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5H",
+   "Pass",
+   "5S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DA",
+  "text": "Väst spelar ut ♦A (esset, och man spelar inte ut under esset mot trumf) och byter till ♣4. Syd vinner med ♣K. Nord tar ♥K, och Syd tar ♠A. Försvaret får bara ♦A och ♠K, två stick. Tre stick är stölder. Spader ger fem stick, klöver två, hjärter två och ruter två. Elva stick: 5♠ går hem precis."
+ },
+ "G25-5": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "SJ",
+  "text": "Öst spelar ut ♠J (högst från sekvens), och Nord vinner med ♠K. Nord spelar ♠9, och Väst stjäl med ♥2. Öst tar ♦A. Försvaret får bara två stick. Fyra stick är stölder. Hjärter ger sex stick, spader tre, klöver ett och ruter ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G36-20": {
+  "bud": [
+   "Pass",
+   "1S",
+   "2H",
+   "2NT",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HT",
+  "text": "Öst spelar ut ♥10 (högst i mellansekvensen), och Nord vinner med ♥Q. Nord spelar ♠2, och Väst tar ♠K. Öst tar ♦A. Försvaret får tre stick: ♠K, ♦A och ♣A. Spader ger fyra stick, ruter tre, klöver två och hjärter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G30-10": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1D",
+   "Pass",
+   "1S",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CK",
+  "text": "Öst spelar ut ♣K (högst från sekvens), och Nord vinner med ♣A. Nord spelar ♠6, och Syd tar ♠Q. Nord tar ♦A, och ruter ger fem stick. Försvaret får fyra stick i slutet: ♥A och tre klöverstick. Spader ger tre stick, ruter fem och klöver ett. Nio stick: 3NT går hem precis."
+ },
+ "G41-29": {
+  "bud": [
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2D",
+   "Pass",
+   "3S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C2",
+  "text": "Öst spelar ut ♣2 (singel), och Nord vinner med ♣9. Nord spelar ♠6, och Syd tar ♠10. Nord tar ♥A. Öst stjäl klöver tre gånger. Försvaret får tre stick. Spader ger fem stick, klöver två, hjärter två och ruter ett. Tio stick: 4♠ går hem precis."
+ },
+ "G34-19": {
+  "bud": [
+   "Pass",
+   "1H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5D",
+   "Pass",
+   "5H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DQ",
+  "text": "Väst spelar ut ♦Q (högst från sekvens), och Nord vinner med ♦K. Nord tar ♥A, ♥K och ♥J. Försvaret får bara ♣A och ♠A, två stick. Hjärter ger sju stick, ruter två och spader två. Elva stick: 5♥ går hem precis."
+ },
+ "G25-16": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1NT",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "4S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "CA",
+  "text": "Öst spelar ut ♣A (ess från ess-kung) och fortsätter med ♣K. Öst spelar ♣2 en tredje gång, och Nord stjäl med ♠5. Nord tar ♠A. Försvaret får bara två stick. Tre stick är stölder. Spader ger sju stick, hjärter tre och ruter ett. Elva stick: 4♠ går hem med ett överstick."
+ },
+ "G37-22": {
+  "bud": [
+   "Pass",
+   "1D",
+   "1S",
+   "2D",
+   "2S",
+   "3D",
+   "3S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "DJ",
+  "text": "Nord spelar ut ♦J (högst från kort sekvens), och Syd tar ♦Q. Syd byter till ♣6, och Väst tar ♣A. Väst spelar spader, och Öst tar ♠K. Försvaret får fyra stick: ♦Q, ♣K, ♥J och ♥K. Två stick är stölder. Spader ger sex stick, klöver två och hjärter ett. Nio stick: 3♠ går hem precis."
+ },
+ "G34-13": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1H",
+   "Pass",
+   "1S",
+   "Pass",
+   "4S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HJ",
+  "text": "Väst spelar ut ♥J (högst från sekvens), och Nord vinner med ♥Q och ♥K. Väst tar ♣K, och Syd tar ♣A. Försvaret får bara ♣K och ♠Q, två stick. Hjärter ger fyra stick, spader fyra, klöver två och ruter ett. Elva stick: 5♠ går hem precis."
+ },
+ "G18-36": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1C",
+   "Pass",
+   "2C",
+   "Pass",
+   "2H",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "D2",
+  "text": "Öst spelar ut ♦2 (femte högsta), och Syd vinner med ♦A. Syd spelar ♣3, och Nord vinner med ♣J. Syd tar ♥Q och ♣Q. Försvaret får fyra stick i slutet: ♠A, ♥J, ♠K och ♦K. Klöver ger fem stick, hjärter tre och ruter ett. Nio stick: 3NT går hem precis."
+ },
+ "G35-18": {
+  "bud": [
+   "Pass",
+   "1H",
+   "Pass",
+   "2D",
+   "Pass",
+   "3H",
+   "Pass",
+   "7H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H6",
+  "text": "Öst spelar ut ♥6 (trumfutspel, högst från dubbelton), och Nord vinner med ♥J. Nord drar trumf, och Syd tar ♣A. Försvaret får inget stick. Hjärter ger sju stick, klöver två, spader två och ruter två. Tretton stick: 7♥ går hem."
+ },
+ "G34-30": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1H",
+   "Pass",
+   "4H",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5D",
+   "Pass",
+   "5H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H3",
+  "text": "Öst spelar ut ♥3 (trumfutspel, tredje högsta), och Syd vinner med ♥8. Syd tar ♥A och ♥J, och trumfen är klar. Försvaret får ♣A och ♦A, två stick. Tre stick är stölder. Hjärter ger sex stick, spader fyra och klöver ett. Elva stick: 5♥ går hem precis."
+ },
+ "G35-36": {
+  "bud": [
+   "1C",
+   "Pass",
+   "1S",
+   "Pass",
+   "4S",
+   "Pass",
+   "4NT",
+   "Pass",
+   "5S",
+   "Pass",
+   "7S",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HJ",
+  "text": "Öst spelar ut ♥J (högst från kort sekvens), och Syd vinner med ♥A. Syd spelar ♠Q, och trumfen dras. Försvaret får inget stick. Tre stick är stölder. Spader ger sju stick, klöver tre, ruter två och hjärter ett. Tretton stick: 7♠ går hem."
+ },
+ "G31-33": {
+  "bud": [
+   "Pass",
+   "1H",
+   "Pass",
+   "2C",
+   "Pass",
+   "2S",
+   "Pass",
+   "3D",
+   "Pass",
+   "4H",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "H2",
+  "text": "Väst spelar ut ♥2 (trumfutspel, tredje högsta), och Syd vinner med ♥9. Syd spelar ♥5, och Nord tar ♥Q. Syd tar ♦A. Försvaret får bara ♠A och ♣A, två stick. Två stick är stölder. Hjärter ger sex stick, spader tre, ruter ett och klöver ett. Elva stick: 4♥ går hem med ett överstick."
+ },
+ "G39-10": {
+  "bud": [
+   "Pass",
+   "Pass",
+   "1C",
+   "1NT",
+   "2C",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "HQ",
+  "text": "Väst spelar ut ♥Q (högst från kort sekvens), och Syd vinner med ♥K. Syd spelar ♦3, och Nord tar ♦10. Nord tar ♥A. Försvaret får fyra stick: ♣Q, ♣A, ♣K och ♠A. Två stick är stölder. Ruter ger fyra stick, klöver tre och hjärter två. Nio stick: 2♣ går hem med ett överstick."
+ },
+ "G18-18": {
+  "bud": [
+   "1D",
+   "Pass",
+   "2NT",
+   "Pass",
+   "3NT",
+   "Pass",
+   "Pass",
+   "Pass"
+  ],
+  "utspel": "C3",
+  "text": "Väst spelar ut ♣3 (femte högsta), och Öst tar ♣A. Öst spelar ♣9, och Väst tar ♣J. Väst tar också ♣Q och ♣7. Försvaret får fem stick: fyra klöver och ♥A. Ruter ger fyra stick, spader två, hjärter ett och klöver ett. Åtta stick: 3NT går en bet.",
+  "varning": "Spelföraren kan inte klara kontraktet med något spel."
  }
 }
