@@ -1025,7 +1025,7 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "3C"
     },
     {
      "seat": "E",
@@ -1033,24 +1033,32 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "4H"
     },
     {
      "seat": "W",
      "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3NT",
-    "declarer": "S",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nNord: 3NT: tillsammans 27–28 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nNord: 3♣: ny färg, krav – tillsammans 27–28 hp, söker rätt utgång.\nSyd: 4♥: tillsammans 28–31 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse – svararens fortsättning",
     "difficulty": "svår",
     "seed": 1187465,
     "engine": "budmotor-2",
-    "ddTricks": 10,
+    "ddTricks": 11,
     "rules": [
      "O-PASS",
      "O-1F",
@@ -1061,13 +1069,15 @@
      "MH-PASS-TYST-PARTNER",
      "REV-R-2NT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-3NT",
+     "MALVAL-KRAV-NY-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "C7"
+   "openingLead": "DT"
   },
   {
    "id": "G24-10",
@@ -1248,7 +1258,7 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "3C"
     },
     {
      "seat": "E",
@@ -1256,17 +1266,25 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "3NT"
     },
     {
      "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nNord: 3NT: tillsammans 27–28 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nNord: 3♣: ny färg, krav – tillsammans 27–28 hp, söker rätt utgång.\nSyd: 3NT: tillsammans 25–28 hp – utgång.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse – svararens fortsättning",
@@ -1284,14 +1302,17 @@
      "MH-PASS-TYST-PARTNER",
      "REV-R-2NT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-3NT",
+     "MALVAL-KRAV-NY-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
      "text": "Nord öppnar 1♦ med 18 hp och fem ruter. Syd har 9 hp och bjuder 1NT. Nord visar styrka med 2♠, ett reverse. Syd bjuder 2NT, utgångskrav. Nord bjuder 3NT. Tillsammans blir det 27 hp."
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "H4"
   },
