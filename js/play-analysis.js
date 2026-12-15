@@ -236,7 +236,8 @@
     return { kind: "over", title: weDeclare ? "Missat överstick" : "Missad bet", text: [why, had + "det blivit " + more + "."] };
   }
 
-  /** Hela analysen. opts: {bids, controlled, seed, deep, budget, onProgress(klara, totalt)} */
+  /** Hela analysen. opts: {bids, controlled, seed, deep, budget, claimed: {side, n} om resten av sticken godtogs,
+      onProgress(klara, totalt), onPartial(det som är klart hittills)} */
   function analyse(solver, deal, contract, declarer, history, opts) {
     const o = Object.assign({ seed: 1, deep: 200, budget: 3500 }, opts || {});
     const tl = timeline(solver, deal.hands, contract, declarer, history, o.controlled);
@@ -246,7 +247,7 @@
     // Dömt: inte ens med perfekt spel, och motparten gav aldrig någon chans
     const doomed = tl.start < tl.goal && !tl.steps.some((p) => p.gift);
     const perfect = !tl.steps.some((p) => p.user && p.after < p.before);
-    const sample = (p) => SD().decide(solver, p.st, { seed: (o.seed + p.trick * 97 + p.pos * 13) >>> 0, min: 40, max: o.deep, budget: o.budget, bids: o.bids, detail: true });
+    const sample = (p) => SD().decide(solver, p.st, { seed: (o.seed + p.trick * 97 + p.pos * 13) >>> 0, min: 100, max: o.deep, budget: o.budget, bids: o.bids, detail: true });
     const base = (p, best) => ({ trick: p.trick, pos: p.pos, seat: p.seat, mine: p.card, best: { suit: best.suit, rank: best.rank } });
     const opening = (p) => p.trick === 1 && p.pos === 0;
 
@@ -254,6 +255,14 @@
     const cand = graded.filter((g) => !opening(g.p)).slice(0, 8); // utspelet rättas för sig, i utspelsrutan
     const points = [];
     let unlucky = null, unsure = cand.length < graded.length;
+    const perfectText = history.length === 13 || o.claimed ? " Du spelade perfekt, mer gick inte att få." : " Du har inte tappat något stick så långt.";
+    const ending = made ? "" : played(history, contract, side, weDeclare, o.claimed);
+    const intro = () => summary(tl, deal, contract, declarer, weDeclare, made, doomed) + (perfect ? perfectText : "");
+    // Det som är klart hittills, så att sidan har något att visa om tiden tar slut
+    const partial = () => {
+      if (o.onPartial) o.onPartial({ points: points.slice().sort((x, y) => x.trick - y.trick || x.pos - y.pos), summary: intro() + ending });
+    };
+    partial();
     for (let i = 0; i < cand.length && points.length < 3; i++) {
       const g = cand[i], p = g.p;
       const r = sample(p);
@@ -273,15 +282,16 @@
         good = { suit: better.suit, rank: better.rank };
       }
       points.push(Object.assign(base(p, good), describe(solver, g, good, sure, tl, weDeclare)));
+      partial();
     }
     const mistakes = points.length;
+    partial();
     const praise = mistakes < 3 ? goodCard(tl, sample, weDeclare ? "hemgång" : "bet", weDeclare, made) : null;
     if (praise && !points.some((x) => x.trick === praise.p.trick)) points.push(Object.assign(base(praise.p, praise.p.card), praise.point));
     points.sort((x, y) => x.trick - y.trick || x.pos - y.pos);
 
-    let sum = summary(tl, deal, contract, declarer, weDeclare, made, doomed);
-    if (perfect) sum += history.length === 13 ? " Du spelade perfekt, mer gick inte att få." : " Du har inte tappat något stick så långt.";
-    else if (!mistakes && graded.length) {
+    let sum = intro();
+    if (!perfect && !mistakes && graded.length) {
       if (!made && graded.some((g) => g.level === 1 && opening(g.p))) sum += " Det avgjordes redan i utspelet.";
       else if (!unsure && !graded.some((g) => opening(g.p))) {
         sum += " Du spelade rätt, korten satt emot.";
@@ -289,7 +299,7 @@
         if (when) sum += " " + when;
       } else sum += " Jag hittar inget stort misstag utifrån vad du kunde se.";
     }
-    return { points, summary: made ? sum : sum + played(history, contract, side, weDeclare) };
+    return { points, summary: sum + ending };
   }
   /** Ett eget kort att berömma: det höll kontraktet, de flesta andra kort hade tappat det, och det var
       även utifrån vad spelaren såg klart bäst. Självklarheter (sista kortet, rent toppstick) räknas inte. */
@@ -326,10 +336,10 @@
     return { suit: x.suit, rank: x.rank };
   }
 
-  /** Hur det faktiskt gick (bara när alla tretton sticken spelades). */
-  function played(history, contract, side, weDeclare) {
-    if (history.length !== 13) return "";
-    const ours = history.filter((t) => E.side(t.winner) === side).length, level = E.parseContract(contract).level;
+  /** Hur det faktiskt gick (bara när alla tretton sticken spelades eller resten godtogs). */
+  function played(history, contract, side, weDeclare, claimed) {
+    if (history.length !== 13 && !claimed) return "";
+    const ours = history.filter((t) => E.side(t.winner) === side).length + (claimed && claimed.side === side ? claimed.n : 0), level = E.parseContract(contract).level;
     const need = weDeclare ? level + 6 : 8 - level;
     if (ours >= need) return "";
     return weDeclare ? " Ni spelade hem " + ours + " stick och gick " + (need - ours) + " bet." : " Ni tog " + ours + " stick, det behövdes " + need + " för bet.";
