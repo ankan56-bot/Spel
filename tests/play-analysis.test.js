@@ -45,3 +45,12 @@ console.log("play-analysis ok");
   assert.strictEqual(PA.idea(ruff, 1, C(2, 10), C(2, 3)), "stjäla över med ♦Q i stället för att lägga under");
   console.log("play-analysis idea ok");
 }
+
+// grade: störst först, och stick som motspelarna gav tillbaka räknas inte
+{
+  const st = (trick, before, after, user) => ({ trick, before, after, user, lost: user && before >= 9 && after < 9 });
+  const g = PA.grade([st(2, 10, 9, true), st(3, 9, 8, true), st(5, 8, 6, true)], false);
+  assert.deepStrictEqual(g.map((x) => [x.p.trick, x.level, x.cost]), [[3, 1, 1], [5, 2, 2], [2, 2, 1]]);
+  assert.strictEqual(PA.grade([st(2, 9, 8, true), st(3, 8, 9, false)], true).length, 0);
+  console.log("play-analysis grade ok");
+}
