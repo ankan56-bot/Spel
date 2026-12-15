@@ -313,7 +313,7 @@
     },
     {
      "seat": "N",
-     "call": "3D"
+     "call": "3NT"
     },
     {
      "seat": "E",
@@ -321,25 +321,17 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "Pass"
     },
     {
      "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nNord: 3♦: ny färg, krav – tillsammans 27–28 hp, söker rätt utgång.\nSyd: 3NT: tillsammans 25–28 hp – utgång.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 2NT: 9+ hp och håll – utgångskrav efter reverse.\nNord: 3NT: tillsammans 27–28 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Reverse",
@@ -356,9 +348,7 @@
      "MH-PASS-TYST-PARTNER",
      "REV-R-2NT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-KRAV-NY-FARG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
+     "MALVAL-3NT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"

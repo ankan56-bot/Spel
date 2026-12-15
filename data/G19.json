@@ -390,7 +390,7 @@
     },
     {
      "seat": "S",
-     "call": "4D"
+     "call": "3NT"
     },
     {
      "seat": "W",
@@ -398,32 +398,24 @@
     },
     {
      "seat": "N",
-     "call": "5D"
+     "call": "Pass"
     },
     {
      "seat": "E",
      "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5D",
-    "declarer": "N",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♦: fyrkortsstöd och 16–18 stödpoäng (invit).\nNord: 3♠: tillsammans 31–33 stp – söker sang/högfärg före lågfärgsutgång: ny färg, krav.\nSyd: 4♦: tillsammans minst 22 stp – utgång möjlig men inte säker, invit.\nNord: 5♦: tillsammans 31–33 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en straff om alla spelar perfekt (9 stick)."
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♦: fyrkortsstöd och 16–18 stödpoäng (invit).\nNord: 3♠: tillsammans 31–33 stp – söker sang/högfärg före lågfärgsutgång: ny färg, krav.\nSyd: 3NT: tillsammans minst 20 hp – billigaste bud i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens höjning efter ett-över-ett",
     "difficulty": "svår",
     "seed": 1142705,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-1F",
@@ -434,9 +426,7 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-NT-SOK-FARG",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-INVIT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
+     "MALVAL-STOPP-FIT",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
@@ -446,7 +436,7 @@
     },
     "commentNeedsReview": true
    },
-   "openingLead": "HA"
+   "openingLead": "HT"
   },
   {
    "id": "G19-5",
@@ -4030,7 +4020,7 @@
     },
     {
      "seat": "S",
-     "call": "3D"
+     "call": "2NT"
     },
     {
      "seat": "W",
@@ -4038,7 +4028,7 @@
     },
     {
      "seat": "N",
-     "call": "5D"
+     "call": "3NT"
     },
     {
      "seat": "E",
@@ -4054,16 +4044,16 @@
     }
    ],
    "answer": {
-    "contract": "5D",
-    "declarer": "N",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: fyrkortsstöd och 12–15 stödpoäng.\nNord: 2♥: tillsammans 28–31 stp – söker sang/högfärg före lågfärgsutgång: ny färg, krav.\nSyd: 3♦: tillsammans minst 20 stp – utgång möjlig men inte säker, invit.\nNord: 5♦: tillsammans 28–31 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Nord (Nord–Syd). 5♦ går hem med 11 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♦: fyrkortsstöd och 12–15 stödpoäng.\nNord: 2♥: tillsammans 28–31 stp – söker sang/högfärg före lågfärgsutgång: ny färg, krav.\nSyd: 2NT: tillsammans minst 18 hp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 27–30 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens höjning efter ett-över-ett",
     "difficulty": "svår",
     "seed": 1146927,
     "engine": "budmotor-2",
-    "ddTricks": 11,
+    "ddTricks": 9,
     "rules": [
      "O-1F",
      "MH-PASS",
@@ -4085,7 +4075,7 @@
     },
     "commentNeedsReview": true
    },
-   "openingLead": "CQ"
+   "openingLead": "S8"
   },
   {
    "id": "G19-38",

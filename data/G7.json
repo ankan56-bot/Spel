@@ -1546,22 +1546,6 @@
     },
     {
      "seat": "N",
-     "call": "2D"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
      "call": "5C"
     },
     {
@@ -1580,11 +1564,11 @@
    "answer": {
     "contract": "5C",
     "declarer": "S",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: sexkortsfärg, 12–14 hp.\nNord: 2♦: tillsammans 30–32 stp – tredje färg: rondkrav, minst 10 hp och bra trekortsfärg (håll) i ruter.\nSyd: 3♣: tillsammans minst 18 hp – egen sexkortsfärg.\nNord: 5♣: tillsammans 30–32 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♣ av Syd (Nord–Syd). 5♣ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: sexkortsfärg, 12–14 hp.\nNord: 5♣: tillsammans 30–32 stp – utgång.\n\nSlutkontrakt: 5♣ av Syd (Nord–Syd). 5♣ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens återbud",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1047685,
     "engine": "budmotor-2",
     "ddTricks": 12,
@@ -1594,10 +1578,6 @@
      "R1-1OVER1",
      "MH-R-PASS",
      "OH3-OMBUD",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-TREDJE-FARG-HALL",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-EGEN6",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
