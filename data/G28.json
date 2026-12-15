@@ -3122,7 +3122,7 @@
     },
     {
      "seat": "N",
-     "call": "5S"
+     "call": "6S"
     },
     {
      "seat": "E",
@@ -3138,13 +3138,13 @@
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "6S",
     "declarer": "S",
-    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 4NT: essfråga – slam är möjlig.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 2♠: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.\nNord: 4NT: essfråga – slam är möjlig.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♠ en straff om alla spelar perfekt (11 stick)."
    },
    "meta": {
     "theme": "Svag tvåa – svar",
-    "difficulty": "medel",
+    "difficulty": "svår",
     "seed": 1311227,
     "engine": "budmotor-2",
     "ddTricks": 11,

@@ -23,10 +23,10 @@
       K("MH-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 6); if (!c.length) return null; const l = cheapLvl(S, c[0]); return l + 1 <= 3 ? bid(l + 1, c[0]) : null; },
         (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6) }), (h, S, c) => `${pretty(c)}: hoppinkliv, 6–10 hp och sexkortsfärg (NS).`, (c, S) => isSuit(c) && str(c) !== X && lvl(c) === cheapLvl(S, str(c)) + 1),
       K("MH-INKLIV", (h, S) => {
-        const c = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= 5 && cheapLvl(S, s) <= 2 && (h.hp >= 12 || (cheapLvl(S, s) === 1 && s >= 2 && h.hp >= 10 && h.top3(s) >= 2)));
+        const c = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= 5 && cheapLvl(S, s) <= 2 && (h.hp >= 12 || (cheapLvl(S, s) === 1 && h.hp >= 10 && h.top4(s) >= 2)));
         return c.length ? S.cheapest(pickSuit(h, c)) : null;
-      }, (h) => h.hp <= 17 && h.hp >= 10, (c) => ({ pts: lvl(c) === 1 && str(c) >= 2 ? [10, 17] : [12, 17], len: len(str(c), 5) }),
-        (h, S, c) => `${pretty(c)}: inkliv, ${lvl(c) === 1 && str(c) >= 2 ? "10+" : "12–17"} hp och femkortsfärg (NS).`, (c) => isSuit(c) && lvl(c) <= 2),
+      }, (h) => h.hp <= 17 && h.hp >= 10, (c) => ({ pts: lvl(c) === 1 ? [10, 17] : [12, 17], len: len(str(c), 5) }),
+        (h, S, c) => `${pretty(c)}: inkliv, ${lvl(c) === 1 ? "10+" : "12–17"} hp och femkortsfärg (NS).`, (c) => isSuit(c) && lvl(c) <= 2),
       K("MH-PASS", "Pass", () => true, { pts: [0, 16] }, "Pass."),
     ];
     return [
@@ -90,8 +90,8 @@
       K("MH-A-1NT", "1NT", (h) => h.hp >= 8 && h.hp <= 10 && h.balanced && h.stopper(X), { pts: [8, 10], stop: X }, "1NT: 8–10 hp, balanserad med håll (NS)."),
       K("MH-A-HOJ3", (h, S) => { const l = cheapLvl(S, Y); return l + 2 <= 4 ? bid(l + 2, Y) : null; }, (h) => h.len[Y] >= 5 && h.hp >= 6 && h.hp <= 9, { pts: [6, 9], len: len(Y, 5) },
         (h, S, c) => `${pretty(c)}: trippelhöjning, 6–9 hp och femkortsstöd (NS).`, () => false),
-      K("MH-A-HOJ2", (h, S) => { const l = cheapLvl(S, Y); return l + 1 <= 4 ? bid(l + 1, Y) : null; }, (h) => h.len[Y] === 4 && h.hp >= 6 && h.hp <= 9, { pts: [6, 9], len: len(Y, 4) },
-        (h, S, c) => `${pretty(c)}: dubbelhöjning, 6–9 hp och fyrkortsstöd (NS).`, () => false),
+      K("MH-A-HOJ2", (h, S) => { const l = cheapLvl(S, Y); return l + 1 <= 4 ? bid(l + 1, Y) : null; }, (h) => h.len[Y] === 4 && h.hp >= 10 && h.hp <= 12, { pts: [10, 12], len: len(Y, 4), invite: true },
+        (h, S, c) => `${pretty(c)}: hopphöjning, 10–12 hp och fyrkortsstöd – invit (NS).`, () => false),
       K("MH-A-HOJ1", (h, S) => S.cheapest(Y), (h) => h.len[Y] >= 3 && h.hp >= 6 && h.hp <= 9, { pts: [6, 9], len: len(Y, 3) },
         (h, S, c) => `${pretty(c)}: enkelhöjning, 6–9 hp och trekortsstöd (NS).`, (c) => isSuit(c) && str(c) === Y),
       K("MH-A-HOPPNY", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && s !== Y && h.len[s] >= 6 && h.top3(s) >= 2); if (!c.length) return null; const l = cheapLvl(S, c[0]); return l + 1 <= 3 ? bid(l + 1, c[0]) : null; },

@@ -2862,17 +2862,25 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "6S"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "6S",
     "declarer": "S",
-    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 3♠: superaccept – 16–17 hp och fyrkortsstöd.\nNord: 4NT: essfråga med spader som trumf – tillsammans 31–32 stp, slam kan finnas.\nSyd: 5♠: svar på essfrågan med spader som trumf.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♠ en straff om alla spelar perfekt (10 stick)."
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 3♠: superaccept – 16–17 hp och fyrkortsstöd.\nNord: 4NT: essfråga med spader som trumf – tillsammans 31–32 stp, slam kan finnas.\nSyd: 5♠: svar på essfrågan med spader som trumf.\nNord: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♠ en straff om alla spelar perfekt (10 stick)."
    },
    "meta": {
     "theme": "Stayman med 5–4 och superaccept",
@@ -2892,6 +2900,8 @@
      "SLAM-SVAR",
      "MH-PASS-TYST-PARTNER",
      "SLAM-BESLUT",
+     "MH-PASS-TYST-PARTNER",
+     "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
     ]
    },

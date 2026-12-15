@@ -1716,7 +1716,7 @@
     },
     {
      "seat": "E",
-     "call": "Pass"
+     "call": "1D"
     },
     {
      "seat": "S",
@@ -1724,11 +1724,11 @@
     },
     {
      "seat": "W",
-     "call": "Pass"
+     "call": "2D"
     },
     {
      "seat": "N",
-     "call": "2C"
+     "call": "Pass"
     },
     {
      "seat": "E",
@@ -1736,47 +1736,32 @@
     },
     {
      "seat": "S",
-     "call": "5C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5C",
-    "declarer": "N",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: sexkortsfärg, 12–14 hp.\nSyd: 5♣: tillsammans 26–28 stp – utgång.\n\nSlutkontrakt: 5♣ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♣ en straff om alla spelar perfekt (10 stick)."
+    "contract": "2D",
+    "declarer": "E",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 1♦: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 1♠: naturligt, 6+ hp – rondkrav.\nVäst: 2♦: enkelhöjning, 6–9 hp och trekortsstöd (NS).\nNord: pass: tillsammans 18–26 hp – inget mer att bjuda.\n\nSlutkontrakt: 2♦ av Öst (Öst–Väst). 2♦ går hem med 8 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Håll – sang eller färg",
     "difficulty": "svår",
     "seed": 1242424,
     "engine": "budmotor-2",
-    "ddTricks": 10,
+    "ddTricks": 8,
     "rules": [
      "O-PASS",
      "O-1F",
-     "MH-PASS",
-     "R1-1OVER1",
-     "MH-R-PASS",
-     "OH3-OMBUD",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
-     "MH-PASS-TYST-PARTNER"
+     "MH-INKLIV",
+     "STORD-A-NY",
+     "MH-A-HOJ1",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
     ]
    },
-   "openingLead": "H3"
+   "openingLead": "CA"
   },
   {
    "id": "G30-17",
@@ -3007,31 +2992,15 @@
     },
     {
      "seat": "E",
-     "call": "Pass"
+     "call": "1H"
     },
     {
      "seat": "S",
-     "call": "1D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
      "call": "2D"
     },
     {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5D"
-    },
-    {
      "seat": "W",
-     "call": "Pass"
+     "call": "2H"
     },
     {
      "seat": "N",
@@ -3039,34 +3008,35 @@
     },
     {
      "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5D",
-    "declarer": "S",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: fyrkortsstöd och 12–15 stödpoäng.\nSyd: 5♦: tillsammans 25–28 stp – utgång.\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en straff om alla spelar perfekt (9 stick)."
+    "contract": "2H",
+    "declarer": "E",
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 2♦: naturligt, 11+ hp (10+ med sexkortsfärg) – rondkrav.\nVäst: 2♥: enkelhöjning, 6–9 hp och trekortsstöd (NS).\nNord: pass: tillsammans 23–31 stp – inget mer att bjuda.\n\nSlutkontrakt: 2♥ av Öst (Öst–Väst). 2♥ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Håll – sang eller färg",
     "difficulty": "svår",
     "seed": 1251711,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 10,
     "rules": [
      "O-1F",
-     "MH-PASS",
-     "R1-1OVER1",
-     "MH-R-PASS",
-     "OH3-HOJ2",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-UTGANG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
-     "MH-PASS-TYST-PARTNER"
+     "MH-INKLIV",
+     "STORD-A-NY",
+     "MH-A-HOJ1",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
     ]
    },
-   "openingLead": "S4"
+   "openingLead": "C5"
   },
   {
    "id": "G30-29",

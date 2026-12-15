@@ -1205,7 +1205,7 @@
     },
     {
      "seat": "S",
-     "call": "5S"
+     "call": "6S"
     },
     {
      "seat": "W",
@@ -1221,9 +1221,9 @@
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "6S",
     "declarer": "S",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 3♠: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nSyd: 4NT: essfråga med spader som trumf – tillsammans 30–32 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 5♠: för lite styrka för slam – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 3♠: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nSyd: 4NT: essfråga med spader som trumf – tillsammans 30–32 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♠ en straff om alla spelar perfekt (11 stick)."
    },
    "meta": {
     "theme": "Höjningar",
@@ -1250,7 +1250,8 @@
      "text": "Syd har 18 hp och Nord dubbelhöjer. Med slam inom räckhåll frågar Syd efter ess. Svaret 5♦ visar ett eller fyra nyckelkort – ett nyckelkort saknas och poängen räcker inte för slam, så Syd stannar i 5♠. Elva stick precis.",
      "tip": "Essfrågan används för att stanna också.",
      "forAuction": "1S Pass 3S Pass 4NT Pass 5D Pass 5S Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "H2"
   },
