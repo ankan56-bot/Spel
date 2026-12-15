@@ -106,7 +106,7 @@
       if (strain != null) {
         // Beslut 2026-12-07: utgång i högfärg först, sedan sang och sist lågfärg (minst åtta gemensamma kort). Före lågfärgsutgång letas sang:
         // objuden färg bjuds (fyrkortsfärg, annars den där vi saknar håll); fjärde färg lovar att bjudaren SAKNAR håll.
-        if (strain < 2 && !S.theirs && !comp) { const ns = ntSearch(h, S, sum, R); if (ns) return ns; }
+        if (strain < 2 && !S.theirs && !comp) { const ns = ntSearch(h, S, sum, R, strain); if (ns) return ns; }
         // Håll i sista objudna färgen efter partnerns tredje färg: 3NT direkt när poängen räcker till utgång och slam inte är möjlig, annars 2NT (beslut 2026-12-07)
         if (strain === 4 && !S.theirs && !comp) {
           const lu = lastUnbidSuit(S);
@@ -126,7 +126,7 @@
         const ours = S.ourSuits();
         const nf = [0, 1, 2, 3].filter((s) => !ours.includes(s)).map((s) => ({ s, l: S.cheapestLevel(s) })).filter((x) => x.l && x.l <= 3)
           .sort((a, b) => rankOf(a.l, a.s) - rankOf(b.l, b.s));
-        const pick = nf.find((x) => h.len[x.s] >= 4) || (ours.length === 3 ? nf[0] : null);
+        const pick = nf.find((x) => h.len[x.s] >= 4) || (ours.length < 3 && h.hp >= 10 ? nf.find((x) => h.len[x.s] === 3 && h.stopper(x.s)) : null) || (ours.length === 3 ? nf[0] : null);
         const after1NT = S.our[1] === "1NT" && S.our.length % 2 === 1; // ny färg efter eget 1NT-svar är inte krav (NS s.4)
         const major3 = pick && S.gf && pick.l === 3 && pick.s >= 2 && rankOf(3, pick.s) < rankOf(3, 4); // fyrkortshögfärg under 3NT i utgångskrav (bokjämförelse B9-5)
         if (pick && !after1NT && (!(cur && cur.level >= 3) || major3)) return R(bid(pick.l, pick.s), ours.length === 3 ? "MALVAL-FJARDE-FARG" : "MALVAL-KRAV-NY-FARG",
@@ -160,16 +160,21 @@
     return rest.length === 1 && bidAll.size === 3 && pl && isBid(pl.call) && str(pl.call) < 4 ? rest[0] : null;
   }
 
-  /** Sök sang innan lågfärgsutgång: bjud en objuden färg (fyrkortsfärg först, annars en där vi saknar håll). Null när alla färger är bjudna. */
-  function ntSearch(h, S, sum, R) {
+  /** Sök sang innan lågfärgsutgång: bjud en objuden färg (fyrkortsfärg, annars tredje färg med bra trekortsfärg; aldrig en färg utan längd). Null när alla färger är bjudna. */
+  function ntSearch(h, S, sum, R, strain) {
     const bidSuits = new Set(S.tl.filter((x) => isBid(x.call) && str(x.call) < 4).map((x) => str(x.call)));
     const unbid = [0, 1, 2, 3].filter((t) => !bidSuits.has(t) && S.cheapestLevel(t) && S.cheapestLevel(t) <= 3);
     if (!unbid.length) return null;
     const byRank = (a, b) => rankOf(S.cheapestLevel(a), a) - rankOf(S.cheapestLevel(b), b);
     const own = unbid.filter((t) => h.len[t] >= 4).sort(byRank)[0];
     if (own != null) return R(S.cheapest(own), "MALVAL-NT-SOK-FARG", `${sum} – söker sang/högfärg före lågfärgsutgång: ny färg, krav.`);
-    const lack = unbid.filter((t) => !h.stopper(t)).sort(byRank)[0];
-    if (lack != null) return R(S.cheapest(lack), "MALVAL-FJARDE-FARG-UTAN-HALL", `${sum} – saknar håll i ${NAME[lack]}: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).`);
+    // Tredje färg (Nya Bridgeskolan s. 47): rondkrav, minst 10 hp och minst en bra trekortsfärg (håll)
+    const third = h.hp >= 10 && S.ourSuits().length < 3 ? unbid.filter((t) => h.len[t] === 3 && h.stopper(t)).sort(byRank)[0] : null;
+    if (third != null) return R(S.cheapest(third), "MALVAL-TREDJE-FARG-HALL", `${sum} – tredje färg: rondkrav, minst 10 hp och bra trekortsfärg (håll) i ${NAME[third]}.`);
+    // Saknas håll i en objuden färg får inte sang bjudas och ingen färg bjuds utan längd (s. 51): stöd eller återbud i lågfärgen, krav, så partnern kan välja
+    const lack = unbid.some((t) => !h.stopper(t) && h.len[t] < 4);
+    const lv = S.cheapestLevel(strain);
+    if (lack && lv && lv <= 4 && S.gf) return R(S.cheapest(strain), "MALVAL-STOD-UTAN-HALL", `${sum} – inget håll i alla objudna färger, så sang bjuds inte: ${NAME[strain]} i stället, partnern avgör.`);
     return null;
   }
 
@@ -312,7 +317,7 @@
     }
     if (s < 4 && !ours.includes(s)) {
       const fourth = ours.length === 3;
-      return { id: fourth ? "MALVAL-FJARDE-FARG" : "MALVAL-NY-FARG", shows: { force: "R", len: fourth ? {} : len(s, 4), art: fourth } };
+      return { id: fourth ? "MALVAL-FJARDE-FARG" : "MALVAL-NY-FARG", shows: { force: "R", len: fourth ? {} : len(s, 3), art: fourth } };
     }
     if (p.level >= gl) return w({ id: "MALVAL-UTGANG", shows: { pts: [Math.max(0, g - his.pts[1]), 37], signoff: true } });
     if (!((S.interf || S.theyOpened) && S.theirs) && (p.level === gl - 1 || (s < 2 && p.level === 3)) && (s === 4 || hisS.includes(s) || extra.len)) return w({ id: "MALVAL-INVIT", shows: { pts: [Math.max(0, g - his.pts[1]), Math.max(0, g - his.pts[0] - 1)], invite: !extra.gf } });

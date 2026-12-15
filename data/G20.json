@@ -1348,6 +1348,22 @@
     },
     {
      "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
      "call": "3NT"
     },
     {
@@ -1366,11 +1382,11 @@
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: sexkortsfärg, 12–14 hp.\nNord: 3NT: tillsammans 27–29 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: sexkortsfärg, 12–14 hp.\nNord: 2♥: ny färg, krav – tillsammans 27–29 hp, söker rätt utgång.\nSyd: 3♣: tillsammans minst 18 hp – egen sexkortsfärg.\nNord: 3NT: tillsammans 27–29 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnaren visar sexkortsfärg",
-    "difficulty": "medel",
+    "difficulty": "svår",
     "seed": 1151137,
     "engine": "budmotor-2",
     "ddTricks": 9,
@@ -1381,6 +1397,10 @@
      "R1-1OVER1",
      "MH-R-PASS",
      "OH3-OMBUD",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-KRAV-NY-FARG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-STOPP-EGEN6",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-3NT",
      "MH-PASS-TYST-PARTNER",
@@ -3881,7 +3901,7 @@
     },
     {
      "seat": "N",
-     "call": "3D"
+     "call": "5C"
     },
     {
      "seat": "E",
@@ -3889,29 +3909,21 @@
     },
     {
      "seat": "S",
-     "call": "3NT"
+     "call": "Pass"
     },
     {
      "seat": "W",
      "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3NT",
+    "contract": "5C",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♣: sexkortsfärg, 15–17 hp.\nNord: 3♦: tillsammans 26–30 stp – saknar håll i ruter: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).\nSyd: 3NT: tillsammans 21–26 hp – billigaste bud i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♣: sexkortsfärg, 15–17 hp.\nNord: 5♣: tillsammans 26–30 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♣ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♣ en straff om alla spelar perfekt (9 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar sexkortsfärg",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1550598,
     "engine": "budmotor-2",
     "ddTricks": 9,
@@ -3924,15 +3936,13 @@
      "MH-R-PASS",
      "OH3-OMBUD",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-FJARDE-FARG-UTAN-HALL",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-FIT",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "H7"
+   "openingLead": "C9"
   },
   {
    "id": "G20-39",

@@ -1546,7 +1546,7 @@
     },
     {
      "seat": "N",
-     "call": "2S"
+     "call": "2D"
     },
     {
      "seat": "E",
@@ -1580,7 +1580,7 @@
    "answer": {
     "contract": "5C",
     "declarer": "S",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: sexkortsfärg, 12–14 hp.\nNord: 2♠: tillsammans 30–32 stp – saknar håll i spader: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).\nSyd: 3♣: tillsammans minst 18 hp – egen sexkortsfärg.\nNord: 5♣: tillsammans 30–32 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♣ av Syd (Nord–Syd). 5♣ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♣: sexkortsfärg, 12–14 hp.\nNord: 2♦: tillsammans 30–32 stp – tredje färg: rondkrav, minst 10 hp och bra trekortsfärg (håll) i ruter.\nSyd: 3♣: tillsammans minst 18 hp – egen sexkortsfärg.\nNord: 5♣: tillsammans 30–32 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♣ av Syd (Nord–Syd). 5♣ går hem med 12 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens återbud",
@@ -1595,7 +1595,7 @@
      "MH-R-PASS",
      "OH3-OMBUD",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-FJARDE-FARG-UTAN-HALL",
+     "MALVAL-TREDJE-FARG-HALL",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-EGEN6",
      "MH-PASS-TYST-PARTNER",
@@ -1611,12 +1611,14 @@
      "forAuction": "1C Pass 1H Pass 2C Pass 2S Pass 3C Pass 5C Pass Pass Pass",
      "forPlay": "♠A ♠3 ♠10 ♠6 ♦10 ♦A ♦4 ♦3 ♣K ♣3 ♣2 ♣7 ♣J ♠9 ♣4 ♣10 ♥2 ♥3 ♥K ♥6 ♣5 ♦9 ♣6 ♠8 ♥4 ♥5 ♥Q ♥8 ♠J ♠Q ♣8 ♠4 ♥J ♥9 ♦7 ♦8 ♥A ♥10 ♦6 ♦2 ♦5 ♦Q ♣9 ♠5 ♣Q ♠2 ♥7 ♠7 ♣A ♠K ♦J ♦K"
     },
+    "playCommentNeedsReview": true,
     "comment": {
      "title": "Fjärde färgen: saknar håll",
      "text": "Syd öppnar 1♣ med 12 hp och sex klöver. Nord har 14 hp och fem hjärter och svarar 1♥. Syd bjuder om klövern, 2♣, med 12–14 hp. Nord bjuder 2♠ för att fråga efter håll i spader. Syd har ingen och bjuder 3♣ med sex klöver. Nord har fyra klöver och bjuder 5♣. Tillsammans blir det 26 hp.",
      "tip": "Bjuds fjärde färgen saknas håll. Har partnern håll bjuds sang, annars lågfärgsutgång.",
      "forAuction": "1C Pass 1H Pass 2C Pass 2S Pass 3C Pass 5C Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "SA"
   },

@@ -3794,7 +3794,7 @@
     },
     {
      "seat": "N",
-     "call": "3S"
+     "call": "3H"
     },
     {
      "seat": "E",
@@ -3836,7 +3836,7 @@
    "answer": {
     "contract": "5D",
     "declarer": "S",
-    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nSyd: 3♣: kortfärg (singelton eller renons) i klöver.\nNord: 3♠: tillsammans 26–33 stp – saknar håll i spader: bjuder färgen för att fråga om partnern har håll (sang annars lågfärgsutgång).\nSyd: 4NT: essfråga med ruter som trumf – tillsammans minst 32 stp, slam kan finnas.\nNord: 5♣: svar på essfrågan med ruter som trumf.\nSyd: 5♦: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). 5♦ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nSyd: 3♣: kortfärg (singelton eller renons) i klöver.\nNord: 3♥: tillsammans 26–33 stp – tredje färg: rondkrav, minst 10 hp och bra trekortsfärg (håll) i hjärter.\nSyd: 4NT: essfråga med ruter som trumf – tillsammans minst 32 stp, slam kan finnas.\nNord: 5♣: svar på essfrågan med ruter som trumf.\nSyd: 5♦: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). 5♦ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Essfråga – stanna i femläget",
@@ -3851,7 +3851,7 @@
      "MH-R-PASS",
      "STEN-KORT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-FJARDE-FARG-UTAN-HALL",
+     "MALVAL-TREDJE-FARG-HALL",
      "MH-PASS-TYST-PARTNER",
      "SLAM-ESSFRAGA",
      "MH-PASS-TYST-PARTNER",
@@ -3863,7 +3863,7 @@
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "H6"
+   "openingLead": "S6"
   },
   {
    "id": "G34-33",
@@ -4056,7 +4056,7 @@
     },
     {
      "seat": "S",
-     "call": "3H"
+     "call": "2NT"
     },
     {
      "seat": "W",
@@ -4064,23 +4064,7 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5H"
+     "call": "3NT"
     },
     {
      "seat": "E",
@@ -4096,9 +4080,9 @@
     }
    ],
    "answer": {
-    "contract": "5H",
-    "declarer": "N",
-    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1NT: 12–14 hp och balanserad hand utan stöd.\nNord: 2♥: ny färg, krav – tillsammans 31–33 hp, söker rätt utgång.\nSyd: 3♥: tillsammans minst 19 stp – utgång möjlig men inte säker, invit.\nNord: 4NT: essfråga med hjärter som trumf – tillsammans 33–35 stp, slam kan finnas.\nSyd: 5♣: svar på essfrågan med hjärter som trumf.\nNord: 5♥: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♥ av Nord (Nord–Syd). 5♥ går hem med 11 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 1NT: 12–14 hp och balanserad hand utan stöd.\nNord: 2♥: ny färg, krav – tillsammans 31–33 hp, söker rätt utgång.\nSyd: 2NT: tillsammans minst 17 hp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 31–33 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Essfråga – stanna i femläget",
@@ -4118,20 +4102,17 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
      "text": "Öst passar, och Syd öppnar 1♦ med 11 hp och fem ruter. Nord har 19 hp och fem spader och bjuder 1♠. Syd bjuder 1NT, och Nord visar hjärter med 2♥. Syd stöder med 3♥. Nord frågar efter ess med 4NT, och Syd svarar 5♣. Nord stannar i 5♥. Tillsammans blir det 30 hp."
-    }
+    },
+    "commentNeedsReview": true
    },
-   "openingLead": "D5"
+   "openingLead": "C4"
   },
   {
    "id": "G34-35",
