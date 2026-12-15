@@ -111,10 +111,10 @@
     if (seq.length) return make(seq[0], "sekvens");
     const short = all.filter((s) => isShortSequence(rs[s])).sort((a, b) => rs[b][0] - rs[a][0]);
     if (short.length) return make(short[0], "kort sekvens");
-    // Trumf i brist på bättre (ofarligt från små trumf), annars drag i en objuden färg med minst tre kort – helst inte från ett ess
+    // Trumf i brist på bättre (ofarligt från tre små trumf; aldrig från dubbelton – den hör till sidofärger, för stöld), annars drag i en objuden färg med minst tre kort – helst inte från ett ess
     const drag = side.filter((s) => rs[s].length >= 3)
       .sort((a, b) => (rs[a][0] === A) - (rs[b][0] === A) || rs[b].length - rs[a].length || rs[b][0] - rs[a][0]);
-    if (trumps >= 2 && trumps <= 3 && rs[trump][0] < J) return make(trump, "trumf – i brist på bättre");
+    if (trumps === 3 && rs[trump][0] < J) return make(trump, "trumf – i brist på bättre");
     if (drag.length && rs[drag[0]][0] !== A) return make(drag[0], "drag");
     const dbl = side.filter((s) => rs[s].length === 2);
     if (dbl.length && trumps) return make(dbl[0], "dubbelton – för stöld");
