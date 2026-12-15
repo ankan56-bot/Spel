@@ -25,7 +25,7 @@
     const fail = (err) => { broken = true; w = null; for (const p of waiting.values()) p.reject(err); waiting.clear(); };
     return {
       get broken() { return broken; },
-      ask(msg, progress) {
+      ask(msg, progress, partial) {
         return new Promise((resolve, reject) => {
           try {
             if (!w) {
@@ -33,6 +33,7 @@
               w.onmessage = (e) => {
                 const d = e.data, p = waiting.get(d.id);
                 if (!p) return;
+                if (d.partial) { if (p.partial) p.partial(d.partial); return; }
                 if (d.progress) { if (p.progress) p.progress(d.progress[0], d.progress[1]); return; }
                 waiting.delete(d.id);
                 if (d.error) p.reject(new Error(d.error)); else { if (d.engine) s.ddsEngine = d.engine; p.resolve(d); }
@@ -40,7 +41,7 @@
               w.onerror = (err) => fail(err);
             }
             const id = nextId++;
-            waiting.set(id, { resolve, reject, progress });
+            waiting.set(id, { resolve, reject, progress, partial });
             w.postMessage(Object.assign({}, msg, { id }));
           } catch (e) { reject(e); }
         });
@@ -564,37 +565,58 @@
 
   /* ---------- Viktiga ögonblick: var given avgjordes, om du kunde veta det och varför (js/play-analysis.js) ---------- */
   let anWorker = null; // egen worker, så att en pågående analys kan avbrytas när given byts
-  function stopAnalysis() { if (anWorker) { anWorker.stop(); anWorker = null; } }
+  let anJob = null;
+  const AN_MAX_MS = 5000; // längsta väntan från det att analysrutan öppnas
+  function stopAnalysis() { anJob = null; if (anWorker) { anWorker.stop(); anWorker = null; } }
   const suitText = (t) => t.replace(/[♠♥♦♣]/g, (g) => suitHtml("♠♥♦♣".indexOf(g)));
+  const playedCards = (st) => st.history.map((t) => ({ winner: t.winner, cards: t.cards.map((c) => ({ seat: c.seat, suit: c.suit, rank: c.rank })) }));
+  /** Startar analysen, eller ger den som redan räknar på samma kort. claimed = {side, n} om resten godtas. */
+  function analysisJob(pl, claimed) {
+    const st = pl.st, fc = Engine.finalContract(s.bids);
+    if (!fc || !s.deal || !st.history.length) return null;
+    const hist = playedCards(st), key = JSON.stringify([hist, claimed]);
+    if (anJob && anJob.key === key && anJob.pl === pl) return anJob;
+    stopAnalysis();
+    anWorker = makeWorker();
+    const job = anJob = { key, pl, latest: null, pct: 0, onPct: null };
+    job.done = anWorker.ask({ kind: "analyse", deal: { hands: s.deal.hands }, contract: fc.call, declarer: fc.declarer, history: hist,
+      opts: { claimed, bids: s.bids, seed: seedFor(st), controlled: [0, 1, 2, 3].map((seat) => controlled(st, seat)) } },
+      (k, n) => { job.pct = Math.round(100 * k / Math.max(1, n)); if (job.onPct) job.onPct(); },
+      (partial) => { job.latest = partial; }).then((d) => d.result);
+    job.done.catch(() => {}); // avbruten innan någon väntar på den
+    return job;
+  }
   async function analysePlay(pl) {
     pl.analysed = true;
     const box = $("#moments-box"), st = pl.st, id = pl.id;
-    stopAnalysis();
-    if (!box || !st.history.length) return;
-    s.lastPlayed = st.history.map((t) => ({ winner: t.winner, cards: t.cards.map((c) => ({ seat: c.seat, suit: c.suit, rank: c.rank })) }));
-    const fc = Engine.finalContract(s.bids);
-    if (!fc || !s.deal) return;
-    const hist = s.lastPlayed, deal = s.deal;
-    const live = () => s.pl === pl && pl.id === id && s.deal === deal;
+    if (!box || !st.history.length) { stopAnalysis(); return; }
+    s.lastPlayed = playedCards(st);
+    const deal = s.deal, job = analysisJob(pl, pl.claimed || null); // kan redan vara igång sedan rutan om resten av sticken
+    if (!job) return;
+    const live = () => s.pl === pl && pl.id === id && s.deal === deal && anJob === job;
     const add = (parent, tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = html; parent.append(e); return e; };
     box.innerHTML = "<h2>Viktiga ögonblick</h2><p class=\"mm-prog\">Analyserar …</p>";
     box.classList.remove("hidden");
-    let result;
+    job.onPct = () => { const e = box.querySelector(".mm-prog"); if (e && live()) e.textContent = "Analyserar spelet … " + job.pct + " %"; };
+    if (job.pct) job.onPct();
+    let result, timer;
+    const late = new Promise((resolve) => { timer = setTimeout(resolve, AN_MAX_MS, null); });
     try {
-      anWorker = makeWorker();
-      const req = anWorker.ask({ kind: "analyse", deal: { hands: deal.hands }, contract: fc.call, declarer: fc.declarer, history: hist,
-        opts: { bids: s.bids, seed: seedFor(st), controlled: [0, 1, 2, 3].map((seat) => controlled(st, seat)) } },
-        (k, n) => { const e = box.querySelector(".mm-prog"); if (e && live()) e.textContent = "Analyserar spelet … " + Math.round(100 * k / Math.max(1, n)) + " %"; });
-      result = (await req).result;
+      result = await Promise.race([job.done, late]);
     } catch (e) { console.warn("Analysen misslyckades", e && e.message); if (live()) box.classList.add("hidden"); return; }
+    finally { clearTimeout(timer); }
+    if (!live()) return;
+    // Tiden slut: visa det som hann bli klart
+    if (!result) result = Object.assign({ points: [], summary: "" }, job.latest, { late: true });
     if (!live()) return;
     stopAnalysis();
     box.innerHTML = "<h2>Viktiga ögonblick</h2>";
-    add(box, "p", "mm-sum", suitText(result.summary));
+    if (result.summary) add(box, "p", "mm-sum", suitText(result.summary));
+    if (result.late) add(box, "p", "mm-d", "Analysen hann inte titta på allt.");
     for (const m of result.points) {
       const d = add(box, "div", "mm " + m.kind, "");
       add(d, "div", "mm-k", "Stick " + m.trick + " · " + m.title);
-      add(d, "div", "mm-t", seatName[Engine.SEATS[m.seat]] + " spelade " + cardHtml(m.mine) + (m.kind === "miss" || m.kind === "over" ? " – bättre var " + cardHtml(m.best) : ""));
+      add(d, "div", "mm-t", seatName[Engine.SEATS[m.seat]] + " spelade " + cardHtml(m.mine) + (m.kind !== "good" ? " – bättre var " + cardHtml(m.best) : ""));
       for (const line of m.text) add(d, "p", "mm-d", suitText(line));
       const b = add(d, "button", "", "Spela om från stick " + m.trick);
       b.type = "button"; b.onclick = () => replayHand(false, m.trick - 1);
@@ -790,6 +812,7 @@
     const who = mySide(cl.side) ? "Ni tar" : Engine.side(st.declarer) === cl.side ? "Spelföraren tar" : "Försvararna tar";
     $("#claim-text").innerHTML = who + " resten av sticken: <b>" + cl.n + " stick</b>";
     box.classList.remove("hidden");
+    analysisJob(pl, { side: cl.side, n: cl.n }); // korten ändras inte om man godtar, så räkna redan nu
   }
   function hideClaim() { const b = $("#claim-box"); if (b) b.classList.add("hidden"); }
   function acceptClaim(fromRemote) {
@@ -798,13 +821,13 @@
     if (s.count >= 2 && fromRemote !== true) Sync.send("claim", { h: st.history.length });
     st.tricks[cl.side] += cl.n;
     st.hands.forEach((h) => h.fill(0));
-    st.done = true; st.turn = -1; pl.claim = null;
+    st.done = true; st.turn = -1; pl.claim = null; pl.claimed = { side: cl.side, n: cl.n };
     hideClaim(); render();
   }
   function declineClaim(fromRemote) {
     const pl = s.pl; if (!pl || !pl.claim) return;
     if (s.count >= 2 && fromRemote !== true) Sync.send("claimskip", { h: pl.st.history.length });
-    pl.claimSkip = pl.st.history.length; pl.claim = null;
+    pl.claimSkip = pl.st.history.length; pl.claim = null; stopAnalysis();
     hideClaim(); render(); advance();
   }
 
