@@ -88,7 +88,7 @@
     }
 
     let goal;
-    if (S.paInvite) goal = E + (Pmin + Pmax) / 2 >= g ? "game" : "stop";
+    if (S.paInvite) goal = E + (Pmin + Pmax) / 2 >= g - (strain != null && strain >= 2 && strain < 4 ? 1 : 0) ? "game" : "stop";
     else goal = Tmin >= g ? "game" : Tmax >= g ? "invite" : "stop";
     // SH:s andra bud efter öppnarens enkla återbud (OSTÖRD sida 14): 6–10 svag, 11–12 invit, 13+ utgång – tabellen går före formeln
     if (!comp && !S.paInvite && sh2Simple(S)) goal = E >= 13 ? "game" : E >= 11 ? "invite" : "stop";

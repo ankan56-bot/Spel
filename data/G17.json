@@ -1519,11 +1519,11 @@
     },
     {
      "seat": "E",
-     "call": "Pass"
+     "call": "1H"
     },
     {
      "seat": "S",
-     "call": "1NT"
+     "call": "Pass"
     },
     {
      "seat": "W",
@@ -1531,56 +1531,31 @@
     },
     {
      "seat": "N",
-     "call": "2S"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3NT"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3NT",
-    "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: Stigande budgivning (reverse): 16+ hp och minst 5–4 – rondkrav.\nSyd: 3NT: 9+ hp – utgång efter reverse.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+    "contract": "1H",
+    "declarer": "E",
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: Pass: inget obligatoriskt bud – passets betydelse följer av vad som inte bjöds.\n\nSlutkontrakt: 1♥ av Öst (Öst–Väst). Budgivningen följer systemet, men med den här kortsittningen går 1♥ en straff om alla spelar perfekt (6 stick)."
    },
    "meta": {
     "theme": "Svar med 1NT på ettbud",
     "difficulty": "lätt",
     "seed": 1128623,
     "engine": "budmotor-2",
-    "ddTricks": 8,
+    "ddTricks": 6,
     "rules": [
      "O-PASS",
      "O-PASS",
      "O-1F",
-     "MH-PASS",
-     "R1-1NT",
-     "MH-R-PASS",
-     "OH4-REVERSE",
-     "MH-PASS-TYST-PARTNER",
-     "REV-R-3NT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
-     "MH-PASS-TYST-PARTNER"
+     "MH-INKLIV",
+     "STORD-A-PASS",
+     "MH-A-PASS",
+     "STORD-PASS"
     ]
    },
-   "openingLead": "H9"
+   "openingLead": "DK"
   },
   {
    "id": "G17-17",
@@ -2156,7 +2131,7 @@
     },
     {
      "seat": "E",
-     "call": "Pass"
+     "call": "1H"
     },
     {
      "seat": "S",
@@ -2178,7 +2153,7 @@
    "answer": {
     "contract": "1NT",
     "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\n\nSlutkontrakt: 1NT av Syd (Nord–Syd). 1NT går hem med 8 stick om alla spelar perfekt."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 1NT: 6–10 hp med håll i hjärter.\n\nSlutkontrakt: 1NT av Syd (Nord–Syd). 1NT går hem med 8 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Svar med 1NT på ettbud",
@@ -2191,14 +2166,14 @@
      "O-PASS",
      "O-PASS",
      "O-1F",
-     "MH-PASS",
-     "R1-1NT",
-     "MH-R-PASS",
+     "MH-INKLIV",
+     "STORD-A-1NT",
+     "STORD-PASS",
      "OH4-PASS",
      "MH-PASS-TYST-PARTNER"
     ]
    },
-   "openingLead": "DJ"
+   "openingLead": "HT"
   },
   {
    "id": "G17-23",
@@ -3809,11 +3784,27 @@
     },
     {
      "seat": "W",
-     "call": "Pass"
+     "call": "1S"
     },
     {
      "seat": "N",
-     "call": "1NT"
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "2H"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "4S"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
     },
     {
      "seat": "E",
@@ -3821,48 +3812,38 @@
     },
     {
      "seat": "S",
-     "call": "2D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "2D",
-    "declarer": "S",
-    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nSyd: 2♦: tvåfärgshand, 12–17 hp.\n\nSlutkontrakt: 2♦ av Syd (Nord–Syd). 2♦ går hem med 9 stick om alla spelar perfekt."
+    "contract": "4S",
+    "declarer": "W",
+    "explanation": "Syd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nNord: Pass: inget obligatoriskt bud – passets betydelse följer av vad som inte bjöds.\nÖst: 2♥: överbud – 10+ hp och trekortsstöd (NS).\nSyd: pass: tillsammans 12–20 hp – inget mer att bjuda.\nVäst: 4♠: inkliv med extra styrka – utgång.\nNord: pass: tillsammans 17–25 hp – inget mer att bjuda.\n\nSlutkontrakt: 4♠ av Väst (Öst–Väst). Budgivningen följer systemet, men med den här kortsittningen går 4♠ en straff om alla spelar perfekt (7 stick)."
    },
    "meta": {
     "theme": "Svar med 1NT på ettbud",
     "difficulty": "lätt",
     "seed": 1383431,
     "engine": "budmotor-2",
-    "ddTricks": 9,
+    "ddTricks": 7,
     "rules": [
      "O-PASS",
      "O-1F",
-     "MH-PASS",
-     "R1-1NT",
-     "MH-R-PASS",
-     "OH4-LAGRE",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
-     "MH-PASS-TYST-PARTNER"
+     "MH-INKLIV",
+     "STORD-A-PASS",
+     "MH-A-OVERBUD",
+     "STORD-PASS",
+     "MH-IR-UTG",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "STORD-PASS"
     ],
     "comment": {
      "text": "Öst passar, och Syd öppnar 1♥ med 12 hp och fem hjärter. Nord har 6 hp och sex klöver och svarar 1NT. Syd har fyra ruter och visar tvåfärgshanden med 2♦. Nord passar. Tillsammans blir det 18 hp."
-    }
+    },
+    "commentNeedsReview": true
    },
-   "openingLead": "SQ"
+   "openingLead": "H8"
   },
   {
    "id": "G17-39",

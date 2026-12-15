@@ -4042,11 +4042,11 @@
     },
     {
      "seat": "W",
-     "call": "Pass"
+     "call": "1H"
     },
     {
      "seat": "N",
-     "call": "2C"
+     "call": "1NT"
     },
     {
      "seat": "E",
@@ -4054,21 +4054,29 @@
     },
     {
      "seat": "S",
-     "call": "Pass"
+     "call": "2C"
     },
     {
      "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "2C",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2♣: enkelhöjning, 4+ stöd och 6–9 stödpoäng.\n\nSlutkontrakt: 2♣ av Syd (Nord–Syd). 2♣ går hem med 9 stick om alla spelar perfekt."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nNord: 1NT: 6–10 hp med håll i hjärter.\nSyd: 2♣: femkortsfärg (kompletterad logik, NS s.3).\n\nSlutkontrakt: 2♣ av Syd (Nord–Syd). 2♣ går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Höjning i lågfärg",
-    "difficulty": "lätt",
+    "difficulty": "medel",
     "seed": 1172905,
     "engine": "budmotor-2",
     "ddTricks": 9,
@@ -4076,11 +4084,13 @@
      "O-PASS",
      "O-PASS",
      "O-1F",
-     "MH-PASS",
-     "R1-ENKELHOJ-LAG",
-     "MH-R-PASS",
+     "MH-INKLIV",
+     "STORD-A-1NT",
+     "STORD-PASS",
+     "OH4-RESERV-OMBUD5",
+     "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
-     "MH-PASS-TYST-PARTNER"
+     "STORD-PASS"
     ]
    },
    "openingLead": "HT"

@@ -2766,7 +2766,7 @@
     },
     {
      "seat": "S",
-     "call": "3S"
+     "call": "4S"
     },
     {
      "seat": "W",
@@ -2774,25 +2774,17 @@
     },
     {
      "seat": "N",
-     "call": "4S"
+     "call": "Pass"
     },
     {
      "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "4S",
     "declarer": "S",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 2♥: tillsammans 18–26 stp – konkurrerar med egen 6-kortsfärg.\nNord: Dubbelt: straff – fyra kort i motståndarnas flyktfärg.\nSyd: 2♠: tillsammans 24–32 stp – konkurrerar med egen 7-kortsfärg.\nNord: 2NT: tillsammans 24–32 hp – utgång möjlig men inte säker, invit.\nSyd: 3♠: tillsammans 24–27 stp – billigaste bud i fitfärgen.\nNord: 4♠: tillsammans 26–28 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: Dubbelt: upplysning – 12+ hp och stöd i objudna färger, eller 17+ hp (NS).\nSyd: Redubbelt: 10+ hp och intresse för straff.\nVäst: 2♥: tillsammans 18–26 stp – konkurrerar med egen 6-kortsfärg.\nNord: Dubbelt: straff – fyra kort i motståndarnas flyktfärg.\nSyd: 2♠: tillsammans 24–32 stp – konkurrerar med egen 7-kortsfärg.\nNord: 2NT: tillsammans 24–32 hp – utgång möjlig men inte säker, invit.\nSyd: 4♠: tillsammans 24–27 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Redubbling",
@@ -2811,8 +2803,6 @@
      "STORD-KONKURRENS",
      "STORD-PASS",
      "MALVAL-INVIT",
-     "STORD-PASS",
-     "MALVAL-STOPP-FIT",
      "STORD-PASS",
      "MALVAL-UTGANG",
      "STORD-PASS",

@@ -1645,11 +1645,11 @@
     },
     {
      "seat": "E",
-     "call": "Pass"
+     "call": "1S"
     },
     {
      "seat": "S",
-     "call": "1H"
+     "call": "Double"
     },
     {
      "seat": "W",
@@ -1665,6 +1665,22 @@
     },
     {
      "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "5C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
      "call": "Pass"
     },
     {
@@ -1673,33 +1689,38 @@
     }
    ],
    "answer": {
-    "contract": "2C",
+    "contract": "5C",
     "declarer": "N",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: sexkortsfärg, 12–14 hp.\n\nSlutkontrakt: 2♣ av Nord (Nord–Syd). 2♣ går hem med 8 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nÖst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: negativ dubbling – fyra hjärter, 6+ hp.\nNord: 2♣: sexkortsfärg.\nSyd: 3♣: tillsammans 21–29 stp – utgång möjlig men inte säker, invit.\nNord: 5♣: tillsammans 25–32 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♣ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♣ en straff om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Öppnarens återbud",
-    "difficulty": "medel",
+    "difficulty": "svår",
     "seed": 900745057,
     "engine": "budmotor-2",
     "ddTricks": 8,
     "rules": [
      "O-PASS",
      "O-1F",
-     "MH-PASS",
-     "R1-1OVER1",
-     "MH-R-PASS",
-     "OH3-OMBUD",
-     "MH-PASS-TYST-PARTNER",
+     "MH-INKLIV",
+     "STORD-A-NEGDBL",
      "MALVAL-STOPP-PASS",
-     "MH-PASS-TYST-PARTNER"
+     "STORD-NEG-OMBUD6",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-INVIT",
+     "STORD-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "STORD-PASS"
     ],
     "comment": {
      "title": "Sexkortsfärg och stopp",
      "text": "Nord öppnar 1♣ och återbjuder 2♣ efter Syds 1♥ – sexkortsfärg och 12–14 hp. Syd har 9 hp, en svag hand, och passar. Åtta stick precis.",
      "tip": "Öppnarens enkla återbud i egen färg = sexkortsfärg och minimum.",
      "forAuction": "Pass 1C Pass 1H Pass 2C Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "S2"
   },
@@ -1996,21 +2017,29 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4H"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3H",
+    "contract": "4H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: sexkortsfärg, 12–14 hp.\nSyd: 3♥: tillsammans 23–25 stp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 3♥ av Nord (Nord–Syd). 3♥ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♥: sexkortsfärg, 12–14 hp.\nSyd: 3♥: tillsammans 23–25 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 25–26 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens återbud",
-    "difficulty": "medel",
+    "difficulty": "svår",
     "seed": 1047763,
     "engine": "budmotor-2",
     "ddTricks": 11,
@@ -2024,7 +2053,9 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-INVIT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
@@ -2032,7 +2063,8 @@
      "text": "Nord öppnar 1♥ med 12 hp och sex hjärter. Syd har 11 hp och fyra spader och svarar 1♠, rondkrav. Nord bjuder om hjärtern, 2♥, med 12–14 hp. Syd bjuder 3♥, en invit. Nord har minimum och passar. Tillsammans blir det 23 hp.",
      "tip": "Med bra sexkortsfärg och singel kan ett minimum vara värt att acceptera med.",
      "forAuction": "Pass 1H Pass 1S Pass 2H Pass 3H Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "SA"
   },

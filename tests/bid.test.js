@@ -84,10 +84,10 @@ const deal = { N: H("AK52 KQ3 Q74 J52"), E: H("T96 J98 KJ32 AT9"), S: H("Q843 A7
 const calls = [];
 while (!C.auctionInfo(calls, "N").over) { const t = C.auctionInfo(calls, "N").turn; const r = O.decide(deal[t], calls, "N"); assert.ok(C.legal(calls, "N", r.call)); calls.push(r.call); }
 assert.strictEqual(C.contract(calls, "N").call, "4S", "1NT–2♣–2♠–4♠: " + calls.join(" "));
-// Slamundersökning från 29 stp: essfråga, svaret 5♠ saknar ett nyckelkort och under 32 – passar 5♠
+// Slamundersökning från 29 stp: essfråga, svaret 5♥ saknar ett nyckelkort – saknas högst ett går vi till 6♠ (beslut 2026-12-15)
 const deal2 = { ...deal, S: H("Q843 A742 A6 K43") }, c2 = [];
 while (!C.auctionInfo(c2, "N").over) { const t = C.auctionInfo(c2, "N").turn; c2.push(O.decide(deal2[t], c2, "N").call); }
-assert.strictEqual(C.contract(c2, "N").call, "5S", "essfråga och stopp i 5♠: " + c2.join(" "));
+assert.strictEqual(C.contract(c2, "N").call, "6S", "essfråga och stopp i 5♠: " + c2.join(" "));
 
 console.log("bid.test.js: alla tester gick igenom");
 

@@ -641,17 +641,25 @@
     },
     {
      "seat": "N",
-     "call": "Pass"
+     "call": "4S"
     },
     {
      "seat": "E",
      "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "3S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 1♠: naturligt, 6+ hp – rondkrav.\nVäst: 2♥: enkelhöjning, 6–9 hp och trekortsstöd (NS).\nNord: 2♠: tillsammans 19–27 stp – konkurrerar med 8 gemensamma trumf.\nSyd: 3♠: tillsammans 24–27 stp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 3♠ av Syd (Nord–Syd). 3♠ går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nÖst: 1♥: inkliv, 10+ hp och femkortsfärg (NS).\nSyd: 1♠: naturligt, 6+ hp – rondkrav.\nVäst: 2♥: enkelhöjning, 6–9 hp och trekortsstöd (NS).\nNord: 2♠: tillsammans 19–27 stp – konkurrerar med 8 gemensamma trumf.\nSyd: 3♠: tillsammans 24–27 stp – utgång möjlig men inte säker, invit.\nNord: 4♠: tillsammans 24–26 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Konkurrens om delkontrakt",
@@ -668,7 +676,9 @@
      "STORD-PASS",
      "MALVAL-INVIT",
      "STORD-PASS",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-UTGANG",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "STORD-PASS"
     ],
     "comment": {
@@ -676,7 +686,8 @@
      "text": "Nord öppnar 1♣ med 12 hp. Öst går in med 1♥, och Syd bjuder 1♠, rondkrav. Väst höjer till 2♥. Nord höjer spadern till 2♠, och Syd bjuder 3♠, en invit. Nord har tre spader och minimum och passar. Tillsammans blir det 22 hp.",
      "tip": "Ett nytt bud på trenivån i egen fit kan vara en invit.",
      "forAuction": "1C 1H 1S 2H 2S Pass 3S Pass Pass Pass"
-    }
+    },
+    "commentNeedsReview": true
    },
    "openingLead": "H4"
   },

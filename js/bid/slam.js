@@ -34,7 +34,7 @@
     const E = isT ? h.stp(tr, S.his.len[tr][0]) : h.hp;
     const Tmin = E + S.his.pts[0];
     const out = (c, txt) => ({ call: c, id: "SLAM-BESLUT", text: txt, shows: { slamEnd: true, signoff: true } });
-    if (missing >= 2 || Tmin < 32) {
+    if (missing >= 2) {
       const stop = isT ? bid(5, tr) : "5NT";
       if (S.last && bid(S.last.level, S.last.strain) === stop) return out("Pass", `pass: ${missing >= 2 ? `vi saknar ${missing} ${isT ? "nyckelkort" : "ess"}` : "för lite styrka för slam"} – partnerns svar är rätt slutkontrakt.`);
       if (S.ok(stop)) return out(stop, `${pretty(stop)}: ${missing >= 2 ? `vi saknar ${missing} ${isT ? "nyckelkort" : "ess"}` : "för lite styrka för slam"} – stannar.`);

@@ -26,6 +26,7 @@
       stopper: (s) => has(s, "A") || (has(s, "K") && len[s] >= 2) || (has(s, "Q") && len[s] >= 3) || (has(s, "J") && len[s] >= 4),
       /** Antal av A, K, D i färgen. */
       top3: (s) => ["A", "K", "Q"].filter((r) => has(s, r)).length,
+      top4: (s) => ["A", "K", "Q", "J"].filter((r) => has(s, r)).length,
       aces: () => [0, 1, 2, 3].filter((s) => has(s, "A")).length,
       /** Fördelningspoäng i sidofärgerna: renons 3, singelton 2, dubbelton 1. */
       shortPts(trump) {
