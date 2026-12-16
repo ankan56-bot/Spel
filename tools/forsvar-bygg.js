@@ -38,9 +38,9 @@ function playText(d) {
   const lines = [
     `${leader} spelar ut mot ${ct} av ${decl}.`,
     `Det vanliga utspelet ${card(f.computer.card)} (${f.computer.why}) låter kontraktet gå hem på exakt ${f.need} stick, även om försvaret sedan spelar rätt.`,
-    `Utspelet ${card(k.card)} (${k.why}) slår kontraktet en straff om försvaret spelar rätt resten av given. ${said}`,
+    `Utspelet ${card(k.card)} (${k.why}) straffar kontraktet med en bet om försvaret spelar rätt resten av given. ${said}`,
   ];
-  if (same.length) lines.push(`Även ${same.length > 1 ? same.slice(0, -1).join(", ") + " och " + same[same.length - 1] : same[0]} slår kontraktet.`);
+  if (same.length) lines.push(`Även ${same.length > 1 ? same.slice(0, -1).join(", ") + " och " + same[same.length - 1] : same[0]} straffar kontraktet.`);
   lines.push(f.killer.tag === "singel" ? "Lärdom: en singel kan vara ett bra utspel – det är inte alltid längsta färgen som gäller." : "Lärdom: titta på vad motståndarna inte har bjudit innan du väljer färg – det naturliga utspelet är inte alltid det bästa.");
   return lines.join("\n");
 }

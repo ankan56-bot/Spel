@@ -91,7 +91,7 @@
     const ch = items[id] || { id, mode: "online" };
     Object.assign(ch, { v: d.v, created: d.created, deadline: d.deadline, uids: d.uids, buddy: !!d.buddy, declined, deals,
       players: names.map((x) => ({ name: x })), results, turn: p, finished,
-      counted: results.filter((r) => r.some(Boolean)).length > 1,
+      counted: results.filter((r, k) => r.some(Boolean) && !(d.buddy && d.uids.length > 1 && k === d.uids.length)).length > 1,
       status: done ? "done" : declined.includes(p) ? "no" : full(results[p]) ? "waiting" : "p1" });
     items[id] = ch;
     if (d.buddy && p === 0 && full(results[0]) && !d.rb) buddyPlay(ch);
@@ -135,6 +135,11 @@
     },
     hubOpened() { note = ""; draw(); start().then(draw, fail("Ingen kontakt med servern")); },
     seen(id) { const l = seenList(); if (!l.includes(id)) { write(SEEN, l.concat(id).slice(-200)); badge(); } },
+    list: () => Object.values(items),
+    again(key) { // utmana samma motståndare eller sällskap igen
+      const e = Challenge.standings(Object.values(items)).find((x) => x.key === key);
+      if (e) challenge(e.ids.filter((id) => id !== BUDDIE).concat(e.buddy || e.ids.includes(BUDDIE) ? [BUDDIE] : []));
+    },
     rematch(ch) { challenge(ch.uids.filter((u, k) => k !== ch.turn).concat(ch.buddy ? [BUDDIE] : [])); },
   };
 
@@ -328,8 +333,7 @@
   /* ---------- Utmana-sidan ---------- */
   const fmtLeft = (ms) => { const h = Math.floor(ms / 3600000); return h >= 1 ? h + " tim kvar" : Math.max(1, Math.ceil(ms / 60000)) + " min kvar"; };
   const others = (c) => c.players.filter((p, k) => k !== c.turn).map((p) => p.name).join(", ");
-  /* opp = motståndaren vars lista raden står i: då visas datum (och ev. övriga) i stället för "Mot …". */
-  function row(c, seen, opp) {
+  function row(c, seen) {
     const left = c.deadline - Date.now(), played = count(c.results[c.turn]);
     let text, btn = "";
     if (c.status === "done") {
@@ -349,14 +353,11 @@
       btn = (c.turn > 0 && !played ? '<button type="button" class="ch-ghost" data-no="' + c.id + '">Avböj</button>' : "") +
         '<button type="button" class="primary" data-play="' + c.id + '">' + (played ? "Fortsätt" : "Spela") + "</button>";
     }
-    let title = "Mot " + others(c);
-    if (opp) {
-      const rest = c.players.filter((p, k) => k !== c.turn && (c.uids[k] || BUDDIE) !== opp).map((p) => p.name).join(", ");
-      title = new Date(c.created).toLocaleDateString("sv-SE", { day: "numeric", month: "short" }) + (rest ? " · med " + rest : "");
-    }
+    const title = "Mot " + others(c);
     return '<div class="ch-row"><div><b>' + esc(title) + "</b><small>" + text + '</small></div><div class="ch-row-btns">' + btn + "</div></div>";
   }
-  const opened = new Set(); // vilka motståndare som är utfällda
+  const many = (n, one, more) => n + " " + (n === 1 ? one : more);
+  let tab = "one"; // Din ställning: "one" = en mot en, "group" = flera spelare
   function playerRows() {
     const full = picked.size >= 3, q = query.trim().toLocaleLowerCase("sv");
     const list = [{ uid: BUDDIE, name: "Buddie (datorn)" }].concat(players).filter((p) => !q || p.name.toLocaleLowerCase("sv").includes(q));
@@ -386,32 +387,23 @@
     const part = (title, list) => (list.length ? '<div class="on-part"><h2>' + title + "</h2>" + list.map((c) => row(c, seen)).join("") + "</div>" : "");
     const mine = open.filter((c) => c.status === "p1"), theirs = open.filter((c) => c.status !== "p1");
     $("#on-list").innerHTML = part("Din tur", mine) + part("Väntar på motståndaren", theirs) || (Challenge.Store.list().some((c) => c.mode !== "online" && c.status !== "done") ? "" : '<h2>Pågående utmaningar</h2><p class="note">Inga</p>');
-    // Vinster och förluster mot varje motståndare. Avslutade utmaningar ligger under respektive namn.
-    const tally = {};
-    done.forEach((c) => {
-      const sm = c.counted ? Challenge.summary(c) : null;
-      c.players.forEach((p, k) => {
-        if (k === c.turn) return;
-        const key = c.uids[k] || BUDDIE, t = tally[key] || (tally[key] = { key, name: p.name, w: 0, d: 0, l: 0, list: [] });
-        t.list.push(c);
-        if (!sm || !count(c.results[k]) || !count(c.results[c.turn])) return;
-        const diff = sm.totals[c.turn] - sm.totals[k];
-        if (diff > 0) t.w++; else if (diff < 0) t.l++; else t.d++;
-      });
-    });
-    const st = Object.values(tally);
-    $("#on-stats").innerHTML = st.length ? "<h2>Din ställning mot andra</h2>" + st.map((t) => {
-      const on = opened.has(t.key), news = t.list.some((c) => c.counted && fresh(c, seen));
-      return '<button type="button" class="ch-row ch-opp" data-opp="' + esc(t.key) + '" aria-expanded="' + on + '"><span><b>' + esc(t.name) + "</b><small>" + (news ? "<b>Nytt resultat</b> · " : "") + t.w + " vinster · " + t.d + " oavgjorda · " + t.l + ' förluster</small></span><i aria-hidden="true">' + (on ? "▾" : "▸") + "</i></button>" +
-        (on ? '<div class="ch-sub">' + t.list.slice(0, 20).map((c) => row(c, seen, t.key)).join("") + "</div>" : "");
-    }).join("") : "";
+    // Vinster och förluster mot varje motståndare och sällskap. Avslutade utmaningar ligger bakom respektive rad.
+    const st = Challenge.standings(done), shown = st.filter((e) => e.group === (tab === "group"));
+    const tabBtn = (id, label) => '<button type="button" class="ch-tab" data-tab="' + id + '" aria-pressed="' + (tab === id) + '">' + label + "</button>";
+    $("#on-stats").innerHTML = st.length ? '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + "</div>" +
+      (shown.map((e) => {
+        const news = e.list.some((c) => c.counted && fresh(c, seen));
+        const mine = e.imp.me || 0, imp = e.group ? (mine > 0 ? "+" : "") + String(mine).replace(".", ",") + " IMP" : String(e.won).replace(".", ",") + " – " + String(e.lost).replace(".", ",") + " IMP";
+        return '<button type="button" class="ch-row ch-opp" data-opp="' + esc(e.key) + '"><span><b>' + esc(e.names.join(", ")) + "</b><small>" + (news ? "<b>Nytt resultat</b> · " : "") + many(e.w, "vinst", "vinster") + " · " + many(e.d, "oavgjord", "oavgjorda") + " · " + many(e.l, "förlust", "förluster") + " · " + imp + '</small></span><i aria-hidden="true">›</i></button>';
+      }).join("") || '<p class="note">Inga utmaningar ' + (tab === "group" ? "med flera spelare" : "en mot en") + " ännu.</p>") : "";
   }
 
   $("#utmana").addEventListener("input", (e) => { if (e.target.id === "on-search") { query = e.target.value; drawPlayers(); } });
   $("#utmana").addEventListener("click", (e) => {
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
-    if (d.opp) { if (!opened.delete(d.opp)) opened.add(d.opp); draw(); }
+    if (d.opp) Challenge.showOpp(d.opp);
+    else if (d.tab) { tab = d.tab; draw(); }
     else if (d.pick) { if (picked.has(d.pick)) picked.delete(d.pick); else if (picked.size < 3) picked.add(d.pick); drawPlayers(); }
     else if (t.id === "on-go") { note = ""; t.disabled = true; t.textContent = "Laddar …"; challenge([...picked]); }
     else if (d.play) Challenge.showPass(d.play);

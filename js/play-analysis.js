@@ -94,7 +94,7 @@
       // trumf som motparten fortfarande kan ha
       let out = t >= 0 ? 0x1fff & ~st.hands[seat][t] & ~(seen ? seen[t] : 0) : 0;
       for (const tr of st.history) for (const c of tr.cards) if (c.suit === t) out &= ~(1 << c.rank);
-      if (decl && t >= 0 && best.suit === t && mine.suit !== t) return out ? "dra trumf innan motspelet hinner stjäla" : "spela trumf";
+      if (decl && t >= 0 && best.suit === t && mine.suit !== t) return out ? "dra trumf innan motspelarna hinner stjäla" : "spela trumf";
       if (decl && t >= 0 && mine.suit === t && best.suit !== t) return "vänta med trumfen och spela " + GLYPH[best.suit] + " först";
       if (best.suit !== mine.suit) {
         const other = seen ? bits(seen[best.suit]) : [];
@@ -105,26 +105,26 @@
         if (decl && seen && best.rank < 9 && other.some((r) => (r === 11 || r === 10) && !(own >> 12 & 1) && above(r))) return "spela mot honnören i den andra handen (maska)";
         // säkert stick i den andra handen
         if (decl && other.length && other[0] > best.rank && !above(other[0]) && !isMaster(best)) return "spela till " + txt({ suit: best.suit, rank: other[0] }) + " i den andra handen";
-        if (isMaster(best)) return "ta toppsticket i " + GLYPH[best.suit] + " först";
+        if (isMaster(best)) return "ta det säkra sticket med " + txt(best) + " först";
         return (decl ? "börja på " : "byta till ") + GLYPH[best.suit] + " i stället för " + GLYPH[mine.suit];
       }
-      return isMaster(best) ? "ta toppsticket direkt" : "spela " + (best.rank > mine.rank ? "högre" : "lägre") + " i färgen";
+      return isMaster(best) ? "ta det säkra sticket med " + txt(best) + " direkt" : "spela " + (best.rank > mine.rank ? "högre" : "lägre") + " i färgen";
     }
     const led = st.trick[0].suit;
     if (best.suit !== led) {
       if (best.suit === t) {
         if (mine.suit !== t) return "stjäla";
-        if (beats(best) && !beats(mine)) return "stjäla över med " + txt(best) + " i stället för att lägga under";
-        if (best.rank > mine.rank && st.trick.length < 3) return "stjäla högre, så att sticket inte går att stjäla över";
+        if (beats(best) && !beats(mine)) return "stjäla över med " + txt(best) + " i stället för att stjäla för lågt";
+        if (best.rank > mine.rank && st.trick.length < 3) return "stjäla högre, så att motståndarna inte kan stjäla över";
         return "stjäla med " + txt(best) + " och spara " + txt(mine);
       }
       if (mine.suit === t) return "saka i stället för att stjäla";
       return best.suit === mine.suit ? "saka " + txt(best) + " och behålla " + txt(mine) : "saka i " + GLYPH[best.suit] + " och behålla " + txt(mine);
     }
-    if (beats(best) && !beats(mine)) return "gå upp och ta sticket";
-    if (!beats(best) && beats(mine)) return "ducka och spara " + txt(mine);
-    if (beats(best) && beats(mine)) return best.rank < mine.rank ? "vinna billigare och spara " + txt(mine) : "lägga högre så att sticket inte går att ta billigt";
-    return best.rank < mine.rank ? "spara " + txt(mine) + " till senare" : "lägga högre direkt";
+    if (beats(best) && !beats(mine)) return "vinna sticket direkt med " + txt(best) + " i stället för att lägga " + txt(mine);
+    if (!beats(best) && beats(mine)) return "släppa sticket och spara " + txt(mine) + " till senare";
+    if (beats(best) && beats(mine)) return best.rank < mine.rank ? "vinna sticket med " + txt(best) + " och spara " + txt(mine) : "lägga " + txt(best) + ", så att motståndarna inte kan vinna sticket med ett lågt kort";
+    return best.rank < mine.rank ? "spara " + txt(mine) + " till senare" : "lägga " + txt(best) + " redan nu";
   }
   /** Spelar färdigt med öppna kort från läget efter `card`. Ger de återstående sticken och vem som vann med vad. */
   function line(solver, st0, card) {
@@ -232,8 +232,8 @@
     const goodLine = line(solver, p.st, good), mineLine = line(solver, p.st, p.card);
     const why = ["Tanken: " + idea(p.st, p.seat, good, p.card) + ".", gain(p, good, goodLine, mineLine, tl.side)].filter(Boolean).join(" ");
     if (g.level === 1) {
-      const win = had + (weDeclare ? "kontraktet gått hem." : "ni betat kontraktet.");
-      const title = "Här försvann " + (weDeclare ? "hemgången" : "beten");
+      const win = had + (weDeclare ? "kontraktet gått hem." : "ni straffat kontraktet.");
+      const title = "Här försvann chansen att " + (weDeclare ? "gå hem" : "straffa");
       if (!sure) return { kind: "close", title, text: [why, win, "Det var ett svårt val."] };
       return { kind: "miss", title, text: [why, win] };
     }
@@ -288,7 +288,7 @@
       points.push(Object.assign(base(p, good), describe(solver, g, good, sure, tl, weDeclare)));
     }
     const mistakes = points.length;
-    const praise = mistakes < 3 ? goodCard(tl, sample, weDeclare ? "hemgång" : "bet", weDeclare, made) : null;
+    const praise = mistakes < 3 ? goodCard(tl, sample, weDeclare ? "gå hem" : "straffa", weDeclare, made) : null;
     if (praise && !points.some((x) => x.trick === praise.p.trick)) points.push(Object.assign(base(praise.p, praise.p.card), praise.point));
     points.sort((x, y) => x.trick - y.trick || x.pos - y.pos);
 
@@ -325,9 +325,9 @@
       // Det närmast till hands liggande alternativet som verkligen hade kostat kontraktet i den här given
       const alt = others.find((x) => tricksWith(p, x, tl.side) < tl.goal);
       if (!alt) continue;
-      const after = made ? (weDeclare ? "Det gjorde att kontraktet gick hem." : "Det gjorde att ni betade kontraktet.") : "Det höll " + goalWord + "en vid liv.";
+      const after = made ? (weDeclare ? "Det gjorde att kontraktet gick hem." : "Det gjorde att ni straffade kontraktet.") : "Då fanns chansen att " + goalWord + " kvar.";
       return { p, point: { kind: "good", title: "Bra spelat", text: ["Du valde att " + idea(p.st, p.seat, p.card, alt) + ". " + after,
-        "Hade du " + verb(p, alt) + txt(alt) + " hade " + (made ? downText(tl.goal - tricksWith(p, alt, tl.side), weDeclare) : goalWord + "en försvunnit redan där") + "."] } };
+        "Hade du " + verb(p, alt) + txt(alt) + " hade " + (made ? downText(tl.goal - tricksWith(p, alt, tl.side), weDeclare) : "chansen att " + goalWord + " försvunnit direkt") + "."] } };
     }
     return null;
   }
@@ -344,20 +344,20 @@
     const ours = history.filter((t) => E.side(t.winner) === side).length + (claimed && claimed.side === side ? claimed.n : 0), level = E.parseContract(contract).level;
     const need = weDeclare ? level + 6 : 8 - level;
     if (ours >= need) return "";
-    return weDeclare ? " Ni spelade hem " + ours + " stick och gick " + (need - ours) + " bet." : " Ni tog " + ours + " stick, det behövdes " + need + " för bet.";
+    return weDeclare ? " Ni spelade hem " + ours + " stick och gick " + (need - ours) + " bet." : " Ni tog " + ours + " stick.";
   }
 
   /** Inledningen: hur given gick. */
   function summary(tl, deal, contract, declarer, weDeclare, made, doomed) {
     const need = E.parseContract(contract).level + 6, top = topTricks(deal.hands, declarer);
     if (made) {
-      const head = weDeclare ? "Kontraktet gick hem." : "Ni betade kontraktet.";
+      const head = weDeclare ? "Kontraktet gick hem." : "Ni straffade kontraktet.";
       const gift = tl.steps.find((p) => p.gift);
-      return tl.start < tl.goal && gift ? head + " Motspelet släppte till i stick " + gift.trick + ", och du tog vara på det." : head;
+      return tl.start < tl.goal && gift ? head + (weDeclare ? " Motspelarna" : " Spelföraren") + " gjorde ett misstag i stick " + gift.trick + ", och du tog vara på det." : head;
     }
-    if (doomed) return weDeclare ? "Kontraktet gick inte att ta hem, inte ens med perfekt spel." : "Kontraktet gick inte att beta, inte ens med perfekt spel.";
+    if (doomed) return weDeclare ? "Kontraktet gick inte att ta hem, inte ens med perfekt spel." : "Kontraktet gick inte att straffa, inte ens med perfekt spel.";
     return weDeclare ? "Ni behövde " + need + " stick och hade " + (top === 1 ? "1 säkert högt stick" : top + " säkra höga stick") + " från början." :
-      "Spelföraren behövde " + need + " stick, ni behövde " + (14 - need) + " för bet.";
+      "Spelföraren behövde " + need + " stick. Ni behövde " + (14 - need) + " för att straffa kontraktet.";
   }
 
   const api = { timeline, compare, clearly, grade, tricksWith, topTricks, idea, line, analyse, clone, txt };
