@@ -1021,7 +1021,23 @@
     },
     {
      "seat": "N",
-     "call": "2S"
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
     },
     {
      "seat": "E",
@@ -1037,13 +1053,13 @@
     }
    ],
    "answer": {
-    "contract": "2S",
-    "declarer": "S",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nSyd: 2♣: tvåfärgshand, 12–17 hp.\nNord: 2♠: tillsammans 21–26 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\n\nSlutkontrakt: 2♠ av Syd (Nord–Syd). 2♠ går hem med 9 stick om alla spelar perfekt."
+    "contract": "3NT",
+    "declarer": "N",
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nSyd: 2♣: tvåfärgshand, 12–17 hp.\nNord: 2♦: tillsammans 21–26 hp – egen sexkortsfärg går före preferens.\nSyd: 2NT: tillsammans 22–26 hp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 24–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 9 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Preferens och reserv",
-    "difficulty": "medel",
+    "difficulty": "svår",
     "seed": 1254465,
     "engine": "budmotor-2",
     "ddTricks": 9,
@@ -1054,19 +1070,23 @@
      "MH-R-PASS",
      "OH4-LAGRE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-PREFERENS",
+     "MALVAL-STOPP-EGEN6",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-STOPP-PASS",
+     "MALVAL-INVIT",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-UTGANG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Preferens till spader",
-     "text": "Nord svarar 1NT, Syd visar klöver och Nord ger preferens till 2♠ med två kort. Nio stick finns. 2♦ hade gett lika många, men Nord borde inte bjuda om rutern på tre-nivån med bara 9 hp. Utgång saknas. 3♠ från Syd hade varit en invit utan tillräcklig grund.",
-     "tip": "",
-     "forAuction": "1S Pass 1NT Pass 2C Pass 2S Pass Pass Pass"
+     "title": "Rutern leder till utgång",
+     "text": "Syd öppnar 1♠ och visar sedan klöver. Nord har sex ruter och 9 hp och bjuder 2♦ i stället för att ge spaderpreferens på ett dubbelton. Budet är svagt, men Syd har 16 hp och inviterar med 2NT. Nord accepterar, och nio stick går precis hem.",
+     "tip": "Visa sexkortsfärgen, så kan öppnaren bedöma utgången.",
+     "forAuction": "1S Pass 1NT Pass 2C Pass 2D Pass 2NT Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "HJ"
+   "openingLead": "C7"
   },
   {
    "id": "G32-10",
@@ -1562,7 +1582,7 @@
     },
     {
      "seat": "N",
-     "call": "2H"
+     "call": "2D"
     },
     {
      "seat": "E",
@@ -1578,16 +1598,16 @@
     }
    ],
    "answer": {
-    "contract": "2H",
-    "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nSyd: 2♣: tvåfärgshand, 12–17 hp.\nNord: 2♥: tillsammans 20–25 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\n\nSlutkontrakt: 2♥ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2♥ en bet om alla spelar perfekt (7 stick)."
+    "contract": "2D",
+    "declarer": "N",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nSyd: 2♣: tvåfärgshand, 12–17 hp.\nNord: 2♦: tillsammans 20–25 hp – egen sexkortsfärg går före preferens.\n\nSlutkontrakt: 2♦ av Nord (Nord–Syd). 2♦ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Preferens och reserv",
     "difficulty": "medel",
     "seed": 1259048,
     "engine": "budmotor-2",
-    "ddTricks": 7,
+    "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-PASS",
@@ -1598,19 +1618,19 @@
      "MH-R-PASS",
      "OH4-LAGRE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-PREFERENS",
+     "MALVAL-STOPP-EGEN6",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Sju ruter och 2♥",
-     "text": "Nord svarar 1NT, Syd visar klöver och Nord ger hjärterpreferens med ett dubbelton. Det går en bet med sju stick. 2♦ hade gett tio. Med sju ruter hos Nord borde rutern ha bjudits i stället för att stötta hjärtern. Kvar att spela 2♣ hade inte varit bättre med bara ett kort.",
-     "tip": "",
-     "forAuction": "Pass Pass Pass 1H Pass 1NT Pass 2C Pass 2H Pass Pass Pass"
+     "title": "Sju ruter går före preferens",
+     "text": "Nord svarar 1NT, och Syd visar klöver. Med sju ruter och 8 hp bjuder Nord 2♦ hellre än att gå tillbaka till hjärtern med två kort. Syd passar, eftersom budet lovar högst 10 hp. Tio stick går hem, medan 2♥ hade gått en bet.",
+     "tip": "Lång egen färg är oftast bästa trumffärgen.",
+     "forAuction": "Pass Pass Pass 1H Pass 1NT Pass 2C Pass 2D Pass Pass Pass"
     }
    },
-   "openingLead": "C9"
+   "openingLead": "S9"
   },
   {
    "id": "G32-15",

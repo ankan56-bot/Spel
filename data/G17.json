@@ -2683,7 +2683,7 @@
     },
     {
      "seat": "N",
-     "call": "2S"
+     "call": "3D"
     },
     {
      "seat": "E",
@@ -2699,16 +2699,16 @@
     }
    ],
    "answer": {
-    "contract": "2S",
-    "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nSyd: 2♥: tvåfärgshand, 12–17 hp.\nNord: 2♠: tillsammans 18–23 hp – preferens till partnerns första färg, där vi har fler kort tillsammans.\n\nSlutkontrakt: 2♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2♠ en bet om alla spelar perfekt (7 stick)."
+    "contract": "3D",
+    "declarer": "N",
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nSyd: 2♥: tvåfärgshand, 12–17 hp.\nNord: 3♦: tillsammans 18–23 hp – egen sexkortsfärg går före preferens.\n\nSlutkontrakt: 3♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3♦ en bet om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Svar med 1NT på ettbud",
     "difficulty": "lätt",
     "seed": 1129967,
     "engine": "budmotor-2",
-    "ddTricks": 7,
+    "ddTricks": 8,
     "rules": [
      "O-PASS",
      "O-PASS",
@@ -2719,19 +2719,19 @@
      "MH-R-PASS",
      "OH4-LAGRE",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-PREFERENS",
+     "MALVAL-STOPP-EGEN6",
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Preferens går bet",
-     "text": "Syd öppnar 1♠ och visar sedan hjärtern. Nord har 6 hp och två kort i båda färgerna. Preferens till 2♠ håller budgivningen på den färg där paret har flest kort, sju mot sex. Kontraktet går en bet: trumfen är tunn, och Nords långa ruter är svår att utnyttja.",
-     "tip": "",
-     "forAuction": "Pass Pass Pass 1S Pass 1NT Pass 2H Pass 2S Pass Pass Pass"
+     "title": "Egen sexkortsfärg före preferens",
+     "text": "Syd öppnar 1♠ och visar sedan hjärtern. Nord har 6 hp, två kort i båda högfärgerna och sex ruter. Med 6–10 hp går den egna långa färgen före preferens, så Nord bjuder 3♦ och Syd passar. Kontraktet går en bet: även 2♠ hade gjort det.",
+     "tip": "Sex kort och 6–10 hp: egen färg före preferens.",
+     "forAuction": "Pass Pass Pass 1S Pass 1NT Pass 2H Pass 3D Pass Pass Pass"
     }
    },
-   "openingLead": "DK"
+   "openingLead": "C3"
   },
   {
    "id": "G17-27",

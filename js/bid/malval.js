@@ -190,6 +190,14 @@
   }
   function stopBid(h, S, strain, must, sum, R) {
     const his = S.his;
+    // Beslut 2026-12-16: svarshanden med 6–10 hp och minst sexkortsfärg bjuder hellre om den egna färgen (eller bjuder den efter 1NT) än ger preferens.
+    // En objuden färg efter svar i färg är fjärde färg (krav) och räknas inte hit.
+    const egenFore = () => {
+      const first = S.tl.find((x) => x.we && x.call !== "Pass");
+      if (!first || first.seat === S.me || h.hp < 6 || h.hp > 10) return null;
+      const t = [3, 2, 1, 0].find((u) => h.len[u] >= 6 && (S.our[1] === "1NT" || S.tl.some((x) => x.seat === S.me && isBid(x.call) && str(x.call) === u)) && !(S.last && S.last.strain === u) && S.cheapestLevel(u) && S.cheapestLevel(u) <= 3);
+      return t == null ? null : R(S.cheapest(t), "MALVAL-STOPP-EGEN6", `${sum} – egen sexkortsfärg går före preferens.`);
+    };
     if (S.theirs && !must) {
       // I konkurrens om delkontrakt spelar vi i fitfärgen, inte sang (FunBridge K7-G8)
       if (strain === 4) { const f = [3, 2, 1, 0].filter((t) => h.len[t] + his.len[t][0] >= 8).sort((a, b) => (h.len[b] + his.len[b][0]) - (h.len[a] + his.len[a][0]) || b - a); if (f.length) strain = f[0]; }
@@ -227,7 +235,7 @@
       // Billig preferens till partnerns första färg när den ger fler gemensamma kort (OSTÖRD stoppordning; bokjämförelse D teori 5i)
       const pref = S.paLastNatural === false ? null : prefSuit(h, S);
       if (pref != null && pref !== cur.strain && S.cheapestLevel(pref) === cur.level && h.len[pref] + his.len[pref][0] > h.len[cur.strain] + his.len[cur.strain][0])
-        return R(S.cheapest(pref), "MALVAL-PREFERENS", `${sum} – preferens till partnerns första färg, där vi har fler kort tillsammans.`);
+        return egenFore() || R(S.cheapest(pref), "MALVAL-PREFERENS", `${sum} – preferens till partnerns första färg, där vi har fler kort tillsammans.`);
       return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar i partnerns färg.`);
     }
     if (strain != null) {
@@ -241,7 +249,7 @@
       if (!must && cur && cur.strain === pref) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar.`);
       const l = S.cheapestLevel(pref);
       if (!must && cur && cur.strain < 4 && h.len[cur.strain] >= 2 && l > cur.level) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar hellre än att höja nivån.`);
-      if (l) return R(bid(l, pref), "MALVAL-STOPP-PREFERENS", `${sum} – preferens till partnerns färg.`);
+      if (l) return egenFore() || R(bid(l, pref), "MALVAL-STOPP-PREFERENS", `${sum} – preferens till partnerns färg.`);
     }
     if (!must && cur) return R("Pass", "MALVAL-STOPP-PASS", `${sum} – stannar.`);
     const ntl = S.cheapestLevel(4);
