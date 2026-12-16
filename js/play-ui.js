@@ -222,14 +222,14 @@
   }
   function snapCards() {
     const m = new Map();
-    document.querySelectorAll(HAND_SEL).forEach((root) => root.querySelectorAll(".card,.rchip").forEach((el) => {
+    document.querySelectorAll(HAND_SEL).forEach((root) => root.querySelectorAll(".card:not(.face),.rchip").forEach((el) => {
       m.set(root.id + "|" + el.getAttribute("aria-label"), cardPos(el));
     }));
     return m;
   }
   function glideCards(before) {
     if (!before || !before.size || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    document.querySelectorAll(HAND_SEL).forEach((root) => root.querySelectorAll(".card,.rchip").forEach((el) => {
+    document.querySelectorAll(HAND_SEL).forEach((root) => root.querySelectorAll(".card:not(.face),.rchip").forEach((el) => {
       const p0 = before.get(root.id + "|" + el.getAttribute("aria-label"));
       if (!p0) return;
       const p1 = cardPos(el);
@@ -315,6 +315,9 @@
         b.className = "rchip" + (isRed(su) ? " red" : "") + (su === 1 || su === 3 ? " gray-suit" : "");
         b.textContent = rankLabel(r);
         b.dataset.suit = "SHDC"[su];
+        const face = cardEl(su, r, "span"); // hela kortet (syns bara på iPad, där träkarlens kort ligger vridna)
+        face.classList.add("face"); face.removeAttribute("aria-label"); face.setAttribute("aria-hidden", "true");
+        b.append(face);
         b.setAttribute("aria-label", rankLabel(r) + " " + glyph(su));
         if (legal) {
           const ok = legal.some((c) => c.suit === su && c.rank === r);
