@@ -236,7 +236,17 @@ body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.sh
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .suitrow{justify-content:flex-start}}
 /* Träkarlen i Öst/Väst på iPad: liggande kort, spader överst, esset närmast bordskanten */
 @media(min-width:1100px){
-body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand:is(.east,.west){margin:-110px 0 -23px}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand:is(.east,.west){margin:-65px 0 -23px}
+/* stor färgsymbol på det yttersta liggande kortet, så att det inte blir så vitt */
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip:last-child::before{position:absolute;top:50%;transform:translateY(-50%);font:400 3.3rem/1 Georgia,serif;letter-spacing:0}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.west .rchip:last-child::before{right:9px}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .rchip:last-child::before{left:9px}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip[data-suit="S"]:last-child::before{content:"\2660\FE0E"}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip[data-suit="H"]:last-child::before{content:"\2665\FE0E"}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip[data-suit="D"]:last-child::before{content:"\2666\FE0E"}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip[data-suit="C"]:last-child::before{content:"\2663\FE0E"}
+/* namnskylten vid sidan på en rad */
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy:is(.east,.west) strong{flex-direction:row;gap:8px;padding:6px 14px;border-radius:999px;white-space:nowrap}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .side-hand{gap:8px}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .suitrow{flex-wrap:nowrap;gap:0;padding:0;border:0;height:68px;min-height:68px!important;align-items:stretch}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .suitrow{flex-direction:row-reverse}
