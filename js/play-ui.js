@@ -156,7 +156,10 @@
     if (isArmed(st, su, r)) { armed = null; if (s.pl) s.pl.src = { seat: st.turn, rect: b.getBoundingClientRect() }; onPlay(su, r); return; }
     armed = { suit: su, rank: r, n: playsDone(st), turn: st.turn };
     const m = $("#play-msg"); if (m) m.textContent = "Tryck igen på kortet för att lägga det.";
-    if (b.classList.contains("card")) { fan = { n: playsDone(st), su, off: false }; render(); return; } // färgen breder ut sig på en rad
+    if (b.classList.contains("card")) {
+      // det tryckta kortet ska ligga kvar under fingret när färgen breder ut sig
+      const anchor = { hand: b.closest(".seat-hand").id, label: b.getAttribute("aria-label"), x: cardPos(b).x + cardPos(b).tx }; // där kortet syns just nu, även om handen fortfarande glider
+      fan = { n: playsDone(st), su, off: false, anchor }; render(); return; } // färgen breder ut sig på en rad
     document.querySelectorAll(".card.lift,.rchip.lift").forEach((x) => x.classList.remove("lift"));
     b.classList.add("lift");
   }
@@ -187,6 +190,26 @@
       const w = kids[kids.length - 1].getBoundingClientRect().right - kids[0].getBoundingClientRect().left;
       if (w <= root.clientWidth - 6) break;
     }
+  }
+  // Skjuter handen i sidled så att det tryckta kortet står kvar. Går det inte inom bordet breds färgen ut lite mindre.
+  function anchorFan(root) {
+    root.style.position = root.style.left = "";
+    const a = fan && fan.anchor;
+    if (!a || a.hand !== root.id || document.body.classList.contains("phone")) return;
+    const cards = [...root.querySelectorAll(".card")], el = cards.find((c) => c.getAttribute("aria-label") === a.label);
+    if (!el) return;
+    const fanned = root.querySelectorAll(".sgroup.fan"), board = root.closest(".center-board");
+    const min = cardPos(board).x + 6, max = cardPos(board).x + board.offsetWidth - 6;
+    let ov = parseFloat(fanned.length ? fanned[0].style.getPropertyValue("--fan-ov") : "") || 0.12, dx = 0;
+    for (;;) {
+      dx = a.x - cardPos(el).x;
+      const first = cardPos(cards[0]).x, last = cardPos(cards[cards.length - 1]).x + cards[cards.length - 1].offsetWidth;
+      const fits = first + dx >= min && last + dx <= max;
+      if (fits || ov >= 0.56) { dx = Math.max(min - first, Math.min(max - last, dx)); break; }
+      ov += 0.04;
+      fanned.forEach((g) => g.style.setProperty("--fan-ov", String(ov)));
+    }
+    root.style.position = "relative"; root.style.left = dx + "px";
   }
   /* ---------- Mjuka rörelser: korten glider till sina nya platser i stället för att hoppa (FLIP) ---------- */
   const HAND_SEL = "#north-hand,#south-hand,#east-hand,#west-hand";
@@ -227,7 +250,7 @@
   }
   function fillFan(root, st, seat) {
     const hand = st.hands[seat];
-    if (!visible(st, seat)) { root.innerHTML = count(hand) ? backs() : ""; return; }
+    if (!visible(st, seat)) { root.style.position = root.style.left = ""; root.innerHTML = count(hand) ? backs() : ""; return; }
     const oldCards = new Map(), oldGroups = new Map(), groups = [];
     root.querySelectorAll(".sgroup").forEach((g) => {
       const cards = [...g.querySelectorAll(".card")];
@@ -265,6 +288,7 @@
     }
     syncChildren(root, groups);
     fitFan(root);
+    anchorFan(root);
     if (window.PhoneFit) window.PhoneFit(root);
   }
   function fillSide(root, st, seat) {
@@ -276,8 +300,8 @@
     if (!show) return; // dold hand: det finns redan en bunt kortbaksidor i plattan
     const legal = controlled(st, seat) && st.turn === seat ? Engine.legalCards(st, seat) : null;
     const led = legal ? followSuit(st, seat) : -1;
+    const rowH = s.pl.rowH && s.pl.rowH.w === innerWidth ? s.pl.rowH : (s.pl.rowH = { w: innerWidth });
     for (let su = 0; su < 4; su++) {
-      if (!hand[su]) continue;
       const row = document.createElement("div");
       row.className = "suitrow" + (su === led ? " active" : "");
       const gl = document.createElement("span");
@@ -290,6 +314,7 @@
         b.type = "button";
         b.className = "rchip" + (isRed(su) ? " red" : "") + (su === 1 || su === 3 ? " gray-suit" : "");
         b.textContent = rankLabel(r);
+        b.dataset.suit = "SHDC"[su];
         b.setAttribute("aria-label", rankLabel(r) + " " + glyph(su));
         if (legal) {
           const ok = legal.some((c) => c.suit === su && c.rank === r);
@@ -302,6 +327,9 @@
         row.append(b);
       }
       root.append(row);
+      const key = seat * 4 + su;
+      row.style.minHeight = (rowH[key] || 0) + "px"; // tomma och kortare färger flyttar inte de andra
+      rowH[key] = Math.max(rowH[key] || 0, row.offsetHeight);
     }
   }
 
@@ -509,11 +537,12 @@
       if (!pl.answerShown) { pl.answerShown = true; if (typeof showB4Answer === "function") showB4Answer(); }
     } else {
       ["#east-hand", "#west-hand"].forEach((q) => $(q).classList.remove("mini-hand"));
+      // bredden sätts innan händerna ritas, så att radhöjderna mäts i rätt kolumnbredd
+      $(".center-board").classList.toggle("wide-sides", visible(st, 1) || visible(st, 3));
       fillFan($("#" + P(0) + "-hand"), st, 0);
       fillFan($("#" + P(2) + "-hand"), st, 2);
       fillSide($("#" + P(1) + "-hand"), st, 1);
       fillSide($("#" + P(3) + "-hand"), st, 3);
-      $(".center-board").classList.toggle("wide-sides", visible(st, 1) || visible(st, 3));
       glideCards(before);
     }
 
