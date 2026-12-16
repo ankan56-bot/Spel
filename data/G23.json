@@ -1096,41 +1096,17 @@
     },
     {
      "seat": "S",
-     "call": "4NT"
+     "call": "Pass"
     },
     {
      "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5D"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5S"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♠: hopp i ny färg, 18–19 hp – rondkrav.\nNord: 4♠: fyrkortsstöd i spader och minst 9 stp – utgång.\nSyd: 4NT: essfråga med spader som trumf – tillsammans minst 30 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 5♠: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 2♠: hopp i ny färg, 18–19 hp – rondkrav.\nNord: 4♠: fyrkortsstöd i spader och minst 9 stp – utgång.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Hopp i ny färg (18–19 hp)",
@@ -1147,20 +1123,14 @@
      "MH-PASS-TYST-PARTNER",
      "REV-R-STOD-UTG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-I-UTGANG",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Essfråga och stopp i femläget",
-     "text": "Syd hoppar till 2♠ med 19 hp, och Nord går till 4♠ med stöd. Syd har slamintresse och frågar efter nyckelkort. Nord visar bara ett, två saknas, så Syd stannar i 5♠. Elva stick finns, precis lagom. 6♠ hade gått bet, så stoppet var riktigt.",
-     "tip": "",
-     "forAuction": "1D Pass 1H Pass 2S Pass 4S Pass 4NT Pass 5D Pass 5S Pass Pass Pass"
+     "title": "Hoppskiftet räcker till utgång",
+     "text": "Syds 2♠ visar 18–19 hp och kräver ett bud till. Nord har bara 7 hp men fyrkortsstöd och två dubbeltoner och bjuder 4♠. Syd passar, eftersom Nords löfte på 9 stp inte räcker för slamförsök. Två ess fattas, och elva stick blir det.",
+     "tip": "Räkna på partnerns minimum före slamförsök.",
+     "forAuction": "1D Pass 1H Pass 2S Pass 4S Pass Pass Pass"
     }
    },
    "openingLead": "S3"
@@ -4375,41 +4345,17 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5D"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5S"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "4S",
     "declarer": "N",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♠: hopp i ny färg, 18–19 hp – rondkrav.\nSyd: 4♠: fyrkortsstöd i spader och minst 9 stp – utgång.\nNord: 4NT: essfråga med spader som trumf – tillsammans minst 30 stp, slam kan finnas.\nSyd: 5♦: svar på essfrågan med spader som trumf.\nNord: 5♠: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♠ av Nord (Nord–Syd). 5♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♠: hopp i ny färg, 18–19 hp – rondkrav.\nSyd: 4♠: fyrkortsstöd i spader och minst 9 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Hopp i ny färg (18–19 hp)",
@@ -4426,17 +4372,14 @@
      "MH-PASS-TYST-PARTNER",
      "REV-R-STOD-UTG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-I-UTGANG",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "text": "Nord öppnar 1♦ med 19 hp och fem ruter. Syd har 10 hp och bjuder 1♥. Nord visar 18–19 hp med 2♠, och Syd bjuder utgång, 4♠. Nord frågar efter ess med 4NT, och Syd svarar 5♦. Nord saknar två nyckelkort och stannar i 5♠. Tillsammans blir det 29 hp."
+     "title": "19 hp men ingen slam",
+     "text": "Nord hoppar till 2♠ med 19 hp, och Syd visar stöd med 4♠. Nord passar, för Syd har bara lovat 9 stp. En essfråga hade varit ett chansande: hjärter ess och trumfkungen saknas. Elva stick går hem, alltså precis ett för lite för slam.",
+     "tip": "Stark öppnare behöver ändå hjälp till slam.",
+     "forAuction": "1D Pass 1H Pass 2S Pass 4S Pass Pass Pass"
     }
    },
    "openingLead": "DJ"
@@ -4512,41 +4455,17 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "6S"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "6S",
+    "contract": "4S",
     "declarer": "N",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♠: hopp i ny färg, 18–19 hp – rondkrav.\nSyd: 4♠: fyrkortsstöd i spader och minst 9 stp – utgång.\nNord: 4NT: essfråga med spader som trumf – tillsammans minst 30 stp, slam kan finnas.\nSyd: 5♣: svar på essfrågan med spader som trumf.\nNord: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♠ en bet om alla spelar perfekt (11 stick)."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♠: hopp i ny färg, 18–19 hp – rondkrav.\nSyd: 4♠: fyrkortsstöd i spader och minst 9 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Hopp i ny färg (18–19 hp)",
@@ -4564,20 +4483,14 @@
      "MH-PASS-TYST-PARTNER",
      "REV-R-STOD-UTG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-I-UTGANG",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Slam utan nyckelkort",
-     "text": "Nord hoppar till 2♠, Syd höjer till 4♠, och Nord frågar efter nyckelkort. Syd visar inget, men Nord räknar med alla ess och 26 hp och bjuder ändå 6♠. Det går en bet: partnern har för lite. Stoppet i 5♠ hade gått hem med elva stick.",
-     "tip": "",
-     "forAuction": "Pass 1C Pass 1D Pass 2S Pass 4S Pass 4NT Pass 5C Pass 6S Pass Pass Pass"
+     "title": "Alla nyckelkort räcker inte",
+     "text": "Nord har alla fyra ess och trumfkungen men stannar i 4♠. Syd har bara lovat 9 stp, och nyckelkort ger inte tolv stick av sig själva. Det visar sig rätt: elva stick går hem. En essfråga hade lockat till en slam som går bet.",
+     "tip": "Ess säger inget om antalet stick: räkna styrkan också.",
+     "forAuction": "Pass 1C Pass 1D Pass 2S Pass 4S Pass Pass Pass"
     }
    },
    "openingLead": "H9"

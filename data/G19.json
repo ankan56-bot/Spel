@@ -4521,23 +4521,7 @@
     },
     {
      "seat": "S",
-     "call": "4NT"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5H"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5S"
+     "call": "4S"
     },
     {
      "seat": "W",
@@ -4553,13 +4537,13 @@
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 3♠: fyrkortsstöd och 16–18 stödpoäng (invit).\nSyd: 4NT: essfråga med spader som trumf – tillsammans 31–33 stp, slam kan finnas.\nNord: 5♥: svar på essfrågan med spader som trumf.\nSyd: 5♠: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 3♠: fyrkortsstöd och 16–18 stödpoäng (invit).\nSyd: 4♠: tillsammans 31–33 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens höjning efter ett-över-ett",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1147908,
     "engine": "budmotor-2",
     "ddTricks": 11,
@@ -4570,17 +4554,16 @@
      "MH-R-PASS",
      "OH3-HOJ3",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "text": "Nord öppnar 1♣ med 16 hp. Nord har 4-4-4-1 fördelning och öppnar den lägsta fyrkortsfärgen. Syd har 12 hp och fem spader och bjuder 1♠. Nord bjuder 3♠, en invit. Syd frågar efter ess med 4NT, och Nord svarar 5♥. Syd stannar i 5♠. Tillsammans blir det 28 hp."
+     "title": "Invit, accept och stopp",
+     "text": "Nords 3♠ visar 16–18 stp och bjuder in. Syd accepterar med 4♠ men går inte längre: lägsta summan är 31 stp, en för lite för essfråga. Ruter ess och trumfkungen saknas. Elva stick går hem, medan slam hade gått bet.",
+     "tip": "Acceptera inviten utan att jaga slam.",
+     "forAuction": "1C Pass 1S Pass 3S Pass 4S Pass Pass Pass"
     }
    },
    "openingLead": "H6"

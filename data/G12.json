@@ -12,28 +12,28 @@
    "vulnerability": "Ingen",
    "hands": {
     "N": {
-     "S": "QJ92",
-     "H": "AQ76",
-     "D": "J5",
-     "C": "K54"
+     "S": "AJ",
+     "H": "AKJ76",
+     "D": "AJ753",
+     "C": "9"
     },
     "E": {
-     "S": "A75",
-     "H": "T953",
-     "D": "98764",
-     "C": "T"
+     "S": "Q53",
+     "H": "43",
+     "D": "T98",
+     "C": "QT754"
     },
     "S": {
-     "S": "KT43",
-     "H": "KJ4",
-     "D": "AK3",
-     "C": "A63"
+     "S": "KT862",
+     "H": "QT",
+     "D": "Q4",
+     "C": "AKJ3"
     },
     "W": {
-     "S": "86",
-     "H": "82",
-     "D": "QT2",
-     "C": "QJ9872"
+     "S": "974",
+     "H": "9852",
+     "D": "K62",
+     "C": "862"
     }
    },
    "auction": [
@@ -59,7 +59,7 @@
     },
     {
      "seat": "N",
-     "call": "2S"
+     "call": "3D"
     },
     {
      "seat": "E",
@@ -67,23 +67,7 @@
     },
     {
      "seat": "S",
-     "call": "4NT"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5D"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "6S"
+     "call": "6NT"
     },
     {
      "seat": "W",
@@ -99,38 +83,37 @@
     }
    ],
    "answer": {
-    "contract": "6S",
+    "contract": "6NT",
     "declarer": "S",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♠: fyrkortsstöd och 12–15 stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 30–33 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med spader som trumf.\nSyd: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 12 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 3♦: tvåfärgshand, 18–19 hp (hopp, rondkrav).\nSyd: 6NT: tillsammans 33–34 hp – lillslam.\n\nSlutkontrakt: 6NT av Syd (Nord–Syd). 6NT går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Slam och essfråga",
     "difficulty": "svår",
-    "seed": 1087384,
+    "seed": 901160325,
     "engine": "budmotor-2",
-    "ddTricks": 12,
+    "ddTricks": 13,
     "rules": [
      "O-PASS",
      "O-1F",
      "MH-PASS",
      "R1-1OVER1",
      "MH-R-PASS",
-     "OH3-HOJ2",
+     "OH3-LAGRE",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
+     "MALVAL-LILLSLAM",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "text": "Nord höjer spadern, och Syd frågar efter nyckelkort med 18 hp. Bara trumfesset saknas, så 6♠ bjuds. Tolv stick finns. 6NT hade gått bet, och därför var fiten värd att använda. Utan frågan hade paret riskerat att missa två nyckelkort."
+     "title": "Hoppskifte öppnar för 6NT",
+     "text": "Nords 3♦ visar 18–19 hp och en tvåfärgshand. Syd har 15 hp, vilket ger minst 33 tillsammans, och bjuder 6NT direkt. 6♥ var ett alternativ, men Syds dubbelton gör sang tryggare än en osäker trumffit. Alla tretton stick går hem.",
+     "tip": "Mittemot 18–19 hp räcker 15 hp till lillslam.",
+     "forAuction": "Pass 1H Pass 1S Pass 3D Pass 6NT Pass Pass Pass"
     }
    },
-   "openingLead": "CQ"
+   "openingLead": "C2"
   },
   {
    "id": "G12-2",

@@ -1169,23 +1169,7 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5H"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5S"
+     "call": "4S"
     },
     {
      "seat": "E",
@@ -1201,13 +1185,13 @@
     }
    ],
    "answer": {
-    "contract": "5S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nSyd: 3♠: ingen kortfärg, 16+ stödpoäng.\nNord: 4NT: essfråga med spader som trumf – tillsammans 31–34 stp, slam kan finnas.\nSyd: 5♥: svar på essfrågan med spader som trumf.\nNord: 5♠: vi saknar 2 nyckelkort – stannar.\n\nSlutkontrakt: 5♠ av Syd (Nord–Syd). 5♠ går hem med 11 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nSyd: 3♠: ingen kortfärg, 16+ stödpoäng.\nNord: 4♠: tillsammans 31–34 stp – utgång.\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stenbergs 2NT",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1043496,
     "engine": "budmotor-2",
     "ddTricks": 11,
@@ -1219,22 +1203,17 @@
      "MH-R-PASS",
      "STEN-STARK",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Essfrågan stoppar i 5♠",
-     "text": "Syd visar extra styrka utan kortfärg, och Nord frågar efter nyckelkort. Två saknas, så stoppet blir 5♠. Elva stick går precis hem. 6♠ hade gått bet, och 4♠ hade varit det säkraste stoppet med 26 hp. Ett försiktigare alternativ hade varit att nöja sig med utgången utan att fråga.",
-     "tip": "Stopp på femnivån är bättre än en bet i slam.",
-     "forAuction": "Pass 1S Pass 2NT Pass 3S Pass 4NT Pass 5S Pass Pass Pass"
-    },
-    "commentNeedsReview": true
+     "title": "Stopp i utgång efter Stenberg",
+     "text": "Nord visar fyrkortsstöd med 2NT, och 3♠ visar 16+ stp utan kortfärg. Nord har ett minimum på slamskalan och bjuder 4♠. Med 31 stp som lägsta summa ställs ingen essfråga. Klokt: två ess fattas, och elva stick visar att slam hade gått bet.",
+     "tip": "Under 32 stp: nöj dig med utgången.",
+     "forAuction": "Pass 1S Pass 2NT Pass 3S Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "C2"
   },
@@ -1439,23 +1418,7 @@
     },
     {
      "seat": "S",
-     "call": "4NT"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5S"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "6S"
+     "call": "4S"
     },
     {
      "seat": "W",
@@ -1471,13 +1434,13 @@
     }
    ],
    "answer": {
-    "contract": "6S",
+    "contract": "4S",
     "declarer": "N",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nNord: 3♠: ingen kortfärg, 16+ stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 30–33 stp, slam kan finnas.\nNord: 5♠: svar på essfrågan med spader som trumf.\nSyd: 6♠: alla ess finns och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Nord (Nord–Syd). 6♠ går hem med 13 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i spader och 13+ stödpoäng, utgångskrav.\nNord: 3♠: ingen kortfärg, 16+ stödpoäng.\nSyd: 4♠: tillsammans 30–33 stp – utgång.\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stenbergs 2NT",
-    "difficulty": "svår",
+    "difficulty": "medel",
     "seed": 1043711,
     "engine": "budmotor-2",
     "ddTricks": 13,
@@ -1489,17 +1452,16 @@
      "MH-R-PASS",
      "STEN-STARK",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "text": "Nord visar extra styrka utan kortfärg, och Syd frågar efter nyckelkort. Alla finns, och 6♠ bjuds med 30 hp. Tretton stick finns, men storslam kräver säkra besked om stickkällor. 6NT hade gett tolv eller tretton beroende på spelförare. Därför räcker lillslammen: storslam kräver att varje stick går att räkna i förväg."
+     "title": "Missad slam",
+     "text": "Stenberg hittar fiten och 3♠ visar 16+ stp. Syd bjuder 4♠, och Nord passar trots 18 hp eftersom paret bara säkert har 30 stp. Här ligger korten väl: alla tretton stick går hem. Regeln om 32 stp kostar ibland en slam men sparar fler beter.",
+     "tip": "Försiktighet kostar ibland en slam.",
+     "forAuction": "Pass 1S Pass 2NT Pass 3S Pass 4S Pass Pass Pass"
     }
    },
    "openingLead": "HK"

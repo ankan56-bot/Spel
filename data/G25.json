@@ -2905,23 +2905,7 @@
     },
     {
      "seat": "N",
-     "call": "4NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "5S"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "6S"
+     "call": "4S"
     },
     {
      "seat": "E",
@@ -2937,9 +2921,9 @@
     }
    ],
    "answer": {
-    "contract": "6S",
+    "contract": "4S",
     "declarer": "S",
-    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 3♠: superaccept – 16–17 hp och fyrkortsstöd.\nNord: 4NT: essfråga med spader som trumf – tillsammans 31–32 stp, slam kan finnas.\nSyd: 5♠: svar på essfrågan med spader som trumf.\nNord: 6♠: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♠ två bet om alla spelar perfekt (10 stick)."
+    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♥: överföring – minst femkorts spader.\nSyd: 3♠: superaccept – 16–17 hp och fyrkortsstöd.\nNord: 4♠: tillsammans 31–32 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stayman med 5–4 och superaccept",
@@ -2954,20 +2938,16 @@
      "MH-PASS-TYST-PARTNER",
      "NT-SUPERACC",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-ESSFRAGA",
+     "MALVAL-UTGANG",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Lillslam går två bet",
-     "text": "Syd öppnar 1NT, Nord överför, Syd superaccepterar och Nord frågar efter nyckelkort. Ett saknas, och Nord bjuder ändå 6♠. Det går två bet med tio stick. Poängen räcker inte till slam: utan kort färg eller lång sidofärg hade 4♠ varit rätt ställe att stanna. Kungarna och essen räcker inte när två toppkort saknas.",
-     "tip": "",
-     "forAuction": "1NT Pass 2H Pass 3S Pass 4NT Pass 5S Pass 6S Pass Pass Pass"
+     "title": "Superaccept men ingen slam",
+     "text": "Syd visar maximum och fyrkortsstöd med 3♠. Nord har 13 hp och bjuder bara 4♠, eftersom summan kan vara 31 stp. Med en essfråga hade bara ruter ess saknats, och då blir det slam enligt regeln. Tio stick visar att utgång var rätt.",
+     "tip": "Superaccept är inte i sig ett skäl till slam.",
+     "forAuction": "1NT Pass 2H Pass 3S Pass 4S Pass Pass Pass"
     }
    },
    "openingLead": "C9"
