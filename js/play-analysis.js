@@ -126,30 +126,39 @@
     if (beats(best) && beats(mine)) return best.rank < mine.rank ? "vinna billigare och spara " + txt(mine) : "lägga högre så att sticket inte går att ta billigt";
     return best.rank < mine.rank ? "spara " + txt(mine) + " till senare" : "lägga högre direkt";
   }
-  /** Spelar färdigt med öppna kort från läget efter `card` och räknar motpartens stick per färg de spelas i. */
-  function line(solver, st0, card, side) {
-    const st = clone(st0), by = [0, 0, 0, 0];
+  /** Spelar färdigt med öppna kort från läget efter `card`. Ger de återstående sticken och vem som vann med vad. */
+  function line(solver, st0, card) {
+    const st = clone(st0), out = [];
     E.playCard(st, card);
-    let n = 0;
     for (;;) {
       if (st.pending) {
-        const led = st.trick[0].suit, w = E.finishTrick(st);
-        if (E.side(w) !== side) { by[led]++; n++; }
-        if (st.done) break;
+        const cards = st.trick.slice(), w = E.finishTrick(st);
+        out.push({ no: st.history.length, seat: w, led: cards[0].suit, card: cards.find((c) => c.seat === w) });
+        if (st.done) return out;
         continue;
       }
       const r = solver.solve(st.hands, st.trump, st.trick, st.turn);
       const c = R() ? R().pickCard(r.optimal, st) : r.optimal[0];
       E.playCard(st, { suit: c.suit, rank: c.rank });
     }
-    return { n, by };
   }
-  const suits = (by) => by.map((n, s) => (n ? n + " i " + GLYPH[s] : "")).filter(Boolean).join(", ");
-  const theyText = (solver, p, c, side) => {
-    const l = line(solver, p.st, c, side);
-    return l.n ? l.n + " stick till (" + suits(l.by) + ")" : "inga fler stick";
-  };
-
+  const list = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " och " + a[a.length - 1]);
+  /** Vad det bättre kortet leder till för egen del, taget ur hur sticken sedan går. Tom sträng om inget tydligt syns. */
+  function gain(p, good, goodLine, mineLine, side) {
+    const t = p.st.trump, ours = (l) => l.filter((x) => E.side(x.seat) === side);
+    const kept = ours(goodLine).find((x) => x.seat === p.seat && same(x.card, p.card));
+    if (kept) return kept.no === p.trick ? "" : "Då finns " + txt(p.card) + " kvar och tar stick " + kept.no + ".";
+    const ruff = (x) => t >= 0 && x.led !== t && x.card.suit === t;
+    const ruffs = ours(goodLine).filter(ruff);
+    if (ruffs.length > ours(mineLine).filter(ruff).length) {
+      const x = ruffs[0];
+      return "Då hinner ni stjäla " + GLYPH[x.led] + " med " + txt(x.card) + " i stick " + x.no + ".";
+    }
+    // ett lågt kort som blir godspelat
+    const long = ours(goodLine).find((x) => x.no > p.trick && x.card.suit === x.led && x.led !== t && x.card.rank <= 7 &&
+      !ours(mineLine).some((y) => same(y.card, x.card)));
+    return long ? "Då blir " + txt(long.card) + " god och tar stick " + long.no + "." : "";
+  }
   /* ---------- Vad hade hänt ---------- */
   /** Sidans stick i den riktiga given om `card` spelas i läget p och alla därefter spelar perfekt. */
   function tricksWith(p, card, side) {
@@ -220,13 +229,13 @@
   /** Rubrik, typ och förklaring för ett tapp som gick att se. */
   function describe(solver, g, good, sure, tl, weDeclare) {
     const p = g.p, n = STICK[g.cost], had = "Hade du " + verb(p, good) + txt(good) + " hade ";
-    const why = "Tanken: " + idea(p.st, p.seat, good, p.card) + ".";
+    const goodLine = line(solver, p.st, good), mineLine = line(solver, p.st, p.card);
+    const why = ["Tanken: " + idea(p.st, p.seat, good, p.card) + ".", gain(p, good, goodLine, mineLine, tl.side)].filter(Boolean).join(" ");
     if (g.level === 1) {
       const win = had + (weDeclare ? "kontraktet gått hem." : "ni betat kontraktet.");
       const title = "Här försvann " + (weDeclare ? "hemgången" : "beten");
       if (!sure) return { kind: "close", title, text: [why, win, "Det var ett svårt val."] };
-      return { kind: "miss", title, text: [why, win,
-        "Så låg korten: efter " + txt(p.card) + " får motparten " + theyText(solver, p, p.card, tl.side) + ", men efter " + txt(good) + " får den " + theyText(solver, p, good, tl.side) + "."] };
+      return { kind: "miss", title, text: [why, win] };
     }
     if (g.level === 2 && p.before >= tl.goal) return { kind: "margin", title: "Tappat stick", text: [why, had + "ni haft " + n + " stick mer att spela med."] };
     if (g.level === 2) return weDeclare ?
