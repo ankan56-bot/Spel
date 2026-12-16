@@ -25,7 +25,7 @@
     const fail = (err) => { broken = true; w = null; for (const p of waiting.values()) p.reject(err); waiting.clear(); };
     return {
       get broken() { return broken; },
-      ask(msg, progress, partial) {
+      ask(msg, progress) {
         return new Promise((resolve, reject) => {
           try {
             if (!w) {
@@ -33,7 +33,6 @@
               w.onmessage = (e) => {
                 const d = e.data, p = waiting.get(d.id);
                 if (!p) return;
-                if (d.partial) { if (p.partial) p.partial(d.partial); return; }
                 if (d.progress) { if (p.progress) p.progress(d.progress[0], d.progress[1]); return; }
                 waiting.delete(d.id);
                 if (d.error) p.reject(new Error(d.error)); else { if (d.engine) s.ddsEngine = d.engine; p.resolve(d); }
@@ -41,7 +40,7 @@
               w.onerror = (err) => fail(err);
             }
             const id = nextId++;
-            waiting.set(id, { resolve, reject, progress, partial });
+            waiting.set(id, { resolve, reject, progress });
             w.postMessage(Object.assign({}, msg, { id }));
           } catch (e) { reject(e); }
         });
@@ -586,7 +585,6 @@
   /* ---------- Viktiga ögonblick: var given avgjordes, om du kunde veta det och varför (js/play-analysis.js) ---------- */
   let anWorker = null; // egen worker, så att en pågående analys kan avbrytas när given byts
   let anJob = null;
-  const AN_MAX_MS = 5000; // längsta väntan från det att analysrutan öppnas
   function stopAnalysis() { anJob = null; if (anWorker) { anWorker.stop(); anWorker = null; } }
   const suitText = (t) => t.replace(/[♠♥♦♣]/g, (g) => suitHtml("♠♥♦♣".indexOf(g)));
   const playedCards = (st) => st.history.map((t) => ({ winner: t.winner, cards: t.cards.map((c) => ({ seat: c.seat, suit: c.suit, rank: c.rank })) }));
@@ -598,11 +596,10 @@
     if (anJob && anJob.key === key && anJob.pl === pl) return anJob;
     stopAnalysis();
     anWorker = makeWorker();
-    const job = anJob = { key, pl, latest: null, pct: 0, onPct: null };
+    const job = anJob = { key, pl, pct: 0, onPct: null };
     job.done = anWorker.ask({ kind: "analyse", deal: { hands: s.deal.hands }, contract: fc.call, declarer: fc.declarer, history: hist,
       opts: { claimed, bids: s.bids, seed: seedFor(st), controlled: [0, 1, 2, 3].map((seat) => controlled(st, seat)) } },
-      (k, n) => { job.pct = Math.round(100 * k / Math.max(1, n)); if (job.onPct) job.onPct(); },
-      (partial) => { job.latest = partial; }).then((d) => d.result);
+      (k, n) => { job.pct = Math.round(100 * k / Math.max(1, n)); if (job.onPct) job.onPct(); }).then((d) => d.result);
     job.done.catch(() => {}); // avbruten innan någon väntar på den
     return job;
   }
@@ -619,20 +616,13 @@
     box.classList.remove("hidden");
     job.onPct = () => { const e = box.querySelector(".mm-prog"); if (e && live()) e.textContent = "Analyserar spelet … " + job.pct + " %"; };
     if (job.pct) job.onPct();
-    let result, timer;
-    const late = new Promise((resolve) => { timer = setTimeout(resolve, AN_MAX_MS, null); });
-    try {
-      result = await Promise.race([job.done, late]);
-    } catch (e) { console.warn("Analysen misslyckades", e && e.message); if (live()) box.classList.add("hidden"); return; }
-    finally { clearTimeout(timer); }
-    if (!live()) return;
-    // Tiden slut: visa det som hann bli klart
-    if (!result) result = Object.assign({ points: [], summary: "" }, job.latest, { late: true });
+    let result;
+    try { result = await job.done; } // ingen tidsgräns: workern räknar klart, och avbryts om given lämnas
+    catch (e) { console.warn("Analysen misslyckades", e && e.message); if (live()) box.classList.add("hidden"); return; }
     if (!live()) return;
     stopAnalysis();
     box.innerHTML = "<h2>Viktiga ögonblick</h2>";
     if (result.summary) add(box, "p", "mm-sum", suitText(result.summary));
-    if (result.late) add(box, "p", "mm-d", "Analysen hann inte titta på allt.");
     for (const m of result.points) {
       const d = add(box, "div", "mm " + m.kind, "");
       add(d, "div", "mm-k", "Stick " + m.trick + " · " + m.title);
