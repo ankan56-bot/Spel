@@ -260,6 +260,9 @@ body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.sh
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.west .rchip+.rchip{margin-left:-71px}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .rchip+.rchip{margin-right:-71px}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .sgl{display:none}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .sgl:last-child{display:block;align-self:center}
 }
+/* Västs och Östs baksida på iPad: samma storlek som Nords */
+@media(min-width:1100px){body:not(.phone) #game:not(.analysis) .dummy:is(.east,.west) .backs{width:calc(min(92px,10.1dvh)*.75)}
+body:not(.phone) #game.play-mode:not(.analysis) .dummy:is(.east,.west) .backs{width:calc(min(88px,10.2dvh)*.75)}}
 /* Spela korten / Avsluta handen visas först när sista passet syns */
 body.bids-incoming #play-wrap{visibility:hidden}
 /* Sidoträkarlens kort i färgernas egna toner */
