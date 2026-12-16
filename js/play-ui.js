@@ -314,6 +314,7 @@
         b.type = "button";
         b.className = "rchip" + (isRed(su) ? " red" : "") + (su === 1 || su === 3 ? " gray-suit" : "");
         b.textContent = rankLabel(r);
+        b.dataset.suit = "SHDC"[su];
         b.setAttribute("aria-label", rankLabel(r) + " " + glyph(su));
         if (legal) {
           const ok = legal.some((c) => c.suit === su && c.rank === r);
