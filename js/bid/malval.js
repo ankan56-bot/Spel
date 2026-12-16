@@ -74,10 +74,10 @@
     if (strain != null && Tmin >= 29) {
       const tr = publicTrump(S);
       const needKc = [3, 2, 2, 0][strain];
-      // Med 29–31 kan vi bara fråga när alla svar går att stanna i (spader); annars krävs 32 (kompletterad logik, v1)
+      // Essfråga kräver 32 (beslut 2026-12-16): efter svaret bjuds slam när högst ett nyckelkort saknas, så en fråga på 29–31 kan sällan stanna
       // Slam kräver också verklig styrka: minst 28 hp tillsammans (kompletterad logik – stödpoäng kan annars blåsa upp en svag hand)
       const hpOK = h.hp + Pmin >= 28;
-      if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && h.keycards(strain) >= needKc && (strain === 3 || Tmin >= 32) && hpOK)
+      if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && h.keycards(strain) >= needKc && Tmin >= 32 && hpOK)
         return { call: "4NT", id: "SLAM-ESSFRAGA", text: `4NT: essfråga med ${NAME[strain]} som trumf – ${sum}, slam kan finnas.`, shows: { ask: true, trump: strain } };
       // Med slamstyrka men för få egna nyckelkort: fråga hellre än att bjuda slam i blindo (bokjämförelse D teori 2 ex 4)
       if (strain < 4 && tr === strain && !S.side.asked && S.ok("4NT") && Tmin >= 32 && hpOK)

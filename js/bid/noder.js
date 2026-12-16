@@ -112,7 +112,7 @@
       K("OH3-LAGRE", (h) => { const s = lower.filter((s) => h.len[s] >= 4); return s.length ? bid(h.hp >= 18 ? 3 : 2, pickSuit(h, s)) : null; },
         (h) => h.len[X] >= 5 || h.shape === "4441", (c) => ({ pts: lvl(c) === 3 ? [18, 19] : [12, 17], len: { [X]: [5, 13], [str(c)]: [4, 13] }, force: lvl(c) === 3 ? "R" : null }),
         (h, S, c) => `${pretty(c)}: tvåfärgshand, ${lvl(c) === 3 ? "18–19 hp (hopp, rondkrav)" : "12–17 hp"}.`, (c) => lower.includes(str(c)) && lvl(c) <= 3),
-      K("OH3-1NT", "1NT", (h) => h.hp <= 14, { pts: [12, 14], len: len(Y, 0, 3) }, "1NT: 12–14 hp och balanserad hand utan stöd."),
+      K("OH3-1NT", "1NT", (h) => h.hp <= 14, { pts: [12, 14], len: len(Y, 0, 3) }, "1NT: 12–14 hp utan stöd."),
       K("OH3-RESERV-OMBUD5", bid(2, X), () => true, { pts: [12, 17], len: len(X, 5) }, `2${S_(X)}: femkortsfärg utan annat passande bud (kompletterad logik, NS s.3).`),
     ];
   }
