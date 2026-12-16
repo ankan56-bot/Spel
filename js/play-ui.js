@@ -625,12 +625,12 @@
       pr.innerHTML = "<h2>Kommentar till spelet</h2><p class=\"book\"></p><p class=\"res\"></p>";
       pr.querySelector(".res").textContent = ended ? "Given avslutad innan spelet var klart." : msg;
       const ans = (s.deal && s.deal.answer) || {};
-      if (ans.play) pr.querySelector(".book").textContent = (pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play;
+      if (ans.play) pr.querySelector(".book").textContent = withSymbols((pl.facit ? "" : "(Bokens text gäller " + ans.contract + " av " + seatName[ans.declarer] + ".)\n") + ans.play);
       const pc = s.deal && s.deal.meta && s.deal.meta.playComment;
       if (pc && !ans.play) {
         const b = pr.querySelector(".book"); b.replaceChildren(); b.classList.add("pc");
         const add = (tag, cls, txt) => { const e = document.createElement(tag); e.className = cls; e.textContent = txt; b.append(e); };
-        if (!pl.facit) add("span", "pc-note", "Kommentaren gäller facits kontrakt, " + ans.contract + " av " + seatName[ans.declarer] + ".");
+        if (!pl.facit) add("span", "pc-note", "Kommentaren gäller facits kontrakt, " + withSymbols(ans.contract) + " av " + seatName[ans.declarer] + ".");
         add("span", "cm-title", pc.title); add("span", "cm-text", pc.text);
         if (pc.tip) add("span", "cm-tip", "Tips: " + pc.tip);
       }
@@ -649,6 +649,8 @@
   let anJob = null;
   function stopAnalysis() { anJob = null; if (anWorker) { anWorker.stop(); anWorker = null; } }
   const suitText = (t) => t.replace(/[♠♥♦♣]/g, (g) => suitHtml("♠♥♦♣".indexOf(g)));
+  // "4S" i givtexterna visas som 4♠
+  const withSymbols = (t) => t.replace(/\b([1-7])([SHDC])\b/g, (m, n, c) => n + "♠♥♦♣"["SHDC".indexOf(c)]);
   const playedCards = (st) => st.history.map((t) => ({ winner: t.winner, cards: t.cards.map((c) => ({ seat: c.seat, suit: c.suit, rank: c.rank })) }));
   /** Startar analysen, eller ger den som redan räknar på samma kort. claimed = {side, n} om resten godtas. */
   function analysisJob(pl, claimed) {
@@ -712,8 +714,8 @@
       if (fv) {
         const ks = fv.allKillers.map((n) => Engine.parseCard(n));
         const nat = Engine.parseCard(fv.killer.card);
-        advice = [{ suit: nat.suit, rank: nat.rank, why: fv.killer.why + " – slår kontraktet" }];
-        if ((first.suit !== nat.suit || first.rank !== nat.rank) && ks.some((c) => c.suit === first.suit && c.rank === first.rank)) advice.push({ suit: first.suit, rank: first.rank, why: "slår också kontraktet" });
+        advice = [{ suit: nat.suit, rank: nat.rank, why: fv.killer.why + " – straffar kontraktet" }];
+        if ((first.suit !== nat.suit || first.rank !== nat.rank) && ks.some((c) => c.suit === first.suit && c.rank === first.rank)) advice.push({ suit: first.suit, rank: first.rank, why: "straffar också kontraktet" });
       }
     } catch (e) { advice = []; }
     if (!advice.length) { box.classList.add("hidden"); return; }
@@ -899,7 +901,7 @@
   function declineClaim(fromRemote) {
     const pl = s.pl; if (!pl || !pl.claim) return;
     if (s.count >= 2 && fromRemote !== true) Sync.send("claimskip", { h: pl.st.history.length });
-    pl.claimSkip = pl.st.history.length; pl.claim = null; stopAnalysis();
+    pl.noClaim = true; pl.claim = null; stopAnalysis(); // nej en gång: rutan kommer inte tillbaka under given
     hideClaim(); render(); advance();
   }
 
@@ -946,8 +948,8 @@
           render();
           continue;
         }
-        // Alla återstående stick säkra för ena sidan? Erbjud att godta (en gång per stick).
-        if (!st.trick.length && pl.claimSkip !== st.history.length && !pl.claim) {
+        // Alla återstående stick säkra för ena sidan? Erbjud att godta (tills man har sagt nej).
+        if (!st.trick.length && !pl.noClaim && !pl.claim) {
           const cl = findClaim(st);
           if (cl) { pl.claim = cl; pl.thinking = false; render(); showClaim(pl); return; }
         }
@@ -1226,7 +1228,7 @@
         Engine.playCard(st, card);
       }
     } finally { thinker.stop(); }
-    return { call: fc.call, dbl: fc.dbl || "", decl: fc.declarer, tricks: st.tricks[Engine.side(st.declarer)], lead };
+    return { call: fc.call, dbl: fc.dbl || "", decl: fc.declarer, tricks: st.tricks[Engine.side(st.declarer)], lead, play: Challenge.packPlay(st.history) };
   };
   window.startPlay = startPlay;
   window.stopPlay = stopPlay;

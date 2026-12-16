@@ -15,7 +15,7 @@ for (const f of fs.readdirSync(dir).filter((x) => /^F\d+\.json$/.test(x))) {
     assert.ok("NS".includes(d.answer.declarer), d.id + ": Nord–Syd ska spela");
     const lead = E.parseCard(d.openingLead), hand = E.parseHand(d.hands[fv.leader]);
     assert.ok(hand[lead.suit] >> lead.rank & 1, d.id + ": rätt utspel finns inte i utspelarens hand");
-    assert.ok(d.answer.play && d.answer.play.includes("slår kontraktet"), d.id + ": text saknas");
+    assert.ok(d.answer.play && d.answer.play.includes("straffar kontraktet"), d.id + ": text saknas");
   }
 }
 assert.ok(n >= 19, "för få försvarsgivar: " + n);

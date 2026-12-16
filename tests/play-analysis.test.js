@@ -40,9 +40,9 @@ console.log("play-analysis ok");
   assert.strictEqual(PA.idea(lead([C(0, 12)]), 0, C(0, 1), C(1, 0)), "spela till ♠K i den andra handen");
   assert.ok(/maska/.test(PA.idea(lead([]), 0, C(0, 1), C(1, 0))), "esset kvar ute: mask");
   const ruff = { hands, trump: 2, declarer: 0, dummy: 2, trick: [{ seat: 3, suit: 3, rank: 8 }], history: [] };
-  assert.strictEqual(PA.idea(ruff, 0, C(2, 10), C(2, 3)), "stjäla högre, så att sticket inte går att stjäla över");
+  assert.strictEqual(PA.idea(ruff, 0, C(2, 10), C(2, 3)), "stjäla högre, så att motståndarna inte kan stjäla över");
   ruff.trick.push({ seat: 0, suit: 2, rank: 6 });
-  assert.strictEqual(PA.idea(ruff, 1, C(2, 10), C(2, 3)), "stjäla över med ♦Q i stället för att lägga under");
+  assert.strictEqual(PA.idea(ruff, 1, C(2, 10), C(2, 3)), "stjäla över med ♦Q i stället för att stjäla för lågt");
   console.log("play-analysis idea ok");
 }
 
