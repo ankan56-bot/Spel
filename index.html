@@ -230,6 +230,8 @@ body:not(.phone) #game:not(.play-mode):not(.analysis) .seat-hand .sgroup .card:n
 .side-hand .sgl:not(.red){color:#000}
 /* Öst och Väst i spelet: mitt för korten på bordet, och träkarlens rader vänsterställda */
 @media(min-width:700px){body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy:is(.east,.west){grid-row:2;align-self:center}
+/* dold hand (spelförare/motspelare): själva kortbuntet, inte namnskylten, i höjd med korten på bordet */
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy:is(.east,.west):not(.show-hand){margin-top:-40px}
 /* träkarlens kort (inte namnskylten) centreras; negativ marginal så att bordet inte växer */
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand:is(.east,.west){margin:-90px 0 -3px}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .side-hand{align-self:stretch;align-items:stretch;width:100%}
@@ -237,14 +239,14 @@ body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.sh
 /* Träkarlen i Öst/Väst på iPad: samma kort som i handen i 75 %, vridna 90 grader, esset närmast bordskanten */
 .side-hand .face{display:none}
 @media(min-width:1100px){
-body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand:is(.east,.west){margin:-65px 0 -23px}
-body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .side-hand{--w:calc(min(88px,10.2dvh)*.75);gap:6px}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand:is(.east,.west){margin:-68px 0 -26px}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .side-hand{--w:calc(min(88px,10.2dvh)*.75);gap:8px}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .suitrow{flex-wrap:nowrap;gap:0;padding:0;border:0;height:var(--w);min-height:var(--w)!important;align-items:stretch}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .suitrow{flex-direction:row-reverse}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip{position:relative;flex:none;width:calc(var(--w)*1.4);min-width:0;height:var(--w);padding:0;border:0;background:none;font-size:0;border-radius:calc(var(--w)*.11);box-shadow:none}
 /* synlig del av varje kort: nog för att valören ska synas; vid 9 kort och fler tätare */
-body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.west .rchip+.rchip{margin-left:calc(var(--w)*-.99)}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .rchip+.rchip{margin-right:calc(var(--w)*-.99)}
-body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.west .suitrow:has(>.rchip:nth-child(10)) .rchip+.rchip{margin-left:calc(var(--w)*-1.08)}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .suitrow:has(>.rchip:nth-child(10)) .rchip+.rchip{margin-right:calc(var(--w)*-1.08)}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.west .rchip+.rchip{margin-left:calc(var(--w)*-.99 + 2px)}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .rchip+.rchip{margin-right:calc(var(--w)*-.99 + 2px)}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.west .suitrow:has(>.rchip:nth-child(10)) .rchip+.rchip{margin-left:calc(var(--w)*-1.08 + 2px)}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .suitrow:has(>.rchip:nth-child(10)) .rchip+.rchip{margin-right:calc(var(--w)*-1.08 + 2px)}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .face{display:block;position:absolute;margin:0;width:var(--w);left:calc(var(--w)*.2);top:calc(var(--w)*-.2);transform:rotate(-90deg);pointer-events:none}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .face{transform:rotate(90deg)}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip .face .pip{display:none}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip:last-child .face .pip{display:block}
@@ -252,7 +254,6 @@ body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.sh
 }
 /* namnskylten vid sidan på en rad */
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy:is(.east,.west) strong{flex-direction:row;gap:8px;padding:6px 14px;border-radius:999px;white-space:nowrap}
-}
 /* Västs och Östs baksida på iPad: samma storlek som Nords */
 @media(min-width:1100px){body:not(.phone) #game:not(.analysis) .dummy:is(.east,.west) .backs{width:calc(min(92px,10.1dvh)*.75)}
 body:not(.phone) #game.play-mode:not(.analysis) .dummy:is(.east,.west) .backs{width:calc(min(88px,10.2dvh)*.75)}}
