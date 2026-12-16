@@ -192,7 +192,7 @@
    "answer": {
     "contract": "2NT",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nNord: negativ dubbling – 6+ hp och fyrkortslågfärg.\nSyd: 2♦: ny färg, minst 5–4.\nNord: 2NT: tillsammans 21–29 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2NT en straff om alla spelar perfekt (7 stick)."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nNord: negativ dubbling – 6+ hp och fyrkortslågfärg.\nSyd: 2♦: ny färg, minst 5–4.\nNord: 2NT: tillsammans 21–29 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2NT en bet om alla spelar perfekt (7 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar tvåfärgshand",
@@ -413,7 +413,7 @@
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2♥: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 3♣: ny färg, minst 5–4 – krav.\nSyd: 3NT: tillsammans 23–30 hp – billigaste bud i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2♥: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 3♣: ny färg, minst 5–4 – krav.\nSyd: 3NT: tillsammans 23–30 hp – billigaste bud i sang.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en bet om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar tvåfärgshand",
@@ -862,7 +862,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Fem spader och fem klöver",
+     "text": "Nord öppnar 1♠ med 13 hp, fem spader och fem klöver. Öst passar. Syd har 11 hp och fem ruter och bjuder 2♦, två-över-en och rondkrav. Nord visar klöver med 3♣, ny färg och krav. Syd bjuder 3NT, som går hem med 9 stick. Tillsammans blir det 24 hp.",
+     "tip": "",
+     "forAuction": "1S Pass 2D Pass 3C Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "S2"
   },
@@ -977,7 +983,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Invit efter ny färg",
+     "text": "Väst passar, och Nord öppnar 1♦ med 17 hp och fem ruter. Syd har 11 hp och fem klöver och bjuder 2♣, två-över-en och rondkrav. Nord visar fyra hjärter med 2♥. Syd inviterar med 2NT, och Nord har 17 hp och går till 3NT. 3NT går hem med 10 stick. Tillsammans blir det 28 hp.",
+     "tip": "",
+     "forAuction": "Pass 1D Pass 2C Pass 2H Pass 2NT Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "S6"
   },
@@ -1258,7 +1270,7 @@
    "answer": {
     "contract": "2H",
     "declarer": "N",
-    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: tvåfärgshand, 12–17 hp.\nSyd: 2♥: tillsammans 19–24 stp – billigaste bud i fitfärgen.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2♥ en straff om alla spelar perfekt (7 stick)."
+    "explanation": "Nord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: tvåfärgshand, 12–17 hp.\nSyd: 2♥: tillsammans 19–24 stp – billigaste bud i fitfärgen.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2♥ en bet om alla spelar perfekt (7 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar tvåfärgshand",
@@ -1485,7 +1497,7 @@
    "answer": {
     "contract": "2NT",
     "declarer": "S",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: 2♥: tvåfärgshand, 12–17 hp.\nSyd: 2♠: tillsammans 18–23 hp – preferens till partnerns färg.\nNord: 2NT: tillsammans 23–27 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2NT en straff om alla spelar perfekt (7 stick)."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1NT: 6–10 hp utan fyrkortsfärg som kan bjudas på entricksnivån och utan 4-kortsstöd.\nNord: 2♥: tvåfärgshand, 12–17 hp.\nSyd: 2♠: tillsammans 18–23 hp – preferens till partnerns färg.\nNord: 2NT: tillsammans 23–27 hp – utgång möjlig men inte säker, invit.\n\nSlutkontrakt: 2NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2NT en bet om alla spelar perfekt (7 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar tvåfärgshand",
@@ -1613,7 +1625,7 @@
    "answer": {
     "contract": "4H",
     "declarer": "N",
-    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: tvåfärgshand, 12–17 hp.\nSyd: 3♥: tillsammans 23–28 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 26–28 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en straff om alla spelar perfekt (9 stick)."
+    "explanation": "Syd: Pass: ingen öppning passar handen.\nNord: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♦: tvåfärgshand, 12–17 hp.\nSyd: 3♥: tillsammans 23–28 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 26–28 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 4♥ en bet om alla spelar perfekt (9 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar tvåfärgshand",
@@ -1637,7 +1649,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Utgång går bet",
+     "text": "Öst, Syd och Väst passar, och Nord öppnar 1♥ med 15 hp och fem hjärter. Syd har 10 hp och fyra spader och svarar 1♠. Nord har singelton spader och visar ruter med 2♦. Syd har tre hjärter och inviterar med 3♥, och Nord går till 4♥. Med bästa försvar går 4♥ en bet. 3♥ hade gått hem. Tillsammans blir det 25 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass Pass 1H Pass 1S Pass 2D Pass 3H Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "DK"
   },
@@ -1722,7 +1740,7 @@
    "answer": {
     "contract": "5D",
     "declarer": "N",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2♣: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 2♦: ny färg, minst 5–4 – krav.\nSyd: 5♦: tillsammans 25–32 stp – utgång.\n\nSlutkontrakt: 5♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en straff om alla spelar perfekt (10 stick)."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2♣: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 2♦: ny färg, minst 5–4 – krav.\nSyd: 5♦: tillsammans 25–32 stp – utgång.\n\nSlutkontrakt: 5♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en bet om alla spelar perfekt (10 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar tvåfärgshand",
@@ -1850,7 +1868,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Hopp visar tvåfärgshand",
+     "text": "Öst passar, och Syd öppnar 1♥ med 19 hp och fem hjärter. Nord har 8 hp och fyra spader och svarar 1♠. Syd hoppar till 3♦, en tvåfärgshand med 18–19 hp och rondkrav. Nord bjuder 3NT, och Syd passar. 3NT går hem med 9 stick. Tillsammans blir det 27 hp.",
+     "tip": "",
+     "forAuction": "Pass 1H Pass 1S Pass 3D Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "S2"
   },
@@ -2058,7 +2082,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Utgång med sex spader",
+     "text": "Väst passar, och Nord öppnar 1♥ med 12 hp, fem hjärter och fem klöver. Syd har 13 hp och sex spader och svarar 1♠. Nord visar klöver med 2♣, en tvåfärgshand. Syd har sex spader och bjuder direkt 4♠. 4♠ går hem med 10 stick. Tillsammans blir det 25 hp.",
+     "tip": "",
+     "forAuction": "Pass 1H Pass 1S Pass 2C Pass 4S Pass Pass Pass"
+    }
    },
    "openingLead": "D2"
   },
@@ -2151,7 +2181,7 @@
    "answer": {
     "contract": "5D",
     "declarer": "S",
-    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2♦: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 2♥: ny färg, minst 5–4 – krav.\nSyd: 3♦: tillsammans 22–29 hp – egen sexkortsfärg.\nNord: 5♦: tillsammans 26–31 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en straff om alla spelar perfekt (10 stick)."
+    "explanation": "Nord: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2♦: två-över-en, 11+ hp med fyrkortsfärg (10+ med sexkortsfärg) – rondkrav.\nNord: 2♥: ny färg, minst 5–4 – krav.\nSyd: 3♦: tillsammans 22–29 hp – egen sexkortsfärg.\nNord: 5♦: tillsammans 26–31 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en bet om alla spelar perfekt (10 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar tvåfärgshand",
@@ -2173,7 +2203,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Utgång i ruter går bet",
+     "text": "Väst passar, och Nord öppnar 1♠ med 15 hp och fem spader. Syd har 10 hp och sex ruter och bjuder 2♦, två-över-en och rondkrav. Nord visar fyra hjärter med 2♥. Syd visar sexkortsfärgen med 3♦, och Nord går till 5♦. Med bästa försvar går 5♦ en bet. Tillsammans blir det 25 hp.",
+     "tip": "",
+     "forAuction": "Pass 1S Pass 2D Pass 2H Pass 3D Pass 5D Pass Pass Pass"
+    }
    },
    "openingLead": "SQ"
   },
@@ -2278,7 +2314,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Renons i partnerns färg",
+     "text": "Öst, Syd och Väst passar, och Nord öppnar 1♥ med 13 hp och fem hjärter. Syd har 9 hp, fyra spader och renons i hjärter och svarar 1♠. Nord visar klöver med 2♣, en tvåfärgshand. Syd har tre klöver och passar. 2♣ går hem med 8 stick. Tillsammans blir det 22 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass Pass 1H Pass 1S Pass 2C Pass Pass Pass"
+    }
    },
    "openingLead": "DA"
   },
@@ -2388,7 +2430,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Invit som avslås",
+     "text": "Syd och Väst passar, och Nord öppnar 1♦ med 12 hp och fem ruter. Syd har 11 hp och fem spader och svarar 1♠. Nord visar klöver med 2♣, en tvåfärgshand. Syd inviterar med 2NT, men Nord har minimum och passar. 2NT går hem med 8 stick. Tillsammans blir det 23 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass 1D Pass 1S Pass 2C Pass 2NT Pass Pass Pass"
+    }
    },
    "openingLead": "D2"
   },
@@ -2469,7 +2517,7 @@
    "answer": {
     "contract": "2D",
     "declarer": "N",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: tvåfärgshand, 12–17 hp.\nSyd: 2♦: tillsammans 20–25 stp – billigaste bud i fitfärgen.\n\nSlutkontrakt: 2♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2♦ en straff om alla spelar perfekt (7 stick)."
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 1♥: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 2♣: tvåfärgshand, 12–17 hp.\nSyd: 2♦: tillsammans 20–25 stp – billigaste bud i fitfärgen.\n\nSlutkontrakt: 2♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 2♦ en bet om alla spelar perfekt (7 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar tvåfärgshand",
@@ -2694,7 +2742,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Ruter som andra färg",
+     "text": "Väst passar, och Nord öppnar 1♠ med 13 hp och fem spader. Syd har 7 hp och singelton spader och svarar 1NT. Nord visar ruter med 2♦, en tvåfärgshand. Syd har fem ruter och passar. 2♦ går hem med 8 stick. Tillsammans blir det 20 hp.",
+     "tip": "",
+     "forAuction": "Pass 1S Pass 1NT Pass 2D Pass Pass Pass"
+    }
    },
    "openingLead": "H5"
   },
@@ -2804,7 +2858,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Hopp efter 1NT",
+     "text": "Nord och Öst passar, och Syd öppnar 1♠ med 19 hp och fem spader. Nord har 9 hp och bara två spader och svarar 1NT. Syd hoppar till 3♦, en tvåfärgshand med 18–19 hp. Nord bjuder 3NT, och Syd passar. 3NT går hem med 10 stick. Tillsammans blir det 28 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass 1S Pass 1NT Pass 3D Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "ST"
   },
@@ -3121,7 +3181,7 @@
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nNord: negativ dubbling – fyra hjärter, 6+ hp.\nSyd: 3♣: hopp i ny färg – 18+ hp och minst 5–4, rondkrav.\nNord: 3♦: tillsammans 27–28 stp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 27–27 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nVäst: 1♠: inkliv, 10+ hp och femkortsfärg (NS).\nNord: negativ dubbling – fyra hjärter, 6+ hp.\nSyd: 3♣: hopp i ny färg – 18+ hp och minst 5–4, rondkrav.\nNord: 3♦: tillsammans 27–28 stp – utgång möjlig men inte säker, invit.\nSyd: 3NT: tillsammans 27–27 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en bet om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Öppnaren visar tvåfärgshand",
@@ -3263,7 +3323,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Preferens till spader",
+     "text": "Öst, Syd och Väst passar, och Nord öppnar 1♠ med 14 hp och fem spader. Syd har 7 hp och svarar 1NT. Nord visar hjärter med 2♥, en tvåfärgshand. Syd har tre spader men bara två hjärter och väljer 2♠. Nord passar. 2♠ går hem med 9 stick. Tillsammans blir det 21 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass Pass 1S Pass 1NT Pass 2H Pass 2S Pass Pass Pass"
+    }
    },
    "openingLead": "DA"
   },
@@ -3481,7 +3547,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Åtta spader tillsammans",
+     "text": "Öst passar, och Syd öppnar 1♠ med 12 hp och fem spader. Nord har 9 hp och tre spader och svarar 1NT. Syd visar klöver med 2♣, en tvåfärgshand. Nord har bara två klöver och väljer 2♠, där paret har åtta kort. Syd passar. 2♠ går hem med 9 stick. Tillsammans blir det 21 hp.",
+     "tip": "",
+     "forAuction": "Pass 1S Pass 1NT Pass 2C Pass 2S Pass Pass Pass"
+    }
    },
    "openingLead": "H7"
   },
@@ -3797,7 +3869,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Hopp visar 18–19 hp",
+     "text": "Nord öppnar 1♠ med 18 hp och fem spader. Öst passar. Syd har 7 hp och singelton spader och svarar 1NT. Nord hoppar till 3♣, en tvåfärgshand med 18–19 hp. Syd bjuder 3NT, och Nord passar. 3NT går hem med 9 stick. Tillsammans blir det 25 hp.",
+     "tip": "",
+     "forAuction": "1S Pass 1NT Pass 3C Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "D8"
   },
@@ -3887,7 +3965,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Renons i hjärter",
+     "text": "Syd öppnar 1♥ med 16 hp och fem hjärter. Väst passar. Nord har 7 hp, fyra spader, sex klöver och renons i hjärter, och svarar 1♠. Syd visar ruter med 2♦, en tvåfärgshand. Nord har tre ruter och passar. 2♦ går hem med 9 stick. Tillsammans blir det 23 hp.",
+     "tip": "",
+     "forAuction": "1H Pass 1S Pass 2D Pass Pass Pass"
+    }
    },
    "openingLead": "CJ"
   },
@@ -4115,7 +4199,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Fem spader, fem ruter",
+     "text": "Syd öppnar 1♠ med 17 hp, fem spader och fem ruter. Väst passar. Nord har 7 hp och svarar 1NT. Syd visar ruter med 2♦, en tvåfärgshand. Nord har tre spader men bara två ruter och väljer 2♠. Syd passar. 2♠ går hem med 9 stick. Tillsammans blir det 24 hp.",
+     "tip": "",
+     "forAuction": "1S Pass 1NT Pass 2D Pass 2S Pass Pass Pass"
+    }
    },
    "openingLead": "CJ"
   },
@@ -4235,7 +4325,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Invit efter tvåfärgshand",
+     "text": "Nord och Öst passar, och Syd öppnar 1♥ med 17 hp och fem hjärter. Nord har 10 hp och fem spader och svarar 1♠. Syd visar ruter med 2♦, en tvåfärgshand. Nord har tre hjärter och inviterar med 3♥. Syd har 17 hp och accepterar med 4♥. 4♥ går hem med 11 stick. Tillsammans blir det 27 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass 1H Pass 1S Pass 2D Pass 3H Pass 4H Pass Pass Pass"
+    }
    },
    "openingLead": "DQ"
   },

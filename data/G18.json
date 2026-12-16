@@ -296,7 +296,7 @@
    "answer": {
     "contract": "5D",
     "declarer": "S",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 3♦: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nSyd: 3♠: tillsammans 28–29 stp – söker sang/högfärg före lågfärgsutgång: ny färg, krav.\nNord: 4♦: tillsammans 21–29 stp – utgång möjlig men inte säker, invit.\nSyd: 5♦: tillsammans 28–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en straff om alla spelar perfekt (10 stick)."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 3♦: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nSyd: 3♠: tillsammans 28–29 stp – söker sang/högfärg före lågfärgsutgång: ny färg, krav.\nNord: 4♦: tillsammans 21–29 stp – utgång möjlig men inte säker, invit.\nSyd: 5♦: tillsammans 28–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en bet om alla spelar perfekt (10 stick)."
    },
    "meta": {
     "theme": "Höjning i lågfärg",
@@ -506,7 +506,7 @@
    "answer": {
     "contract": "6D",
     "declarer": "N",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 3♦: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nNord: 4NT: essfråga med ruter som trumf – tillsammans 32–34 stp, slam kan finnas.\nSyd: 5♥: svar på essfrågan med ruter som trumf.\nNord: 6♦: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♦ en straff om alla spelar perfekt (11 stick)."
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 3♦: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nNord: 4NT: essfråga med ruter som trumf – tillsammans 32–34 stp, slam kan finnas.\nSyd: 5♥: svar på essfrågan med ruter som trumf.\nNord: 6♦: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♦ en bet om alla spelar perfekt (11 stick)."
    },
    "meta": {
     "theme": "Höjning i lågfärg",
@@ -528,7 +528,13 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Lillslam går bet",
+     "text": "Väst passar, och Nord öppnar 1♦ med 19 hp och fem ruter. Syd har 8 hp, fyra ruter och singelton spader, 10 stödpoäng, och dubbelhöjer med 3♦, en invit. Nord frågar med 4NT, Syd visar två nyckelkort med 5♥, och Nord bjuder 6♦. Med bästa försvar går slammen en bet. 5♦ hade gått hem. Tillsammans blir det 27 hp.",
+     "tip": "",
+     "forAuction": "Pass 1D Pass 3D Pass 4NT Pass 5H Pass 6D Pass Pass Pass"
+    }
    },
    "openingLead": "SQ"
   },
@@ -648,7 +654,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Utgång i klöver",
+     "text": "Syd och Väst passar, och Nord öppnar 1♣ med 14 hp, sex klöver och fem ruter. Syd har sex klöver och singelton ruter och höjer med 3♣, en invit. Nord söker med 3♦, ny färg och krav. Syd bjuder 4♣, och Nord går till 5♣. 5♣ går hem med 11 stick. Tillsammans blir det 21 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass 1C Pass 3C Pass 3D Pass 4C Pass 5C Pass Pass Pass"
+    }
    },
    "openingLead": "SK"
   },
@@ -846,7 +858,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Invit efter enkelhöjning",
+     "text": "Nord öppnar 1♦ med 14 hp och sex ruter. Syd har 7 hp och fyra ruter och höjer till 2♦. Nord har sex ruter och singelton klöver och inviterar med 3♦. Syd har minimum och passar. 3♦ går hem med 10 stick. Tillsammans blir det 21 hp.",
+     "tip": "",
+     "forAuction": "1D Pass 2D Pass 3D Pass Pass Pass"
+    }
    },
    "openingLead": "HQ"
   },
@@ -931,7 +949,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Dubbelhöjning i klöver",
+     "text": "Öst passar, och Syd öppnar 1♣ med 14 hp och fem klöver. Väst passar. Nord har 12 hp och fyra klöver och dubbelhöjer med 3♣, en invit. Syd passar. 3♣ går hem med 10 stick. Tillsammans blir det 26 hp.",
+     "tip": "",
+     "forAuction": "Pass 1C Pass 3C Pass Pass Pass"
+    }
    },
    "openingLead": "HA"
   },
@@ -1021,7 +1045,13 @@
      "MH-R-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Enkelhöjning i klöver",
+     "text": "Syd och Väst passar, och Nord öppnar 1♣ med 12 hp och fem klöver. Syd har 8 hp och fyra klöver och höjer till 2♣. Nord har minimum och passar. 2♣ går hem med 9 stick. Tillsammans blir det 20 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass 1C Pass 2C Pass Pass Pass"
+    }
    },
    "openingLead": "HJ"
   },
@@ -1118,7 +1148,7 @@
    "answer": {
     "contract": "6D",
     "declarer": "N",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nNord: 3♦: ingen kortfärg, 16+ stödpoäng.\nSyd: 4NT: essfråga med ruter som trumf – tillsammans 33–36 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med ruter som trumf.\nSyd: 6♦: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♦ en straff om alla spelar perfekt (11 stick)."
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nNord: 3♦: ingen kortfärg, 16+ stödpoäng.\nSyd: 4NT: essfråga med ruter som trumf – tillsammans 33–36 stp, slam kan finnas.\nNord: 5♦: svar på essfrågan med ruter som trumf.\nSyd: 6♦: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♦ en bet om alla spelar perfekt (11 stick)."
    },
    "meta": {
     "theme": "Höjning i lågfärg",
@@ -1224,7 +1254,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Dubbelhöjning i ruter",
+     "text": "Syd öppnar 1♦ med 12 hp och fem ruter. Väst passar. Nord har 8 hp och fem ruter och dubbelhöjer med 3♦. Syd har bara 12 hp och passar. 3♦ går hem med 9 stick. Tillsammans blir det 20 hp.",
+     "tip": "",
+     "forAuction": "1D Pass 3D Pass Pass Pass"
+    }
    },
    "openingLead": "HA"
   },
@@ -1319,7 +1355,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Invit med fem klöver",
+     "text": "Väst, Nord och Öst passar, och Syd öppnar 1♣ med 12 hp och fem klöver. Nord har 10 hp, fem klöver och dubbelton i hjärter, 11 stödpoäng, och höjer till 3♣, en invit. Syd har minimum och passar. 3♣ går hem med 9 stick. Tillsammans blir det 22 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass Pass 1C Pass 3C Pass Pass Pass"
+    }
    },
    "openingLead": "D9"
   },
@@ -1412,7 +1454,7 @@
    "answer": {
     "contract": "5D",
     "declarer": "N",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 3♦: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nNord: 3♠: tillsammans 27–29 stp – söker sang/högfärg före lågfärgsutgång: ny färg, krav.\nSyd: 4♦: tillsammans 22–30 stp – utgång möjlig men inte säker, invit.\nNord: 5♦: tillsammans 27–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en straff om alla spelar perfekt (10 stick)."
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 3♦: dubbelhöjning, 4+ stöd och 10–12 stödpoäng (invit).\nNord: 3♠: tillsammans 27–29 stp – söker sang/högfärg före lågfärgsutgång: ny färg, krav.\nSyd: 4♦: tillsammans 22–30 stp – utgång möjlig men inte säker, invit.\nNord: 5♦: tillsammans 27–29 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 5♦ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 5♦ en bet om alla spelar perfekt (10 stick)."
    },
    "meta": {
     "theme": "Höjning i lågfärg",
@@ -1532,7 +1574,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-I-UTGANG",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stenberg i ruter",
+     "text": "Öst passar, och Syd öppnar 1♦ med 12 hp. Med fyra ruter och fyra klöver väljer Syd ruter, som har fler honnörer. Nord har 13 hp och fem ruter och bjuder 2NT, Stenberg: minst fyra ruter och utgångskrav. Syd har ingen kortfärg och bjuder 3NT. 3NT går hem med 10 stick. Tillsammans blir det 25 hp.",
+     "tip": "",
+     "forAuction": "Pass 1D Pass 2NT Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "S2"
   },
@@ -1622,7 +1670,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-I-UTGANG",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stenberg och 3NT",
+     "text": "Syd öppnar 1♦ med 12 hp och fem ruter. Väst passar. Nord har 13 hp och fyra ruter och bjuder 2NT, Stenberg, utgångskrav. Syd har ingen kortfärg och bjuder 3NT, och Nord passar. 3NT går hem med 9 stick. Tillsammans blir det 25 hp.",
+     "tip": "",
+     "forAuction": "1D Pass 2NT Pass 3NT Pass Pass Pass"
+    }
    },
    "openingLead": "S9"
   },
@@ -1719,7 +1773,7 @@
    "answer": {
     "contract": "6C",
     "declarer": "N",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i klöver och 13+ stödpoäng, utgångskrav.\nNord: 3♣: ingen kortfärg, 16+ stödpoäng.\nSyd: 4NT: essfråga med klöver som trumf – tillsammans 33–36 stp, slam om inte för många ess saknas.\nNord: 5♥: svar på essfrågan med klöver som trumf.\nSyd: 6♣: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♣ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♣ en straff om alla spelar perfekt (11 stick)."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i klöver och 13+ stödpoäng, utgångskrav.\nNord: 3♣: ingen kortfärg, 16+ stödpoäng.\nSyd: 4NT: essfråga med klöver som trumf – tillsammans 33–36 stp, slam om inte för många ess saknas.\nNord: 5♥: svar på essfrågan med klöver som trumf.\nSyd: 6♣: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♣ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♣ en bet om alla spelar perfekt (11 stick)."
    },
    "meta": {
     "theme": "Höjning i lågfärg",
@@ -1818,7 +1872,7 @@
    "answer": {
     "contract": "3NT",
     "declarer": "S",
-    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nNord: 3NT: ingen kortfärg, 12–15.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+    "explanation": "Nord: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: 2NT Stenberg: minst fyra kort i ruter och 13+ stödpoäng, utgångskrav.\nNord: 3NT: ingen kortfärg, 12–15.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en bet om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Höjning i lågfärg",
@@ -1948,7 +2002,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Söker sang, väljer klöver",
+     "text": "Nord öppnar 1♣ med 15 hp och fem klöver. Syd har 10 hp och fyra klöver och dubbelhöjer med 3♣. Nord bjuder 3♦, ny färg och krav. Syd bjuder 4♣, en invit, och Nord går till utgång med 5♣. 5♣ går hem med 11 stick. Tillsammans blir det 25 hp.",
+     "tip": "",
+     "forAuction": "1C Pass 3C Pass 3D Pass 4C Pass 5C Pass Pass Pass"
+    }
    },
    "openingLead": "HQ"
   },
@@ -2068,7 +2128,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stenberg utan sanghåll",
+     "text": "Syd och Väst passar, och Nord öppnar 1♦ med 15 hp och fem ruter. Syd har 11 hp och fem ruter, 13 stödpoäng, och bjuder 2NT, Stenberg. Nord har ingen kortfärg och bjuder 3♦. Syd saknar håll i flera färger och bjuder 4♦, och Nord väljer 5♦. 5♦ går hem med 11 stick. Tillsammans blir det 26 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass 1D Pass 2NT Pass 3D Pass 4D Pass 5D Pass Pass Pass"
+    }
    },
    "openingLead": "CQ"
   },
@@ -2161,7 +2227,7 @@
    "answer": {
     "contract": "3NT",
     "declarer": "N",
-    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2♦: enkelhöjning, 4+ stöd och 6–9 stödpoäng.\nSyd: 3♦: tillsammans 26–29 stp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 28–28 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en straff om alla spelar perfekt (8 stick)."
+    "explanation": "Nord: Pass: ingen öppning passar handen.\nSyd: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 2♦: enkelhöjning, 4+ stöd och 6–9 stödpoäng.\nSyd: 3♦: tillsammans 26–29 stp – utgång möjlig men inte säker, invit.\nNord: 3NT: tillsammans 28–28 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 3NT en bet om alla spelar perfekt (8 stick)."
    },
    "meta": {
     "theme": "Höjning i lågfärg",
@@ -2384,7 +2450,13 @@
      "MH-R-PASS",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Passar efter enkelhöjning",
+     "text": "Öst, Syd och Väst passar, och Nord öppnar 1♦ med 15 hp och fem ruter. Syd har 8 hp och fyra ruter och höjer till 2♦. Syd har högst 9 stödpoäng, och Nord passar. 2♦ går hem med 9 stick. Tillsammans blir det 23 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass Pass 1D Pass 2D Pass Pass Pass"
+    }
    },
    "openingLead": "SA"
   },
@@ -2730,7 +2802,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stenberg och kortfärg",
+     "text": "Syd och Väst passar, och Nord öppnar 1♣ med 13 hp och sex klöver. Syd har 10 hp, sex klöver och singelton hjärter, och bjuder 2NT, Stenberg. Nord visar singelton spader med 3♠. Syd går direkt till 5♣, som går hem med 11 stick. Tillsammans blir det 23 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass 1C Pass 2NT Pass 3S Pass 5C Pass Pass Pass"
+    }
    },
    "openingLead": "SK"
   },
@@ -2938,7 +3016,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Utgång efter kortfärg",
+     "text": "Väst passar, och Nord öppnar 1♣ med 11 hp, tillåtet med singelton och fem klöver. Syd har 14 hp och fem klöver och bjuder 2NT, Stenberg. Nord visar singelton hjärter med 3♥. Syd bjuder 5♣, som går hem med 11 stick. Tillsammans blir det 25 hp.",
+     "tip": "",
+     "forAuction": "Pass 1C Pass 2NT Pass 3H Pass 5C Pass Pass Pass"
+    }
    },
    "openingLead": "SJ"
   },
@@ -3058,7 +3142,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Utgång i klöver",
+     "text": "Nord och Öst passar, och Syd öppnar 1♣ med 16 hp och sex klöver. Nord har 11 hp och fyra klöver och dubbelhöjer med 3♣. Syd bjuder 3♦, ny färg och krav, och Nord går tillbaka till 4♣. Syd har bra styrka och bjuder 5♣. 5♣ går hem med 11 stick. Tillsammans blir det 27 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass 1C Pass 3C Pass 3D Pass 4C Pass 5C Pass Pass Pass"
+    }
    },
    "openingLead": "SQ"
   },
@@ -3153,7 +3243,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Invit med dubbelton",
+     "text": "Väst, Nord och Öst passar, och Syd öppnar 1♦ med 12 hp och fem ruter. Nord har 11 hp, fyra ruter och dubbelton i hjärter, 12 stödpoäng, och höjer till 3♦, en invit. Syd har minimum och passar. 3♦ går hem med 10 stick. Tillsammans blir det 23 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass Pass 1D Pass 3D Pass Pass Pass"
+    }
    },
    "openingLead": "ST"
   },
@@ -3361,7 +3457,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stenberg och femläge",
+     "text": "Väst passar, och Nord öppnar 1♦ med 14 hp och sex ruter. Syd har 13 hp och fem ruter och bjuder 2NT, Stenberg. Nord har ingen kortfärg och bjuder 3♦. Syd saknar håll i hjärter och bjuder 4♦ i stället för 3NT, och Nord går till 5♦. 5♦ går hem med 11 stick. Tillsammans blir det 27 hp.",
+     "tip": "",
+     "forAuction": "Pass 1D Pass 2NT Pass 3D Pass 4D Pass 5D Pass Pass Pass"
+    }
    },
    "openingLead": "H5"
   },
@@ -4001,7 +4103,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Singelton i hjärter",
+     "text": "Väst passar, och Nord öppnar 1♦ med 11 hp, tillåtet med singelton och fem ruter. Syd har 12 hp och fem ruter, 13 stödpoäng, och bjuder 2NT, Stenberg. Nord visar singelton hjärter med 3♥. Syd bjuder 5♦, som går hem med 11 stick. Tillsammans blir det 23 hp.",
+     "tip": "",
+     "forAuction": "Pass 1D Pass 2NT Pass 3H Pass 5D Pass Pass Pass"
+    }
    },
    "openingLead": "S8"
   },
@@ -4101,7 +4209,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-STOPP-PASS",
      "STORD-PASS"
-    ]
+    ],
+    "comment": {
+     "title": "Håll i hjärter",
+     "text": "Nord och Öst passar, och Syd öppnar 1♣ med 14 hp och fem klöver. Väst kliver in med 1♥, 11 hp och fem hjärter. Nord har 9 hp och håll i hjärter med ♥A62, och bjuder 1NT. Syd visar femkortsfärgen med 2♣, och alla passar. 2♣ går hem med 9 stick. Tillsammans blir det 23 hp.",
+     "tip": "",
+     "forAuction": "Pass Pass 1C 1H 1NT Pass 2C Pass Pass Pass"
+    }
    },
    "openingLead": "HT"
   },
@@ -4206,7 +4320,13 @@
      "MH-PASS-TYST-PARTNER",
      "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
-    ]
+    ],
+    "comment": {
+     "title": "Stenberg med sex ruter",
+     "text": "Öst passar, och Syd öppnar 1♦ med 12 hp och fem ruter. Nord har 14 hp och sex ruter och bjuder 2NT, Stenberg. Syd visar singelton spader med 3♠. Nord bjuder 5♦, som går hem med 11 stick. Tillsammans blir det 26 hp.",
+     "tip": "",
+     "forAuction": "Pass 1D Pass 2NT Pass 3S Pass 5D Pass Pass Pass"
+    }
    },
    "openingLead": "C3"
   }

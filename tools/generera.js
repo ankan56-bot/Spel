@@ -47,7 +47,7 @@ function explain(log, ct, tricks) {
     .map((x) => `${SEATNAME[x.seat]}: ${x.text}`);
   const need = ct.level + 6, side = NS({ seat: ct.declarer }) ? "Nord–Syd" : "Öst–Väst";
   const res = tricks >= need ? `${C.pretty(ct.call)} går hem med ${tricks} stick om alla spelar perfekt.`
-    : `Budgivningen följer systemet, men med den här kortsittningen går ${C.pretty(ct.call)} en straff om alla spelar perfekt (${tricks} stick).`;
+    : `Budgivningen följer systemet, men med den här kortsittningen går ${C.pretty(ct.call)} ${["", "en", "två", "tre", "fyra", "fem", "sex", "sju"][6 + +ct.call[0] - tricks] || 6 + +ct.call[0] - tricks} bet om alla spelar perfekt (${tricks} stick).`;
   return lines.join("\n") + `\n\nSlutkontrakt: ${C.pretty(ct.call)} av ${SEATNAME[ct.declarer]} (${side}). ${res}`;
 }
 
