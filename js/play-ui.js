@@ -191,38 +191,66 @@
   }
   /* ---------- Mjuka rörelser: korten glider till sina nya platser i stället för att hoppa (FLIP) ---------- */
   const HAND_SEL = "#north-hand,#south-hand,#east-hand,#west-hand";
+  // Kortets plats i layouten (utan pågående rörelser) och hur långt från den det syns just nu.
+  function cardPos(el) {
+    let x = 0, y = 0;
+    for (let n = el; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    const t = getComputedStyle(el).translate, v = t && t !== "none" ? t.split(" ").map(parseFloat) : [];
+    return { el, x, y, tx: v[0] || 0, ty: v[1] || 0 };
+  }
   function snapCards() {
     const m = new Map();
     document.querySelectorAll(HAND_SEL).forEach((root) => root.querySelectorAll(".card,.rchip").forEach((el) => {
-      m.set(root.id + "|" + el.getAttribute("aria-label"), el.getBoundingClientRect());
+      m.set(root.id + "|" + el.getAttribute("aria-label"), cardPos(el));
     }));
     return m;
   }
   function glideCards(before) {
     if (!before || !before.size || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.querySelectorAll(HAND_SEL).forEach((root) => root.querySelectorAll(".card,.rchip").forEach((el) => {
-      const r0 = before.get(root.id + "|" + el.getAttribute("aria-label"));
-      if (!r0) return;
-      const r1 = el.getBoundingClientRect(), dx = r0.left - r1.left, dy = r0.top - r1.top;
+      const p0 = before.get(root.id + "|" + el.getAttribute("aria-label"));
+      if (!p0) return;
+      const p1 = cardPos(el);
+      if (p0.el === el && p0.x === p1.x && p0.y === p1.y) return; // samma plats: en pågående glidning får löpa klart
+      const dx = p0.x + p0.tx - p1.x, dy = p0.y + p0.ty - p1.y;
+      if (el._glide) el._glide.cancel();
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-      el.animate([{ translate: dx + "px " + dy + "px" }, { translate: "0 0" }], { duration: 380, easing: "cubic-bezier(.3,.6,.3,1)", fill: "backwards" }); // backwards: annars kan kortet blinka till på sin nya plats första bildrutan
+      const moving = !!(p0.tx || p0.ty); // redan i rörelse: fortsätt direkt, annars mjuk start
+      el._glide = el.animate([{ translate: dx + "px " + dy + "px" }, { translate: "0px 0px" }], {
+        duration: Math.min(720, 500 + Math.hypot(dx, dy)), delay: moving ? 0 : 90, // det spelade kortet hinner lämna handen innan luckan sluts
+        easing: moving ? "cubic-bezier(.25,.6,.3,1)" : "cubic-bezier(.4,0,.2,1)", fill: "backwards" }); // backwards: annars kan kortet blinka till på sin nya plats första bildrutan
     }));
   }
+  // Byter innehåll utan att flytta noder som redan ligger rätt, så att korten lever kvar och kan röra sig mjukt.
+  function syncChildren(parent, nodes) {
+    [...parent.childNodes].forEach((n) => { if (!nodes.includes(n)) n.remove(); });
+    nodes.forEach((n, i) => { if (parent.childNodes[i] !== n) parent.insertBefore(n, parent.childNodes[i] || null); });
+  }
   function fillFan(root, st, seat) {
-    root.replaceChildren();
     const hand = st.hands[seat];
-    if (!visible(st, seat)) { if (count(hand)) root.innerHTML = backs(); return; }
+    if (!visible(st, seat)) { root.innerHTML = count(hand) ? backs() : ""; return; }
+    const oldCards = new Map(), oldGroups = new Map(), groups = [];
+    root.querySelectorAll(".sgroup").forEach((g) => {
+      const cards = [...g.querySelectorAll(".card")];
+      if (cards.length) oldGroups.set(cards[0].getAttribute("aria-label").slice(-1), g);
+      cards.forEach((c) => oldCards.set(c.getAttribute("aria-label"), c));
+    });
     const legal = controlled(st, seat) && st.turn === seat ? Engine.legalCards(st, seat) : null;
     const led = legal ? followSuit(st, seat) : -1;
     const open = legal ? fanSuit(st, led) : -1;
     const spread = count(hand) <= SPREAD_MAX;
     for (let su = 0; su < 4; su++) {
       if (!hand[su]) continue;
-      const grp = document.createElement("div");
+      const grp = oldGroups.get(glyph(su).slice(-1)) || document.createElement("div"), cards = [];
       grp.className = "sgroup" + (su === led ? " active" : "") + (spread ? " fan spread" : su === open ? " fan" : "");
       for (let r = 12; r >= 0; r--) {
         if (!(hand[su] >> r & 1)) continue;
-        const b = cardEl(su, r);
+        const fresh = cardEl(su, r), b = oldCards.get(fresh.getAttribute("aria-label")) || fresh;
+        if (b !== fresh) {
+          b.className = fresh.className;
+          b.disabled = false; b.onclick = null;
+          if (!isAuto(su, r)) b.removeAttribute("style");
+        }
         if (legal) {
           const ok = legal.some((c) => c.suit === su && c.rank === r);
           b.classList.add(ok ? "playable" : "illegal");
@@ -231,10 +259,12 @@
           if (ok && isArmed(st, su, r)) b.classList.add("lift");
           if (ok && isAuto(su, r)) b.classList.add("auto-pick");
         }
-        grp.append(b);
+        cards.push(b);
       }
-      root.append(grp);
+      syncChildren(grp, cards);
+      groups.push(grp);
     }
+    syncChildren(root, groups);
     fitFan(root);
     if (window.PhoneFit) window.PhoneFit(root);
   }
