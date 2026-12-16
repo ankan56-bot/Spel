@@ -159,35 +159,6 @@
       !ours(mineLine).some((y) => same(y.card, x.card)));
     return long ? "Då blir " + txt(long.card) + " god och tar stick " + long.no + "." : "";
   }
-  /** Hur motspelarnas kort satt i färgen när det hände. */
-  function holding(st, seats, s) {
-    return "i " + GLYPH[s] + " hade " + list(seats.map((o) => {
-      const r = bits(st.hands[o][s]);
-      return NAME[o] + (r.length ? " " + r.map((x) => SV[x]).join(" ") : " renons");
-    }));
-  }
-  /** "Så låg korten": vem som satt med vad, och vilka stick motparten tar efter respektive kort. */
-  function layout(p, good, goodLine, mineLine, side) {
-    const opp = [0, 1, 2, 3].filter((x) => E.side(x) !== side);
-    const theirs = (l) => l.filter((x) => E.side(x.seat) !== side);
-    const bad = theirs(mineLine), fine = theirs(goodLine);
-    // färgen det handlar om, plus den färg där motparten tjänar mest på felet
-    const more = [0, 1, 2, 3].map((s) => bad.filter((x) => x.card.suit === s).length - fine.filter((x) => x.card.suit === s).length);
-    const other = more.indexOf(Math.max(...more));
-    const show = [good.suit];
-    if (other !== good.suit && more[other] > 0) show.push(other);
-    // vinnarkorten samlade per hand, i den ordning de tas
-    const cards = (l) => opp.filter((o) => l.some((x) => x.seat === o)).map((o) => {
-      const own = l.filter((x) => x.seat === o).map((x) => txt(x.card));
-      return NAME[o] + " " + own.slice(0, 4).join(" ") + (own.length > 4 ? " med flera" : "");
-    }).join(", ");
-    const after = (c, l) => "Efter " + txt(c) + (l.length ? " tar de " + l.length + " stick till (" + cards(l) + ")." : " får de inga fler stick.");
-    const held = show.filter((s) => opp.some((o) => p.st.hands[o][s]));
-    const out = [after(p.card, bad) + " " + after(good, fine)];
-    if (held.length) out.unshift("Så låg korten: " + held.map((s) => holding(p.st, opp, s)).join("; ") + ".");
-    return out;
-  }
-
   /* ---------- Vad hade hänt ---------- */
   /** Sidans stick i den riktiga given om `card` spelas i läget p och alla därefter spelar perfekt. */
   function tricksWith(p, card, side) {
@@ -264,7 +235,7 @@
       const win = had + (weDeclare ? "kontraktet gått hem." : "ni betat kontraktet.");
       const title = "Här försvann " + (weDeclare ? "hemgången" : "beten");
       if (!sure) return { kind: "close", title, text: [why, win, "Det var ett svårt val."] };
-      return { kind: "miss", title, text: [why, win].concat(layout(p, good, goodLine, mineLine, tl.side)) };
+      return { kind: "miss", title, text: [why, win] };
     }
     if (g.level === 2 && p.before >= tl.goal) return { kind: "margin", title: "Tappat stick", text: [why, had + "ni haft " + n + " stick mer att spela med."] };
     if (g.level === 2) return weDeclare ?
