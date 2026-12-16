@@ -36,7 +36,7 @@ body.in-game{background:radial-gradient(120% 80% at 50% 0,#0d3a2d,#06251e 70%) f
 .seat-hand{--w:min(78px,12.3cqw);display:flex;justify-content:center;width:100%;padding:8px 0 4px;min-height:calc(var(--w)*1.4 + 12px)}
 .seat-hand:empty{min-height:0;padding:0}
 .seat-hand .backs{width:calc(var(--w)*.75);margin:0}
-.card{position:relative;flex:none;width:var(--w);aspect-ratio:5/7;margin:0 0 0 calc(var(--w)*-.5);padding:0;border:1px solid #cfc8b4;border-radius:calc(var(--w)*.12);background:linear-gradient(160deg,#fff,var(--ivory) 60%,#efe9d6);color:var(--ink);font-family:Georgia,serif;box-shadow:-2px 0 5px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.2);transition:transform .15s,box-shadow .15s}
+.card{position:relative;flex:none;width:var(--w);aspect-ratio:5/7;margin:0 0 0 calc(var(--w)*-.5);padding:0;border:1px solid #cfc8b4;border-radius:calc(var(--w)*.12);background:linear-gradient(160deg,#fff,var(--ivory) 60%,#efe9d6);color:var(--ink);font-family:Georgia,serif;box-shadow:-2px 0 5px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.2);transition:transform .28s cubic-bezier(.25,.8,.3,1),box-shadow .28s,filter .35s}
 .card.gap{margin-left:calc(var(--w)*-.2)}.seat-hand .card:first-child{margin-left:0}.card.red{color:var(--card-red)}
 .card .r{position:absolute;left:calc(var(--w)*.08);top:calc(var(--w)*.05);font-size:calc(var(--w)*.34);font-weight:800;line-height:1;letter-spacing:-.05em}
 .card .s{position:absolute;left:calc(var(--w)*.1);top:calc(var(--w)*.4);font-size:calc(var(--w)*.28);line-height:1}
@@ -219,6 +219,7 @@ html{scroll-behavior:auto!important}.wrap{min-height:100svh}
 @media(max-width:699px){.north-head{grid-template-columns:1fr;row-gap:6px}.north-head strong,.north-head .play-info{grid-column:1}.north-head .play-info{justify-content:center}}
 .sgroup{display:flex;margin-left:5px;padding:4px 5px 4px 4px;border:2px solid transparent;border-radius:13px}
 .sgroup:first-child{margin-left:0}
+.sgroup{transition:border-color .3s,box-shadow .3s,background-color .3s}
 .sgroup.fan .card{margin-left:calc(var(--w)*-1*var(--fan-ov,.12))}.sgroup.fan .card:first-child{margin-left:0}.sgroup.fan{background:rgba(255,255,255,.06)}.seat-hand:has(.sgroup.fan) .sgroup:not(.fan) .card{margin-left:calc(var(--w)*-.64)}.seat-hand:has(.sgroup.fan) .sgroup:not(.fan) .card:first-child{margin-left:0}
 .sgroup.active{border-color:var(--brass);box-shadow:0 0 0 1px rgba(210,180,90,.3),0 0 14px rgba(210,180,90,.45)}
 .suitrow{padding:2px 4px;border:2px solid transparent;border-radius:9px}
