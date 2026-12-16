@@ -588,7 +588,7 @@
     ],
     "comment": {
      "title": "Öppnaren väljer 4♠",
-     "text": "Syd öppnar 1NT, Nord överför och bjuder 3NT med exakt fem spader. Syd har tre trumf och väljer 4♠. Tio stick finns, medan sang bara ger åtta.",
+     "text": "Syd öppnar 1NT, Nord överför och bjuder sedan 3NT med exakt fem spader, så att öppnaren får välja. Syd har tre trumf och väljer 4♠. Tio stick finns, medan 3NT bara hade gett åtta. Med åtta trumf tillsammans bör högfärgen normalt väljas före sang. Syds AKQ i hjärter räcker inte som skäl att spela sang.",
      "tip": "",
      "forAuction": "1NT Pass 2H Pass 2S Pass 3NT Pass 4S Pass Pass Pass"
     }
@@ -709,7 +709,7 @@
     ],
     "comment": {
      "title": "Utgång i hjärter",
-     "text": "Nord öppnar 1NT, Syd överför och bjuder 3NT. Nord har tre hjärter och väljer 4♥. Elva stick finns. Åtta trumf slår sang i detta läge, trots att 3NT ger tio stick.",
+     "text": "Nord öppnar 1NT, Syd överför till hjärter och erbjuder valet med 3NT. Nord har trestöd och väljer 4♥. Elva stick finns. 3NT hade gett tio, och spader hade också gett elva, men den fiten på sju kort går inte att hitta med denna budgivning. Trumf i hjärter är därför det klart naturligaste valet.",
      "tip": "",
      "forAuction": "Pass 1NT Pass 2D Pass 2H Pass 3NT Pass 4H Pass Pass Pass"
     }
@@ -825,7 +825,7 @@
     ],
     "comment": {
      "title": "Dubbelton och 3NT",
-     "text": "Nord öppnar 1NT med fem hjärter, Syd överför till spader och inviterar med 2NT. Nord har två spader och 16 hp och går till 3NT. Nio stick finns, fast 4♥ hade gett elva.",
+     "text": "Nord öppnar 1NT med femkorts hjärter, Syd överför till spader och inviterar med 2NT. Nord har bara två spader och går till 3NT. Nio stick går hem. 4♥ hade gett elva, eftersom Syd har tre hjärter, men fiten hos öppnaren syns inte i buden. 2NT hade varit för försiktigt med 16 hp mittemot en invit.",
      "tip": "",
      "forAuction": "1NT Pass 2H Pass 2S Pass 2NT Pass 3NT Pass Pass Pass"
     }
@@ -1182,7 +1182,7 @@
     ],
     "comment": {
      "title": "Accept med trekortsstöd",
-     "text": "Syd öppnar 1NT, Nord överför och inviterar med 2NT. Syd har tre trumf och maximum och går till 4♥. Tio stick finns. Trumfspel ger ett stick mer än sang.",
+     "text": "Syd öppnar 1NT, Nord överför till hjärter och inviterar med 2NT på 8 hp. Syd har tre trumf och maximum i ess och kungar och bjuder 4♥. Tio stick finns. 3NT hade bara gett nio, och det hade precis räckt, men trumfen ger marginal. Att stanna i 3♥ hade varit onödigt blygt med 17 hp.",
      "tip": "",
      "forAuction": "1NT Pass 2D Pass 2H Pass 2NT Pass 4H Pass Pass Pass"
     }
@@ -1421,7 +1421,7 @@
     ],
     "comment": {
      "title": "Fyra hjärter före 3NT",
-     "text": "Syd öppnar 1NT, Nord överför till hjärter och bjuder 3NT. Syd har fyra trumf och väljer 4♥. Utgången går hem med tio stick. Med nio trumf är färgen klart bäst.",
+     "text": "Syd öppnar 1NT, och Nord överför till hjärter och bjuder 3NT med exakt fem. Syd har fyra trumf och väljer givetvis 4♥, eftersom nio trumf är en stark fit. Tio stick finns. 3NT hade gett nio, så utgången i hjärter ger ett stick extra. Någon slam är inte aktuell med bara 26 hp tillsammans.",
      "tip": "",
      "forAuction": "Pass Pass 1NT Pass 2D Pass 2H Pass 3NT Pass 4H Pass Pass Pass"
     }
@@ -1542,7 +1542,7 @@
     ],
     "comment": {
      "title": "4♥ går bet",
-     "text": "Syd öppnar 1NT, Nord överför och bjuder 3NT. Syd väljer 4♥ med tre trumf. Utgången går en bet, medan 3NT hade gett nio stick. Här var sang bättre.",
+     "text": "Syd öppnar 1NT, Nord överför och går till 3NT med fem hjärter, och Syd väljer 4♥ på trestöd. Det går en bet: ruter- och klöverförlorarna kommer före. 3NT hade gett nio stick och gått hem, men med åtta trumf är 4♥ ändå ett normalt val.",
      "tip": "",
      "forAuction": "Pass 1NT Pass 2D Pass 2H Pass 3NT Pass 4H Pass Pass Pass"
     }
@@ -1791,7 +1791,7 @@
     ],
     "comment": {
      "title": "Utgång i spader går bet",
-     "text": "Nord öppnar 1NT, Syd överför och bjuder 3NT. Nord väljer 4♠ med tre trumf. Kontraktet går en bet, medan 3NT gett tio stick. Jämna händer talar ibland för sang.",
+     "text": "Nord öppnar 1NT, Syd överför till spader och bjuder 3NT. Nord har trestöd och väljer 4♠. Det går en bet med nio stick. 3NT hade gett tio. Nord har jämn hand utan kort färg, och då kan sang ibland vara bättre än en åttakortsfit. Valet följer ändå grundregeln att högfärgsfiten går före sang.",
      "tip": "",
      "forAuction": "Pass 1NT Pass 2H Pass 2S Pass 3NT Pass 4S Pass Pass Pass"
     }
@@ -2158,7 +2158,7 @@
     ],
     "comment": {
      "title": "Invit och trekortsstöd",
-     "text": "Nord öppnar 1NT med fem spader, Syd överför till hjärter och inviterar med 2NT. Nord går till 4♥ med tre trumf. Tio stick finns, medan sang bara ger sju.",
+     "text": "Nord öppnar 1NT med femkorts spader, Syd överför till hjärter och inviterar med 2NT. Nord har tre hjärter och maximum och bjuder 4♥. Tio stick finns. 3NT hade gett sju, så högfärgsutgången var det enda kontraktet som går hem. 3♥ som avslag hade missat en mycket bra utgång.",
      "tip": "",
      "forAuction": "Pass Pass 1NT Pass 2D Pass 2H Pass 2NT Pass 4H Pass Pass Pass"
     }
@@ -2274,7 +2274,7 @@
     ],
     "comment": {
      "title": "Invit som avslås",
-     "text": "Nord öppnar 1NT, Syd överför och inviterar med 2NT. Nord har minimum och avslår med 3♥, som visar tre trumf. Nio stick finns. Utgången hade gått bet.",
+     "text": "Nord öppnar 1NT, Syd överför och inviterar med 2NT på 8 hp. Nord har trestöd men minimum och stannar i 3♥. Nio stick går precis hem. 4♥ hade gått bet, och 3NT hade inte gått heller, eftersom rutern och klövern är svaga. Att Nord räknar ned sin hand var alltså helt riktigt.",
      "tip": "",
      "forAuction": "1NT Pass 2D Pass 2H Pass 2NT Pass 3H Pass Pass Pass"
     }
@@ -2395,7 +2395,7 @@
     ],
     "comment": {
      "title": "Accept med dubbelton",
-     "text": "Syd öppnar 1NT, Nord överför och inviterar med 2NT. Syd har två spader och 17 hp och går till 3NT. Nio stick går hem. Utan fit är sang bäst.",
+     "text": "Syd öppnar 1NT, Nord överför till spader och inviterar med 2NT. Syd har bara två spader och accepterar med 3NT på 17 hp. Nio stick går precis hem. 4♠ hade gett tio, men fiten på sju kort gav inget skäl att välja den. Att passa 2NT hade varit för försiktigt med så bra toppkort.",
      "tip": "",
      "forAuction": "Pass 1NT Pass 2H Pass 2S Pass 2NT Pass 3NT Pass Pass Pass"
     }
@@ -2634,7 +2634,7 @@
     ],
     "comment": {
      "title": "Avslag med trekortsstöd",
-     "text": "Nord öppnar 1NT, Syd överför och inviterar med 2NT. Nord har minimum och avslår med 3♠. Nio stick finns. 23 hp räcker inte till utgång.",
+     "text": "Nord öppnar 1NT, Syd överför och inviterar med 2NT på femkorts spader. Nord har trestöd men minimum och bjuder 3♠, avslag. Nio stick finns. 3NT hade gett sex och 4♠ kräver tio, så att stanna var rätt trots Nords 15 hp. 2♠ fanns inte längre att stanna i efter inviten.",
      "tip": "",
      "forAuction": "Pass Pass 1NT Pass 2H Pass 2S Pass 2NT Pass 3S Pass Pass Pass"
     }
@@ -2750,7 +2750,7 @@
     ],
     "comment": {
      "title": "Invit som avslås",
-     "text": "Nord öppnar 1NT, Syd överför och inviterar med 2NT. Nord har tre trumf och minimum och visar 3♠. Syd passar. Nio stick finns, precis lagom.",
+     "text": "Nord öppnar 1NT, Syd överför och inviterar med 2NT. Nord har trestöd men är minimum i förhållande till sin jämna form och stannar i 3♠. Nio stick finns. 4♠ hade gått bet, och 3NT hade inte gett nio stick, så stoppet lönade sig. Att acceptera med jämn form och många småkort lönar sig sällan.",
      "tip": "",
      "forAuction": "1NT Pass 2H Pass 2S Pass 2NT Pass 3S Pass Pass Pass"
     }
@@ -2989,7 +2989,7 @@
     ],
     "comment": {
      "title": "Accept går bet",
-     "text": "Nord öppnar 1NT, Syd överför till hjärter och inviterar. Nord går till 3NT med två hjärter. Kontraktet går en bet: 24 hp räcker knappt. 2NT hade gått hem.",
+     "text": "Nord öppnar 1NT med femkorts spader, Syd överför till hjärter och inviterar med 2NT. Nord har bara två hjärter men maximum och bjuder 3NT. Det går en bet med åtta stick. 4♥ hade gett nio och också gått bet, så utgång fanns inte. Ett pass på 2NT hade begränsat förlusten till samma åtta stick.",
      "tip": "",
      "forAuction": "Pass Pass 1NT Pass 2D Pass 2H Pass 2NT Pass 3NT Pass Pass Pass"
     }
@@ -3120,7 +3120,7 @@
     ],
     "comment": {
      "title": "Utgång i spader",
-     "text": "Nord öppnar 1NT, Syd överför till spader och bjuder 3NT. Nord har tre trumf och väljer 4♠. Elva stick finns, medan sang ger nio. Fiten tjänar två stick.",
+     "text": "Nord öppnar 1NT, Syd överför till spader och erbjuder med 3NT. Nord har trestöd och väljer 4♠. Elva stick finns. 3NT hade gett nio. Nords femkorts ruter är en stickkälla i båda, men trumfen ger två stick till tack vare stölder. Med 25 hp och en bra sidofärg är utgången välmotiverad.",
      "tip": "",
      "forAuction": "Pass Pass Pass 1NT Pass 2H Pass 2S Pass 3NT Pass 4S Pass Pass Pass"
     }
@@ -3379,7 +3379,7 @@
     ],
     "comment": {
      "title": "Accept med 16 hp",
-     "text": "Syd öppnar 1NT med fem hjärter, Nord överför till spader och inviterar med 2NT. Syd har tre trumf och går till 4♠. Tio stick finns. Åtta spader tillsammans är mer värda än sang.",
+     "text": "Syd öppnar 1NT, Nord överför och inviterar med 2NT på 9 hp. Syd har trestöd och maximum och bjuder 4♠. Tio stick finns. 3NT hade gett nio, och 4♥ hade gett tio, men hjärtern hos Nord är för kort för att bli en färg att spela.",
      "tip": "",
      "forAuction": "Pass Pass Pass 1NT Pass 2H Pass 2S Pass 2NT Pass 4S Pass Pass Pass"
     }
@@ -3510,7 +3510,7 @@
     ],
     "comment": {
      "title": "Dubbelton och 3NT",
-     "text": "Nord öppnar 1NT, Syd överför och inviterar. Nord har två spader och 17 hp och går till 3NT. Tio stick går hem. Med bara två trumf är sang rätt, fast 4♠ ger elva.",
+     "text": "Nord öppnar 1NT, Syd överför till spader och inviterar med 2NT. Nord har bara två spader och maximum och bjuder 3NT. Tio stick finns. 4♠ hade gett elva trots bara sju trumf, men med dubbelton är sang det naturliga beslutet. Slam är för långt borta med 25 hp tillsammans.",
      "tip": "",
      "forAuction": "Pass Pass Pass 1NT Pass 2H Pass 2S Pass 2NT Pass 3NT Pass Pass Pass"
     }
@@ -3636,7 +3636,7 @@
     ],
     "comment": {
      "title": "Accept med bet",
-     "text": "Syd öppnar 1NT, Nord överför och inviterar med 2NT. Syd går till 4♠ med tre trumf och 16 hp. Kontraktet går en bet. 3♠ hade gått hem, så här var maximum inte nog.",
+     "text": "Syd öppnar 1NT, Nord överför och inviterar med 2NT. Syd har trestöd och maximum och går till 4♠. Det går en bet med nio stick. Paret har 25 hp, precis på gränsen, och spaderfärgen har för många hål. 3♠ hade gått hem. Att Syd accepterar är ändå normalt med så bra trestöd.",
      "tip": "",
      "forAuction": "Pass Pass 1NT Pass 2H Pass 2S Pass 2NT Pass 4S Pass Pass Pass"
     }
@@ -3880,7 +3880,7 @@
     ],
     "comment": {
      "title": "Fem spader och fem klöver",
-     "text": "Syd öppnar 1NT, Nord överför till spader och inviterar med 2NT. Syd går till 4♠ med tre trumf. Elva stick finns. Nords fem-kort i klöver är en extra stickkälla.",
+     "text": "Syd öppnar 1NT, Nord överför och inviterar med 2NT på bara 8 hp men fem klöver. Syd har trestöd och går till 4♠. Elva stick finns, tack vare klövern. 3NT hade gett nio, så högfärgen var säkrare och ger två stick extra. Femkorts klöver hos Nord var alltså värd mer än poängen visade.",
      "tip": "",
      "forAuction": "1NT Pass 2H Pass 2S Pass 2NT Pass 4S Pass Pass Pass"
     }
@@ -4001,7 +4001,7 @@
     ],
     "comment": {
      "title": "Accept med 17 hp",
-     "text": "Nord öppnar 1NT med fem spader, Syd överför till hjärter och inviterar med 2NT. Nord går till 4♥ med tre trumf och 17 hp. Tio stick finns, medan sang bara ger åtta.",
+     "text": "Nord öppnar 1NT med femkorts spader, Syd överför till hjärter och inviterar med 2NT. Nord har trestöd och 17 hp och går till 4♥. Tio stick finns. 3NT hade gett åtta och gått bet, så fiten i hjärter var avgörande. Att passa 2NT hade lämnat en säker utgång outnyttjad.",
      "tip": "",
      "forAuction": "Pass 1NT Pass 2D Pass 2H Pass 2NT Pass 4H Pass Pass Pass"
     }
@@ -4250,7 +4250,7 @@
     ],
     "comment": {
      "title": "1NT trots fem spader",
-     "text": "Syd öppnar 1NT med fem spader, Nord överför till hjärter och inviterar. Syd accepterar med tre trumf. 4♥ går hem med tio stick. 24 hp räcker tack vare fiten.",
+     "text": "Syd öppnar 1NT, Nord överför till hjärter och inviterar med 2NT. Syd har ♥AQJ och går till 4♥. Tio stick finns. 3NT hade gett åtta och gått bet. Nords klöver och singelton ♦A gör att trumfspel är klart bättre än sang. Ett avslag hade varit för försiktigt med 16 hp och bra trumfhonnörer.",
      "tip": "",
      "forAuction": "Pass Pass Pass 1NT Pass 2D Pass 2H Pass 2NT Pass 4H Pass Pass Pass"
     }
@@ -4366,7 +4366,7 @@
     ],
     "comment": {
      "title": "Avslag med minimum",
-     "text": "Nord öppnar 1NT, Syd överför till spader och inviterar med 2NT. Nord har minimum och stannar i 3♠ trots fyra bra trumf. Nio stick finns, precis vad som behövs. 4♠ hade gått en bet med 23 hp.",
+     "text": "Nord öppnar 1NT, Syd överför och inviterar med 2NT. Nord har fyra spader men minimum och stannar i 3♠. Nio stick går precis hem. 4♠ hade gått en bet och 3NT två bet, så avslaget var rätt trots den goda fiten. Att Nord avböjer med spridda värden visade sig alltså vara klokt.",
      "tip": "",
      "forAuction": "1NT Pass 2H Pass 2S Pass 2NT Pass 3S Pass Pass Pass"
     }
@@ -4600,7 +4600,7 @@
     ],
     "comment": {
      "title": "Invit och bet",
-     "text": "Syd öppnar 1NT, Nord överför till spader och inviterar med 2NT. Syd går till 4♠ med tre trumf och 16 hp. Kontraktet går en bet. 24 hp var för lite, och 3♠ hade gått hem.",
+     "text": "Syd öppnar 1NT, Nord överför till spader och inviterar med 2NT. Syd har trestöd och maximum och går till 4♠. Det går en bet med nio stick: trumfen saknar kung, och Nord har tunna honnörer. 3♠ eller 2NT hade varit lagom nivå. Syds tre ess och damer räckte inte riktigt till denna gång.",
      "tip": "",
      "forAuction": "Pass 1NT Pass 2H Pass 2S Pass 2NT Pass 4S Pass Pass Pass"
     }
