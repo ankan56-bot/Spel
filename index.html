@@ -254,9 +254,9 @@ body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.sh
 }
 /* namnskylten vid sidan på en rad */
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy:is(.east,.west) strong{flex-direction:row;gap:8px;padding:6px 14px;border-radius:999px;white-space:nowrap}
-/* Västs och Östs baksida på iPad: samma storlek som Nords */
+/* Dolda händer på iPad: Västs och Östs baksida som Nords i budgivningen; i spelet är alla tre lika stora som korten på bordet */
 @media(min-width:1100px){body:not(.phone) #game:not(.analysis) .dummy:is(.east,.west) .backs{width:calc(min(92px,10.1dvh)*.75)}
-body:not(.phone) #game.play-mode:not(.analysis) .dummy:is(.east,.west) .backs{width:calc(min(88px,10.2dvh)*.75)}}
+body:not(.phone) #game.play-mode:not(.analysis) .dummy .backs{width:min(88px,10.2dvh)}}
 /* Spela korten / Avsluta handen visas först när sista passet syns */
 body.bids-incoming #play-wrap{visibility:hidden}
 /* Sidoträkarlens kort i färgernas egna toner */
