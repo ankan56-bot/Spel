@@ -48,8 +48,8 @@ body:not(.in-game){background:radial-gradient(ellipse at 30% 20%,#17604a 0%,#0c3
 #themes .th-home .th-play{border:2px solid var(--k-brass)}
 .th-play b{font-family:var(--k-serif);font-size:3rem;line-height:1.05}.th-play small{font:600 .95rem system-ui;color:#e7f3ea}
 .th-fan{display:flex;justify-content:center;padding:4px 0 14px 16px}
-.th-fan i{width:var(--f,58px);height:calc(var(--f,58px)*1.4);margin-left:-16px;border-radius:8px;background:#fbf8ee;color:#15191b;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 1.1rem var(--k-serif);font-style:normal;box-shadow:0 6px 14px rgba(0,0,0,.4)}
-.th-fan i em{font-style:normal;font-size:1.8rem;line-height:1.1}.th-fan i.h{color:#b5160c}.th-fan i.d{color:#c25e00}
+.th-fan i{width:var(--f,58px);height:calc(var(--f,58px)*1.4);margin-left:-16px;border-radius:8px;background:#fbf8ee;color:#15191b;display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 calc(var(--f,58px)*.34) var(--k-serif);font-style:normal;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.th-fan i em{font-style:normal;font-size:calc(var(--f,58px)*.66);line-height:1}.th-fan i.h{color:#b5160c}.th-fan i.d{color:#c25e00}
 .th-fan i:nth-child(1){transform:rotate(-16deg) translateY(10px)}.th-fan i:nth-child(2){transform:rotate(-5deg)}.th-fan i:nth-child(3){transform:rotate(5deg)}.th-fan i:nth-child(4){transform:rotate(16deg) translateY(10px)}
 #themes .th-h{color:var(--k-brass)}
 #themes .th-tile,#themes .th-list,#themes .grp{background:var(--k-panel);border:1px solid var(--k-edge);border-radius:18px}

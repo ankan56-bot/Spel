@@ -234,6 +234,22 @@ body:not(.phone) #game:not(.play-mode):not(.analysis) .seat-hand .sgroup .card:n
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand:is(.east,.west){margin:-90px 0 -3px}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .side-hand{align-self:stretch;align-items:stretch;width:100%}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .suitrow{justify-content:flex-start}}
+/* Träkarlen i Öst/Väst på iPad: liggande kort, spader överst, esset närmast bordskanten */
+@media(min-width:1100px){
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand:is(.east,.west){margin:-110px 0 -23px}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .side-hand{gap:8px}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .suitrow{flex-wrap:nowrap;gap:0;padding:0;border:0;height:68px;min-height:68px!important;align-items:stretch}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .suitrow{flex-direction:row-reverse}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip{position:relative;flex:none;width:96px;min-width:96px;height:68px;padding:5px 0 0;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;border-radius:9px;background:linear-gradient(165deg,#fff,#fbf8ee 55%,#efe8d4);color:#171a1f;font:800 1.5rem/1 Georgia,serif;letter-spacing:-.06em;border:1px solid rgba(20,25,28,.3);box-shadow:-3px 0 6px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.22)}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip.red{color:#c8202f}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip::after{font:400 1.55rem/1.1 Georgia,serif;width:24px;text-align:center}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip[data-suit="S"]::after{content:"\2660\FE0E"}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip[data-suit="H"]::after{content:"\2665\FE0E"}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip[data-suit="D"]::after{content:"\2666\FE0E"}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip[data-suit="C"]::after{content:"\2663\FE0E"}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip{text-indent:0}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.west .rchip{padding-left:3px}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .rchip{align-items:flex-end;padding-right:3px;box-shadow:3px 0 6px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.22)}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.west .rchip+.rchip{margin-left:-71px}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .rchip+.rchip{margin-right:-71px}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .sgl{display:none}body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .sgl:last-child{display:block;align-self:center}
+}
 /* Spela korten / Avsluta handen visas först när sista passet syns */
 body.bids-incoming #play-wrap{visibility:hidden}
 /* Sidoträkarlens kort i färgernas egna toner */
