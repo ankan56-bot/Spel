@@ -86,7 +86,8 @@
     const names = d.names.slice();
     if (d.buddy) { names.push("Buddie"); results.push(parse(d.rb)); }
     const full = (r) => count(r) === n;
-    const done = Date.now() > d.deadline || results.every((r, k) => declined.includes(k) || full(r));
+    const ref = d.buddy && d.uids.length > 1 ? d.uids.length : -1; // Buddie som jämförelse: ingen väntar på honom
+    const done = Date.now() > d.deadline || results.every((r, k) => k === ref || declined.includes(k) || full(r));
     const finished = !done ? 0 : Math.min(d.deadline, Math.max(d.created, ...results.flat().filter(Boolean).map((r) => r.at || 0)));
     const ch = items[id] || { id, mode: "online" };
     Object.assign(ch, { v: d.v, created: d.created, deadline: d.deadline, uids: d.uids, buddy: !!d.buddy, declined, deals,
@@ -138,9 +139,9 @@
     list: () => Object.values(items),
     again(key) { // utmana samma motståndare eller sällskap igen
       const e = Challenge.standings(Object.values(items)).find((x) => x.key === key);
-      if (e) challenge(e.ids.filter((id) => id !== BUDDIE).concat(e.buddy || e.ids.includes(BUDDIE) ? [BUDDIE] : []));
+      if (e) challenge(e.ids);
     },
-    rematch(ch) { challenge(ch.uids.filter((u, k) => k !== ch.turn).concat(ch.buddy ? [BUDDIE] : [])); },
+    rematch(ch) { const who = ch.uids.filter((u, k) => k !== ch.turn); challenge(who.length ? who : [BUDDIE]); },
   };
 
   /* ---------- Konton och nya utmaningar ---------- */
@@ -171,7 +172,7 @@
       const deals = await Challenge.pickDeals(), now = Date.now(), humans = ids.filter((x) => x !== BUDDIE);
       const ref = fs.doc(fs.collection(db, "challenges"));
       const data = { v: 2, created: now, deadline: now + DURATION, uids: [uid].concat(humans), names: [me.name].concat(humans.map(nameOf)),
-        buddy: ids.includes(BUDDIE), deals: JSON.stringify(deals), r0: "", r1: "", r2: "", r3: "", rb: "" };
+        buddy: true /* motståndare ensam, annars jämförelse */, deals: JSON.stringify(deals), r0: "", r1: "", r2: "", r3: "", rb: "" };
       await limit(fs.setDoc(ref, data));
       if (window.Push) Push.notify(humans, "challenge");
       picked.clear(); raw[ref.id] = data;
@@ -332,7 +333,8 @@
 
   /* ---------- Utmana-sidan ---------- */
   const fmtLeft = (ms) => { const h = Math.floor(ms / 3600000); return h >= 1 ? h + " tim kvar" : Math.max(1, Math.ceil(ms / 60000)) + " min kvar"; };
-  const others = (c) => c.players.filter((p, k) => k !== c.turn).map((p) => p.name).join(", ");
+  const isRef = (c, k) => k === Challenge.buddyOut(c);
+  const others = (c) => c.players.filter((p, k) => k !== c.turn && !isRef(c, k)).map((p) => p.name).join(", ");
   function row(c, seen) {
     const left = c.deadline - Date.now(), played = count(c.results[c.turn]);
     let text, btn = "";
@@ -346,7 +348,7 @@
       btn += '<button type="button" class="ch-ghost" data-again="' + c.id + '">Utmana igen</button>';
     } else if (c.status === "no") text = "Du avböjde";
     else if (c.status === "waiting") {
-      const wait = c.players.filter((p, k) => k !== c.turn && !c.declined.includes(k) && count(c.results[k]) < c.deals.length).map((p) => p.name);
+      const wait = c.players.filter((p, k) => k !== c.turn && !isRef(c, k) && !c.declined.includes(k) && count(c.results[k]) < c.deals.length).map((p) => p.name);
       text = (wait.join() === "Buddie" ? "Buddie spelar given …" : "Väntar på " + esc(wait.join(", ")) + " · " + fmtLeft(left));
     } else {
       text = "<b>Din tur</b> · " + fmtLeft(left) + (left < DAY ? " – glöm inte att spela!" : "");
@@ -360,11 +362,13 @@
   let tab = "one"; // Din ställning: "one" = en mot en, "group" = flera spelare
   function playerRows() {
     const full = picked.size >= 3, q = query.trim().toLocaleLowerCase("sv");
-    const list = [{ uid: BUDDIE, name: "Buddie (datorn)" }].concat(players).filter((p) => !q || p.name.toLocaleLowerCase("sv").includes(q));
+    // utan sökord visas Buddie, valda och tidigare motståndare; * visar alla
+    const known = new Set(Object.values(items).flatMap((c) => c.uids));
+    const list = [{ uid: BUDDIE, name: "Buddie (datorn)" }].concat(players).filter((p) => q === "*" || (q ? p.name.toLocaleLowerCase("sv").includes(q) : p.uid === BUDDIE || picked.has(p.uid) || known.has(p.uid)));
     return list.map((p) => {
       const on = picked.has(p.uid);
       return '<div class="ch-row"><div><b>' + esc(p.name) + '</b></div><div class="ch-row-btns"><button type="button" class="on-pick' + (on ? " on" : "") + '" data-pick="' + esc(p.uid) + '" aria-pressed="' + on + '"' + (!on && full ? " disabled" : "") + ">" + (on ? "✓ Vald" : "Välj") + "</button></div></div>";
-    }).join("") || '<p class="note">Ingen spelare heter så.</p>';
+    }).join("") + (!q ? '<p class="note">Sök på namn, eller skriv * för att se alla.</p>' : "") || '<p class="note">Ingen spelare heter så.</p>';
   }
   function drawPlayers() {
     const box = $("#on-players"); if (!box) return;
@@ -375,7 +379,7 @@
   function draw() {
     const box = $("#on-friends");
     if (!box || $("#utmana").classList.contains("hidden")) return;
-    if (!$("#on-search")) box.innerHTML = '<h2>Ny utmaning</h2><p class="note">1 giv under testfasen. Välj upp till tre motståndare. Alla har 48 timmar på sig.</p><input id="on-search" type="search" placeholder="Sök spelare" autocomplete="off" aria-label="Sök spelare"><div id="on-players" class="on-players"></div><button type="button" class="primary" id="on-go">Utmana</button><p class="note warn-msg" id="on-note" aria-live="polite"></p>';
+    if (!$("#on-search")) box.innerHTML = '<h2>Ny utmaning</h2><p class="note">5 givar. Välj upp till tre motståndare, eller Buddie ensam. Alla har 48 timmar på sig.</p><input id="on-search" type="search" placeholder="Sök spelare (* visar alla)" autocomplete="off" aria-label="Sök spelare"><div id="on-players" class="on-players"></div><button type="button" class="primary" id="on-go">Utmana</button><p class="note warn-msg" id="on-note" aria-live="polite"></p>';
     $("#on-search").value = query;
     drawPlayers();
     $("#on-note").textContent = note || listNote || (me ? "" : "Kontaktar servern …");
@@ -387,15 +391,16 @@
     const part = (title, list) => (list.length ? '<div class="on-part"><h2>' + title + "</h2>" + list.map((c) => row(c, seen)).join("") + "</div>" : "");
     const mine = open.filter((c) => c.status === "p1"), theirs = open.filter((c) => c.status !== "p1");
     $("#on-list").innerHTML = part("Din tur", mine) + part("Väntar på motståndaren", theirs) || (Challenge.Store.list().some((c) => c.mode !== "online" && c.status !== "done") ? "" : '<h2>Pågående utmaningar</h2><p class="note">Inga</p>');
-    // Vinster och förluster mot varje motståndare och sällskap. Avslutade utmaningar ligger bakom respektive rad.
-    const st = Challenge.standings(done), shown = st.filter((e) => e.group === (tab === "group"));
+    // Vinster och förluster mot varje motståndare och sällskap, och på samma iPad. Ett tryck visar datumlistan.
+    const st = Challenge.standings(done), shown = st.filter((e) => e.group === (tab === "group")), local = Challenge.localStatsHtml();
     const tabBtn = (id, label) => '<button type="button" class="ch-tab" data-tab="' + id + '" aria-pressed="' + (tab === id) + '">' + label + "</button>";
-    $("#on-stats").innerHTML = st.length ? '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + "</div>" +
-      (shown.map((e) => {
-        const news = e.list.some((c) => c.counted && fresh(c, seen));
-        const mine = e.imp.me || 0, imp = e.group ? (mine > 0 ? "+" : "") + String(mine).replace(".", ",") + " IMP" : String(e.won).replace(".", ",") + " – " + String(e.lost).replace(".", ",") + " IMP";
-        return '<button type="button" class="ch-row ch-opp" data-opp="' + esc(e.key) + '"><span><b>' + esc(e.names.join(", ")) + "</b><small>" + (news ? "<b>Nytt resultat</b> · " : "") + many(e.w, "vinst", "vinster") + " · " + many(e.d, "oavgjord", "oavgjorda") + " · " + many(e.l, "förlust", "förluster") + " · " + imp + '</small></span><i aria-hidden="true">›</i></button>';
-      }).join("") || '<p class="note">Inga utmaningar ' + (tab === "group" ? "med flera spelare" : "en mot en") + " ännu.</p>") : "";
+    const rows = () => shown.map((e) => {
+      const news = e.list.some((c) => c.counted && fresh(c, seen));
+      const mine = e.imp.me || 0, imp = e.group ? (mine > 0 ? "+" : "") + String(mine).replace(".", ",") + " IMP" : String(e.won).replace(".", ",") + " – " + String(e.lost).replace(".", ",") + " IMP";
+      return '<button type="button" class="ch-row ch-opp" data-opp="' + esc(e.key) + '"><span><b>' + esc(e.names.join(", ")) + "</b><small>" + (news ? "<b>Nytt resultat</b> · " : "") + many(e.w, "vinst", "vinster") + " · " + many(e.d, "oavgjord", "oavgjorda") + " · " + many(e.l, "förlust", "förluster") + " · " + imp + '</small></span><i aria-hidden="true">›</i></button>';
+    }).join("") || '<p class="note">Inga utmaningar ' + (tab === "group" ? "med flera spelare" : "en mot en") + " ännu.</p>";
+    $("#on-stats").innerHTML = '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + tabBtn("local", "På samma iPad") + "</div>" +
+      (tab === "local" ? local || '<p class="note">Inga avslutade utmaningar på den här iPaden ännu.</p>' : rows());
   }
 
   $("#utmana").addEventListener("input", (e) => { if (e.target.id === "on-search") { query = e.target.value; drawPlayers(); } });
@@ -403,8 +408,12 @@
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
     if (d.opp) Challenge.showOpp(d.opp);
+    else if (d.local) Challenge.showLocalPair(d.local);
     else if (d.tab) { tab = d.tab; draw(); }
-    else if (d.pick) { if (picked.has(d.pick)) picked.delete(d.pick); else if (picked.size < 3) picked.add(d.pick); drawPlayers(); }
+    else if (d.pick) { // Buddie spelar man mot ensam; med andra visas Buddie bara som jämförelse
+      if (picked.has(d.pick)) picked.delete(d.pick);
+      else { if (d.pick === BUDDIE) picked.clear(); else picked.delete(BUDDIE); if (picked.size < 3) picked.add(d.pick); }
+      drawPlayers(); }
     else if (t.id === "on-go") { note = ""; t.disabled = true; t.textContent = "Laddar …"; challenge([...picked]); }
     else if (d.play) Challenge.showPass(d.play);
     else if (d.res) Challenge.showResult(d.res);
