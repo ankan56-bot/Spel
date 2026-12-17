@@ -779,7 +779,7 @@
     },
     {
      "seat": "N",
-     "call": "4C"
+     "call": "3NT"
     },
     {
      "seat": "E",
@@ -787,70 +787,40 @@
     },
     {
      "seat": "S",
-     "call": "4NT"
+     "call": "Pass"
     },
     {
      "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "5D"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "6C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "Pass"
-    },
-    {
-     "seat": "E",
      "call": "Pass"
     }
    ],
    "answer": {
-    "contract": "6C",
-    "declarer": "N",
-    "explanation": "Syd: 2NT: 20–21 hp och balanserad hand.\nNord: 4♣: slaminvit – minst sexkorts klöver.\nSyd: 4NT: essfråga med klöver som trumf.\nNord: 5♦: svar på essfrågan med klöver som trumf.\nSyd: 6♣: ett ess saknas och minst 32 poäng – lillslam.\n\nSlutkontrakt: 6♣ av Nord (Nord–Syd). Budgivningen följer systemet, men med den här kortsittningen går 6♣ en bet om alla spelar perfekt (11 stick)."
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Syd: 2NT: 20–21 hp och balanserad hand.\nNord: 3NT: tillsammans minst 25 hp – slutbud.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 11 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "2NT-öppning",
-    "difficulty": "svår",
+    "difficulty": "lätt",
     "seed": 1025941,
     "engine": "budmotor-2",
     "ddTricks": 11,
     "rules": [
      "O-2NT",
      "MH-PASS-STARK",
-     "NT-SLAM4m",
+     "NT-3NT",
      "MH-PASS-TYST-PARTNER",
-     "NT-SLAM4m-ASS",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-SVAR",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Sexkorts klöver – undersök slam",
-     "text": "Nord har 9 hp och sex klöver, så ni har minst 29 hp ihop och Nord bjuder 4♣. Syd har tre nyckelkort och frågar. Nord visar ett, bara ett saknas och det blir 6♣. Den här gången går slammen en bet: ♠A försvinner och Öst har ♣Q J 5, så ett trumfstick också. Med klövern delad 2–2 hade alla trumf fallit.",
-     "tip": "Sexkorts lågfärg och 9 hp mittemot 2NT: börja med 4 i lågfärgen.",
-     "forAuction": "2NT Pass 4C Pass 4NT Pass 5D Pass 6C Pass Pass Pass"
+     "title": "Sexkorts klöver – men sang är enklast",
+     "text": "Nord har 9 hp och sex klöver och går direkt till 3NT. Elva stick finns. 5♣ hade också gett elva men kräver alla, medan 3NT har två stick till godo och ger bättre poäng. Att gå direkt till 3NT är rimligt, eftersom ingen högfärg finns att söka. Med 10 hp eller mer, eller 9 hp och två toppar i klövern, kan 4♣ undersöka slam. Här saknas toppar, så 3NT är säkrast.",
+     "tip": "Lång lågfärg mittemot 2NT: tänk 3NT först.",
+     "forAuction": "2NT Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "DT"
+   "openingLead": "D2"
   },
   {
    "id": "G4-9",

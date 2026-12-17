@@ -192,8 +192,8 @@
       K("NT-STAYMAN", stay, (h) => (h.len[2] >= 4 || h.len[3] >= 4) && h.hp + hi >= 25, { pts: [25 - hi, 37], force: "R", art: true },
         `${pretty(stay)}: Stayman – frågar efter fyrkortshögfärg.`),
       K("NT-7NT", "7NT", (h) => h.hp + lo >= 36 && h.len.every((l) => l >= 2), { pts: [36 - lo, 37], signoff: true }, "7NT: tillsammans minst 36 hp."),
-      // Regelboken sida 24–25: 2NT–4♣/4♦ = sexkorts lågfärg och tillsammans minst 29 hp, slaminvit
-      K("NT-SLAM4m", (h) => { const m = [1, 0].find((m) => h.len[m] >= 6); return m == null || h.len[2] >= 4 || h.len[3] >= 4 || h.hp + lo < 29 ? null : bid(4, m); },
+      // Regelboken sida 24–25: 2NT–4♣/4♦ = sexkorts lågfärg och tillsammans minst 29 hp, slaminvit. Beslut 2026-12-17: minst 10 hp, eller 9 hp med två av de tre högsta honnörerna i färgen; annars 3NT
+      K("NT-SLAM4m", (h) => { const m = [1, 0].find((m) => h.len[m] >= 6); return m == null || h.len[2] >= 4 || h.len[3] >= 4 || h.hp + lo < 29 || !(h.hp >= 10 || (h.hp >= 9 && h.top3(m) >= 2)) ? null : bid(4, m); },
         () => b === 2, (c) => ({ pts: [29 - lo, 37], len: len(str(c), 6), force: "R" }),
         (h, S, c) => `${pretty(c)}: slaminvit – minst sexkorts ${NAME[str(c)]}.`, (c) => b === 2 && (c === "4C" || c === "4D")),
       K("NT-6NT", "6NT", (h) => h.hp + lo >= 32 && h.len.every((l) => l >= 2), { pts: [32 - lo, 35 - lo], signoff: true }, "6NT: tillsammans minst 32 hp."),

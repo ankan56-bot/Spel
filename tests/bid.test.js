@@ -184,3 +184,10 @@ console.log("bid.test.js: beslut 2026-12-07 ok");
   A.strictEqual(dec("52 93 A84 KQJ962", ["2NT", "Pass", "4C", "Pass", "5C", "Pass"], "N"), "Pass", "öppnaren har sagt nej");
   console.log("bid.test.js: 2NT–4 i lågfärg ok");
 }
+{
+  const A = require("assert"), Ob = require("../js/bid/ostord.js"), Hh = (s) => { const [S, H, D, C] = s.split(" "); return { S, H, D, C }; };
+  const dec = (hand, calls) => Ob.decide(Hh(hand), calls, "N").call;
+  A.strictEqual(dec("KJ4 87 Q6 KT7432", ["2NT", "Pass"]), "3NT", "9 hp med en topp i färgen: 3NT");
+  A.strictEqual(dec("J4 87 Q6 AKT743", ["2NT", "Pass"]), "4C", "9 hp med två toppar i färgen: 4♣");
+  console.log("bid.test.js: 4♣ kräver 10 hp eller två toppar ok");
+}
