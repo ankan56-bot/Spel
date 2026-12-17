@@ -138,10 +138,11 @@
   api.Store = Store;
   /* Utmaningar mot en annan iPad (js/online.js) ligger på servern, inte i localStorage. */
   api.remote = null;
-  Object.assign(api, { showOpp: (k) => showOpp(k), showPass: (id) => showPass(id), showResult: (id) => showResult(id), showHub: (m) => showHub(m), pickDeals: () => pickDeals(), nextIndex: (c, p) => nextIndex(c, p) });
+  Object.assign(api, { showOpp: (k) => showOpp(k), showPass: (id) => showPass(id), showResult: (id) => showResult(id), showHub: (m) => showHub(m), playChallenge: (id) => playChallenge(id), pickDeals: () => pickDeals(), nextIndex: (c, p) => nextIndex(c, p) });
   const localGet = Store.get.bind(Store), localPut = Store.put.bind(Store);
-  Store.get = (id) => (api.remote && api.remote.get(id)) || localGet(id);
-  Store.put = (c) => (c.mode === "online" && api.remote ? api.remote.put(c) : localPut(c));
+  api.weekly = null; // veckotävlingen (js/tavling.js) spelas i samma spelläge
+  Store.get = (id) => (api.weekly && api.weekly.get(id)) || (api.remote && api.remote.get(id)) || localGet(id);
+  Store.put = (c) => (c.mode === "weekly" ? api.weekly.put(c) : c.mode === "online" && api.remote ? api.remote.put(c) : localPut(c));
 
   /* ---------- Hjälpare ---------- */
   const $ = (q) => document.querySelector(q);
@@ -275,6 +276,7 @@
   /* ---------- Överlämning mellan spelarna ---------- */
   function showPass(id) {
     const ch = Store.get(id); if (!ch) return showHub();
+    if (ch.mode === "weekly") return root.Tavling.show();
     if (ch.status === "done") return showResult(id);
     if (ch.mode === "online" && nextIndex(ch, ch.turn) < 0) return showHub();
     const p = ch.turn, me = ch.players[p].name, i = nextIndex(ch, p), n = ch.deals.length;
@@ -314,7 +316,7 @@
   }
   function drawChip() {
     const ch = cur && Store.get(cur.id); if (!ch) return;
-    $("#ch-chip").innerHTML = "Utmaning · <b>" + esc(ch.players[cur.p].name) + "</b> · giv " + (cur.i + 1) + " av " + ch.deals.length;
+    $("#ch-chip").innerHTML = (ch.mode === "weekly" ? "Veckotävling" : "Utmaning") + " · <b>" + esc(ch.players[cur.p].name) + "</b> · giv " + (cur.i + 1) + " av " + ch.deals.length;
   }
   function tick() {
     if (!cur || cur.done || !s.deal) return;
@@ -341,8 +343,9 @@
     res.at = Date.now();
     ch.results[cur.p][cur.i] = res;
     const more = nextIndex(ch, cur.p) >= 0;
-    const online = ch.mode === "online";
-    if (!more && online) {
+    const online = ch.mode !== "local", weekly = ch.mode === "weekly"; // egna iPads: facit får visas
+    if (weekly) ch.status = more ? "p1" : "done";
+    else if (!more && online) {
       const all = ch.results.every((r, k) => (ch.declined || []).includes(k) || r.every(Boolean));
       ch.status = all ? "done" : "waiting";
       if (all) ch.finished = Date.now();
@@ -360,7 +363,7 @@
     /* På en delad iPad spelar nästa spelare samma givar, så händerna döljs när spelare 1 är klar. */
     document.body.classList.toggle("ch-cover", !online && cur.p === 0);
     const nb = $("#ch-next");
-    nb.textContent = more ? "Nästa giv →" : online ? (ch.status === "done" ? "Se resultatet →" : "Klar – skicka →") : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
+    nb.textContent = more ? "Nästa giv →" : weekly ? "Se topplistan →" : online ? (ch.status === "done" ? "Se resultatet →" : "Klar – skicka →") : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
     nb.classList.remove("hidden");
     if (res.call === "PASS") $("#play-note").textContent = "Alla passade – 0 poäng.";
     const pm = $("#play-msg");
@@ -371,6 +374,7 @@
     const id = cur.id, ch = Store.get(id);
     $("#ch-next").classList.add("hidden");
     if (!ch) return showHub();
+    if (ch.mode === "weekly") { if (ch.status === "done") { leaveChallenge(true); return root.Tavling.show(); } return playChallenge(id); }
     if (ch.status === "done") { leaveChallenge(true); return showResult(id); }
     if (ch.mode === "online" && nextIndex(ch, cur.p) < 0) { leaveChallenge(true); return showHub(ch.players.some((x) => x.name === "Buddie") && ch.players.length === 2 ? "Klart! Buddie spelar given nu – resultatet visas strax." : "Klart! Resultatet visas när alla har spelat."); }
     if (ch.turn !== cur.p) { leaveChallenge(true); return showPass(id); }

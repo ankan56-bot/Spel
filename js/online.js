@@ -252,7 +252,7 @@
   const input = (id, label, type, auto, extra) => '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + type + '" autocomplete="' + auto + '"' + (extra || "") + "></div>";
   function drawHome() {
     const open = !!account;
-    ["#go-room", "#go-utmana"].forEach((q) => {
+    ["#go-room", "#go-utmana", "#go-tavling"].forEach((q) => {
       const b = $(q), small = b.querySelector("small");
       if (!small.dataset.text) small.dataset.text = small.textContent;
       b.disabled = !open; b.classList.toggle("locked", !open);
