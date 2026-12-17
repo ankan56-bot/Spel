@@ -7,7 +7,7 @@
    Bara Store behöver bytas mot en serverversion; sidor och räkning ligger kvar. */
 (function (root) {
   "use strict";
-  const N_DEALS = 1; // testfasen: en giv per utmaning
+  const N_DEALS = 5; // givar per utmaning
 
   /* ---------- Räkning (ren logik, testas i node) ---------- */
   function contractScore(level, strain, dbl, vul, tricks) {
@@ -94,8 +94,8 @@
     list.filter((c) => c.status === "done").sort((a, b) => b.created - a.created).forEach((c) => {
       const me = c.turn, humans = c.uids.map((u, k) => k).filter((k) => k !== me);
       const seats = humans.length ? humans : [c.players.length - 1]; // bara mot Buddie
-      const ids = seats.map((k) => c.uids[k] || "buddie"), key = ids.slice().sort().join("+");
-      const e = map[key] || (map[key] = { key, group: humans.length > 1, ids, names: seats.map((k) => c.players[k].name),
+      const ids = seats.map((k) => c.uids[k] || "buddie"), key = (c.pair ? "par:" + c.uids[me] + "|" : "") + ids.slice().sort().join("+");
+      const e = map[key] || (map[key] = { key, pair: !!c.pair, own: c.pair ? c.players[me].name : "", group: humans.length > 1, ids, names: seats.map((k) => c.players[k].name),
         buddy: !!c.buddy, w: 0, d: 0, l: 0, imp: {}, won: 0, lost: 0, list: [] });
       e.list.push(c);
       if (!c.counted) return;
@@ -138,10 +138,11 @@
   api.Store = Store;
   /* Utmaningar mot en annan iPad (js/online.js) ligger på servern, inte i localStorage. */
   api.remote = null;
-  Object.assign(api, { showOpp: (k) => showOpp(k), showPass: (id) => showPass(id), showResult: (id) => showResult(id), showHub: (m) => showHub(m), pickDeals: () => pickDeals(), nextIndex: (c, p) => nextIndex(c, p) });
+  Object.assign(api, { showOpp: (k) => showOpp(k), showPass: (id) => showPass(id), showResult: (id) => showResult(id), showHub: (m) => showHub(m), playChallenge: (id) => playChallenge(id), pickDeals: () => pickDeals(), nextIndex: (c, p) => nextIndex(c, p) });
   const localGet = Store.get.bind(Store), localPut = Store.put.bind(Store);
-  Store.get = (id) => (api.remote && api.remote.get(id)) || localGet(id);
-  Store.put = (c) => (c.mode === "online" && api.remote ? api.remote.put(c) : localPut(c));
+  api.weekly = null; // veckotävlingen (js/tavling.js) spelas i samma spelläge
+  Store.get = (id) => (api.weekly && api.weekly.get(id)) || (api.remote && api.remote.get(id)) || localGet(id);
+  Store.put = (c) => (c.mode === "weekly" ? api.weekly.put(c) : c.mode === "online" && api.remote ? api.remote.put(c) : localPut(c));
 
   /* ---------- Hjälpare ---------- */
   const $ = (q) => document.querySelector(q);
@@ -247,18 +248,6 @@
       const p = c.turn, i = nextIndex(c, p);
       return '<div class="ch-row"><div><b>' + esc(c.players[0].name) + " mot " + esc(c.players[1].name) + '</b><small>' + esc(c.players[p].name) + " spelar · giv " + (i + 1) + " av " + c.deals.length + " · " + fmtDate(c.created) + '</small></div><div class="ch-row-btns"><button data-del="' + c.id + '" class="ch-ghost">Ta bort</button><button data-cont="' + c.id + '" class="primary">Fortsätt</button></div></div>';
     }).join("") : "";
-    // Statistik per par
-    const st = pairStats(list);
-    $("#ch-stats").innerHTML = st.length ? "<h2>Statistik</h2>" + st.map((e) => {
-      const dots = e.last.map((x) => '<i class="dot ' + (x === "=" ? "d" : x) + '" title="' + (x === "=" ? "Oavgjort" : "Vinst " + esc(x === "a" ? e.a : e.b)) + '">' + (x === "=" ? "=" : esc((x === "a" ? e.a : e.b).slice(0, 1).toUpperCase())) + "</i>").join("");
-      return '<div class="ch-row ch-stat"><div class="st-names"><b class="pa">' + esc(e.a) + '</b><span class="st-score"><b>' + e.wa + '</b> – <b>' + e.draw + '</b> – <b>' + e.wb + '</b></span><b class="pb">' + esc(e.b) + '</b></div><div class="st-last"><small>Senaste 5</small>' + dots + "</div></div>";
-    }).join("") + '<p class="note">Vinster – oavgjorda – vinster.</p>' : "";
-    // Historik
-    const done = list.filter((c) => c.status === "done");
-    $("#ch-hist").innerHTML = done.length ? "<h2>Historik</h2>" + done.map((c) => {
-      const sm = summary(c);
-      return '<button class="ch-row ch-histrow" data-show="' + c.id + '"><span class="hd">' + fmtDate(c.finished || c.created) + '</span><span class="hn' + (sm.winner === 0 ? " win" : "") + '">' + esc(c.players[0].name) + '</span><span class="hs">' + sm.pa + " – " + sm.pb + '</span><span class="hn' + (sm.winner === 1 ? " win" : "") + '">' + esc(c.players[1].name) + '</span><span class="hgo">›</span></button>';
-    }).join("") : "";
     root.page("utmana");
     if (api.remote) api.remote.hubOpened();
   }
@@ -287,18 +276,21 @@
   /* ---------- Överlämning mellan spelarna ---------- */
   function showPass(id) {
     const ch = Store.get(id); if (!ch) return showHub();
+    if (ch.mode === "weekly") return root.Tavling.show();
     if (ch.status === "done") return showResult(id);
     if (ch.mode === "online" && nextIndex(ch, ch.turn) < 0) return showHub();
     const p = ch.turn, me = ch.players[p].name, i = nextIndex(ch, p), n = ch.deals.length;
     const others = ch.players.filter((x, k) => k !== p).map((x) => x.name).join(", "), other = ch.players[p === 0 ? 1 : 0].name;
     const what = n === 1 ? "1 giv" : n + " givar", same = n === 1 ? "samma giv" : "samma " + n + " givar";
     let h;
-    if (i > 0) h = "<h2>" + esc(me) + " fortsätter</h2><p>Giv " + (i + 1) + " av " + n + ".</p>";
+    if (ch.pair) h = "<h2>" + esc(me) + "</h2><p>mot " + esc(others) + "</p><p>" + (i > 0 ? "Giv " + (i + 1) + " av " + n + "." : what + ". Du sitter " + (ch.seat === "S" ? "Syd" : "Nord") + " och " + esc(ch.partner) + " " + (ch.seat === "S" ? "Nord" : "Syd") + ". Datorn är Öst och Väst.") + "</p><p>Ni måste vara online samtidigt.</p>";
+    else if (i > 0) h = "<h2>" + esc(me) + " fortsätter</h2><p>Giv " + (i + 1) + " av " + n + ".</p>";
     else if (ch.mode === "online") h = "<h2>Du mot " + esc(others) + "</h2><p>Du spelar " + what + " som Syd. Datorn är partner och motspelare.</p><p>Alla spelar " + same + ", var och en för sig.</p>";
     else if (p === 0) h = "<h2>" + esc(me) + " börjar</h2><p>Du spelar " + what + " som Syd. Datorn är partner och motspelare.</p><p>Sedan spelar " + esc(other) + " " + same + ", och ni jämförs i IMP.</p>";
     else h = '<p class="pass-done">' + esc(other) + " är klar!</p><h2>Lämna över till " + esc(me) + "</h2><p>" + esc(other) + " ska inte titta. " + esc(me) + " spelar nu " + same + ".</p>";
     $("#ch-pass-text").innerHTML = h;
-    $("#ch-go").textContent = "Jag är " + me + " – " + (i > 0 ? "fortsätt" : "börja");
+    $("#ch-go").textContent = ch.pair ? (i > 0 ? "Fortsätt tillsammans" : "Börja tillsammans") : "Jag är " + me + " – " + (i > 0 ? "fortsätt" : "börja");
+    $("#ch-go").classList.remove("hidden");
     $("#ch-go").onclick = () => playChallenge(id);
     root.page("ch-pass");
   }
@@ -307,16 +299,25 @@
   /* ---------- Spel i utmaningsläge ---------- */
   let cur = null, timer = 0;
   const saved = {};
-  function playChallenge(id) {
+  let joining = 0;
+  function playChallenge(id, at) {
+    clearInterval(joining);
     const ch = Store.get(id); if (!ch) return showHub();
-    const p = ch.turn, i = nextIndex(ch, p);
-    if (i < 0) return showPass(id);
+    const p = ch.turn, i = at == null ? nextIndex(ch, p) : at;
+    if (i < 0 || i >= ch.deals.length) return showPass(id);
     if (!cur) { saved.name = s.name; saved.count = s.count; saved.seats = s.seats; saved.mySeat = s.mySeat; saved.defense = s.defense; saved.topics = s.topics; }
-    if (typeof leaveRoom === "function" && s.room) try { leaveRoom(); } catch (e) {}
-    cur = { id, p, i, done: false, started: false };
-    s.room = ""; s.count = 1; s.seats = ["S"]; s.mySeat = null; s.defense = false; s.competitive = false; s.name = ch.players[p].name;
+    const room = ch.pair ? "PAR" + id + "-" + p : "";
+    if (typeof leaveRoom === "function" && s.room && s.room !== room) try { leaveRoom(); } catch (e) {}
+    cur = { id, p, i, done: false, started: false, pair: !!ch.pair };
+    s.defense = false; s.competitive = false;
+    if (ch.pair) {
+      if (s.room !== room) { s.room = room; s.count = 2; s.mySeat = ch.seat; s.seats = [ch.seat]; s.name = ch.me; s.linked = false; s.peers = {}; s.autoOn = false; }
+      s.ver = i + 1; // samma giv = samma läge, så att ett tappat bud eller kort hämtas igen
+      connectRoom(); sendHello(false);
+      if (!s.linked) return waitForPartner(id, i, ch);
+    } else { s.room = ""; s.count = 1; s.seats = ["S"]; s.mySeat = null; s.name = ch.players[p].name; }
     setView();
-    s.b4data = { deals: ch.deals }; s.dealIndex = i;
+    s.b4data = { deals: s.view ? ch.deals.map(viewDeal) : ch.deals }; s.dealIndex = i; // Nord ser given vriden, med sin egen hand nederst
     document.body.classList.remove("ch-report", "ch-cover");
     document.body.classList.add("challenge");
     $("#ch-next").classList.add("hidden");
@@ -324,9 +325,20 @@
     drawChip();
     clearInterval(timer); timer = setInterval(tick, 250);
   }
+  function waitForPartner(id, i, ch) {
+    $("#ch-pass-text").innerHTML = "<h2>Väntar på " + esc(ch.partner) + " …</h2><p>" + esc(ch.partner) + " behöver öppna Utmana och trycka på Spela. Given delas ut när ni båda är inne.</p>";
+    $("#ch-go").classList.add("hidden");
+    root.page("ch-pass");
+    joining = setInterval(() => {
+      if (!cur || cur.id !== id) return clearInterval(joining);
+      if (s.linked) { clearInterval(joining); $("#ch-go").classList.remove("hidden"); playChallenge(id, i); }
+    }, 300);
+  }
+  /* Partnern har gått vidare till nästa giv */
+  if (typeof Sync !== "undefined") Sync.on("pairnext", (m) => { if (cur && cur.pair && cur.id === m.id && cur.done && m.i === cur.i + 1) { $("#ch-next").classList.add("hidden"); playChallenge(m.id, m.i); } });
   function drawChip() {
     const ch = cur && Store.get(cur.id); if (!ch) return;
-    $("#ch-chip").innerHTML = "Utmaning · <b>" + esc(ch.players[cur.p].name) + "</b> · giv " + (cur.i + 1) + " av " + ch.deals.length;
+    $("#ch-chip").innerHTML = (ch.mode === "weekly" ? "Veckotävling" : "Utmaning") + " · <b>" + esc(ch.players[cur.p].name) + "</b> · giv " + (cur.i + 1) + " av " + ch.deals.length;
   }
   function tick() {
     if (!cur || cur.done || !s.deal) return;
@@ -352,9 +364,10 @@
     res.score = nsScore(ch.deals[cur.i], res);
     res.at = Date.now();
     ch.results[cur.p][cur.i] = res;
-    const more = nextIndex(ch, cur.p) >= 0;
-    const online = ch.mode === "online";
-    if (!more && online) {
+    const more = ch.pair ? cur.i + 1 < ch.deals.length : nextIndex(ch, cur.p) >= 0;
+    const online = ch.mode !== "local", weekly = ch.mode === "weekly"; // egna iPads: facit får visas
+    if (weekly) ch.status = more ? "p1" : "done";
+    else if (!more && online) {
       const all = ch.results.every((r, k) => (ch.declined || []).includes(k) || r.every(Boolean));
       ch.status = all ? "done" : "waiting";
       if (all) ch.finished = Date.now();
@@ -372,7 +385,7 @@
     /* På en delad iPad spelar nästa spelare samma givar, så händerna döljs när spelare 1 är klar. */
     document.body.classList.toggle("ch-cover", !online && cur.p === 0);
     const nb = $("#ch-next");
-    nb.textContent = more ? "Nästa giv →" : online ? (ch.status === "done" ? "Se resultatet →" : "Klar – skicka →") : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
+    nb.textContent = more ? "Nästa giv →" : weekly ? "Se topplistan →" : online ? (ch.status === "done" ? "Se resultatet →" : "Klar – skicka →") : cur.p === 0 ? "Klar – lämna över →" : "Se resultatet →";
     nb.classList.remove("hidden");
     if (res.call === "PASS") $("#play-note").textContent = "Alla passade – 0 poäng.";
     const pm = $("#play-msg");
@@ -383,16 +396,20 @@
     const id = cur.id, ch = Store.get(id);
     $("#ch-next").classList.add("hidden");
     if (!ch) return showHub();
+    if (ch.mode === "weekly") { if (ch.status === "done") { leaveChallenge(true); return root.Tavling.show(); } return playChallenge(id); }
     if (ch.status === "done") { leaveChallenge(true); return showResult(id); }
+    if (ch.pair && cur.i + 1 < ch.deals.length) { const i = cur.i + 1; Sync.send("pairnext", { id, i }); return playChallenge(id, i); }
+    if (ch.pair) { leaveChallenge(true); return showHub("Klart! Resultatet visas när båda paren har spelat."); }
     if (ch.mode === "online" && nextIndex(ch, cur.p) < 0) { leaveChallenge(true); return showHub(ch.players.some((x) => x.name === "Buddie") && ch.players.length === 2 ? "Klart! Buddie spelar given nu – resultatet visas strax." : "Klart! Resultatet visas när alla har spelat."); }
     if (ch.turn !== cur.p) { leaveChallenge(true); return showPass(id); }
     playChallenge(id);
   };
   $("#ch-pause").onclick = () => { const id = cur && cur.id; leaveChallenge(true); if (id) showPass(id); else showHub(); };
   function leaveChallenge(restore) {
-    clearInterval(timer);
+    clearInterval(timer); clearInterval(joining);
     if (!cur) return;
-    cur = null;
+    if (cur.pair && typeof leaveRoom === "function") try { leaveRoom(); } catch (e) {}
+    cur = null; s.room = "";
     if (typeof stopPlay === "function") try { stopPlay(); } catch (e) {}
     document.body.classList.remove("challenge", "ch-report", "ch-cover");
     $("#ch-next").classList.add("hidden");
@@ -415,19 +432,23 @@
     const lead = r && r.lead ? SUIT_HTML[r.lead[0]] + rankTxt(r.lead[1]) : "";
     const ct = !r ? "—" : r.call === "PASS" ? "Pass" : callHtml(r.call) + (r.dbl ? " " + r.dbl : "") + " " + SEAT_SV[r.decl];
     const tap = r && bidKey ? ' role="button" tabindex="0" data-bids="' + bidKey + '"' : "";
-    return '<div class="rr' + (imp > 0 ? " up" : "") + (tap ? " tap" : "") + '"' + tap + '><span class="rn">' + esc(name) + '</span><span class="rc">' + ct + '</span><span class="ro">' + (r ? overTxt(r) : "") + '</span><span class="rl">' + lead + '</span><span class="rs">' + (r ? signed(r.score) : "") + '</span><span class="ri">' + (imp > 0 ? num(imp) + " IMP" : "") + "</span></div>";
+    return '<div class="rr' + (imp > 0 ? " up" : imp < 0 ? " down" : "") + (tap ? " tap" : "") + '"' + tap + '><span class="rn">' + esc(name) + '</span><span class="rc">' + ct + '</span><span class="ro">' + (r ? overTxt(r) : "") + '</span><span class="rl">' + lead + '</span><span class="rs">' + (r ? signed(r.score) : "") + '</span><span class="ri">' + (imp ? impTxt(imp) : "") + "</span></div>";
   }
   const num = (v) => String(Math.round(v * 10) / 10).replace(".", ",");
+  /* IMP alltid med tecken: det den ena får plus får den andra minus */
+  const impTxt = (v) => signed(Math.round(v * 10) / 10).replace(".", ",") + " IMP";
   const zoneTxt = (d) => esc(d.id || "") + " · zon " + esc(d.vulnerability) + " · giv " + esc(SEAT_SV[d.dealer] || d.dealer);
   const dayTxt = (t) => new Date(t).toLocaleDateString("sv-SE", { day: "numeric", month: "short" });
   const colHead = '<div class="rr rh"><span class="rn"></span><span class="rc">Kontrakt</span><span class="ro">Res.</span><span class="rl">Utspel</span><span class="rs">Poäng</span><span class="ri"></span></div>';
-  /* Spelarnas rader för en giv. Buddie räknas inte när flera människor är med. */
+  /* Spelarnas rader för en giv. När flera människor är med visas Buddie bara på begäran, som jämförelse. */
+  let showBuddy = false;
+  const shownPlayers = (ch) => ch.players.map((p, k) => k).filter((k) => showBuddy || k !== buddyOut(ch));
   function dealRows(ch, sm, i) {
-    const r = sm.rows[i], two = ch.players.length === 2, skip = buddyOut(ch);
-    return ch.players.map((p, k) => resRow(p.name + (k === skip ? " (räknas ej)" : ""), r.res[k],
-      two ? (k === 0 ? r.imp : r.imp == null ? null : -r.imp) : r.imps[k], true, i + ":" + k)).join("");
+    const r = sm.rows[i], skip = buddyOut(ch);
+    return shownPlayers(ch).map((k) => resRow(ch.players[k].name + (k === skip ? " (jämförelse)" : ""), r.res[k], r.imps[k], true, i + ":" + k)).join("");
   }
-  /* view: det som visas på sidan – ett resultat, eller alla utmaningar mot en motståndare */
+  const buddyBtn = (ch) => (buddyOut(ch) < 0 ? "" : '<button type="button" class="ch-ghost buddy-btn" data-buddy aria-pressed="' + showBuddy + '">' + (showBuddy ? "Dölj Buddie" : "Visa Buddie") + "</button>");
+  /* view: det som visas på sidan – ett resultat, eller datumlistan mot en motståndare */
   let view = null;
   function paint(title, back, html) {
     document.querySelector("#ch-result .page-title").textContent = title;
@@ -437,27 +458,37 @@
   }
   function showResult(id, from) {
     const ch = Store.get(id); if (!ch) return showHub();
-    const sm = summary(ch), names = ch.players.map((p) => p.name), two = names.length === 2, skip = buddyOut(ch);
-    const played = ch.results.filter((r, k) => k !== skip && r.some(Boolean)).length;
-    const tag = (k) => (k === skip ? "räknas inte" : (ch.declined || []).includes(k) ? "avböjde" : ch.results[k].some(Boolean) ? "" : "spelade inte");
+    const sm = summary(ch), names = ch.players.map((p) => p.name), skip = buddyOut(ch);
+    const who = names.map((x, k) => k).filter((k) => k !== skip), two = who.length === 2;
+    const played = who.filter((k) => ch.results[k].some(Boolean)).length;
+    const tag = (k) => ((ch.declined || []).includes(k) ? "avböjde" : ch.results[k].some(Boolean) ? "" : "spelade inte");
     let head;
     if (two) {
       const [A, B] = names;
-      head = '<div class="res-top"><div class="rt-p' + (sm.winner === 0 ? " win" : "") + '"><span>' + esc(A) + "</span><b>" + num(sm.pa) + '</b></div><div class="rt-mid">IMP</div><div class="rt-p' + (sm.winner === 1 ? " win" : "") + '"><b>' + num(sm.pb) + "</b><span>" + esc(B) + "</span></div></div>";
+      head = '<div class="res-top"><div class="rt-p' + (sm.winner === 0 ? " win" : "") + '"><span>' + esc(A) + "</span><b>" + signed(sm.pa - sm.pb) + '</b></div><div class="rt-mid">IMP</div><div class="rt-p' + (sm.winner === 1 ? " win" : "") + '"><b>' + signed(sm.pb - sm.pa) + "</b><span>" + esc(B) + "</span></div></div>";
     } else {
-      const order = names.map((x, k) => k).sort((a, b) => (a === skip) - (b === skip) || ch.results[b].some(Boolean) - ch.results[a].some(Boolean) || sm.totals[b] - sm.totals[a]);
+      const order = who.slice().sort((a, b) => ch.results[b].some(Boolean) - ch.results[a].some(Boolean) || sm.totals[b] - sm.totals[a]);
       head = '<ol class="res-rank">' + order.map((k) => "<li" + (sm.winner === k ? ' class="win"' : "") + "><span>" + esc(names[k]) + "</span><b>" + (tag(k) || (sm.totals[k] > 0 ? "+" : "") + num(sm.totals[k]) + " IMP") + "</b></li>").join("") + "</ol>";
     }
     const margin = two ? " vinner med " + num(Math.abs(sm.pa - sm.pb)) + " IMP" : " vinner!";
     const verdict = played < 2 ? "Bara en spelade – utmaningen räknas inte." : sm.winner < 0 ? "Oavgjort!" : esc(names[sm.winner]) + margin;
-    const body = sm.rows.map((r, i) => '<div class="res-deal" data-ch="' + esc(id) + '"><div class="rd-head"><span>Giv ' + (i + 1) + " <small>· " + zoneTxt(ch.deals[i]) + '</small></span><button class="rd-look" data-look="' + i + '">Visa given och spelet</button></div>' + dealRows(ch, sm, i) + "</div>").join("");
+    const body = sm.rows.map((r, i) => '<div class="res-deal" data-ch="' + esc(id) + '"><div class="rd-head"><span>Giv ' + (i + 1) + " <small>· " + zoneTxt(ch.deals[i]) + '</small></span><button class="rd-look" data-look="' + i + '">Visa buden och sticken</button></div>' + dealRows(ch, sm, i) + "</div>").join("");
     view = { id, from };
-    paint("Resultat", from ? "← Tillbaka" : "← Utmana", head + '<p class="res-verdict">' + verdict + "</p>" + colHead + body + '<p class="note">Tryck på en spelares rad för att se budgivningen.</p>');
+    paint(dayTxt(ch.created), from ? "← Datum" : "← Utmana", head + '<p class="res-verdict">' + verdict + "</p>" + buddyBtn(ch) + colHead + body);
     $("#ch-again").classList.toggle("hidden", ch.mode === "online");
-    $("#ch-rematch").textContent = "Utmana igen";
+    $("#ch-rematch").classList.remove("hidden");
     if (ch.mode === "online" && api.remote) api.remote.seen(id);
   }
-  /* Alla utmaningar mot en motståndare eller ett sällskap */
+  /* En rad per utmaning; ett tryck visar alla givar */
+  function dateRow(c, meIdx) {
+    const sm = summary(c), w = sm.winner, humans = c.players.length - (buddyOut(c) < 0 ? 0 : 1);
+    const counted = c.mode !== "online" || c.counted;
+    const out = !counted ? "Räknas inte – bara en spelade" : w < 0 ? "Oavgjort" : w === meIdx ? "Du vann" : esc(c.players[w].name) + " vann";
+    const imp = !counted ? "" : meIdx >= 0 && humans > 2 ? signed(Math.round(sm.totals[meIdx] * 10) / 10).replace(".", ",") + " IMP"
+      : impTxt(c.mode !== "online" ? Math.abs(sm.pa - sm.pb) : meIdx === 1 ? sm.pb - sm.pa : sm.pa - sm.pb);
+    return '<button type="button" class="ch-row ch-opp" data-date="' + esc(c.id) + '"><span><b>' + fmtDate(c.created) + "</b><small>" + out + (imp ? " · " + imp : "") + " · " + (c.deals.length === 1 ? "1 giv" : c.deals.length + " givar") + '</small></span><i aria-hidden="true">›</i></button>';
+  }
+  /* Alla utmaningar mot en motståndare eller ett sällskap, listade med datum */
   function showOpp(key) {
     const e = standings(api.remote ? api.remote.list() : []).find((x) => x.key === key); if (!e) return showHub();
     const others = e.names.join(", ");
@@ -466,19 +497,31 @@
     if (e.group) {
       const rank = [["me", "Du"]].concat(e.ids.map((id, i) => [id, e.names[i]])).sort((a, b) => (e.imp[b[0]] || 0) - (e.imp[a[0]] || 0));
       head += '<ol class="res-rank">' + rank.map(([id, n]) => "<li><span>" + esc(n) + "</span><b>" + signed(Math.round((e.imp[id] || 0) * 10) / 10).replace(".", ",") + " IMP</b></li>").join("") + "</ol>";
-    } else head += '<p class="res-verdict">Totalt IMP: du ' + num(e.won) + " – " + num(e.lost) + " " + esc(others) + "</p>";
-    const body = e.list.map((c) => {
-      const sm = summary(c), w = sm.winner;
-      const out = !c.counted ? "Räknas inte – bara en spelade" : w < 0 ? "Oavgjort" : w === c.turn ? "Du vann" : esc(c.players[w].name) + " vann";
-      return '<div class="res-deal" data-ch="' + esc(c.id) + '">' + sm.rows.map((r, i) => '<div class="rd-head"><span>' + dayTxt(c.created) + " · <b>" + out + "</b> <small>· " + zoneTxt(c.deals[i]) + '</small></span><button class="rd-look" data-look="' + i + '">Visa given och spelet</button></div>' + dealRows(c, sm, i)).join("") + "</div>";
-    }).join("");
+    } else head += '<p class="res-verdict">Totalt: du ' + impTxt(e.won - e.lost) + ", " + esc(others) + " " + impTxt(e.lost - e.won) + "</p>";
     view = { opp: key };
-    paint(others, "← Utmana", head + colHead + body);
+    paint(others, "← Utmana", head + e.list.map((c) => dateRow(c, c.turn)).join(""));
     $("#ch-again").classList.add("hidden");
-    $("#ch-rematch").textContent = "Utmana igen";
-    e.list.forEach((c) => api.remote.seen(c.id));
+    $("#ch-rematch").classList.remove("hidden");
   }
-  $("#ch-res-back").onclick = () => (view && view.from ? showOpp(view.from) : showHub());
+  /* "På samma iPad": statistik per par och deras datumlista */
+  const localDone = () => Store.list().filter((c) => c.mode !== "online" && c.status === "done");
+  const localKey = (c) => c.players.map((p) => p.name).sort((x, y) => x.localeCompare(y, "sv")).join("\u0000");
+  function localStatsHtml() {
+    return pairStats(localDone()).map((e) => '<button type="button" class="ch-row ch-opp" data-local="' + esc(e.a + "\u0001" + e.b) + '"><span><b>' + esc(e.a) + " – " + esc(e.b) + "</b><small>" + e.wa + " – " + e.draw + " – " + e.wb + ' (vinster – oavgjorda – vinster)</small></span><i aria-hidden="true">›</i></button>').join("");
+  }
+  function showLocalPair(key) {
+    const k = key.replace("\u0001", "\u0000"), list = localDone().filter((c) => localKey(c) === k);
+    if (!list.length) return showHub();
+    const e = pairStats(list)[0];
+    const stat = (v, t) => '<div class="op-stat"><b>' + v + "</b><small>" + esc(t) + "</small></div>";
+    view = { local: key };
+    paint(e.a + " – " + e.b, "← Utmana", '<div class="op-stats">' + stat(e.wa, "vinster " + e.a) + stat(e.draw, "oavgjorda") + stat(e.wb, "vinster " + e.b) + "</div>" + list.map((c) => dateRow(c, -1)).join(""));
+    $("#ch-again").classList.add("hidden");
+    $("#ch-rematch").classList.add("hidden");
+  }
+  Object.assign(api, { localStatsHtml, showLocalPair });
+  const openFrom = (f) => (f.opp ? showOpp(f.opp) : showLocalPair(f.local));
+  $("#ch-res-back").onclick = () => (view && view.from ? openFrom(view.from) : showHub());
   $("#ch-again").onclick = () => { // samma givar, omvänd ordning
     const ch = view && Store.get(view.id); if (!ch) return;
     const nc = Store.put(makeChallenge([ch.players[1].name, ch.players[0].name], ch.deals));
@@ -491,14 +534,6 @@
     $("#ch-p1").value = ch.players[0].name; $("#ch-p2").value = ch.players[1].name;
     showHub(); $("#ch-new").click();
   };
-  /* Budrutan för en spelares rad */
-  function showBids(id, key) {
-    const ch = Store.get(id), [i, k] = key.split(":").map(Number), d = ch.deals[i], r = ch.results[k][i];
-    const contract = r.call === "PASS" ? "Alla passade" : callHtml(r.call) + (r.dbl ? " " + r.dbl : "") + " " + SEAT_SV[r.decl] + " " + overTxt(r);
-    $("#ch-look-body").innerHTML = "<h3>" + esc(ch.players[k].name) + " <small>" + contract + '</small></h3><div class="bids-one"><div class="auction-history"></div></div>';
-    fillBids($("#ch-look-body .auction-history"), d, r.bids);
-    $("#ch-look").classList.remove("hidden");
-  }
   const cardTxt = (c) => (c ? SUIT_HTML[c[0]] + rankTxt(c[1]) : "");
   /* En spelares spel stick för stick: utspelet är understruket och det vinnande kortet markerat */
   function playHtml(r) {
@@ -510,23 +545,38 @@
     const rest = r.claim ? '<p class="note">Resten godtogs: ' + (r.claim.side ? "Ö/V" : "N/S") + " tog " + r.claim.n + " stick.</p>" : "";
     return '<table class="pl-tab"><tr><th>Stick</th>' + order.map((x) => "<th>" + SEAT_SV[x] + "</th>").join("") + "</tr>" + rows + "</table>" + rest;
   }
+  /* Given med allas budgivning sida vid sida och varje stick under */
+  let looking = null;
   function showLook(id, i) {
-    const ch = Store.get(id), d = ch.deals[i];
-    $("#ch-look-body").innerHTML = "<h3>Given <small>" + zoneTxt(d) + "</small></h3>" +
+    const ch = Store.get(id), d = ch.deals[i], cols = shownPlayers(ch).filter((k) => ch.results[k][i]), skip = buddyOut(ch);
+    const imp = summary(ch).rows[i].imps;
+    looking = { id, i };
+    $("#ch-look-body").innerHTML = "<h3>Giv " + (i + 1) + " <small>" + zoneTxt(d) + "</small></h3>" +
       '<div class="dg"><div class="dn">' + handHtml(d.hands.N) + '</div><div class="dw">' + handHtml(d.hands.W) + '</div><div class="dc">N<br>V Ö<br>S</div><div class="de">' + handHtml(d.hands.E) + '</div><div class="ds">' + handHtml(d.hands.S) + "</div></div>" +
-      '<div class="aucs">' + ch.players.map((p, k) => { const r = ch.results[k][i]; if (!r) return "";
-        const ct = r.call === "PASS" ? "Alla passade" : callHtml(r.call) + " " + SEAT_SV[r.decl] + " " + overTxt(r);
-        return "<div><h4>" + esc(p.name) + " · " + ct + '</h4><div class="bids-one"><div class="auction-history" data-k="' + k + '"></div></div>' + playHtml(r) + "</div>"; }).join("") + "</div>";
+      '<div class="look-nav">' + (ch.deals.length > 1 ? '<button type="button" class="look-btn" data-step="-1"' + (i ? "" : " disabled") + ">← Förra given</button>" : "") +
+      (skip < 0 ? "" : '<button type="button" class="look-btn" data-buddy>' + (showBuddy ? "Dölj Buddie" : "Visa Buddie") + "</button>") +
+      (ch.deals.length > 1 ? '<button type="button" class="look-btn" data-step="1"' + (i < ch.deals.length - 1 ? "" : " disabled") + ">Nästa giv →</button>" : "") + "</div>" +
+      '<div class="aucs" style="--n:' + Math.max(1, cols.length) + '">' + cols.map((k) => { const r = ch.results[k][i];
+        const ct = r.call === "PASS" ? "Alla passade" : callHtml(r.call) + (r.dbl ? " " + r.dbl : "") + " " + SEAT_SV[r.decl] + " " + overTxt(r);
+        return '<div class="auc"><h4>' + esc(ch.players[k].name) + (k === skip ? " <small>(jämförelse)</small>" : "") + "</h4><p>" + ct + " · " + signed(r.score) + (imp[k] === null ? "" : " · <b>" + impTxt(imp[k]) + "</b>") + '</p><div class="bids-one"><div class="auction-history" data-k="' + k + '"></div></div>' + playHtml(r) + "</div>"; }).join("") + "</div>";
     all("#ch-look-body .auction-history").forEach((el) => fillBids(el, d, ch.results[+el.dataset.k][i].bids));
     $("#ch-look").classList.remove("hidden");
   }
+  $("#ch-look-body").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-step],[data-buddy]"); if (!t || !looking) return;
+    if (t.dataset.step) return showLook(looking.id, looking.i + +t.dataset.step);
+    showBuddy = !showBuddy; showResult(looking.id, view && view.from); showLook(looking.id, looking.i);
+  });
   const chOf = (el) => el.closest("[data-ch]").dataset.ch;
+  const look = (row) => showLook(chOf(row), +row.dataset.bids.split(":")[0]);
   $("#ch-res-body").addEventListener("keydown", (e) => {
     const t = e.target.closest("[data-bids]");
-    if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showBids(chOf(t), t.dataset.bids); }
+    if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); look(t); }
   });
   $("#ch-res-body").addEventListener("click", (e) => {
-    const row = e.target.closest("[data-bids]"); if (row) return showBids(chOf(row), row.dataset.bids);
+    const date = e.target.closest("[data-date]"); if (date) return showResult(date.dataset.date, view && (view.opp ? { opp: view.opp } : { local: view.local }));
+    if (e.target.closest("[data-buddy]")) { showBuddy = !showBuddy; return showResult(view.id, view.from); }
+    const row = e.target.closest("[data-bids]"); if (row) return look(row);
     const t = e.target.closest("[data-look]"); if (t) showLook(chOf(t), +t.dataset.look);
   });
   $("#ch-look").onclick = (e) => { if (e.target.id === "ch-look" || e.target.id === "ch-look-close") $("#ch-look").classList.add("hidden"); };

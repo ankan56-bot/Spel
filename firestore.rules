@@ -43,6 +43,16 @@ service cloud.firestore {
       allow update: if (mine(0) && only('started')) || (mine(1) && seat('s1')) || (mine(2) && seat('s2')) || (mine(3) && seat('s3'));
       allow delete: if mine(0);
     }
+    // Veckotävlingen: alla med konto ser ställningen, var och en skriver bara sin egen rad
+    match /weekly/{id} {
+      allow read: if signedIn() && request.auth.token.email != null;
+      allow create, update: if signedIn() && request.auth.token.email != null
+        && id == request.resource.data.week + '_' + request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['week', 'uid', 'name', 'r'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.r is string && request.resource.data.r.size() <= 20000;
+    }
     match /challenges/{id} {
       function mine(i) { return resource.data.uids.size() > i && me(resource.data.uids[i]); }
       function only(f) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly([f]); }

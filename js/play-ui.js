@@ -140,7 +140,7 @@
     return b;
   }
   const count = (hand) => hand.reduce((n, m) => n + Engine.popcount(m), 0);
-  const backs = () => '<span class="backs" aria-label="kort"></span>';
+  const backs = (n) => window.backFan(n);
 
   // Den färg som ska följas (bara när man har den och måste följa) får gul ram; övriga kort går inte att trycka på.
   function followSuit(st, seat) {
@@ -250,7 +250,9 @@
   }
   function fillFan(root, st, seat) {
     const hand = st.hands[seat];
-    if (!visible(st, seat)) { root.style.position = root.style.left = ""; root.innerHTML = count(hand) ? backs() : ""; return; }
+    if (!visible(st, seat)) { root.style.position = root.style.left = ""; const n = count(hand), now = root.querySelector(".backs");
+      if (!n) root.innerHTML = ""; else if (now && root.childNodes.length === 1) window.setFan(now, n); else root.innerHTML = backs(n);
+      return; }
     const oldCards = new Map(), oldGroups = new Map(), groups = [];
     root.querySelectorAll(".sgroup").forEach((g) => {
       const cards = [...g.querySelectorAll(".card")];
@@ -297,11 +299,15 @@
     const dom = root.closest(".dummy");
     const show = visible(st, seat);
     dom.classList.toggle("show-hand", show || !count(hand));
-    if (!show) return; // dold hand: det finns redan en bunt kortbaksidor i plattan
+    const fanEl = dom.querySelector(":scope > .backs");
+    if (fanEl) window.setFan(fanEl, count(hand));
+    if (!show) return; // dold hand: det finns redan en solfjäder av baksidor i plattan
     const legal = controlled(st, seat) && st.turn === seat ? Engine.legalCards(st, seat) : null;
     const led = legal ? followSuit(st, seat) : -1;
     const rowH = s.pl.rowH && s.pl.rowH.w === innerWidth ? s.pl.rowH : (s.pl.rowH = { w: innerWidth });
     for (let su = 0; su < 4; su++) {
+      // en färg som spelats slut tas bort så att de andra raderna dras ihop (en färg som saknats från början visar sitt tecken)
+      if (!hand[su] && st.history.map((t) => t.cards).concat([st.trick]).some((cards) => cards.some((c) => c.seat === seat && c.suit === su))) continue;
       const row = document.createElement("div");
       row.className = "suitrow" + (su === led ? " active" : "");
       const gl = document.createElement("span");

@@ -1,0 +1,20 @@
+// Kör: node tests/tavling.test.js – veckotävlingens givval, cross-IMP och totalställning
+const assert = require("assert");
+const T = require("../js/tavling.js");
+const { imps } = require("../js/challenge.js");
+assert.strictEqual(T.weekId(new Date(2026, 11, 17, 16)), "2026-12-14");
+assert.strictEqual(T.weekId(new Date(2026, 11, 20, 23, 59)), "2026-12-14", "söndag hör till samma vecka");
+assert.strictEqual(T.weekId(new Date(2026, 11, 21, 0, 0)), "2026-12-21", "måndag 00:00 är ny vecka");
+const a = T.picks("2026-12-14", 1000, 10);
+assert.deepStrictEqual(a, T.picks("2026-12-14", 1000, 10), "samma för alla");
+assert.strictEqual(new Set(a).size, 10);
+assert.notDeepStrictEqual(a, T.picks("2026-12-21", 1000, 10));
+const e = (uid, ...scores) => ({ week: "w", uid, name: uid, results: scores.map((s, i) => (s === null ? null : { id: "d" + i, score: s })) });
+const rows = T.board([e("a", 420, 50), e("b", 170, 50), e("c", -50, null), e("d", null, null)], imps);
+assert.deepStrictEqual(rows.map((r) => r.uid), ["a", "b", "c", "d"]);
+assert.strictEqual(rows[0].imp, 8, "a: (+6 mot b, +10 mot c) / 2");
+assert.strictEqual(rows[3].played, 0);
+const s = T.season([e("a", 420), e("b", 170), Object.assign(e("a", -100), { week: "v" }), Object.assign(e("b", 100), { week: "v" })], imps);
+assert.deepStrictEqual(s.map((r) => [r.uid, r.events, r.imp]), [["a", 2, 1], ["b", 2, -1]]);
+assert.strictEqual(T.countdown(3 * 86400000 + 2 * 3600000), "3 dagar 2 tim");
+console.log("tavling.test: OK");

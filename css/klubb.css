@@ -14,7 +14,8 @@ body:not(.in-game){background:radial-gradient(ellipse at 30% 20%,#17604a 0%,#0c3
 #home .home-btn{display:grid;grid-template-columns:62px minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:20px;row-gap:4px;align-items:center;justify-items:start;text-align:left;padding:16px 22px;background:var(--k-panel);border:1px solid var(--k-edge);border-radius:20px;width:100%}
 #home .home-btn::after{content:"›";grid-column:3;grid-row:1/3;font-size:2rem;color:var(--k-brass)}
 #home .home-btn .hb-ic{grid-column:1;grid-row:1/3;width:62px;height:84px;border-radius:10px;background:#fbf8ee;color:#15191b;display:flex;align-items:center;justify-content:center;font-size:2.4rem;margin:0}
-#home .home-btn .hb-ic.red{color:#b5160c}#home #go-utmana .hb-ic{color:#c25e00}
+#home .home-btn .hb-ic.red{color:#b5160c}
+#home .home-btn .hb-ic.green{color:#12733a}#home #go-utmana .hb-ic{color:#c25e00}
 #home .home-btn b{grid-column:2;grid-row:1;align-self:end;font-family:var(--k-serif);font-size:1.6rem}
 #home .home-btn small{grid-column:2;grid-row:2;align-self:start;text-align:left;color:var(--k-muted);opacity:1;font-size:.95rem}
 #home .home-btn.locked{opacity:.5}
@@ -121,8 +122,9 @@ body.phone #home .brand-space img{max-height:22dvh;width:auto;max-width:100%}
 
 /* iPhone: ny utmaning direkt efter det som pågår, och rader som får plats */
 body.phone #utmana .ch-main,body.phone #utmana .ch-side{display:contents}
-body.phone #utmana #on-list{order:1}body.phone #utmana #ch-open{order:2}body.phone #utmana #on-friends{order:3}body.phone #utmana .ch-newbox{order:4}
-body.phone #utmana #on-stats,body.phone #utmana #ch-stats,body.phone #utmana #ch-hist{order:5}
+body.phone #utmana #on-list{order:1}body.phone #utmana #ch-open{order:2}body.phone #utmana #on-friends{order:3}body.phone #utmana #on-pair{order:4}body.phone #utmana .ch-newbox{order:5}
+body.phone #utmana .ch-tabs{flex-wrap:wrap}body.phone #utmana .ch-tab{flex:1 1 40%;white-space:nowrap}
+body.phone #utmana #on-stats,body.phone #utmana #ch-stats,body.phone #utmana #ch-hist{order:6}
 body.phone #utmana .ch-cols{align-items:center}
 body.phone #utmana .ch-row button{white-space:nowrap}body.phone #utmana .ch-row-btns button{padding-left:12px;padding-right:12px}
 body.phone #utmana .ch-histrow{grid-template-columns:minmax(0,auto) minmax(0,1fr) auto minmax(0,1fr) 12px;column-gap:8px;font-size:.9rem}
@@ -135,3 +137,6 @@ body.phone:has(#peek-toggle:not(.hidden)) #game:not(.analysis) .table-area{paddi
 body.ch-cover #analysis-hands>*{display:none}
 body.ch-cover #analysis-hands{display:block!important;min-height:0;width:auto}
 body.ch-cover #analysis-hands::before{content:"Händerna visas inte. Nästa spelare spelar samma giv.";display:block;padding:14px 16px;color:var(--k-muted);font-size:.95rem;line-height:1.4}
+/* Färgtecknen ur samma typsnitt, så att hjärter inte blir större än de andra. Klöver är grön. */
+#home .home-btn .hb-ic,#ch-result :is(.cs,.ch,.cd,.cc),#ch-look :is(.cs,.ch,.cd,.cc),#ch-look .hl span{font-family:"Apple Symbols","Segoe UI Symbol","DejaVu Sans",sans-serif;font-variant-emoji:text}
+#ch-result .cc{color:#5fd08a}#ch-look .cc{color:#12733a}
