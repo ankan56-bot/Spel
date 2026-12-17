@@ -1,5 +1,6 @@
 /* Synk mellan två till fyra enheter i samma rum (t.ex. iPads).
-   Ingen egen server: PeerJS (WebRTC) använder rumskoden som nyckel. Efter anslutningen går trafiken direkt mellan enheterna.
+   Inbjudningar (BORD…) och Par mot par (PAR…) går via Firestore: det fungerar på 5G och mellan olika nätverk.
+   Rumskod går via PeerJS (WebRTC) direkt mellan enheterna – det kräver i praktiken samma wifi.
    Med ?sync=local används BroadcastChannel i stället – för tester och för två flikar på samma enhet. */
 const Sync = (function () {
   const id = Math.random().toString(36).slice(2, 10);
@@ -91,6 +92,68 @@ const Sync = (function () {
     for (const [from, cp] of owners) if (cp === connPeer) { owners.delete(from); peers.delete(from); const fn = handlers.bye; if (fn) { try { fn({ t: "bye", from }); } catch (e) {} } }
   }
 
+  /* Via Firestore: rooms/{rum}/peers/{enhet} = senaste hälsningen (vem som är här),
+     rooms/{rum}/msgs/{auto} = bud, kort och övriga händelser. m = meddelandet som JSON, at = avsändarens klocka. */
+  const BEAT = 20000, GONE = 70000;
+  function storeTransport(room) {
+    let ctx = null, closed = false, wait = null, sweep = null, last = "", lastAt = 0;
+    const stops = [], queue = [], here = new Map(); // avsändare → { m: senast sedda text, at: när den kom hit }
+    const col = (kind) => ctx.fs.collection(ctx.db, "rooms", room, kind);
+    const failed = (e) => { console.warn("Synk:", e && (e.code || e.message || e)); setStatus("bruten"); };
+    const status = () => setStatus(here.size ? "ansluten" : "väntar");
+    const gone = (from) => { if (!here.delete(from)) return; peers.delete(from); const fn = handlers.bye; if (fn) { try { fn({ t: "bye", from }); } catch (e) {} } };
+    function write(m) {
+      const data = { m: JSON.stringify(m), at: Date.now() };
+      if (m.t === "hello") {
+        // hälsningar skrivs bara när något ändrats, annars som livstecken med glesa mellanrum
+        const sign = [m.seat, m.name, m.count, m.v, m.b, m.p].join("|");
+        if (sign === last && data.at - lastAt < BEAT) return;
+        last = sign; lastAt = data.at;
+        return ctx.fs.setDoc(ctx.fs.doc(ctx.db, "rooms", room, "peers", id), data).catch(failed);
+      }
+      if (m.t === "bye") return ctx.fs.deleteDoc(ctx.fs.doc(ctx.db, "rooms", room, "peers", id)).catch(failed);
+      return ctx.fs.setDoc(ctx.fs.doc(col("msgs")), data).catch(failed);
+    }
+    const parse = (d) => { try { const x = d.data(); return { msg: JSON.parse(x.m), m: x.m, at: x.at }; } catch (e) { return null; } };
+    // första svaret från servern (inte ur minnet) är utgångsläget
+    const listen = (kind, fn) => stops.push(ctx.fs.onSnapshot(col(kind), { includeMetadataChanges: true }, (q) => { if (!closed && !(q.metadata && q.metadata.fromCache)) fn(q.docs); }, failed));
+    function start() {
+      if (closed) return;
+      ctx = typeof Online !== "undefined" && Online.ctx();
+      if (!ctx || !ctx.db || !ctx.uid) { wait = setTimeout(start, 500); return; }
+      const old = new Set(); let first = true;
+      listen("peers", (docs) => {
+        const present = new Set();
+        docs.forEach((d) => {
+          const p = parse(d); if (!p || p.msg.from === id) return;
+          const from = p.msg.from, was = here.get(from);
+          if (!was && Date.now() - p.at > GONE) return; // en gammal rad från förra gången
+          present.add(from);
+          if (was && was.m === p.m) return;
+          here.set(from, { m: p.m, at: Date.now() });
+          dispatch(Object.assign({}, p.msg, { reply: true })); // alla ser allas rad, så inget svar behövs
+        });
+        [...here.keys()].forEach((from) => { if (!present.has(from)) gone(from); });
+        status();
+      });
+      listen("msgs", (docs) => {
+        const fresh = docs.filter((d) => !old.has(d.id));
+        fresh.forEach((d) => old.add(d.id));
+        if (first) { first = false; return; } // det som hänt före anslutningen hämtas via hälsningarna i stället
+        fresh.map(parse).filter(Boolean).sort((a, b) => a.at - b.at || (a.msg.from === b.msg.from ? seq(a.msg) - seq(b.msg) : 0)).forEach((p) => dispatch(p.msg));
+      });
+      sweep = setInterval(() => { here.forEach((v, from) => { if (Date.now() - v.at > GONE) { gone(from); status(); } }); }, 10000);
+      queue.splice(0).forEach(write);
+      setStatus("väntar");
+    }
+    const seq = (m) => +String(m.mid || "").split(":")[1] || 0;
+    setTimeout(start, 0);
+    return {
+      send: (m) => { if (closed) return; if (!ctx || !ctx.db || !ctx.uid) queue.push(m); else write(m); },
+      close: () => { closed = true; clearTimeout(wait); clearInterval(sweep); stops.splice(0).forEach((stop) => stop()); },
+    };
+  }
+
   let lastRoom = null;
   return {
     id,
@@ -100,7 +163,7 @@ const Sync = (function () {
       statusFn = onStatus || (() => {});
       lastRoom = room;
       const local = /(?:^|[?&])sync=local(?:&|$)/.test(location.search);
-      transport = local ? broadcastTransport(room) : peerTransport(room);
+      transport = local ? broadcastTransport(room) : /^(BORD|PAR)/.test(room) ? storeTransport(room) : peerTransport(room);
     },
     /** Öppnar samma rum igen från grunden (efter skärmsläckare, flygplansläge eller tappad uppkoppling). */
     reconnect() { if (lastRoom == null) return false; const st = statusFn; this.open(lastRoom, st); return true; },
