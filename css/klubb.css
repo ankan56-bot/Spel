@@ -140,7 +140,3 @@ body.ch-cover #analysis-hands::before{content:"Händerna visas inte. Nästa spel
 /* Färgtecknen ur samma typsnitt, så att hjärter inte blir större än de andra. Klöver är grön. */
 #home .home-btn .hb-ic,#ch-result :is(.cs,.ch,.cd,.cc),#ch-look :is(.cs,.ch,.cd,.cc),#ch-look .hl span{font-family:"Apple Symbols","Segoe UI Symbol","DejaVu Sans",sans-serif;font-variant-emoji:text}
 #ch-result .cc{color:#5fd08a}#ch-look .cc{color:#12733a}
-
-/* Ny version finns (js/update.js) */
-#update-bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:14px;white-space:nowrap;padding:10px 12px 10px 18px;border-radius:14px;background:#0b241c;color:#f2eddc;border:2px solid var(--brass);box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:1rem}
-#update-bar button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--brass);color:#14251e;font-weight:800;font-size:1rem}
