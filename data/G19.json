@@ -2987,23 +2987,7 @@
     },
     {
      "seat": "S",
-     "call": "5NT"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "6D"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "6S"
+     "call": "7S"
     },
     {
      "seat": "W",
@@ -3019,9 +3003,9 @@
     }
    ],
    "answer": {
-    "contract": "6S",
+    "contract": "7S",
     "declarer": "S",
-    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♠: fyrkortsstöd och 19–21 stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 37–37 stp, slam kan finnas.\nNord: 5♠: svar på essfrågan med spader som trumf.\nSyd: 5NT: kungfråga – alla nyckelkort finns.\nNord: 6♦: visar ♦K.\nSyd: 6♠: ingen mer sidokung att visa.\n\nSlutkontrakt: 6♠ av Syd (Nord–Syd). 6♠ går hem med 13 stick om alla spelar perfekt."
+    "explanation": "Nord: 1♣: 12–19 hp och minst fyrkortsfärg. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen.\nSyd: 1♠: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nNord: 4♠: fyrkortsstöd och 19–21 stödpoäng.\nSyd: 4NT: essfråga med spader som trumf – tillsammans 37–37 stp, slam kan finnas.\nNord: 5♠: svar på essfrågan med spader som trumf.\nSyd: 7♠: alla nyckelkort och minst 36 poäng.\n\nSlutkontrakt: 7♠ av Syd (Nord–Syd). 7♠ går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens höjning efter ett-över-ett",
@@ -3040,19 +3024,14 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-SVAR",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-KUNGFRAGA",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-KUNGSVAR",
-     "MH-PASS-TYST-PARTNER",
      "SLAM-BESLUT",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
+     "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
      "text": "Nord öppnar 1♣ med 18 hp. Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen. Syd har 16 hp och fem spader och svarar 1♠. Nord har fyra spader och bjuder 4♠. Syd frågar efter ess med 4NT, och Nord svarar 5♠. Alla nyckelkort finns, och Syd bjuder storslam, 7♠. Tillsammans blir det 34 hp."
-    },
-    "commentNeedsReview": true
+    }
    },
    "openingLead": "D2"
   },
@@ -4071,23 +4050,7 @@
     },
     {
      "seat": "N",
-     "call": "5NT"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "6C"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "6D"
+     "call": "7D"
     },
     {
      "seat": "E",
@@ -4103,9 +4066,9 @@
     }
    ],
    "answer": {
-    "contract": "6D",
+    "contract": "7D",
     "declarer": "N",
-    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♦: fyrkortsstöd och 16–18 stödpoäng (invit).\nNord: 4NT: essfråga med ruter som trumf – tillsammans 44–46 stp, slam kan finnas.\nSyd: 5♦: svar på essfrågan med ruter som trumf.\nNord: 5NT: kungfråga – alla nyckelkort finns.\nSyd: 6♣: visar ♣K.\nNord: 6♦: ingen mer sidokung att visa.\n\nSlutkontrakt: 6♦ av Nord (Nord–Syd). 6♦ går hem med 13 stick om alla spelar perfekt."
+    "explanation": "Syd: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: 1♦: en-över-en, 6+ hp och minst fyrkortsfärg – rondkrav.\nSyd: 3♦: fyrkortsstöd och 16–18 stödpoäng (invit).\nNord: 4NT: essfråga med ruter som trumf – tillsammans 44–46 stp, slam kan finnas.\nSyd: 5♦: svar på essfrågan med ruter som trumf.\nNord: 7♦: alla nyckelkort och minst 36 poäng.\n\nSlutkontrakt: 7♦ av Nord (Nord–Syd). 7♦ går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Öppnarens höjning efter ett-över-ett",
@@ -4125,13 +4088,9 @@
      "MH-PASS-TYST-PARTNER",
      "SLAM-SVAR",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-KUNGFRAGA",
-     "MH-PASS-TYST-PARTNER",
-     "SLAM-KUNGSVAR",
-     "MH-PASS-TYST-PARTNER",
      "SLAM-BESLUT",
      "MH-PASS-TYST-PARTNER",
-     "SLAM-BESLUT",
+     "SLAM-PASS",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
@@ -4139,8 +4098,7 @@
      "text": "Nord har 20 hp, sju ruter och renons i klöver. Efter Syds höjning till 3♦ är slam säker nog att undersöka, och Nord frågar efter nyckelkort. Inget saknas, och 7♦ bjuds. Alla tretton stick finns, eftersom Syds klöver AKQJT ger avkast när trumfen är dragen. 7NT går också, men färgspel skyddar mot överraskningar.",
      "tip": "",
      "forAuction": "Pass 1C Pass 1D Pass 3D Pass 4NT Pass 5D Pass 7D Pass Pass Pass"
-    },
-    "commentNeedsReview": true
+    }
    },
    "openingLead": "H2"
   },
