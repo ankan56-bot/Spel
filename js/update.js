@@ -41,6 +41,16 @@
     apply();
   }
   root.Update = { version: mine, check };
-  addEventListener("load", () => check(true));
+  // efter en omladdning: säg varför det blinkade till
+  function done() {
+    try {
+      if ((sessionStorage.getItem("spel-uppdaterad") || "").split("|")[0] !== mine()) return;
+      sessionStorage.removeItem("spel-uppdaterad");
+    } catch (e) { return; }
+    const t = document.createElement("div"); t.id = "update-done"; t.setAttribute("role", "status"); t.textContent = "Appen har uppdaterats";
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 4000);
+  }
+  addEventListener("load", () => { done(); check(true); });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
 })(window);
