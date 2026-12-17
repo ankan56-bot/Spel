@@ -19,6 +19,8 @@
   const ostordNode = (...a) => B.ostordNode(...a);
   const answerAsk = (...a) => B.answerAsk(...a);
   const afterAnswer = (...a) => B.afterAnswer(...a);
+  const kingTurn = (...a) => B.kingTurn(...a);
+  const relayTurn = (...a) => B.relayTurn(...a);
   const malval = (...a) => B.malval(...a);
   const interpComp = (...a) => B.interpComp(...a);
   const interpMalval = (...a) => B.interpMalval(...a);
@@ -50,7 +52,7 @@
     const R = { [me]: unknown(), [pa]: unknown() };
     const lastShows = {};
     for (let i = 0; i < (opened < 0 ? calls.length : opened); i++) { const st = nextSeat(dealer, i); if (R[st]) R[st] = narrow(R[st], { pts: [0, 11] }); }
-    const side = { gf: false, twoOverOne: false, asked: false, trump: null, resp: null, slamEnd: false, quant: false };
+    const side = { gf: false, twoOverOne: false, asked: false, trump: null, resp: null, slamEnd: false, quant: false, king: null, relay: false };
     const view = (seat, k, uptoI) => {
       const prior = seq.slice(0, k);
       const p = partnerOf(seat);
@@ -89,7 +91,9 @@
       if (x.call === "Pass" && !S.interf && !S.theyOpened) { lastShows[x.seat] = {}; return; }
       let r = null;
       if (side.asked && !side.resp && S.our[S.our.length - 1] === "4NT") r = { id: "SLAM-SVAR", shows: { resp: x.call } };
-      else if (side.resp && !side.slamEnd && side.askBy === x.seat) r = { id: "SLAM-BESLUT", shows: { slamEnd: true, signoff: true } };
+      else if (side.king && !side.slamEnd) r = readKing(x, side);
+      else if (side.relay && !side.slamEnd) r = { id: "SLAM-RELASVAR", shows: { slamEnd: true, signoff: true } };
+      else if (side.resp && !side.slamEnd && side.askBy === x.seat) r = readDecision(x, side);
       else {
         const node = nodeFor(S);
         r = (node && interpret(node, x.call, S)) || ((S.interf || S.theyOpened) && interpComp(x.call, S)) || interpMalval(x.call, S);
@@ -105,7 +109,7 @@
       notes.set(x.i, { id: r.id, text: r.text, shows: sh });
       if (sh.art) artFlags.set(x.i, true);
       // Alert: konstgjorda bud, essfrågan (inte kvantitativ 4NT) och svaret på den, Stenberg, Herbert och öppning 2♣
-      if (sh.art || (sh.ask && !sh.quant) || r.id === "SLAM-SVAR" || /STENBERG|HERBERT/.test(r.id || "") || r.id === "O-2C") alertFlags.set(x.i, true);
+      if (sh.art || (sh.ask && !sh.quant) || /^SLAM-(SVAR|KUNG|RELA)/.test(r.id || "") || /STENBERG|HERBERT/.test(r.id || "") || r.id === "O-2C") alertFlags.set(x.i, true);
       if (sh.gf) side.gf = true;
       if (sh.twoOverOne) side.twoOverOne = true;
       if (sh.gfOff) side.gf = false;
@@ -113,9 +117,29 @@
       if (sh.ask) { side.asked = true; side.askBy = x.seat; side.trump = sh.trump; }
       if (sh.resp) side.resp = sh.resp;
       if (sh.slamEnd) side.slamEnd = true;
+      if (sh.kingAsk) side.king = { by: x.seat, tr: side.trump != null && side.trump < 4 ? side.trump : 4, shown: [], resp: null, stopped: false };
+      if (sh.kingShown != null) side.king.shown.push(sh.kingShown);
+      if (sh.kingResp) side.king.resp = sh.kingResp;
+      if (sh.kingStop) side.king.stopped = true;
+      if (sh.relay) side.relay = true;
     });
     const S = view(me, seq.length, calls.length);
     return { S, R, me, pa, opp, seq, side, a, notes, art: [...artFlags.keys()], alert: [...alertFlags.keys()] };
+  }
+
+  /* Hur partnern läser buden efter essvaret: kungfråga, stopprelä eller slutbud. */
+  function readDecision(x, side) {
+    const trump = side.trump != null && side.trump < 4;
+    if (x.call === "5NT") return { id: "SLAM-KUNGFRAGA", shows: { kingAsk: true, art: true } };
+    if (!trump && side.resp !== "5S" && x.call === "5" + "DHS"[["5C", "5D", "5H"].indexOf(side.resp)]) return { id: "SLAM-RELA", shows: { relay: true, art: true } };
+    return { id: "SLAM-BESLUT", shows: { slamEnd: true, signoff: true } };
+  }
+  function readKing(x, side) {
+    const k = side.king, done = { id: "SLAM-BESLUT", shows: { slamEnd: true, signoff: true } };
+    if (!isBid(x.call) || lvl(x.call) !== 6) return done;
+    if (k.tr === 4) return x.seat !== k.by && !k.resp && str(x.call) < 4 ? { id: "SLAM-KUNGSVAR", shows: { kingResp: x.call, art: true } } : done;
+    if (str(x.call) === k.tr) return { id: "SLAM-BESLUT", shows: { kingStop: true, signoff: true } };
+    return str(x.call) < 4 ? { id: "SLAM-KUNGSVAR", shows: { kingShown: str(x.call), art: true } } : done;
   }
 
   /* =====================================================================
@@ -134,6 +158,11 @@
     // Slammodulen
     const ourLast = S.our[S.our.length - 1];
     if (side.asked && !side.resp && ourLast === "4NT" && side.askBy !== S.me && !side.quant) return wrap(answerAsk(h, S), "SLAM");
+    if ((side.king || side.relay) && !side.slamEnd) {
+      if (ourLast === "Pass") return wrap({ call: "Pass", id: "SLAM-PASS", text: "Pass: partnern har bestämt slutkontraktet." }, "SLAM");
+      if (side.king) return wrap(kingTurn(h, S), "SLAM");
+      if (side.askBy !== S.me && ourLast !== "4NT") return wrap(relayTurn(h, S), "SLAM");
+    }
     if (side.asked && side.resp && !side.slamEnd && side.askBy === S.me) return wrap(afterAnswer(h, S), "SLAM");
     if (side.slamEnd) return wrap({ call: "Pass", id: "SLAM-PASS", text: "Pass: partnern har bestämt slutkontraktet." }, "SLAM");
     const node = nodeFor(S);
