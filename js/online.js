@@ -77,6 +77,7 @@
 
   /* Utmaningen: uids = människorna (den första utmanar), r0–r3 deras resultat ("no" = avböjt), rb = Buddies. */
   function take(id, d) {
+    if (d.pair) return takePair(id, d);
     const p = d.uids.indexOf(uid), deals = items[id] ? items[id].deals : JSON.parse(d.deals), n = deals.length;
     const parse = (t) => { try { const r = t && t !== "no" ? JSON.parse(t) : null; return r || Array(n).fill(null); } catch (e) { return Array(n).fill(null); } };
     const results = d.uids.map((_, k) => parse(d["r" + k]));
@@ -96,6 +97,28 @@
       status: done ? "done" : declined.includes(p) ? "no" : full(results[p]) ? "waiting" : "p1" });
     items[id] = ch;
     if (d.buddy && p === 0 && full(results[0]) && !d.rb) buddyPlay(ch);
+  }
+  /* Partävling: uids = [jag, partner, motståndare, motståndare]. Paren är 0–1 och 2–3, jämn plats sitter Syd och sparar parets resultat.
+     Utmaningen visas som två "spelare" (paren) plus Buddie-paret som jämförelse. */
+  function takePair(id, d) {
+    const at = d.uids.indexOf(uid), p = at >> 1, deals = items[id] ? items[id].deals : JSON.parse(d.deals), n = deals.length;
+    const parse = (t) => { try { const r = t && t !== "no" ? JSON.parse(t) : null; return r || Array(n).fill(null); } catch (e) { return Array(n).fill(null); } };
+    const results = [parse(d.r0), parse(d.r2)];
+    const declined = [0, 1].filter((k) => d["r" + 2 * k] === "no" || d["r" + (2 * k + 1)] === "no");
+    const local = mine()[id + "@" + uid]; // kopian är per konto: båda paren kan ha använt samma enhet
+    if (local && at === 2 * p && !declined.includes(p) && count(local) > count(results[p])) { results[p] = local; send(id, at, local); }
+    const names = [d.names[0] + " & " + d.names[1], d.names[2] + " & " + d.names[3], "Buddie"];
+    results.push(parse(d.rb));
+    const full = (r) => count(r) === n;
+    const done = Date.now() > d.deadline || [0, 1].every((k) => declined.includes(k) || full(results[k]));
+    const finished = !done ? 0 : Math.min(d.deadline, Math.max(d.created, ...results.flat().filter(Boolean).map((r) => r.at || 0)));
+    const ch = items[id] || { id, mode: "online", pair: true };
+    Object.assign(ch, { v: d.v, created: d.created, deadline: d.deadline, uids: [d.uids[0] + "&" + d.uids[1], d.uids[2] + "&" + d.uids[3]], members: d.uids,
+      me: d.names[at], partner: d.names[at ^ 1], seat: at % 2 ? "N" : "S", at, buddy: true, declined, deals,
+      players: names.map((x) => ({ name: x })), results, turn: p, finished, counted: full(results[0]) || full(results[1]) ? results.slice(0, 2).every((r) => r.some(Boolean)) : false,
+      status: done ? "done" : declined.includes(p) ? "no" : full(results[p]) ? "waiting" : "p1" });
+    items[id] = ch;
+    if (at === 0 && full(results[0]) && !d.rb) buddyPlay(ch);
   }
   function send(id, p, results) {
     return fs.updateDoc(fs.doc(db, "challenges", id), { ["r" + p]: JSON.stringify(results) }).then(() => true, (e) => { fail("Resultatet kunde inte skickas, försöker igen nästa gång")(e); return false; });
@@ -127,10 +150,11 @@
   Challenge.remote = {
     get: (id) => items[id] || null,
     put(c) {
-      keep(c.id, c.results[c.turn]);
-      const sent = send(c.id, c.turn, c.results[c.turn]);
+      if (c.pair && c.at !== 2 * c.turn) return c; // i ett par sparar den som sitter Syd
+      keep(c.pair ? c.id + "@" + uid : c.id, c.results[c.turn]);
+      const sent = send(c.id, c.pair ? c.at : c.turn, c.results[c.turn]);
       if (window.Push && count(c.results[c.turn]) === c.deals.length) sent.then((ok) => ok && c.uids.forEach((u, k) => {
-        if (k !== c.turn && !c.declined.includes(k)) Push.notify([u], count(c.results[k]) === c.deals.length ? "result" : "turn");
+        if (k !== c.turn && !c.declined.includes(k)) String(u).split("&").forEach((id) => Push.notify([id], count(c.results[k]) === c.deals.length ? "result" : "turn"));
       }));
       return c;
     },
@@ -139,9 +163,10 @@
     list: () => Object.values(items),
     again(key) { // utmana samma motståndare eller sällskap igen
       const e = Challenge.standings(Object.values(items)).find((x) => x.key === key);
-      if (e) challenge(e.ids);
+      if (!e) return;
+      if (e.pair) this.rematch(e.list[0]); else challenge(e.ids);
     },
-    rematch(ch) { const who = ch.uids.filter((u, k) => k !== ch.turn); challenge(who.length ? who : [BUDDIE]); },
+    rematch(ch) { if (ch.pair) return pairChallenge([ch.members[ch.at ^ 1]].concat(ch.members.filter((u, k) => k >> 1 !== ch.turn))); const who = ch.uids.filter((u, k) => k !== ch.turn); challenge(who.length ? who : [BUDDIE]); },
   };
 
   /* ---------- Konton och nya utmaningar ---------- */
@@ -182,6 +207,34 @@
       fail("Kunde inte starta utmaningen")(e.code === "permission-denied" ? new Error("databasreglerna behöver uppdateras") : e);
       Challenge.showHub();
     } finally { busy = false; }
+  }
+
+  /* Ny partävling: others = [partner, motståndare, motståndare] */
+  async function pairChallenge(others) {
+    if (busy || new Set(others).size !== 3) return;
+    busy = true;
+    try {
+      await start();
+      const deals = await Challenge.pickDeals(), now = Date.now();
+      const ref = fs.doc(fs.collection(db, "challenges"));
+      const data = { v: 2, pair: true, created: now, deadline: now + DURATION, uids: [uid].concat(others), names: [me.name].concat(others.map(nameOf)),
+        buddy: true, deals: JSON.stringify(deals), r0: "", r1: "", r2: "", r3: "", rb: "" };
+      await limit(fs.setDoc(ref, data));
+      if (window.Push) Push.notify(others, "challenge");
+      raw[ref.id] = data; take(ref.id, data);
+      Challenge.showPass(ref.id);
+    } catch (e) {
+      fail("Kunde inte starta partävlingen")(e); Challenge.showHub();
+    } finally { busy = false; }
+  }
+  const pairPick = ["", "", ""];
+  function drawPair() {
+    const box = $("#on-pair"); if (!box) return;
+    const label = ["Din partner", "Motståndare 1", "Motståndare 2"];
+    box.innerHTML = '<h2>Partävling</h2><p class="note">Ni två mot ett annat par, 5 givar. Partners måste vara online samtidigt, men paren kan spela vid olika tider. Buddie-paret visas som jämförelse.</p>' +
+      (players.length < 3 ? '<p class="note">Det behövs minst tre andra spelare med konto.</p>' : label.map((t, i) => '<div class="field pair-field"><label for="pair-' + i + '">' + t + '</label><select id="pair-' + i + '" data-pair="' + i + '"><option value="">Välj …</option>' +
+        players.map((p) => '<option value="' + esc(p.uid) + '"' + (pairPick[i] === p.uid ? " selected" : "") + (pairPick.some((v, k) => k !== i && v === p.uid) ? " disabled" : "") + ">" + esc(p.name) + "</option>").join("") + "</select></div>").join("") +
+        '<button type="button" class="primary" id="pair-go"' + (pairPick.every(Boolean) ? "" : " disabled") + ">Starta partävlingen</button>");
   }
 
   /* ---------- Konto: alias, e-post och lösenord ----------
@@ -355,7 +408,7 @@
       btn = (c.turn > 0 && !played ? '<button type="button" class="ch-ghost" data-no="' + c.id + '">Avböj</button>' : "") +
         '<button type="button" class="primary" data-play="' + c.id + '">' + (played ? "Fortsätt" : "Spela") + "</button>";
     }
-    const title = "Mot " + others(c);
+    const title = c.pair ? "Par: du och " + c.partner + " mot " + others(c) : "Mot " + others(c);
     return '<div class="ch-row"><div><b>' + esc(title) + "</b><small>" + text + '</small></div><div class="ch-row-btns">' + btn + "</div></div>";
   }
   const many = (n, one, more) => n + " " + (n === 1 ? one : more);
@@ -381,7 +434,7 @@
     if (!box || $("#utmana").classList.contains("hidden")) return;
     if (!$("#on-search")) box.innerHTML = '<h2>Ny utmaning</h2><p class="note">5 givar. Välj upp till tre motståndare, eller Buddie ensam. Alla har 48 timmar på sig.</p><input id="on-search" type="search" placeholder="Sök spelare (* visar alla)" autocomplete="off" aria-label="Sök spelare"><div id="on-players" class="on-players"></div><button type="button" class="primary" id="on-go">Utmana</button><p class="note warn-msg" id="on-note" aria-live="polite"></p>';
     $("#on-search").value = query;
-    drawPlayers();
+    drawPlayers(); drawPair();
     $("#on-note").textContent = note || listNote || (me ? "" : "Kontaktar servern …");
 
     const seen = seenList(), all = Object.values(items).sort((a, b) => b.created - a.created);
@@ -392,21 +445,23 @@
     const mine = open.filter((c) => c.status === "p1"), theirs = open.filter((c) => c.status !== "p1");
     $("#on-list").innerHTML = part("Din tur", mine) + part("Väntar på motståndaren", theirs) || (Challenge.Store.list().some((c) => c.mode !== "online" && c.status !== "done") ? "" : '<h2>Pågående utmaningar</h2><p class="note">Inga</p>');
     // Vinster och förluster mot varje motståndare och sällskap, och på samma iPad. Ett tryck visar datumlistan.
-    const st = Challenge.standings(done), shown = st.filter((e) => e.group === (tab === "group")), local = Challenge.localStatsHtml();
+    const st = Challenge.standings(done), shown = st.filter((e) => (tab === "pair" ? e.pair : !e.pair && e.group === (tab === "group"))), local = Challenge.localStatsHtml();
     const tabBtn = (id, label) => '<button type="button" class="ch-tab" data-tab="' + id + '" aria-pressed="' + (tab === id) + '">' + label + "</button>";
     const rows = () => shown.map((e) => {
       const news = e.list.some((c) => c.counted && fresh(c, seen));
       const mine = e.imp.me || 0, imp = e.group ? (mine > 0 ? "+" : "") + String(mine).replace(".", ",") + " IMP" : String(e.won).replace(".", ",") + " – " + String(e.lost).replace(".", ",") + " IMP";
-      return '<button type="button" class="ch-row ch-opp" data-opp="' + esc(e.key) + '"><span><b>' + esc(e.names.join(", ")) + "</b><small>" + (news ? "<b>Nytt resultat</b> · " : "") + many(e.w, "vinst", "vinster") + " · " + many(e.d, "oavgjord", "oavgjorda") + " · " + many(e.l, "förlust", "förluster") + " · " + imp + '</small></span><i aria-hidden="true">›</i></button>';
-    }).join("") || '<p class="note">Inga utmaningar ' + (tab === "group" ? "med flera spelare" : "en mot en") + " ännu.</p>";
-    $("#on-stats").innerHTML = '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + tabBtn("local", "På samma iPad") + "</div>" +
+      return '<button type="button" class="ch-row ch-opp" data-opp="' + esc(e.key) + '"><span><b>' + esc((e.pair ? e.own + " mot " : "") + e.names.join(", ")) + "</b><small>" + (news ? "<b>Nytt resultat</b> · " : "") + many(e.w, "vinst", "vinster") + " · " + many(e.d, "oavgjord", "oavgjorda") + " · " + many(e.l, "förlust", "förluster") + " · " + imp + '</small></span><i aria-hidden="true">›</i></button>';
+    }).join("") || '<p class="note">Inga utmaningar ' + (tab === "group" ? "med flera spelare" : tab === "pair" ? "i par" : "en mot en") + " ännu.</p>";
+    $("#on-stats").innerHTML = '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + tabBtn("pair", "Par") + tabBtn("local", "På samma iPad") + "</div>" +
       (tab === "local" ? local || '<p class="note">Inga avslutade utmaningar på den här iPaden ännu.</p>' : rows());
   }
 
+  $("#utmana").addEventListener("change", (e) => { const i = e.target.dataset && e.target.dataset.pair; if (i != null && e.target.tagName === "SELECT") { pairPick[+i] = e.target.value; drawPair(); } });
   $("#utmana").addEventListener("input", (e) => { if (e.target.id === "on-search") { query = e.target.value; drawPlayers(); } });
   $("#utmana").addEventListener("click", (e) => {
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
+    if (t.id === "pair-go") { t.disabled = true; t.textContent = "Laddar …"; return pairChallenge(pairPick.slice()); }
     if (d.opp) Challenge.showOpp(d.opp);
     else if (d.local) Challenge.showLocalPair(d.local);
     else if (d.tab) { tab = d.tab; draw(); }
@@ -420,7 +475,7 @@
     else if (d.again) { note = ""; t.disabled = true; t.textContent = "Laddar …"; Challenge.remote.rematch(items[d.again]); }
     else if (d.no) {
       if (!d.sure) { t.dataset.sure = "1"; t.textContent = "Säker?"; return; }
-      fs.updateDoc(fs.doc(db, "challenges", d.no), { ["r" + items[d.no].turn]: "no" }).catch(fail("Kunde inte avböja"));
+      fs.updateDoc(fs.doc(db, "challenges", d.no), { ["r" + (items[d.no].pair ? items[d.no].at : items[d.no].turn)]: "no" }).catch(fail("Kunde inte avböja"));
     }
   });
 

@@ -94,8 +94,8 @@
     list.filter((c) => c.status === "done").sort((a, b) => b.created - a.created).forEach((c) => {
       const me = c.turn, humans = c.uids.map((u, k) => k).filter((k) => k !== me);
       const seats = humans.length ? humans : [c.players.length - 1]; // bara mot Buddie
-      const ids = seats.map((k) => c.uids[k] || "buddie"), key = ids.slice().sort().join("+");
-      const e = map[key] || (map[key] = { key, group: humans.length > 1, ids, names: seats.map((k) => c.players[k].name),
+      const ids = seats.map((k) => c.uids[k] || "buddie"), key = (c.pair ? "par:" + c.uids[me] + "|" : "") + ids.slice().sort().join("+");
+      const e = map[key] || (map[key] = { key, pair: !!c.pair, own: c.pair ? c.players[me].name : "", group: humans.length > 1, ids, names: seats.map((k) => c.players[k].name),
         buddy: !!c.buddy, w: 0, d: 0, l: 0, imp: {}, won: 0, lost: 0, list: [] });
       e.list.push(c);
       if (!c.counted) return;
@@ -283,12 +283,14 @@
     const others = ch.players.filter((x, k) => k !== p).map((x) => x.name).join(", "), other = ch.players[p === 0 ? 1 : 0].name;
     const what = n === 1 ? "1 giv" : n + " givar", same = n === 1 ? "samma giv" : "samma " + n + " givar";
     let h;
-    if (i > 0) h = "<h2>" + esc(me) + " fortsätter</h2><p>Giv " + (i + 1) + " av " + n + ".</p>";
+    if (ch.pair) h = "<h2>" + esc(me) + "</h2><p>mot " + esc(others) + "</p><p>" + (i > 0 ? "Giv " + (i + 1) + " av " + n + "." : what + ". Du sitter " + (ch.seat === "S" ? "Syd" : "Nord") + " och " + esc(ch.partner) + " " + (ch.seat === "S" ? "Nord" : "Syd") + ". Datorn är Öst och Väst.") + "</p><p>Ni måste vara online samtidigt.</p>";
+    else if (i > 0) h = "<h2>" + esc(me) + " fortsätter</h2><p>Giv " + (i + 1) + " av " + n + ".</p>";
     else if (ch.mode === "online") h = "<h2>Du mot " + esc(others) + "</h2><p>Du spelar " + what + " som Syd. Datorn är partner och motspelare.</p><p>Alla spelar " + same + ", var och en för sig.</p>";
     else if (p === 0) h = "<h2>" + esc(me) + " börjar</h2><p>Du spelar " + what + " som Syd. Datorn är partner och motspelare.</p><p>Sedan spelar " + esc(other) + " " + same + ", och ni jämförs i IMP.</p>";
     else h = '<p class="pass-done">' + esc(other) + " är klar!</p><h2>Lämna över till " + esc(me) + "</h2><p>" + esc(other) + " ska inte titta. " + esc(me) + " spelar nu " + same + ".</p>";
     $("#ch-pass-text").innerHTML = h;
-    $("#ch-go").textContent = "Jag är " + me + " – " + (i > 0 ? "fortsätt" : "börja");
+    $("#ch-go").textContent = ch.pair ? (i > 0 ? "Fortsätt tillsammans" : "Börja tillsammans") : "Jag är " + me + " – " + (i > 0 ? "fortsätt" : "börja");
+    $("#ch-go").classList.remove("hidden");
     $("#ch-go").onclick = () => playChallenge(id);
     root.page("ch-pass");
   }
@@ -297,16 +299,25 @@
   /* ---------- Spel i utmaningsläge ---------- */
   let cur = null, timer = 0;
   const saved = {};
-  function playChallenge(id) {
+  let joining = 0;
+  function playChallenge(id, at) {
+    clearInterval(joining);
     const ch = Store.get(id); if (!ch) return showHub();
-    const p = ch.turn, i = nextIndex(ch, p);
-    if (i < 0) return showPass(id);
+    const p = ch.turn, i = at == null ? nextIndex(ch, p) : at;
+    if (i < 0 || i >= ch.deals.length) return showPass(id);
     if (!cur) { saved.name = s.name; saved.count = s.count; saved.seats = s.seats; saved.mySeat = s.mySeat; saved.defense = s.defense; saved.topics = s.topics; }
-    if (typeof leaveRoom === "function" && s.room) try { leaveRoom(); } catch (e) {}
-    cur = { id, p, i, done: false, started: false };
-    s.room = ""; s.count = 1; s.seats = ["S"]; s.mySeat = null; s.defense = false; s.competitive = false; s.name = ch.players[p].name;
+    const room = ch.pair ? "PAR" + id + "-" + p : "";
+    if (typeof leaveRoom === "function" && s.room && s.room !== room) try { leaveRoom(); } catch (e) {}
+    cur = { id, p, i, done: false, started: false, pair: !!ch.pair };
+    s.defense = false; s.competitive = false;
+    if (ch.pair) {
+      if (s.room !== room) { s.room = room; s.count = 2; s.mySeat = ch.seat; s.seats = [ch.seat]; s.name = ch.me; s.linked = false; s.peers = {}; s.autoOn = false; }
+      s.ver = i + 1; // samma giv = samma läge, så att ett tappat bud eller kort hämtas igen
+      connectRoom(); sendHello(false);
+      if (!s.linked) return waitForPartner(id, i, ch);
+    } else { s.room = ""; s.count = 1; s.seats = ["S"]; s.mySeat = null; s.name = ch.players[p].name; }
     setView();
-    s.b4data = { deals: ch.deals }; s.dealIndex = i;
+    s.b4data = { deals: s.view ? ch.deals.map(viewDeal) : ch.deals }; s.dealIndex = i; // Nord ser given vriden, med sin egen hand nederst
     document.body.classList.remove("ch-report", "ch-cover");
     document.body.classList.add("challenge");
     $("#ch-next").classList.add("hidden");
@@ -314,6 +325,17 @@
     drawChip();
     clearInterval(timer); timer = setInterval(tick, 250);
   }
+  function waitForPartner(id, i, ch) {
+    $("#ch-pass-text").innerHTML = "<h2>Väntar på " + esc(ch.partner) + " …</h2><p>" + esc(ch.partner) + " behöver öppna Utmana och trycka på Spela. Given delas ut när ni båda är inne.</p>";
+    $("#ch-go").classList.add("hidden");
+    root.page("ch-pass");
+    joining = setInterval(() => {
+      if (!cur || cur.id !== id) return clearInterval(joining);
+      if (s.linked) { clearInterval(joining); $("#ch-go").classList.remove("hidden"); playChallenge(id, i); }
+    }, 300);
+  }
+  /* Partnern har gått vidare till nästa giv */
+  if (typeof Sync !== "undefined") Sync.on("pairnext", (m) => { if (cur && cur.pair && cur.id === m.id && cur.done && m.i === cur.i + 1) { $("#ch-next").classList.add("hidden"); playChallenge(m.id, m.i); } });
   function drawChip() {
     const ch = cur && Store.get(cur.id); if (!ch) return;
     $("#ch-chip").innerHTML = (ch.mode === "weekly" ? "Veckotävling" : "Utmaning") + " · <b>" + esc(ch.players[cur.p].name) + "</b> · giv " + (cur.i + 1) + " av " + ch.deals.length;
@@ -342,7 +364,7 @@
     res.score = nsScore(ch.deals[cur.i], res);
     res.at = Date.now();
     ch.results[cur.p][cur.i] = res;
-    const more = nextIndex(ch, cur.p) >= 0;
+    const more = ch.pair ? cur.i + 1 < ch.deals.length : nextIndex(ch, cur.p) >= 0;
     const online = ch.mode !== "local", weekly = ch.mode === "weekly"; // egna iPads: facit får visas
     if (weekly) ch.status = more ? "p1" : "done";
     else if (!more && online) {
@@ -376,15 +398,18 @@
     if (!ch) return showHub();
     if (ch.mode === "weekly") { if (ch.status === "done") { leaveChallenge(true); return root.Tavling.show(); } return playChallenge(id); }
     if (ch.status === "done") { leaveChallenge(true); return showResult(id); }
+    if (ch.pair && cur.i + 1 < ch.deals.length) { const i = cur.i + 1; Sync.send("pairnext", { id, i }); return playChallenge(id, i); }
+    if (ch.pair) { leaveChallenge(true); return showHub("Klart! Resultatet visas när båda paren har spelat."); }
     if (ch.mode === "online" && nextIndex(ch, cur.p) < 0) { leaveChallenge(true); return showHub(ch.players.some((x) => x.name === "Buddie") && ch.players.length === 2 ? "Klart! Buddie spelar given nu – resultatet visas strax." : "Klart! Resultatet visas när alla har spelat."); }
     if (ch.turn !== cur.p) { leaveChallenge(true); return showPass(id); }
     playChallenge(id);
   };
   $("#ch-pause").onclick = () => { const id = cur && cur.id; leaveChallenge(true); if (id) showPass(id); else showHub(); };
   function leaveChallenge(restore) {
-    clearInterval(timer);
+    clearInterval(timer); clearInterval(joining);
     if (!cur) return;
-    cur = null;
+    if (cur.pair && typeof leaveRoom === "function") try { leaveRoom(); } catch (e) {}
+    cur = null; s.room = "";
     if (typeof stopPlay === "function") try { stopPlay(); } catch (e) {}
     document.body.classList.remove("challenge", "ch-report", "ch-cover");
     $("#ch-next").classList.add("hidden");
