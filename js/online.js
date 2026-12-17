@@ -98,7 +98,7 @@
     items[id] = ch;
     if (d.buddy && p === 0 && full(results[0]) && !d.rb) buddyPlay(ch);
   }
-  /* Partävling: uids = [jag, partner, motståndare, motståndare]. Paren är 0–1 och 2–3, jämn plats sitter Syd och sparar parets resultat.
+  /* Par mot par: uids = [jag, partner, motståndare, motståndare]. Paren är 0–1 och 2–3, jämn plats sitter Syd och sparar parets resultat.
      Utmaningen visas som två "spelare" (paren) plus Buddie-paret som jämförelse. */
   function takePair(id, d) {
     const at = d.uids.indexOf(uid), p = at >> 1, deals = items[id] ? items[id].deals : JSON.parse(d.deals), n = deals.length;
@@ -209,7 +209,7 @@
     } finally { busy = false; }
   }
 
-  /* Ny partävling: others = [partner, motståndare, motståndare] */
+  /* Ny par mot par: others = [partner, motståndare, motståndare] */
   async function pairChallenge(others) {
     if (busy || new Set(others).size !== 3) return;
     busy = true;
@@ -224,17 +224,24 @@
       raw[ref.id] = data; take(ref.id, data);
       Challenge.showPass(ref.id);
     } catch (e) {
-      fail("Kunde inte starta partävlingen")(e); Challenge.showHub();
+      fail("Kunde inte starta par mot par")(e); Challenge.showHub();
     } finally { busy = false; }
   }
   const pairPick = ["", "", ""];
+  let newMode = "solo"; // Ny utmaning: "solo" (själv) eller "pair" (par mot par)
+  function showNew() {
+    if (!$("#new-solo")) return;
+    $("#new-solo").classList.toggle("hidden", newMode !== "solo");
+    $("#on-pair").classList.toggle("hidden", newMode !== "pair");
+    document.querySelectorAll("#on-friends [data-new]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.new === newMode));
+  }
   function drawPair() {
     const box = $("#on-pair"); if (!box) return;
     const label = ["Din partner", "Motståndare 1", "Motståndare 2"];
-    box.innerHTML = '<h2>Partävling</h2><p class="note">Ni två mot ett annat par, 5 givar. Partners måste vara online samtidigt, men paren kan spela vid olika tider. Buddie-paret visas som jämförelse.</p>' +
-      (players.length < 3 ? '<p class="note">Det behövs minst tre andra spelare med konto.</p>' : label.map((t, i) => '<div class="field pair-field"><label for="pair-' + i + '">' + t + '</label><select id="pair-' + i + '" data-pair="' + i + '"><option value="">Välj …</option>' +
+    box.innerHTML = '<p class="note">Ni två mot ett annat par, 5 givar. Partners måste vara online samtidigt, men paren kan spela vid olika tider. Buddie-paret visas som jämförelse.</p>' +
+      (players.length < 3 ? '<p class="note">Det behövs minst tre andra spelare med konto.</p>' : label.map((t, i) => (i < 2 ? "<h3>" + (i ? "2. Motståndarparet" : "1. Ert par") + "</h3>" : "") + '<div class="field pair-field"><label for="pair-' + i + '">' + t + '</label><select id="pair-' + i + '" data-pair="' + i + '"><option value="">Välj …</option>' +
         players.map((p) => '<option value="' + esc(p.uid) + '"' + (pairPick[i] === p.uid ? " selected" : "") + (pairPick.some((v, k) => k !== i && v === p.uid) ? " disabled" : "") + ">" + esc(p.name) + "</option>").join("") + "</select></div>").join("") +
-        '<button type="button" class="primary" id="pair-go"' + (pairPick.every(Boolean) ? "" : " disabled") + ">Starta partävlingen</button>");
+        '<button type="button" class="primary" id="pair-go"' + (pairPick.every(Boolean) ? "" : " disabled") + ">Utmana paret</button>");
   }
 
   /* ---------- Konto: alias, e-post och lösenord ----------
@@ -432,8 +439,9 @@
   function draw() {
     const box = $("#on-friends");
     if (!box || $("#utmana").classList.contains("hidden")) return;
-    if (!$("#on-search")) box.innerHTML = '<h2>Ny utmaning</h2><p class="note">5 givar. Välj upp till tre motståndare, eller Buddie ensam. Alla har 48 timmar på sig.</p><input id="on-search" type="search" placeholder="Sök spelare (* visar alla)" autocomplete="off" aria-label="Sök spelare"><div id="on-players" class="on-players"></div><button type="button" class="primary" id="on-go">Utmana</button><p class="note warn-msg" id="on-note" aria-live="polite"></p>';
+    if (!$("#on-search")) box.innerHTML = '<h2>Ny utmaning</h2><div class="ch-tabs">' + [["solo", "Själv"], ["pair", "Par mot par"]].map(([id, t]) => '<button type="button" class="ch-tab" data-new="' + id + '" aria-pressed="' + (newMode === id) + '">' + t + "</button>").join("") + '</div><div id="new-solo"><p class="note">5 givar. Välj upp till tre motståndare, eller Buddie ensam. Alla har 48 timmar på sig.</p><input id="on-search" type="search" placeholder="Sök spelare (* visar alla)" autocomplete="off" aria-label="Sök spelare"><div id="on-players" class="on-players"></div><button type="button" class="primary" id="on-go">Utmana</button></div><div id="on-pair"></div><p class="note warn-msg" id="on-note" aria-live="polite"></p>';
     $("#on-search").value = query;
+    showNew();
     drawPlayers(); drawPair();
     $("#on-note").textContent = note || listNote || (me ? "" : "Kontaktar servern …");
 
@@ -451,8 +459,8 @@
       const news = e.list.some((c) => c.counted && fresh(c, seen));
       const mine = e.imp.me || 0, v = Math.round((e.group ? mine : e.won - e.lost) * 10) / 10, imp = (v > 0 ? "+" : v < 0 ? "−" : "") + String(Math.abs(v)).replace(".", ",") + " IMP";
       return '<button type="button" class="ch-row ch-opp" data-opp="' + esc(e.key) + '"><span><b>' + esc((e.pair ? e.own + " mot " : "") + e.names.join(", ")) + "</b><small>" + (news ? "<b>Nytt resultat</b> · " : "") + many(e.w, "vinst", "vinster") + " · " + many(e.d, "oavgjord", "oavgjorda") + " · " + many(e.l, "förlust", "förluster") + " · " + imp + '</small></span><i aria-hidden="true">›</i></button>';
-    }).join("") || '<p class="note">Inga utmaningar ' + (tab === "group" ? "med flera spelare" : tab === "pair" ? "i par" : "en mot en") + " ännu.</p>";
-    $("#on-stats").innerHTML = '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + tabBtn("pair", "Par") + tabBtn("local", "På samma iPad") + "</div>" +
+    }).join("") || '<p class="note">Inga utmaningar ' + (tab === "group" ? "med flera spelare" : tab === "pair" ? "par mot par" : "en mot en") + " ännu.</p>";
+    $("#on-stats").innerHTML = '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + tabBtn("pair", "Par mot par") + tabBtn("local", "På samma iPad") + "</div>" +
       (tab === "local" ? local || '<p class="note">Inga avslutade utmaningar på den här iPaden ännu.</p>' : rows());
   }
 
@@ -461,6 +469,7 @@
   $("#utmana").addEventListener("click", (e) => {
     const t = e.target.closest("button"); if (!t) return;
     const d = t.dataset;
+    if (d.new) { newMode = d.new; return showNew(); }
     if (t.id === "pair-go") { t.disabled = true; t.textContent = "Laddar …"; return pairChallenge(pairPick.slice()); }
     if (d.opp) Challenge.showOpp(d.opp);
     else if (d.local) Challenge.showLocalPair(d.local);
