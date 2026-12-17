@@ -121,8 +121,9 @@ body.phone #home .brand-space img{max-height:22dvh;width:auto;max-width:100%}
 
 /* iPhone: ny utmaning direkt efter det som pågår, och rader som får plats */
 body.phone #utmana .ch-main,body.phone #utmana .ch-side{display:contents}
-body.phone #utmana #on-list{order:1}body.phone #utmana #ch-open{order:2}body.phone #utmana #on-friends{order:3}body.phone #utmana .ch-newbox{order:4}
-body.phone #utmana #on-stats,body.phone #utmana #ch-stats,body.phone #utmana #ch-hist{order:5}
+body.phone #utmana #on-list{order:1}body.phone #utmana #ch-open{order:2}body.phone #utmana #on-friends{order:3}body.phone #utmana #on-pair{order:4}body.phone #utmana .ch-newbox{order:5}
+body.phone #utmana .ch-tabs{flex-wrap:wrap}body.phone #utmana .ch-tab{flex:1 1 40%;white-space:nowrap}
+body.phone #utmana #on-stats,body.phone #utmana #ch-stats,body.phone #utmana #ch-hist{order:6}
 body.phone #utmana .ch-cols{align-items:center}
 body.phone #utmana .ch-row button{white-space:nowrap}body.phone #utmana .ch-row-btns button{padding-left:12px;padding-right:12px}
 body.phone #utmana .ch-histrow{grid-template-columns:minmax(0,auto) minmax(0,1fr) auto minmax(0,1fr) 12px;column-gap:8px;font-size:.9rem}
