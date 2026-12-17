@@ -143,3 +143,5 @@ Sedan 2026-12-16 slumpar datorn upp till 64 fördelningar per kort.
 
 ## Verktyg i repot
 `tools/budsim.js` (självspel, `--dds`), `tools/jamfor.js` (två motorversioner i IMP), `tools/luckor.js`, `tools/measure.js`, `tools/measure-bud.js`, `tools/spelteknik.js`.
+
+Beslut 2026-12-18: 4♣/4♦ efter 2NT följer boken (9 hp räcker, +3,35 IMP per giv i tabellen ovan). Öppnarens svar behålls: fråga med 3+ nyckelkort, annars 5 i lågfärgen. G4-8 bjuder 6♣ igen.
