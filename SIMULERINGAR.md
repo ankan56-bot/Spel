@@ -51,6 +51,9 @@ Givar där budet går att använda, DD, ingen i zonen. Jämfört med motorn utan
 Tre varianter av öppnarens svar på 4♣/4♦ testades. Bäst: öppnaren ställer alltid essfrågan.
 Koden ligger på grenen `slamtest`, inte på main. Simuleringsskriptet är inte sparat.
 
+Uppföljning samma kväll (800 givar, 2NT–4♣/4♦, "alltid essfråga"): +4,5 IMP per giv, 772 lillslammar, 643 hem.
+I 13 givar (1,6 %) tvingas paret till slam med två nyckelkort borta, eftersom svaret redan ligger över 5 i lågfärgen; 0 av 13 går hem.
+
 ## Budsystem och gränser
 
 ### Öppningsfärg (12 000 givar, 2026-12-12)
