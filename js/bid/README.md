@@ -198,3 +198,9 @@ Jämförelse mot föregående version: 4000 givar, 66 med olika slutkontrakt, +9
 Rättat: 3M efter 2NT–överföring tolkades som superaccept; återöppningsdubbling med 18+ visar högst dubbelton; överbud och ombud i kompletterad logik har tolkning.
 Prövat men avstängt: att partnern räknar med reservbudens bredare intervall (UNION i bas.js) – ärligare men −27 IMP på 5000 givar.
 Kvarstående avvikelser (val, inte tolkning): ny färg som söker sang utan fyra kort (beslut 2026-12-07), falsk preferens med dubbelton, stark dubblare som passar partnerns svar.
+
+## Balansering (2026-12-17, OSTÖRD v14 kap 9)
+Efter deras öppning på ett i färg och pass–pass: 1NT 12–14, 2NT 19–21, inkliv 8–15 (ettnivån) / 10–15 (tvånivån),
+upplysningsdubbling 10+ (jämn hand 15+ eller obalanserad 16+ utan krav på stöd). Hoppinkliv oförändrat 6–10.
+Därefter gäller vanliga svar och återbud med 3 hp omräknat efter 1NT/dubbelt och 2 hp efter färginkliv (partnern drar av, balanseraren lägger till).
+Jämförelse: 40 000 givar, 905 med olika slutkontrakt, netto +824 IMP (double dummy, ingen i zonen).

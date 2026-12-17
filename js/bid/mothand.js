@@ -190,10 +190,55 @@
       K("MH-IR-MIN", (h, S) => S.cheapest(Y), () => true, { pts: [10, 13], len: len(Y, 5) }, (h, S, c) => `${pretty(c)}: minimalt inkliv – billigaste bud i egen färg.`, (c, S) => c === S.cheapest(Y)),
     ];
   }
+  /* ---------- Balansering (OSTÖRD v14 kap 9: 2–3 hp svagare; 1NT 12–14, 2NT 19–21) ----------
+     Läget: de har öppnat 1 i färg och det har gått pass–pass. */
+  const isBalancing = (tl) => tl.length >= 3 && isSuit(tl[0].call) && lvl(tl[0].call) === 1 && tl[1].call === "Pass" && tl[2].call === "Pass";
+  function mhBalance(oc) {
+    const X = str(oc);
+    const others = (h) => [0, 1, 2, 3].filter((s) => s !== X).every((s) => h.len[s] >= 3);
+    const overcall = (h, S) => {
+      const c = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= 5 && cheapLvl(S, s) <= 2 && h.hp >= (cheapLvl(S, s) === 1 ? 8 : 10));
+      return c.length ? S.cheapest(pickSuit(h, c)) : null;
+    };
+    return [
+      K("MH-BAL-1NT", "1NT", (h) => h.balanced && h.hp >= 12 && h.hp <= 14 && h.stopper(X), { pts: [12, 14], bal: true, stop: X }, `1NT i balanseringsläget: 12–14 hp med håll i ${NAME[X]}.`),
+      K("MH-BAL-2NT", "2NT", (h) => h.balanced && h.hp >= 19 && h.hp <= 21 && h.stopper(X), { pts: [19, 21], bal: true, stop: X }, `2NT i balanseringsläget: 19–21 hp med håll i ${NAME[X]}.`),
+      K("MH-BAL-UD", "Double", (h) => (h.hp >= 10 && h.len[X] <= 3 && others(h) && ![2, 3].some((s) => s !== X && h.len[s] >= 5) && ![0, 1].some((s) => s !== X && h.len[s] >= 6)) || h.hp >= (h.balanced ? 15 : 16),
+        { pts: [10, 37], len: len(X, 0, 4), takeout: true }, "Dubbelt i balanseringsläget: upplysning – 10+ hp och stöd i objudna färger, eller en stark hand."),
+      K("MH-BAL-HOPP", (h, S) => { const c = [3, 2, 1, 0].filter((s) => s !== X && h.len[s] >= 6); if (!c.length) return null; const l = cheapLvl(S, c[0]); return l + 1 <= 3 ? bid(l + 1, c[0]) : null; },
+        (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6) }), (h, S, c) => `${pretty(c)}: hoppinkliv, 6–10 hp och sexkortsfärg.`, (c, S) => isSuit(c) && str(c) !== X && lvl(c) === cheapLvl(S, str(c)) + 1),
+      K("MH-BAL-INKLIV", overcall, (h) => h.hp <= 15, (c) => ({ pts: lvl(c) === 1 ? [8, 15] : [10, 15], len: len(str(c), 5) }),
+        (h, S, c) => `${pretty(c)}: inkliv i balanseringsläget, ${lvl(c) === 1 ? "8–15" : "10–15"} hp och femkortsfärg.`, (c) => isSuit(c) && str(c) !== X && lvl(c) <= 2),
+      K("MH-BAL-PASS", "Pass", () => true, { pts: [0, 11] }, "Pass."),
+    ];
+  }
+  /* Efter balanseringen räknar båda som om den balanserande handen vore starkare: han "lånar" poäng och partnern drar av lika många.
+     Då gäller de vanliga svaren och återbuden. */
+  function borrowed(node, oc, first, me) {
+    const isJump = (o, c) => lvl(c) > (rankOf(1, str(c)) > rankOf(1, str(o)) ? 1 : 2);
+    const d = first.call === "1NT" || first.call === "Double" ? 3 : isSuit(first.call) && !isJump(oc, first.call) ? 2 : 0;
+    if (!d || !node) return node;
+    const mine = first.seat === me, off = mine ? d : -d;
+    const adj = (h) => Object.assign(Object.create(h), { hp: Math.max(h.hp + off, 0), stp: (t, p) => Math.max(h.stp(t, p) + off, 0) });
+    const move = (sh) => (sh && sh.pts ? { ...sh, pts: sh.pts.map((v, i) => (i === 0 && v === 0 ? 0 : i === 1 && v >= 37 ? 37 : Math.max(0, Math.min(37, v - off)))) } : sh);
+    return node.map((k) => ({
+      ...k,
+      call: typeof k.call === "function" ? (h, S) => k.call(adj(h), S) : k.call,
+      when: (h, S) => k.when(adj(h), S),
+      shows: typeof k.shows === "function" ? (c, S) => move(k.shows(c, S)) : move(k.shows),
+      text: (h, S, c) => (typeof k.text === "function" ? k.text(adj(h), S, c) : k.text) + ` (Efter balanseringen ${mine ? "läggs" : "dras"} ${d} hp ${mine ? "till" : "av"}.)`,
+    }));
+  }
   function mothandNode(S) {
+    const tl = S.tl;
+    if (!isBalancing(tl)) return mothandBase(S);
+    if (tl.length === 3) return mhBalance(tl[0].call);
+    return tl[3].call === "Pass" ? mothandBase(S) : borrowed(mothandBase(S), tl[0].call, tl[3], S.me);
+  }
+  function mothandBase(S) {
     const tl = S.tl, n = tl.length, oc = tl[0].call;
     if (n === 1) return mhDirect(oc);
-    if (n === 3 && tl[1].call === "Pass" && tl[2].call === "Pass") return mhDirect(oc);
+    if (n === 3 && tl[1].call === "Pass" && tl[2].call === "Pass") return mhDirect(oc); // svag tvåa och högre: samma krav som direkt
     if (n === 3 && tl[1].call === "Pass" && isBid(tl[2].call) && isSuit(oc) && lvl(oc) === 1 && lvl(tl[2].call) <= 2) return mhAfterResp(oc, tl[2].call);
     const ours = tl.filter((x) => x.we && x.call !== "Pass"), theirsActs = tl.filter((x) => !x.we && x.call !== "Pass");
     // Efter vårt 1NT-inkliv gäller samma system som efter 1NT-öppning (NS), så länge motståndarna inte bjuder igen
