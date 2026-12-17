@@ -186,12 +186,20 @@
       // Sexkorts högfärg förs alltid över (Jonas 2026-12-14): öppnaren har minst två, så fiten finns redan
       K("NT-STAYMAN-54", stay, (h) => h.len[2] >= 4 && h.len[3] >= 4 && Math.max(h.len[2], h.len[3]) === 5 && (h.hp + hi >= 25 || (b === 1 && h.hp >= 7)),
         { pts: [b === 1 ? 7 : 25 - hi, 37], force: "R", art: true }, `${pretty(stay)}: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).`),
+      // Regelboken sida 20 och 23: 1NT–3♥/3♠ = sexkortsfärg utan kortfärg och 15+ stp, slaminvit med kontrollbud
+      K("NT-SLAM3M", (h) => { const m = [3, 2].find((m) => h.len[m] >= 6); return m == null || h.len.some((l) => l <= 1) || h.stp(m, 2) < 15 ? null : bid(3, m); },
+        () => b === 1, (c) => ({ pts: [13, 37], len: len(str(c), 6), force: "R" }),
+        (h, S, c) => `${pretty(c)}: slaminvit – sexkorts ${NAME[str(c)]} utan kortfärg och minst 15 stödpoäng.`, (c) => b === 1 && (c === "3H" || c === "3S")),
       K("NT-OVERFORING", (h) => { const m = h.len[3] >= 5 && h.len[3] >= h.len[2] ? 3 : h.len[2] >= 5 ? 2 : null; return m == null ? null : m === 2 ? trH : trS; }, () => true,
         (c) => ({ len: len(c === trH ? 2 : 3, 5), art: true, force: "R" }),
         (h, S, c) => `${pretty(c)}: överföring – minst femkorts ${c === trH ? "hjärter" : "spader"}.`, (c) => c === trH || c === trS),
       K("NT-STAYMAN", stay, (h) => (h.len[2] >= 4 || h.len[3] >= 4) && h.hp + hi >= 25, { pts: [25 - hi, 37], force: "R", art: true },
         `${pretty(stay)}: Stayman – frågar efter fyrkortshögfärg.`),
       K("NT-7NT", "7NT", (h) => h.hp + lo >= 36 && h.len.every((l) => l >= 2), { pts: [36 - lo, 37], signoff: true }, "7NT: tillsammans minst 36 hp."),
+      // Regelboken sida 24–25: 2NT–4♣/4♦ = sexkorts lågfärg och tillsammans minst 29 hp, slaminvit
+      K("NT-SLAM4m", (h) => { const m = [1, 0].find((m) => h.len[m] >= 6); return m == null || h.len[2] >= 4 || h.len[3] >= 4 || h.hp + lo < 29 ? null : bid(4, m); },
+        () => b === 2, (c) => ({ pts: [29 - lo, 37], len: len(str(c), 6), force: "R" }),
+        (h, S, c) => `${pretty(c)}: slaminvit – minst sexkorts ${NAME[str(c)]}.`, (c) => b === 2 && (c === "4C" || c === "4D")),
       K("NT-6NT", "6NT", (h) => h.hp + lo >= 32 && h.len.every((l) => l >= 2), { pts: [32 - lo, 35 - lo], signoff: true }, "6NT: tillsammans minst 32 hp."),
       K("NT-4NT-KVANT", "4NT", (h) => (b === 1 && h.hp === 16) || (b === 2 && h.hp === 11), { pts: b === 1 ? [16, 16] : [11, 11], quant: true },
         "4NT: kvantitativ invit till 6NT."),
@@ -223,7 +231,36 @@
       K("NT-3LAG-3NT", "3NT", (h) => h.hp >= 16 || (h.hp >= 15 && h.top3(m) >= 1), { signoff: true }, `3NT: accepterar inviten – färgen bör löpa i sang.`),
       K("NT-3LAG-PASS", "Pass", () => true, { pts: [15, 15] }, "Pass: minimum – spelar i lågfärgen."),
     ];
-    return { R, ANS, COMPL, LAG3, stay, trH, trS };
+    // Öppnarens svar på 1NT–3♥/3♠. Kontroll = ess/renons eller kung/singelton; en överhoppad färg förnekar kontroll.
+    const SLAM3_O = (M) => {
+      const ctrl = (h, s) => h.has(s, "A") || h.has(s, "K") || h.len[s] <= 1;
+      const cue = (s) => bid(s > M ? 3 : 4, s);
+      const next = (h) => (M === 2 ? [3, 0, 1] : [0, 1, 2]).find((s) => ctrl(h, s));
+      return [
+        K("NT-SLAM3M-3NT", "3NT", (h) => (M === 3 ? h.top3(M) >= 2 : h.len[M] === 2 && h.top3(M) === 0), { pts: [15, 17] },
+          M === 3 ? "3NT: två av de tre högsta honnörerna i spader." : "3NT: två hackor i hjärter."),
+        K("NT-SLAM3M-KONTROLL", (h) => { const s = h.hp >= 16 ? next(h) : undefined; return s == null ? null : cue(s); }, () => true,
+          (c) => ({ pts: [16, 17], art: true, force: "R", ctrl: str(c) }), (h, S, c) => `${pretty(c)}: kontrollbud i ${NAME[str(c)]} – inte minimum.`,
+          (c) => isBid(c) && str(c) < 4 && str(c) !== M && c === cue(str(c))),
+        K("NT-SLAM3M-MIN", bid(4, M), () => true, { pts: [15, 15] }, `4${S_(M)}: minimum.`),
+      ];
+    };
+    // Svararen efter öppnarens svar: essfråga med slamvärden och ingen färg med två snabba förlorare, annars utgång
+    const SLAM3_R = (M, ans) => {
+      const low = ans === bid(4, M) ? 15 : ans === "3NT" ? 15 : 16;
+      const s = str(ans), order = M === 2 ? [3, 0, 1] : [0, 1, 2];
+      const denied = s === 4 || s === M ? [] : order.slice(0, order.indexOf(s));
+      return [
+        K("NT-SLAM3M-ASS", "4NT", (h) => h.stp(M, 2) + low >= (M === 3 ? 29 : 32) && h.hp + low >= 28 && denied.every((t) => h.has(t, "A") || h.has(t, "K") || h.len[t] <= 1),
+          { ask: true, trump: M }, "4NT: essfråga – sexkortsfärg och slamvärden."),
+        K("NT-SLAM3M-SLUT", ans === bid(4, M) ? "Pass" : bid(4, M), () => true, { signoff: true }, "Slutbud: ingen slam."),
+      ];
+    };
+    // Öppnarens svar på 2NT–4♣/4♦ (boken anger bara "slaminvit (SLAM)"): alltid essfråga – simulering 2026-12-17 gav mest IMP så
+    const SLAM4_O = (m) => [
+      K("NT-SLAM4m-ASS", "4NT", () => true, { ask: true, trump: m }, `4NT: essfråga med ${NAME[m]} som trumf.`),
+    ];
+    return { R, ANS, COMPL, LAG3, SLAM3_O, SLAM3_R, SLAM4_O, stay, trH, trS };
   }
 
   /* =====================================================================
@@ -339,6 +376,12 @@
       if (m === 2 && rel[1] === sys.stay) return sys.ANS;
       if (m === 2 && (rel[1] === sys.trH || rel[1] === sys.trS)) return sys.COMPL(rel[1] === sys.trH ? 2 : 3);
       if (m === 2 && b === 1 && (rel[1] === "3C" || rel[1] === "3D")) return sys.LAG3(str(rel[1]));
+      if (b === 1 && (rel[1] === "3H" || rel[1] === "3S")) {
+        const M = str(rel[1]);
+        if (m === 2) return sys.SLAM3_O(M);
+        if (m === 3) return sys.SLAM3_R(M, rel[2]);
+      }
+      if (m === 2 && b === 2 && (rel[1] === "4C" || rel[1] === "4D")) return sys.SLAM4_O(str(rel[1]));
       if (m === 2 && rel[1] === "4NT" && S.side.quant) return QUANT(b);
       if (m === 3 && rel[1] === sys.stay) return STAY_R(b, lo, hi, str(rel[2]));
       if (m === 4 && rel[1] === sys.stay) return STAY_O(b, lo, hi, str(rel[2]), rel[3]);
