@@ -609,7 +609,6 @@
       const over = decl - Engine.needed(st);
       msg = (over >= 0 ? "Kontraktet går hem" + (over ? " med " + over + " överstick" : "") : "Kontraktet går " + -over + " bet") + " (" + decl + " stick).";
     } else if (ended) msg = "Given avslutad i förtid.";
-    else if (st.pending) msg = seatName[Engine.SEATS[winner]] + " tar sticket. Tryck för att gå vidare.";
     // Ingen text om vems tur det är – den gula ramen visar det.
     $("#play-msg").textContent = st.done || ended ? "" : msg;
     if (st.done) setCenter(headHtml(st.level, st.trump, st.dbl, st.declarer), playedOutcome(decl - Engine.needed(st)));
