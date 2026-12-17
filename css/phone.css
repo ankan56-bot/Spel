@@ -200,3 +200,6 @@ body.phone:not(.in-game){position:relative;min-height:100dvh}
 body.phone:not(.in-game) .build{position:absolute;bottom:2px}
 body.phone #utmana .ch-side #on-friends{order:-1}
 body.phone #game:not(.analysis) .dummy.show-hand .suitrow:has(>.rchip:nth-child(9)) .rchip{font-size:.74rem}
+
+/* ‹ gör samma sak som Startsidan, så den behövs inte i menyn */
+body.phone #game .game-toolbar.menu-open>button#change-room:not(#ph-back):not(#ph-more){display:none}

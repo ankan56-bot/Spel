@@ -70,7 +70,7 @@
   }
 
   /* Analysen i flikar: händerna syns alltid, under dem Bud, Spel eller Dubbeldummy. */
-  const TABS = [["bud", "Bud", []], ["spel", "Spel", ["#lead-box", "#moments-box", "#play-result", "#story-box"]], ["dd", "Dubbeldummy", ["#dds-box"]]];
+  const TABS = [["bud", "Bud", []], ["spel", "Spel", ["#lead-box", "#moments-box", "#play-result", "#story-box"]], ["dd", "Bästa kontrakt", ["#dds-box"]]];
   const tabs = document.createElement("div");
   tabs.className = "an-tabs";
   const pick = (id) => { side.dataset.an = id; [...tabs.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.an === id))); };
