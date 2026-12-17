@@ -63,6 +63,19 @@ Samma 1 200 givar (seed 11), olika regler för svaren efter 4♣/4♦:
 | Som ovan, och svararen höjer 5 till 6 med 2+ nyckelkort | +4,42 | 1 140, 84 % | 0 |
 | Som ovan, men höjer med 3+ | +3,65 | 982, 85 % | 0 |
 
+Sista variant: öppnaren frågar alltid, 1 200 givar seed 11 (+4,31 IMP per giv; en tredje variant med fråga vid 3+ nyckelkort eller 7 kontrollpoäng gav +3,99).
+
+Krav på svararens styrka för 4♣/4♦ (samma 1 200 givar, jämfört med motorn utan budet; urvalet har minst 9 hp):
+
+| Krav | IMP per giv | Lillslammar, hem |
+|---|---|---|
+| 9 hp eller mer | +3,35 | 946, 85 % |
+| 10 hp, eller 9 hp med två toppar i färgen (infört) | +2,66 | 744, 88 % |
+| Bara 10 hp | +2,20 | 632, 90 % |
+
+Skärpt krav ger lägre IMP i DD men fler slammar som går hem. G4-8 (9 hp, en topp) bjuder därför 3NT igen.
+DD ser alla kort och gynnar slam; urvalet är givar där budet går att använda, så vinsten per giv gäller inte alla givar.
+
 ## Budsystem och gränser
 
 ### Öppningsfärg (12 000 givar, 2026-12-12)
