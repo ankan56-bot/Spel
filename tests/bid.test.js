@@ -25,6 +25,14 @@ assert.ok(C.legal(["1H"], "N", "1S")); assert.ok(!C.legal(["1H"], "N", "1D"));
 assert.deepStrictEqual(C.contract(["1H", "Pass", "2H", "Pass", "Pass", "Pass"], "N"), { call: "2H", level: 2, strain: 2, declarer: "N", dbl: "" });
 const n = C.narrow(C.unknown(), { pts: [6, 10] }); assert.deepStrictEqual(C.narrow(n, { pts: [8, 37] }).pts, [8, 10], "monoton inskränkning");
 
+// Balansering (1X–pass–pass): 1NT 12–14, 2NT 19–21, lättare inkliv och dubbling; partnern drar av
+expect("KJ4 A83 Q976 K95", ["1H", "Pass", "Pass"], "1NT", "balansering: 1NT 12–14");
+expect("KJ4 A83 Q976 K95", ["1H"], "Double", "direkt läge: samma hand dubblar");
+expect("AQ4 AQ3 KQ76 K95", ["1H", "Pass", "Pass"], "2NT", "balansering: 2NT 19–21");
+expect("KQJ95 83 Q76 954", ["1H", "Pass", "Pass"], "1S", "balansering: inkliv med 8 hp");
+expect("KQJ95 83 Q76 954", ["1H"], "Pass", "direkt läge: 8 hp passar");
+expect("KJ94 83 QJ62 K54", ["1H", "Pass", "Pass"], "Double", "balansering: upplysning med 10 hp");
+
 // Öppningar
 expect("AK52 KQ3 Q74 J52", [], "1NT", "1NT 15–17 balanserad");
 expect("AKJ52 KQ3 Q74 52", [], "1NT", "1NT även med femkortshögfärg");
