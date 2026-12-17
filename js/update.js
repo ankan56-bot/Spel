@@ -20,7 +20,7 @@
     const u = new URL(location.href);
     u.searchParams.delete("bjud");
     u.searchParams.set("uppdatering", latest.replace(/^v/, "")); // ny adress, så att den sparade sidan inte används
-    if (typeof s !== "undefined" && s.invite) u.searchParams.set("bjud", s.invite); // tillbaka till samma bord
+    if (typeof s !== "undefined" && s.invite) u.searchParams.set("bjud", "1"); // tillbaka till Spela tillsammans (inga namn i adressen)
     try { sessionStorage.setItem("spel-uppdaterad", latest + "|" + Date.now()); } catch (e) {}
     location.replace(u.toString());
   }
