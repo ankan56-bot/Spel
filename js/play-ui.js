@@ -462,7 +462,7 @@
     $("#trick-area").classList.add("hidden");
     $("#play-msg").textContent = "";
     // efter "Avsluta handen" utan spel: möjlighet att ändå spela given (knapp i verktygsraden)
-    { const rb = $("#replay-hand"); if (rb) { rb.textContent = s.pl ? "Spela om given" : "Spela given"; rb.classList.toggle("hidden", !(s.pl || Engine.finalContract(s.bids))); } }
+    { const rb = $("#replay-hand"); if (rb) { rb.textContent = s.pl ? "Spela om" : "Spela given"; rb.classList.toggle("hidden", !(s.pl || Engine.finalContract(s.bids))); } }
     // poäng och fördelning för alla fyra i namnskyltarna
     ["N", "E", "S", "W"].forEach((seat, i) => {
       const plate = document.querySelector(".dummy." + P(i) + " strong");
@@ -603,7 +603,7 @@
 
     let msg = "";
     const ended = !!pl.ended && !st.done;
-    const rb = $("#replay-hand"); if (rb) { rb.textContent = "Spela om given"; rb.classList.toggle("hidden", !(st.done || ended)); }
+    const rb = $("#replay-hand"); if (rb) { rb.textContent = "Spela om"; rb.classList.toggle("hidden", !(st.done || ended)); }
     const endBtn = $("#end-deal"); if (endBtn) endBtn.classList.toggle("hidden", st.done || ended);
     if (st.done) {
       const over = decl - Engine.needed(st);

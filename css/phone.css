@@ -99,3 +99,107 @@ body.phone #game:not(.analysis) .dummy.show-hand .side-hand{min-height:195px;jus
 /* kort på väg till bordet ligger överst */
 body.phone #trick-grid .tc.flying{z-index:60}
 body.phone #trick-grid .trick-card{will-change:transform}
+
+/* ---- Öst/Västs träkarl: korten ligger omlott, högsta kortet närmast bordskanten ---- */
+body.phone #game.play-mode:not(.analysis) .center-board.wide-sides:not(.reveal) .center-stack{grid-column:1/-1;grid-row:2;width:100%}
+body.phone #game.play-mode:not(.analysis) .center-board.wide-sides:not(.reveal) .dummy.show-hand{width:auto;min-width:0}
+body.phone #game:not(.analysis) .dummy.show-hand .suitrow{gap:0}
+body.phone #game:not(.analysis) .dummy.show-hand .sgl{width:18px;height:18px;line-height:18px;border-radius:50%;background:#f4efdc;font-size:.95rem;align-self:center;margin-right:2px}
+body.phone #game:not(.analysis) .dummy.show-hand .rchip{position:relative;flex:0 0 32px;width:32px;height:46px;margin:0 0 0 var(--ov,-13px);display:flex;justify-content:flex-start;align-items:flex-start;padding:5px 0 0 4px;font-size:.95rem;border:1px solid rgba(0,0,0,.25);box-shadow:-2px 0 4px rgba(0,0,0,.35)}
+body.phone #game:not(.analysis) .dummy.show-hand .sgl+.rchip{margin-left:0}
+/* långa färger läggs tätare, så att sticket får ligga kvar */
+body.phone #game:not(.analysis) .dummy.show-hand .suitrow:has(>.rchip:nth-child(6)){--ov:-16px}
+body.phone #game:not(.analysis) .dummy.show-hand .suitrow:has(>.rchip:nth-child(7)){--ov:-19px}
+body.phone #game:not(.analysis) .dummy.show-hand .suitrow:has(>.rchip:nth-child(8)){--ov:-20px}
+body.phone #game:not(.analysis) .dummy.show-hand .suitrow:has(>.rchip:nth-child(9)){--ov:-20px}
+body.phone #game:not(.analysis) .dummy.show-hand .suitrow:has(>.rchip:nth-child(6)) .rchip{letter-spacing:-.14em;padding-left:2px}
+body.phone #game:not(.analysis) .dummy.show-hand .suitrow:has(>.rchip:nth-child(7)) .rchip{font-size:.82rem}
+/* Öst spegelvänt: raden byggs högsta först, så den vänds. Det högra kortet ligger överst. */
+body.phone #game:not(.analysis) .dummy.east.show-hand .suitrow{flex-direction:row-reverse;justify-content:flex-start;isolation:isolate}
+body.phone #game:not(.analysis) .dummy.east.show-hand .sgl{order:1}
+body.phone #game:not(.analysis) .dummy.east.show-hand .sgl+.rchip{margin-left:var(--ov,-13px)}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:last-child{margin-left:0}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip{z-index:1}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(2){z-index:14}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(3){z-index:13}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(4){z-index:12}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(5){z-index:11}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(6){z-index:10}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(7){z-index:9}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(8){z-index:8}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(9){z-index:7}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(10){z-index:6}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(11){z-index:5}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(12){z-index:4}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(13){z-index:3}
+body.phone #game:not(.analysis) .dummy.east.show-hand .rchip:nth-child(14){z-index:2}
+
+/* ---- Spelföraren och partnern: solfjäder under spelet ---- */
+body.phone #game.play-mode:not(.analysis) .dummy:is(.west,.east):not(.show-hand) .backs{display:block;--cw:30px}
+body.phone #game.play-mode:not(.analysis) .dummy.north #north-hand:has(.backs){display:block;--w:56px;min-height:0;height:auto}
+
+/* ---- Budgivningen: historiken överst, betydelseknappen uppe till höger på bordet ---- */
+body.phone #game:not(.analysis):not(.play-mode) .center-stack{justify-content:flex-start}
+body.phone #game:not(.analysis):not(.play-mode) .center-stack #history-box{justify-content:flex-start;padding-top:14px}
+body.phone .table-area .peek-toggle{position:absolute;top:8px;right:8px;bottom:auto;z-index:12;padding:6px 10px;font-size:.76rem}
+
+/* ---- Menyn ligger ovanpå bordet ---- */
+body.phone #game .game-toolbar{position:relative;z-index:50}
+body.phone #game .game-toolbar.menu-open{background:#06251e;align-content:flex-start;box-shadow:0 14px 24px rgba(0,0,0,.45)}
+body.phone .game-toolbar.menu-open::after{content:"";order:1;flex-basis:100%;height:0}
+body.phone #game .game-toolbar.menu-open>button:not(#ph-back):not(#ph-more):not(#fullscreen){order:2}
+body.phone #game .game-toolbar.menu-open .tb-right button{order:3}
+
+/* ---- Analysen: flikar och knapparna fast längst ner ---- */
+.an-tabs{display:none}
+body.phone #game.analysis .side{display:flex;flex-direction:column;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+body.phone #game.analysis .an-tabs{display:flex;gap:6px;order:-1;width:100%}
+body.phone #game.analysis .an-tabs button{flex:1;min-height:40px;padding:0;border-radius:999px;border:1px solid rgba(217,188,98,.5);background:none;font-weight:700;font-size:.9rem}
+body.phone #game.analysis .an-tabs button[aria-pressed="true"]{background:#d9bc62;color:#10261d}
+body.phone #game.analysis .an-tabs button.hidden{display:none}
+body.phone #game.analysis .side:not([data-an="bud"]) :is(#history-box,#history-correct-box,#explanation-box){display:none}
+body.phone #game.analysis .side:not([data-an="spel"]) :is(#lead-box,#moments-box,#play-result,#story-box){display:none}
+body.phone #game.analysis .side:not([data-an="dd"]) #dds-box{display:none}
+body.phone #game.analysis .game-toolbar{z-index:auto}
+body.phone #game.analysis .game-toolbar .tb-right{display:flex;position:fixed;left:0;right:0;bottom:0;width:auto;z-index:45;gap:6px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#06251e;border-top:1px solid rgba(217,188,98,.35)}
+body.phone #game.analysis .game-toolbar .tb-right button{flex:1;min-height:44px;padding:0 6px;font-size:.85rem;white-space:nowrap}
+
+/* ---- Utmana i tre flikar ---- */
+.ut-tabs,.ut-local{display:none}
+body.phone #utmana .ut-tabs{display:flex;gap:6px;margin:0 0 10px}
+body.phone #utmana .ut-tabs button{flex:1;min-height:42px;padding:0;border-radius:999px;border:1px solid rgba(217,188,98,.5);background:none;font-weight:700;font-size:.9rem}
+body.phone #utmana .ut-tabs button[aria-pressed="true"]{background:#d9bc62;color:#10261d}
+body.phone #utmana:not([data-ut="open"]) :is(#on-list,#ch-open){display:none}
+body.phone #utmana:not([data-ut="new"]) :is(#on-friends,.ch-newbox,.ut-local){display:none}
+body.phone #utmana:not([data-ut="stats"]) #on-stats{display:none}
+body.phone #utmana #ch-open:empty,body.phone #utmana #on-list:empty{display:none}
+body.phone #utmana .ut-local{display:block;margin:4px auto 14px;background:none;border:0;text-decoration:underline;min-height:40px}
+body.phone #utmana[data-ut="new"]:not(.ut-showlocal) .ch-newbox{display:none}
+
+/* ---- Start utloggad: inloggningen ska synas utan att skrolla ---- */
+body.phone #home:has(.acc-form) .brand-space{min-height:0;height:auto;padding:4px 0;margin:0}
+body.phone #home:has(.acc-form) .brand-space img{width:190px;height:auto}
+body.phone #home:has(.acc-form) .home-btn{padding:8px 16px}
+body.phone #home:has(.acc-form) .home-btn .hb-ic{height:50px;width:42px;font-size:1.6rem}
+body.phone #home:has(.acc-form) .home-main{gap:8px}
+body.phone #home .acc-form{padding:10px 16px}
+body.phone #home .acc-form h2{display:none}
+body.phone #home .acc-form input{min-height:40px}
+body.phone #home .acc-form .field{margin:0 0 4px}
+
+/* ---- Teman: en rad per grupp ---- */
+body.phone #themes .grp:not(.open) .grp-head{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+body.phone #themes .grp:not(.open) .grp-head .gn{flex:1;min-width:0;font-size:1rem}
+body.phone #themes .grp:not(.open) .grp-head .gm{display:none}
+body.phone #themes .grp:not(.open) .grp-head :is(.gsel,.gall,.gar){flex:none;margin:0}
+
+/* ---- Samma rubriker och Tillbaka-knappar överallt, versionsnumret längst ner ---- */
+body.phone :is(#themes,#players,#utmana,#ch-result,#home-room,#tavling) .page-title{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:800;font-size:1.7rem;color:#f4efdc}
+body.phone :is(#themes,#players,#utmana,#ch-result,#home-room,#tavling) .th-back{min-height:42px;padding:0 14px;border:1px solid rgba(217,188,98,.5);background:none;border-radius:999px;font-weight:600}
+body.phone:not(.in-game){position:relative;min-height:100dvh}
+body.phone:not(.in-game) .build{position:absolute;bottom:2px}
+body.phone #utmana .ch-side #on-friends{order:-1}
+body.phone #game:not(.analysis) .dummy.show-hand .suitrow:has(>.rchip:nth-child(9)) .rchip{font-size:.74rem}
+
+/* ‹ gör samma sak som Startsidan, så den behövs inte i menyn */
+body.phone #game .game-toolbar.menu-open>button#change-room:not(#ph-back):not(#ph-more){display:none}

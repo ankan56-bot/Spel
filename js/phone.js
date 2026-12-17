@@ -10,8 +10,15 @@
   const back = make("ph-back", "‹", "Tillbaka"), more = make("ph-more", "⋯", "Meny"), bids = make("ph-bids", "Visa budgivningen", "Visa budgivningen");
   bar.prepend(back); bar.append(more, bids);
 
-  const close = () => bar.classList.remove("menu-open");
-  more.onclick = () => bar.classList.toggle("menu-open");
+  /* Menyn läggs ovanpå bordet: det raden växer med dras av igen under den. */
+  const setMenu = (open) => {
+    if (open === bar.classList.contains("menu-open")) return;
+    const before = bar.offsetHeight;
+    bar.classList.toggle("menu-open", open);
+    bar.style.marginBottom = open ? before - bar.offsetHeight + "px" : "";
+  };
+  const close = () => setMenu(false);
+  more.onclick = () => setMenu(!bar.classList.contains("menu-open"));
   back.onclick = () => { close(); (document.body.classList.contains("challenge") ? $("#ch-pause") : $("#change-room")).click(); };
   bids.onclick = () => { close(); game.classList.toggle("ph-showbids"); update(); };
   bar.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b !== more) close(); });
@@ -54,9 +61,69 @@
     if (onTable && box.parentNode !== stack) stack.insertBefore(box, stack.querySelector(".bid-panel"));
     else if (!onTable && !side.contains(box)) side.prepend(box);
   }
+  /* "Visa budens betydelse" ligger uppe till höger på bordet i stället för längst ner över korten. */
+  const peek = $("#peek-toggle"), table = $(".table-area");
+  function placePeek() {
+    if (!peek) return;
+    if (narrow.matches && peek.parentNode !== table) table.append(peek);
+    else if (!narrow.matches && peek.parentNode !== game) game.append(peek);
+  }
+
+  /* Analysen i flikar: händerna syns alltid, under dem Bud, Spel eller Dubbeldummy. */
+  const TABS = [["bud", "Bud", []], ["spel", "Spel", ["#lead-box", "#moments-box", "#play-result", "#story-box"]], ["dd", "Bästa kontrakt", ["#dds-box"]]];
+  const tabs = document.createElement("div");
+  tabs.className = "an-tabs";
+  const pick = (id) => { side.dataset.an = id; [...tabs.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.an === id))); };
+  TABS.forEach(([id, text]) => { const b = make("an-tab-" + id, text, text); b.dataset.an = id; b.onclick = () => { pick(id); scrollTo(0, 0); }; tabs.append(b); });
+  side.append(tabs);
+  pick("bud");
+  function syncTabs() {
+    if (!game.classList.contains("analysis")) return pick("bud");
+    TABS.forEach(([id, , boxes], i) => {
+      if (!boxes.length) return;
+      const empty = boxes.every((q) => { const x = $(q); return !x || x.classList.contains("hidden"); });
+      tabs.children[i].classList.toggle("hidden", empty);
+      if (empty && side.dataset.an === id) pick("bud");
+    });
+  }
+  new MutationObserver(syncTabs).observe(side, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(syncTabs).observe(game, { attributes: true, attributeFilter: ["class"] });
+
+  /* Utmana i tre flikar: Pågående, Ny utmaning, Ställning. */
+  const hub = $("#utmana");
+  if (hub) {
+    const bar2 = document.createElement("div");
+    bar2.className = "ut-tabs";
+    let chosen = false;
+    const show = (id) => { hub.dataset.ut = id; [...bar2.children].forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ut === id))); };
+    [["open", "Pågående"], ["new", "Ny utmaning"], ["stats", "Ställning"]].forEach(([id, text]) => {
+      const b = make("ut-tab-" + id, text, text); b.dataset.ut = id; b.onclick = () => { chosen = true; show(id); }; bar2.append(b);
+    });
+    const local = make("ut-local", "Spela mot någon på samma telefon", "Spela mot någon på samma telefon");
+    local.className = "ut-local";
+    local.onclick = () => hub.classList.toggle("ut-showlocal");
+    const cols = hub.querySelector(".ch-cols");
+    cols.before(bar2);
+    $("#ch-open").closest(".ch-cols").querySelector(".ch-side").append(local, $(".ch-newbox"));
+    show("new");
+    /* Tills man själv väljer: visa Pågående när det finns något där. Texterna säger telefon i stället för iPad. */
+    const tidy = () => {
+      if (!chosen) show(hub.querySelector("#on-list .ch-row, #ch-open .ch-row") ? "open" : "new");
+      const note = $("#on-note");
+      if (note && note.parentNode !== hub) bar2.before(note);
+      if (!narrow.matches) return;
+      const walk = document.createTreeWalker(hub, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) if (/iPad/.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/iPaden/g, "telefonen").replace(/iPad/g, "telefon");
+    };
+    new MutationObserver(tidy).observe(hub, { childList: true, subtree: true, characterData: true });
+    new MutationObserver(() => { if (hub.classList.contains("hidden")) chosen = false; }).observe(hub, { attributes: true, attributeFilter: ["class"] });
+    tidy();
+  }
+
   function update() {
     document.body.classList.toggle("phone", narrow.matches);
     place();
+    placePeek();
     bids.textContent = game.classList.contains("ph-showbids") ? "Dölj budgivningen" : "Visa budgivningen";
     bids.classList.toggle("hidden", !game.classList.contains("play-mode"));
     if (!narrow.matches) { hands.forEach(clearFit); return close(); }
