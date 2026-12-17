@@ -12,7 +12,8 @@
      Kungfrågan (5NT) när alla nyckelkort finns och styrkan räcker för storslam (36+). Trumfdamen frågas aldrig.
      Med trumf visar partnern och frågaren turvis sina sidokungar i stigande ordning med 6 i kungens färg;
      6 i trumf = ingen mer kung att visa.
-     Den som kan räkna in alla tre bjuder 7. Klövertrumf har inget utrymme: frågaren bjuder 7♣ med alla tre själv, annars 6♣.
+     Den som kan räkna in alla tre bjuder 7. Även med klövertrumf frågas med 5NT (beslut 2026-12-17): partnern svarar
+     7♣ med alla tre sidokungarna, annars 6♣. Direkt 6♣ betyder att ett nyckelkort saknas.
      Utan trumf svarar partnern antal kungar: 6♣ 0/4, 6♦ 1, 6♥ 2, 6♠ 3.
      ===================================================================== */
   function answerAsk(h, S) {
@@ -56,7 +57,6 @@
       if (isT && !fixed) return out(bid(7, strain), `${pretty(bid(7, strain))}: alla nyckelkort och minst 36 poäng.`); // trumfen bara underförstådd: ingen kungfråga
       const suits = sideSuits(strain), own4 = suits.filter((s) => h.has(s, "K")).length;
       if (own4 === suits.length) return out(bid(7, strain), `${pretty(bid(7, strain))}: alla ${isT ? "nyckelkort och sidokungar" : "ess och kungar"}, minst 36 poäng.`);
-      if (strain === 0) return out("6C", "6♣: alla nyckelkort, men en sidokung saknas på egen hand.");
       return { call: "5NT", id: "SLAM-KUNGFRAGA", text: `5NT: kungfråga – alla ${isT ? "nyckelkort" : "ess"} finns.`, shows: { kingAsk: true, art: true } };
     }
     return out(bid(6, strain), `${pretty(bid(6, strain))}: ${missing ? "ett ess saknas" : "alla ess finns"} och minst 32 poäng – lillslam.`);
