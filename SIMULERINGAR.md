@@ -38,6 +38,19 @@ Inget är ändrat i motorn.
 Beslut: datorn svarar på kungfrågan men ställer den inte.
 På 28 genererade givar (G19, G35) kostade frågan 210 IMP; alla 28 ger 13 stick.
 
+### 2NT–4♣/4♦ och 1NT–3♥/3♠ som slaminvit (2026-12-17)
+Givar där budet går att använda, DD, ingen i zonen. Jämfört med motorn utan budet.
+
+| | 2NT–4♣/4♦ | 1NT–3♥/3♠ |
+|---|---|---|
+| IMP per giv | +4,3 | −0,01 |
+| Antal givar | 1 200 | 2 000 |
+| Lillslammar med nytt bud | 1 157, 82 % hem | 1 285, 71 % hem |
+| Lillslammar utan | 191, 96 % hem | 1 225, 73 % hem |
+
+Tre varianter av öppnarens svar på 4♣/4♦ testades. Bäst: öppnaren ställer alltid essfrågan.
+Koden ligger på grenen `slamtest`, inte på main. Simuleringsskriptet är inte sparat.
+
 ## Budsystem och gränser
 
 ### Öppningsfärg (12 000 givar, 2026-12-12)
@@ -78,6 +91,7 @@ Unionstolkning av reservbud: −27 IMP på 5 000 givar, avstängd.
 ## Luckor och konkurrensbudgivning
 | Mätning | Resultat |
 |---|---|
+| Balansering efter 1 i färg–pass–pass, 40 000 givar mot motorn utan (2026-12-17) | 905 olika kontrakt, +824 IMP (DD, ingen i zonen). Infört |
 | PR #75: 4 000 givar mot main (2026-12-11) | 66 olika kontrakt, +99 IMP |
 | PR #76: 6 000 givar mot main (2026-12-11) | 41 olika kontrakt, +78 IMP |
 | Hur ofta luckor uppstår, 3 000 givar (2026-12-08) | tvåfärgshand över 1NT ca 2,4 %, över starkt 2♣ 0,5 %, direkt 3,7 % |
