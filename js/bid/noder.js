@@ -192,6 +192,10 @@
       K("NT-STAYMAN", stay, (h) => (h.len[2] >= 4 || h.len[3] >= 4) && h.hp + hi >= 25, { pts: [25 - hi, 37], force: "R", art: true },
         `${pretty(stay)}: Stayman – frågar efter fyrkortshögfärg.`),
       K("NT-7NT", "7NT", (h) => h.hp + lo >= 36 && h.len.every((l) => l >= 2), { pts: [36 - lo, 37], signoff: true }, "7NT: tillsammans minst 36 hp."),
+      // Regelboken sida 24–25: 2NT–4♣/4♦ = sexkorts lågfärg och tillsammans minst 29 hp, slaminvit
+      K("NT-SLAM4m", (h) => { const m = [1, 0].find((m) => h.len[m] >= 6); return m == null || h.len[2] >= 4 || h.len[3] >= 4 || h.hp + lo < 29 ? null : bid(4, m); },
+        () => b === 2, (c) => ({ pts: [29 - lo, 37], len: len(str(c), 6), force: "R" }),
+        (h, S, c) => `${pretty(c)}: slaminvit – minst sexkorts ${NAME[str(c)]}.`, (c) => b === 2 && (c === "4C" || c === "4D")),
       K("NT-6NT", "6NT", (h) => h.hp + lo >= 32 && h.len.every((l) => l >= 2), { pts: [32 - lo, 35 - lo], signoff: true }, "6NT: tillsammans minst 32 hp."),
       K("NT-4NT-KVANT", "4NT", (h) => (b === 1 && h.hp === 16) || (b === 2 && h.hp === 11), { pts: b === 1 ? [16, 16] : [11, 11], quant: true },
         "4NT: kvantitativ invit till 6NT."),
@@ -223,7 +227,14 @@
       K("NT-3LAG-3NT", "3NT", (h) => h.hp >= 16 || (h.hp >= 15 && h.top3(m) >= 1), { signoff: true }, `3NT: accepterar inviten – färgen bör löpa i sang.`),
       K("NT-3LAG-PASS", "Pass", () => true, { pts: [15, 15] }, "Pass: minimum – spelar i lågfärgen."),
     ];
-    return { R, ANS, COMPL, LAG3, stay, trH, trS };
+    // Öppnarens svar på 2NT–4♣/4♦ (boken anger bara "slaminvit (SLAM)"). Essfråga bara med minst tre nyckelkort: svaret kan
+    // hamna över 5 i lågfärgen, och med tre egna nyckelkort går det ändå alltid att stanna när två saknas (simulering 2026-12-17).
+    const SLAM4_O = (m) => [
+      K("NT-SLAM4m-ASS", "4NT", (h) => h.keycards(m) >= 3, { ask: true, trump: m }, `4NT: essfråga med ${NAME[m]} som trumf.`),
+      K("NT-SLAM4m-NEJ", bid(5, m), () => true, { signoff: true }, `5${S_(m)}: färre än tre nyckelkort – utgång.`),
+    ];
+    const SLAM4_R = [K("NT-SLAM4m-PASS", "Pass", () => true, {}, "Pass: öppnaren har sagt nej till slam.")];
+    return { R, ANS, COMPL, LAG3, SLAM4_O, SLAM4_R, stay, trH, trS };
   }
 
   /* =====================================================================
@@ -339,6 +350,10 @@
       if (m === 2 && rel[1] === sys.stay) return sys.ANS;
       if (m === 2 && (rel[1] === sys.trH || rel[1] === sys.trS)) return sys.COMPL(rel[1] === sys.trH ? 2 : 3);
       if (m === 2 && b === 1 && (rel[1] === "3C" || rel[1] === "3D")) return sys.LAG3(str(rel[1]));
+      if (b === 2 && (rel[1] === "4C" || rel[1] === "4D")) {
+        if (m === 2) return sys.SLAM4_O(str(rel[1]));
+        if (m === 3 && rel[2] === bid(5, str(rel[1]))) return sys.SLAM4_R;
+      }
       if (m === 2 && rel[1] === "4NT" && S.side.quant) return QUANT(b);
       if (m === 3 && rel[1] === sys.stay) return STAY_R(b, lo, hi, str(rel[2]));
       if (m === 4 && rel[1] === sys.stay) return STAY_O(b, lo, hi, str(rel[2]), rel[3]);

@@ -204,3 +204,7 @@ Efter deras öppning på ett i färg och pass–pass: 1NT 12–14, 2NT 19–21, 
 upplysningsdubbling 10+ (jämn hand 15+ eller obalanserad 16+ utan krav på stöd). Hoppinkliv oförändrat 6–10.
 Därefter gäller vanliga svar och återbud med 3 hp omräknat efter 1NT/dubbelt och 2 hp efter färginkliv (partnern drar av, balanseraren lägger till).
 Jämförelse: 40 000 givar, 905 med olika slutkontrakt, netto +824 IMP (double dummy, ingen i zonen).
+
+## 2NT–4♣/4♦ slaminvit (2026-12-17)
+Sexkorts lågfärg, ingen fyrkorts högfärg och minst 29 hp tillsammans (boken sida 24–25). Boken anger inte öppnarens svar:
+essfråga 4NT med minst tre nyckelkort, annars 5 i lågfärgen. Utan spärren kunde paret tvingas till slam med två nyckelkort borta.

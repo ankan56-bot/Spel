@@ -173,3 +173,14 @@ console.log("bid.test.js: beslut 2026-12-07 ok");
   A.strictEqual(dec("A2 AQ3 KQ3 AKJ643", ["1C", "Pass", "1S", "Pass", "2C", "Pass", "2H", "Pass"], "N"), "2NT", "håll i fjärde färgen men slam möjlig: 2NT");
   console.log("bid.test.js: sang före lågfärg ok");
 }
+
+// Beslut 2026-12-17: 2NT–4♣/4♦ som slaminvit; öppnaren frågar bara med minst tre nyckelkort
+{
+  const A = require("assert"), Ob = require("../js/bid/ostord.js"), Hh = (s) => { const [S, H, D, C] = s.split(" "); return { S, H, D, C }; };
+  const dec = (hand, calls, dealer) => Ob.decide(Hh(hand), calls, dealer).call;
+  A.strictEqual(dec("52 93 A84 KQJ962", ["2NT", "Pass"], "N"), "4C", "sexkorts klöver och 10 hp: 4♣");
+  A.strictEqual(dec("AK4 KJ6 AQ5 K43", ["2NT", "Pass", "4C", "Pass"], "N"), "4NT", "tre nyckelkort eller fler: essfråga");
+  A.strictEqual(dec("KQ4 AQ6 KQ5 KQ43", ["2NT", "Pass", "4C", "Pass"], "N"), "5C", "färre än tre nyckelkort: 5♣");
+  A.strictEqual(dec("52 93 A84 KQJ962", ["2NT", "Pass", "4C", "Pass", "5C", "Pass"], "N"), "Pass", "öppnaren har sagt nej");
+  console.log("bid.test.js: 2NT–4 i lågfärg ok");
+}
