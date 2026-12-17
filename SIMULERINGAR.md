@@ -1,0 +1,106 @@
+# Simuleringar och mätningar
+
+Sammanställt 2026-12-17 ur commits, pull requests och tidigare chattar. Listan kan sakna små provkörningar, och rådata är oftast inte sparade.
+"DD" = dubbeldummy (alla kort synliga), som gynnar spelföraren något.
+
+## Slam och kungfråga
+
+### Kungfråga 5NT i sang (2026-12-17)
+40 000 givar: balanserade händer, alla fyra ess, 33–37 hp. Skript: `tools/sim-kungfraga-sang/`.
+
+Andel givar med 13 stick:
+
+| hp | alla 4 kungar | en kung saknas |
+|---|---|---|
+| 33 | 41 % | 34 % |
+| 34 | 59 % | 45 % |
+| 35 | 77 % | 57 % |
+| 36 | 89 % | 69 % |
+| 37 | 96 % | 78 % |
+
+Alla kungar, med femkortsfärg / utan: 34 hp 70 / 47 %, 35 hp 85 / 68 %.
+
+IMP per giv i urvalet mot "7 från 36 hp utan att fråga" (ozon / zon):
+
+| Regel för att bjuda 7 | IMP |
+|---|---|
+| Alla kungar och 36+ | −0,06 / −0,07 |
+| 35+ direkt | +0,47 / +0,53 |
+| 36+ direkt, 35 med alla kungar | +0,45 / +0,52 |
+| 36+ direkt, 34–35 med alla kungar | +0,57 / +0,65 |
+| 36+ direkt, 35 med alla kungar, 34 med alla kungar och femkortsfärg | +0,67 / +0,78 |
+
+Inget är ändrat i motorn.
+
+### Datorn frågar själv om kungar (2026-12-17)
+12,7 miljoner slumpgivar, 1,6 miljoner bjudna (N/S minst 26 hp), 2 467 olika slutkontrakt.
+2 077 storslammar som gick hem missades och 387 som gick bet undveks: netto −19 231 IMP (−7,8 per ändrad giv).
+Beslut: datorn svarar på kungfrågan men ställer den inte.
+På 28 genererade givar (G19, G35) kostade frågan 210 IMP; alla 28 ger 13 stick.
+
+## Budsystem och gränser
+
+### Öppningsfärg (12 000 givar, 2026-12-12)
+| Variant mot nuvarande | Ändrade givar | IMP |
+|---|---|---|
+| 4–4 i lågfärg öppnar alltid 1♣ | 46 | −11 |
+| Alla lika långa färger öppnar den lägsta | 772 | +48 |
+| 5–5 öppnar den lägsta (två körningar) | 388 och 375 | +131 och +320 |
+
+Andra färgen som invit under 16 hp gav minus, plus först från 17 hp.
+Beslut: högsta färgen vid lika längd behålls.
+
+### Lågfärgsutgång
+400 givar (2026-12-07):
+
+| Mål | Kontrakt som går hem | Utgångar | Utgångar som går hem | Delkontrakt som går bet |
+|---|---|---|---|---|
+| 27 stp | 274 | 177 | 133 | 73 |
+| 28 stp | 275 | 175 | 132 | 73 |
+| 29 stp | 275 | 173 | 131 | 74 |
+
+Alla 1 320 genererade givar (2026-12-16), IMP mot 28 stp: gräns 29 +21, 30 +49, 32 −50, utan korthetspoäng −135.
+806 utgångar bjöds, 147 gick bet; 70 utgångar som gick hem missades (39 högfärg, 24 3NT, 7 lågfärg).
+3NT i stället för lågfärgsutgång med håll i alla färger (61 givar): hem i 46, +71 IMP (bästa fall, båda händerna kända).
+Beslut: 28 stp behålls.
+
+### 3NT minst 24 hp (400 givar, 2026-12-07)
+Kontrakt som går hem 273 → 275 av 396. Utgångar 179 → 177, betar 47 → 45. Infört.
+
+### Svagt hoppinkliv (400 givar, 2026-12-07)
+Tolkningsfelet rättat: hem oförändrat 273/396, utgångar 182 → 179.
+Utan krav på bra färg: hem 275 före och efter, en utgång mindre i bet. Infört.
+
+### Prövat och förkastat (inga siffror sparade)
+Ping-pong-spärr, lågfärgsinvit mot 3NT-mål, mittpunktsregel för slam, svag tvåa med en honnör.
+Unionstolkning av reservbud: −27 IMP på 5 000 givar, avstängd.
+
+## Luckor och konkurrensbudgivning
+| Mätning | Resultat |
+|---|---|
+| PR #75: 4 000 givar mot main (2026-12-11) | 66 olika kontrakt, +99 IMP |
+| PR #76: 6 000 givar mot main (2026-12-11) | 41 olika kontrakt, +78 IMP |
+| Hur ofta luckor uppstår, 3 000 givar (2026-12-08) | tvåfärgshand över 1NT ca 2,4 %, över starkt 2♣ 0,5 %, direkt 3,7 % |
+
+## Jämförelse med böcker
+| Mätning | Resultat |
+|---|---|
+| 77 FunBridge-givar, kontrakt mot boken (2026-12-12) | 42 lika, 35 olika, motorn −197 IMP |
+| Bud lika med FunBridge-boken | 236 → 257 av 299, senare 347 av 374 |
+| Bok E (132 givar) | utspel 131 lika, bud ca 89 % |
+
+## Kortspelet (ärlig dator)
+| Mätning | Resultat |
+|---|---|
+| 50 bokgivar mot dator som ser allt (2026-12-04) | ca ¼ stick per giv tappat för försvar och spelförare; utgången ändrad i 3–4 givar |
+| 264 bokgivar utan / med budmotorn (2026-12-06) | försvaret tappar 64 / 52 stick, spelföraren 64 / 67 |
+| Håll upp-exempel, 20 frön (2026-12-07) | rätt 20 av 20 med 32, 64 och 100 slumpar (44, 90, 128 ms på servern) |
+| Spelteknikprov (PR #78, 2026-12-11) | 32 slumpar rätt i alla lägen, 8 ibland fel; minimum höjt till 16 |
+
+Sedan 2026-12-16 slumpar datorn upp till 64 fördelningar per kort.
+
+## Spelanalysen
+120 simulerade givar: "du spelade perfekt" visas i 48.
+
+## Verktyg i repot
+`tools/budsim.js` (självspel, `--dds`), `tools/jamfor.js` (två motorversioner i IMP), `tools/luckor.js`, `tools/measure.js`, `tools/measure-bud.js`, `tools/spelteknik.js`.
