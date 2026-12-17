@@ -12,7 +12,8 @@ for (const f of fs.readdirSync(dir).filter((x) => /^G\d+\.json$/.test(x))) {
     assert.deepStrictEqual(checkDeal(d).errors, [], d.id + ": givfel");
     assert.ok(d.meta && d.meta.theme && ["lätt", "medel", "svår"].includes(d.meta.difficulty) && d.meta.engine, d.id + ": meta");
     const first = d.auction.find((x) => x.call !== "Pass");
-    assert.ok("NS".includes(first.seat), d.id + ": Nord–Syd ska öppna");
+    if (d.meta.theme === "Balansering") assert.ok("EW".includes(first.seat) && /^1[CDHS]$/.test(first.call), d.id + ": Öst–Väst ska öppna med ett i färg");
+    else assert.ok("NS".includes(first.seat), d.id + ": Nord–Syd ska öppna");
     const calls = [];
     while (!C.auctionInfo(calls, d.dealer).over) calls.push(O.decide(d.hands[C.auctionInfo(calls, d.dealer).turn], calls, d.dealer, d.vulnerability).call);
     assert.strictEqual(calls.join(" "), d.auction.map((x) => x.call).join(" "), d.id + ": facit avviker från budmotorn – kör tools/bjud-om.js");
