@@ -145,6 +145,9 @@ const THEMES = [
   { name: "Stayman – invit och utgång med fit", base: "medel", n: 40, qc: true, mix: OST,
     pre: (h) => quiet(h) && either(h, (a, b) => bal(a, 15, 17) && b.hp >= 8 && (b.len[2] >= 4 || b.len[3] >= 4)),
     ok: (l) => noEW(l) && hasNS(l, /^(ST-R-INVIT|ST-R-UTGANG|ST-O-ACC|ST-O-ACC-M|ST-O-AVSLAG|ST-O-SPADER|ST-O-STOD5)$/) },
+  /* Balansering (2026-12-17): Öst–Väst öppnar och Nord–Syd balanserar. Givarna skapas av tools/gen-balansering.js. */
+  { name: "Balansering", base: "medel", n: 20, mix: COMP, comp: true, ewOpens: true, tool: "tools/gen-balansering.js",
+    pre: () => true, ok: (l) => hasNS(l, /^MH-BAL-/) },
 ];
 
 /** Nivån på det sista budet som inte är pass, dubbelt eller redubbelt. */

@@ -4,7 +4,7 @@
 (function (root) {
   const range = (p, a, b) => Array.from({ length: b - a + 1 }, (_, i) => p + (a + i));
   const PLAIN = [...range("G", 1, 10), ...range("G", 17, 35), "G41"]; // Budträning utan motbud
-  const COMP = [...range("G", 11, 16), ...range("G", 36, 40)];
+  const COMP = [...range("G", 11, 16), ...range("G", 36, 40), "G42"];
   const FALLOR = range("F", 1, 3);
   const BLOCK = { plain: 6, comp: 2, def: 2 };
 

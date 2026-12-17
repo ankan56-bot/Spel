@@ -1,0 +1,2113 @@
+{
+ "section": "G42",
+ "source": "Budmotorn (generator)",
+ "engine": "budmotor-2",
+ "theme": "Balansering",
+ "deals": [
+  {
+   "id": "G42-1",
+   "section": "G:42",
+   "board": 1,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "J63",
+     "H": "A52",
+     "D": "Q6542",
+     "C": "QJ"
+    },
+    "E": {
+     "S": "5",
+     "H": "74",
+     "D": "JT3",
+     "C": "T986543"
+    },
+    "S": {
+     "S": "AK842",
+     "H": "KQJ63",
+     "D": "A",
+     "C": "72"
+    },
+    "W": {
+     "S": "QT97",
+     "H": "T98",
+     "D": "K987",
+     "C": "AK"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1S"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Double"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Väst: 1♠: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: Pass.\nSyd: Dubbelt i balanseringsläget: upplysning – 10+ hp och stöd i objudna färger, eller en stark hand.\nNord: 2♦: lägsta nivå, 0–7 hp (NS) – längsta objudna färgen. (Efter balanseringen dras 3 hp av.)\nSyd: 2♥: egen femkortsfärg – stark dubbling, 17+ hp (NS). (Efter balanseringen läggs 3 hp till.)\nNord: 4♥: tillsammans 25–33 stp – utgång.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "medel",
+    "seed": 42000116,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-UD",
+     "MALVAL-STOPP-PASS",
+     "MH-UD-FARG",
+     "STORD-PASS",
+     "MH-UDR-FARG",
+     "STORD-PASS",
+     "MALVAL-UTGANG",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Balansera – dubbla även med en stark hand",
+     "text": "Väst öppnar 1♠ och två pass följer. Med 17 hp dubblar du först. Partnern svarar 2♦, som inte lovar något, och sedan visar du hjärtern. Nord drar 3 hp för balanseringen men har ändå nog för utgång.",
+     "tip": "4♥ ger 10 stick (+420). Att passa ut 1♠ hade bara gett +200.",
+     "forAuction": "1S Pass Pass Double Pass 2D Pass 2H Pass 4H Pass Pass Pass"
+    }
+   },
+   "openingLead": "CA"
+  },
+  {
+   "id": "G42-2",
+   "section": "G:42",
+   "board": 2,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "J7",
+     "H": "J63",
+     "D": "AQJ32",
+     "C": "T32"
+    },
+    "E": {
+     "S": "83",
+     "H": "Q5",
+     "D": "874",
+     "C": "K98654"
+    },
+    "S": {
+     "S": "KQT952",
+     "H": "K98",
+     "D": "KT5",
+     "C": "J"
+    },
+    "W": {
+     "S": "A64",
+     "H": "AT742",
+     "D": "96",
+     "C": "AQ7"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1H"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "1S",
+    "declarer": "S",
+    "explanation": "Väst: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: 1♠: inkliv i balanseringsläget, 8–15 hp och femkortsfärg.\n\nSlutkontrakt: 1♠ av Syd (Nord–Syd). 1♠ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42001145,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-INKLIV",
+     "STORD-PASS",
+     "MH-A-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Låt dem inte spela billigt",
+     "text": "Väst öppnar 1♥ och två pass följer. Med sexkorts spader kliver du in med 1♠. Partnern vet att du kan vara svagare i det här läget och drar av, så ni stannar lågt.",
+     "tip": "1♠ ger 9 stick (+140). Hade du passat hade Väst fått hem 1♥.",
+     "forAuction": "1H Pass Pass 1S Pass Pass Pass"
+    }
+   },
+   "openingLead": "D9"
+  },
+  {
+   "id": "G42-3",
+   "section": "G:42",
+   "board": 3,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "KQ5",
+     "H": "QJ64",
+     "D": "75",
+     "C": "Q972"
+    },
+    "E": {
+     "S": "A862",
+     "H": "9732",
+     "D": "8",
+     "C": "JT63"
+    },
+    "S": {
+     "S": "T97",
+     "H": "A85",
+     "D": "AK43",
+     "C": "K84"
+    },
+    "W": {
+     "S": "J43",
+     "H": "KT",
+     "D": "QJT962",
+     "C": "A5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1D"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "1NT",
+    "declarer": "S",
+    "explanation": "Väst: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: 1NT i balanseringsläget: 12–14 hp med håll i ruter.\n\nSlutkontrakt: 1NT av Syd (Nord–Syd). 1NT går hem med 7 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42001788,
+    "engine": "budmotor-2",
+    "ddTricks": 7,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-1NT",
+     "STORD-PASS",
+     "NT-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "1NT i balanseringsläget",
+     "text": "I direkt läge lovar 1NT 15–17 hp, men sist i ronden räcker 12–14 hp med håll i deras färg. Partnern räknar med det och bjuder inte vidare med 10 hp.",
+     "tip": "1NT ger 7 stick (+90) i stället för att de får spela 1♦.",
+     "forAuction": "1D Pass Pass 1NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "DQ"
+  },
+  {
+   "id": "G42-4",
+   "section": "G:42",
+   "board": 4,
+   "dealer": "E",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "J3",
+     "H": "AJ643",
+     "D": "A972",
+     "C": "85"
+    },
+    "E": {
+     "S": "AKT54",
+     "H": "KT5",
+     "D": "T8",
+     "C": "A92"
+    },
+    "S": {
+     "S": "Q72",
+     "H": "Q7",
+     "D": "KQ653",
+     "C": "Q64"
+    },
+    "W": {
+     "S": "986",
+     "H": "982",
+     "D": "J4",
+     "C": "KJT73"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "1S"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2H",
+    "declarer": "N",
+    "explanation": "Öst: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: Pass.\nNord: 2♥: inkliv i balanseringsläget, 10–15 hp och femkortsfärg.\n\nSlutkontrakt: 2♥ av Nord (Nord–Syd). 2♥ går hem med 8 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42002239,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-INKLIV",
+     "STORD-PASS",
+     "MH-A-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Nord balanserar med hjärtern",
+     "text": "Öst öppnar 1♠ och det passar runt till Nord. Femkorts hjärter och 10 hp räcker för 2♥. Partnern har troligen poäng, eftersom motståndarna stannat så lågt.",
+     "tip": "2♥ ger 8 stick (+110). Utpassat 1♠ hade gett motståndarna +140.",
+     "forAuction": "1S Pass Pass 2H Pass Pass Pass"
+    }
+   },
+   "openingLead": "SA"
+  },
+  {
+   "id": "G42-5",
+   "section": "G:42",
+   "board": 5,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AK",
+     "H": "952",
+     "D": "9875",
+     "C": "KT82"
+    },
+    "E": {
+     "S": "975432",
+     "H": "Q7",
+     "D": "T6",
+     "C": "J95"
+    },
+    "S": {
+     "S": "QJ8",
+     "H": "AJT4",
+     "D": "J3",
+     "C": "A743"
+    },
+    "W": {
+     "S": "T6",
+     "H": "K863",
+     "D": "AKQ42",
+     "C": "Q6"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1D"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Double"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3C",
+    "declarer": "N",
+    "explanation": "Väst: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: Dubbelt i balanseringsläget: upplysning – 10+ hp och stöd i objudna färger, eller en stark hand.\nNord: 2♣: lägsta nivå, 0–7 hp (NS) – längsta objudna färgen. (Efter balanseringen dras 3 hp av.)\nSyd: 3♣: stöd till partnerns klöver – 17 stödpoäng. (Efter balanseringen läggs 3 hp till.)\n\nSlutkontrakt: 3♣ av Nord (Nord–Syd). 3♣ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "medel",
+    "seed": 42002518,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-UD",
+     "MALVAL-STOPP-PASS",
+     "MH-UD-FARG",
+     "STORD-PASS",
+     "MH-UDR-HOJ",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Upplysningsdubbling sist i ronden",
+     "text": "Du har 13 hp men ingen lång färg. Dubbelt ber partnern välja. Nord bjuder 2♣ på minsta nivå, och din höjning är bara ett steg eftersom balanseringen redan har lånat en del av styrkan.",
+     "tip": "3♣ ger 9 stick (+110). Att passa 1♦ hade bara gett +50.",
+     "forAuction": "1D Pass Pass Double Pass 2C Pass 3C Pass Pass Pass"
+    }
+   },
+   "openingLead": "DT"
+  },
+  {
+   "id": "G42-6",
+   "section": "G:42",
+   "board": 6,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "J3",
+     "H": "65",
+     "D": "QJ63",
+     "C": "AQT32"
+    },
+    "E": {
+     "S": "T94",
+     "H": "J9843",
+     "D": "K74",
+     "C": "J9"
+    },
+    "S": {
+     "S": "7652",
+     "H": "AKQT72",
+     "D": "T5",
+     "C": "8"
+    },
+    "W": {
+     "S": "AKQ8",
+     "H": "",
+     "D": "A982",
+     "C": "K7654"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1C"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2H",
+    "declarer": "S",
+    "explanation": "Väst: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: 2♥: hoppinkliv, 6–10 hp och sexkortsfärg.\n\nSlutkontrakt: 2♥ av Syd (Nord–Syd). 2♥ går hem med 8 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42003531,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-HOPP",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Spärrhopp som balansering",
+     "text": "Med en tät sexkortsfärg och få poäng hoppar du till 2♥. Hoppet beskriver handen direkt, och partnern passar utan stort överskott. Väst har en stark hand och hade kunnat öppna budgivningen igen.",
+     "tip": "2♥ ger 8 stick (+110) mot att Väst får hem 1♣.",
+     "forAuction": "1C Pass Pass 2H Pass Pass Pass"
+    }
+   },
+   "openingLead": "SA"
+  },
+  {
+   "id": "G42-7",
+   "section": "G:42",
+   "board": 7,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "K95",
+     "H": "6542",
+     "D": "K4",
+     "C": "KJ83"
+    },
+    "E": {
+     "S": "QJ4",
+     "H": "J7",
+     "D": "T8763",
+     "C": "542"
+    },
+    "S": {
+     "S": "8762",
+     "H": "AKT983",
+     "D": "",
+     "C": "A76"
+    },
+    "W": {
+     "S": "AT3",
+     "H": "Q",
+     "D": "AQJ952",
+     "C": "QT9"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1D"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "2D"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "S",
+    "explanation": "Väst: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: 1♥: inkliv i balanseringsläget, 8–15 hp och femkortsfärg.\nVäst: 2♦: sexkortsfärg – öppnaren tävlar.\nNord: 2♥: enkelhöjning, 6–9 hp och trekortsstöd (NS). (Efter balanseringen dras 2 hp av.)\nSyd: 3♥: tillsammans 23–26 stp – utgång möjlig men inte säker, invit.\nNord: 4♥: tillsammans 27–27 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 11 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "medel",
+    "seed": 42005467,
+    "engine": "budmotor-2",
+    "ddTricks": 11,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-INKLIV",
+     "STORD-REO-KOMPL-OMBUD",
+     "MH-A-HOJ1",
+     "STORD-PASS",
+     "MALVAL-INVIT",
+     "STORD-PASS",
+     "MALVAL-UTGANG",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Från balansering till utgång",
+     "text": "Du kliver in med 1♥. När Väst tävlar höjer partnern till 2♥. Nu har ni hittat en tiokortsfit, och din renons i ruter gör handen mycket starkare. Invit och accept leder till utgång.",
+     "tip": "4♥ ger 11 stick (+650). Utpassat 1♦ hade gett motståndarna 70.",
+     "forAuction": "1D Pass Pass 1H 2D 2H Pass 3H Pass 4H Pass Pass Pass"
+    }
+   },
+   "openingLead": "C9"
+  },
+  {
+   "id": "G42-8",
+   "section": "G:42",
+   "board": 8,
+   "dealer": "E",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "853",
+     "H": "QJT",
+     "D": "AKJT7",
+     "C": "K4"
+    },
+    "E": {
+     "S": "AQJ7",
+     "H": "AK853",
+     "D": "Q63",
+     "C": "2"
+    },
+    "S": {
+     "S": "T964",
+     "H": "94",
+     "D": "94",
+     "C": "AQJ93"
+    },
+    "W": {
+     "S": "K2",
+     "H": "762",
+     "D": "852",
+     "C": "T8765"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "1H"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "1NT",
+    "declarer": "N",
+    "explanation": "Öst: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: Pass.\nNord: 1NT i balanseringsläget: 12–14 hp med håll i hjärter.\n\nSlutkontrakt: 1NT av Nord (Nord–Syd). 1NT går hem med 7 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42005473,
+    "engine": "budmotor-2",
+    "ddTricks": 7,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-1NT",
+     "STORD-PASS",
+     "NT-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Nord balanserar med 1NT",
+     "text": "Öst öppnar 1♥ och två pass följer. Nord har 14 hp, håll i hjärter och en lång ruterfärg: 1NT. Syd räknar av för balanseringen och passar.",
+     "tip": "1NT ger 7 stick (+90) i stället för −80.",
+     "forAuction": "1H Pass Pass 1NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H3"
+  },
+  {
+   "id": "G42-9",
+   "section": "G:42",
+   "board": 9,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "T97",
+     "H": "42",
+     "D": "J5432",
+     "C": "K86"
+    },
+    "E": {
+     "S": "865",
+     "H": "KT653",
+     "D": "Q96",
+     "C": "74"
+    },
+    "S": {
+     "S": "AK43",
+     "H": "AQ7",
+     "D": "T",
+     "C": "AQ953"
+    },
+    "W": {
+     "S": "QJ2",
+     "H": "J98",
+     "D": "AK87",
+     "C": "JT2"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1D"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Double"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "N",
+    "explanation": "Väst: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: Pass.\nSyd: Dubbelt i balanseringsläget: upplysning – 10+ hp och stöd i objudna färger, eller en stark hand.\nNord: 1♠: lägsta nivå, 0–7 hp (NS) – längsta objudna färgen. (Efter balanseringen dras 3 hp av.)\nSyd: 4♠: stöd till partnerns spader – 24 stödpoäng. (Efter balanseringen läggs 3 hp till.)\n\nSlutkontrakt: 4♠ av Nord (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "medel",
+    "seed": 42005601,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-UD",
+     "MALVAL-STOPP-PASS",
+     "MH-UD-FARG",
+     "STORD-PASS",
+     "MH-UDR-HOJ",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Dubbla och höj sedan till utgång",
+     "text": "Med 19 hp dubblar du. Nords 1♠ kan vara helt utan poäng, men du har så mycket extra och så bra stöd att du hoppar direkt till 4♠.",
+     "tip": "4♠ ger 10 stick (+420). Att försvara 1♦ hade gett +200.",
+     "forAuction": "1D Pass Pass Double Pass 1S Pass 4S Pass Pass Pass"
+    }
+   },
+   "openingLead": "D6"
+  },
+  {
+   "id": "G42-10",
+   "section": "G:42",
+   "board": 10,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "643",
+     "H": "KT8",
+     "D": "AJ764",
+     "C": "K2"
+    },
+    "E": {
+     "S": "5",
+     "H": "Q742",
+     "D": "T",
+     "C": "QJT7654"
+    },
+    "S": {
+     "S": "AKJT87",
+     "H": "A95",
+     "D": "985",
+     "C": "9"
+    },
+    "W": {
+     "S": "Q92",
+     "H": "J63",
+     "D": "KQ32",
+     "C": "A83"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1D"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4S"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Väst: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: Pass.\nSyd: 1♠: inkliv i balanseringsläget, 8–15 hp och femkortsfärg.\nNord: 1NT: 8–10 hp, balanserad med håll (NS). (Efter balanseringen dras 2 hp av.)\nSyd: 3♠: tillsammans 24–26 stp – utgång möjlig men inte säker, invit.\nNord: 4♠: tillsammans 27–28 stp – utgång (accepterar inviten).\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "medel",
+    "seed": 42007746,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-INKLIV",
+     "STORD-PASS",
+     "MH-A-1NT",
+     "STORD-PASS",
+     "MALVAL-INVIT",
+     "STORD-PASS",
+     "MALVAL-UTGANG",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Inklivet hittar spaderutgången",
+     "text": "Du balanserar med 1♠. Nord visar 8–10 hp med 1NT, och din goda sexkortsfärg gör att du inviterar med 3♠. Nord har stöd och tackar ja.",
+     "tip": "4♠ ger 10 stick (+620). Straffen mot 1♦ hade bara gett +400.",
+     "forAuction": "1D Pass Pass 1S Pass 1NT Pass 3S Pass 4S Pass Pass Pass"
+    }
+   },
+   "openingLead": "DK"
+  },
+  {
+   "id": "G42-11",
+   "section": "G:42",
+   "board": 11,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "J3",
+     "H": "QJ9764",
+     "D": "8752",
+     "C": "6"
+    },
+    "E": {
+     "S": "T96",
+     "H": "85",
+     "D": "QT93",
+     "C": "QJT9"
+    },
+    "S": {
+     "S": "A54",
+     "H": "K3",
+     "D": "AJ64",
+     "C": "AK87"
+    },
+    "W": {
+     "S": "KQ872",
+     "H": "AT2",
+     "D": "K",
+     "C": "5432"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1S"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "4H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4H",
+    "declarer": "N",
+    "explanation": "Väst: 1♠: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: 2NT i balanseringsläget: 19–21 hp med håll i spader.\nNord: 4♥: tillsammans 26–28 stp – utgång.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42011105,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-2NT",
+     "STORD-PASS",
+     "MALVAL-UTGANG",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "2NT visar en stor jämn hand",
+     "text": "Sist i ronden visar 2NT 19–21 hp. Nord behöver bara 4 hp för att veta att utgång är inom räckhåll, och sexkorts hjärter gör valet till 4♥.",
+     "tip": "4♥ ger 10 stick (+420). Utpassat 1♠ hade bara gett +50.",
+     "forAuction": "1S Pass Pass 2NT Pass 4H Pass Pass Pass"
+    }
+   },
+   "openingLead": "S6"
+  },
+  {
+   "id": "G42-12",
+   "section": "G:42",
+   "board": 12,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "AQ8",
+     "H": "AK6",
+     "D": "J85",
+     "C": "K864"
+    },
+    "E": {
+     "S": "T5",
+     "H": "73",
+     "D": "AK62",
+     "C": "AQ972"
+    },
+    "S": {
+     "S": "J642",
+     "H": "QJ4",
+     "D": "QT93",
+     "C": "T5"
+    },
+    "W": {
+     "S": "K973",
+     "H": "T9852",
+     "D": "74",
+     "C": "J3"
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "1C"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Double"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "1NT",
+    "declarer": "N",
+    "explanation": "Öst: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: Pass.\nNord: Dubbelt i balanseringsläget: upplysning – 10+ hp och stöd i objudna färger, eller en stark hand.\nSyd: 1♠: lägsta nivå, 0–7 hp (NS) – längsta objudna färgen. (Efter balanseringen dras 3 hp av.)\nNord: 1NT: 18–20 hp, jämn hand med håll i klöver. (Efter balanseringen läggs 3 hp till.)\n\nSlutkontrakt: 1NT av Nord (Nord–Syd). 1NT går hem med 7 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "medel",
+    "seed": 42012097,
+    "engine": "budmotor-2",
+    "ddTricks": 7,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-UD",
+     "MALVAL-STOPP-PASS",
+     "MH-UD-FARG",
+     "STORD-PASS",
+     "MH-UDR-NT",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Dubbla först, sedan 1NT",
+     "text": "Nord har 17 hp, för starkt för 1NT direkt i balanseringsläget. Nord dubblar och bjuder sedan 1NT: en jämn hand som är för stark för 1NT direkt. Syd har inget att lägga till.",
+     "tip": "1NT ger 7 stick (+90) mot att Öst får spela 1♣.",
+     "forAuction": "1C Pass Pass Double Pass 1S Pass 1NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "C2"
+  },
+  {
+   "id": "G42-13",
+   "section": "G:42",
+   "board": 13,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "A62",
+     "H": "K4",
+     "D": "J9854",
+     "C": "K82"
+    },
+    "E": {
+     "S": "T983",
+     "H": "95",
+     "D": "K3",
+     "C": "JT765"
+    },
+    "S": {
+     "S": "75",
+     "H": "QT7",
+     "D": "AT762",
+     "C": "A43"
+    },
+    "W": {
+     "S": "KQJ4",
+     "H": "AJ8632",
+     "D": "Q",
+     "C": "Q9"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1H"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2D"
+    },
+    {
+     "seat": "W",
+     "call": "2H"
+    },
+    {
+     "seat": "N",
+     "call": "3D"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3D",
+    "declarer": "S",
+    "explanation": "Väst: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: 2♦: inkliv i balanseringsläget, 10–15 hp och femkortsfärg.\nVäst: 2♥: sexkortsfärg – öppnaren tävlar.\nNord: 3♦: enkelhöjning, 6–9 hp och trekortsstöd (NS). (Efter balanseringen dras 2 hp av.)\n\nSlutkontrakt: 3♦ av Syd (Nord–Syd). 3♦ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42012414,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-INKLIV",
+     "STORD-REO-KOMPL-OMBUD",
+     "MH-A-HOJ1",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Tävla om delkontraktet",
+     "text": "Du kliver in med 2♦. Väst bjuder om hjärtern, och Nord höjer med trekortsstöd. Ni behöver inte nå utgång för att balanseringen ska löna sig.",
+     "tip": "3♦ ger 9 stick (+110) i stället för −80.",
+     "forAuction": "1H Pass Pass 2D 2H 3D Pass Pass Pass"
+    }
+   },
+   "openingLead": "SK"
+  },
+  {
+   "id": "G42-14",
+   "section": "G:42",
+   "board": 14,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "QJT32",
+     "H": "8642",
+     "D": "Q3",
+     "C": "K3"
+    },
+    "E": {
+     "S": "A984",
+     "H": "95",
+     "D": "862",
+     "C": "9654"
+    },
+    "S": {
+     "S": "76",
+     "H": "AKJT",
+     "D": "KT94",
+     "C": "QJ7"
+    },
+    "W": {
+     "S": "K5",
+     "H": "Q73",
+     "D": "AJ75",
+     "C": "AT82"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1D"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "2S",
+    "declarer": "S",
+    "explanation": "Väst: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: Pass.\nSyd: 1NT i balanseringsläget: 12–14 hp med håll i ruter.\nNord: 2♥: överföring – minst femkorts spader. (Efter balanseringen dras 3 hp av.)\nSyd: 2♠: fullföljer överföringen. (Efter balanseringen läggs 3 hp till.)\n\nSlutkontrakt: 2♠ av Syd (Nord–Syd). 2♠ går hem med 8 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "medel",
+    "seed": 42014815,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-1NT",
+     "STORD-PASS",
+     "NT-OVERFORING",
+     "STORD-PASS",
+     "NT-FULLFOLJ",
+     "STORD-PASS",
+     "TRF-R-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Överföring efter 1NT",
+     "text": "Partnern kan använda samma verktyg efter ditt 1NT i balanseringsläget som efter en öppning. Nords 2♥ är en överföring till spader. Du fullföljer och Nord passar.",
+     "tip": "2♠ ger 8 stick (+110) mot +50 om 1♦ passats ut.",
+     "forAuction": "1D Pass Pass 1NT Pass 2H Pass 2S Pass Pass Pass"
+    }
+   },
+   "openingLead": "H3"
+  },
+  {
+   "id": "G42-15",
+   "section": "G:42",
+   "board": 15,
+   "dealer": "W",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "75",
+     "H": "973",
+     "D": "865",
+     "C": "QJT97"
+    },
+    "E": {
+     "S": "63",
+     "H": "J842",
+     "D": "9742",
+     "C": "K63"
+    },
+    "S": {
+     "S": "KQJT2",
+     "H": "AQ6",
+     "D": "KQJT3",
+     "C": ""
+    },
+    "W": {
+     "S": "A984",
+     "H": "KT5",
+     "D": "A",
+     "C": "A8542"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1C"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Double"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1H"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "1S",
+    "declarer": "S",
+    "explanation": "Väst: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: Dubbelt i balanseringsläget: upplysning – 10+ hp och stöd i objudna färger, eller en stark hand.\nNord: 1♥: lägsta nivå, 0–7 hp (NS) – längsta objudna färgen. (Efter balanseringen dras 3 hp av.)\nSyd: 1♠: egen femkortsfärg – stark dubbling, 17+ hp (NS). (Efter balanseringen läggs 3 hp till.)\n\nSlutkontrakt: 1♠ av Syd (Nord–Syd). 1♠ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "medel",
+    "seed": 42015086,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-UD",
+     "MALVAL-STOPP-PASS",
+     "MH-UD-FARG",
+     "STORD-PASS",
+     "MH-UDR-FARG",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Stark hand – dubbla först",
+     "text": "Med 18 hp och två fina färger börjar du med dubbelt. När du sedan bjuder 1♠ visar du en stark hand med egen färg. Nord har bara 3 hp och passar.",
+     "tip": "1♠ ger 9 stick (+140) i stället för −70.",
+     "forAuction": "1C Pass Pass Double Pass 1H Pass 1S Pass Pass Pass"
+    }
+   },
+   "openingLead": "CA"
+  },
+  {
+   "id": "G42-16",
+   "section": "G:42",
+   "board": 16,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "K96",
+     "H": "T85",
+     "D": "AK72",
+     "C": "J53"
+    },
+    "E": {
+     "S": "AT873",
+     "H": "743",
+     "D": "J643",
+     "C": "2"
+    },
+    "S": {
+     "S": "J54",
+     "H": "A",
+     "D": "T95",
+     "C": "KQ9876"
+    },
+    "W": {
+     "S": "Q2",
+     "H": "KQJ962",
+     "D": "Q8",
+     "C": "AT4"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1H"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "3C"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3C",
+    "declarer": "S",
+    "explanation": "Väst: 1♥: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: 3♣: hoppinkliv, 6–10 hp och sexkortsfärg.\n\nSlutkontrakt: 3♣ av Syd (Nord–Syd). 3♣ går hem med 9 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42046502,
+    "engine": "budmotor-2",
+    "ddTricks": 9,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-HOPP",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Hoppinkliv med klöverfärg",
+     "text": "Väst öppnar 1♥ och två pass följer. Med bra sexkortsklöver hoppar du till 3♣, vilket tar budutrymme från Öst–Väst.",
+     "tip": "3♣ ger 9 stick (+110). Utpassat 1♥ hade gett motståndarna 140.",
+     "forAuction": "1H Pass Pass 3C Pass Pass Pass"
+    }
+   },
+   "openingLead": "HK"
+  },
+  {
+   "id": "G42-17",
+   "section": "G:42",
+   "board": 17,
+   "dealer": "W",
+   "vulnerability": "Ingen",
+   "hands": {
+    "N": {
+     "S": "AK42",
+     "H": "965",
+     "D": "QJ",
+     "C": "JT43"
+    },
+    "E": {
+     "S": "J863",
+     "H": "K7",
+     "D": "987652",
+     "C": "2"
+    },
+    "S": {
+     "S": "Q7",
+     "H": "QJT82",
+     "D": "A43",
+     "C": "Q87"
+    },
+    "W": {
+     "S": "T95",
+     "H": "A43",
+     "D": "KT",
+     "C": "AK965"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1C"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "1NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "1NT",
+    "declarer": "N",
+    "explanation": "Väst: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: 1♥: inkliv i balanseringsläget, 8–15 hp och femkortsfärg.\nNord: 1NT: 8–10 hp, balanserad med håll (NS). (Efter balanseringen dras 2 hp av.)\n\nSlutkontrakt: 1NT av Nord (Nord–Syd). 1NT går hem med 8 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42047453,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-INKLIV",
+     "STORD-PASS",
+     "MH-A-1NT",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Inkliv och svar med sang",
+     "text": "Du balanserar med 1♥. Nord drar 2 hp för balanseringen och visar sina poäng och klöverhållet med 1NT. Det blir ett bra stoppkontrakt.",
+     "tip": "1NT ger 8 stick (+120) mot +50 i försvar.",
+     "forAuction": "1C Pass Pass 1H Pass 1NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "C2"
+  },
+  {
+   "id": "G42-18",
+   "section": "G:42",
+   "board": 18,
+   "dealer": "E",
+   "vulnerability": "NS",
+   "hands": {
+    "N": {
+     "S": "J64",
+     "H": "KQJ4",
+     "D": "A643",
+     "C": "53"
+    },
+    "E": {
+     "S": "A3",
+     "H": "7",
+     "D": "JT2",
+     "C": "KQJ9864"
+    },
+    "S": {
+     "S": "KQ72",
+     "H": "93",
+     "D": "KQ9",
+     "C": "AT72"
+    },
+    "W": {
+     "S": "T985",
+     "H": "AT8652",
+     "D": "875",
+     "C": ""
+    }
+   },
+   "auction": [
+    {
+     "seat": "E",
+     "call": "1C"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Double"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "3NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3NT",
+    "declarer": "S",
+    "explanation": "Öst: 1♣: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nSyd: Pass.\nNord: Dubbelt i balanseringsläget: upplysning – 10+ hp och stöd i objudna färger, eller en stark hand.\nSyd: 2NT: 10–12 hp och håll (NS). (Efter balanseringen dras 3 hp av.)\nNord: 3NT: tillsammans 24–26 hp – utgång (accepterar inviten).\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "medel",
+    "seed": 42047932,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-UD",
+     "MALVAL-STOPP-PASS",
+     "MH-UD-2NT",
+     "STORD-PASS",
+     "MALVAL-UTGANG",
+     "STORD-PASS",
+     "MALVAL-RESPEKT-SLUTBUD",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Balansering kan leda till utgång",
+     "text": "Nord dubblar 1♣ sist i ronden. Du har 14 hp och visar dem med 2NT, efter att ha dragit av 3 hp. Nord räknar ihop styrkan och höjer till 3NT.",
+     "tip": "3NT ger 10 stick (+630). Att passa 1♣ hade kostat er 70.",
+     "forAuction": "1C Pass Pass Double Pass 2NT Pass 3NT Pass Pass Pass"
+    }
+   },
+   "openingLead": "H5"
+  },
+  {
+   "id": "G42-19",
+   "section": "G:42",
+   "board": 19,
+   "dealer": "W",
+   "vulnerability": "ÖV",
+   "hands": {
+    "N": {
+     "S": "AK84",
+     "H": "T96",
+     "D": "864",
+     "C": "AT4"
+    },
+    "E": {
+     "S": "T72",
+     "H": "K72",
+     "D": "753",
+     "C": "9732"
+    },
+    "S": {
+     "S": "J965",
+     "H": "A543",
+     "D": "AQT",
+     "C": "QJ"
+    },
+    "W": {
+     "S": "Q3",
+     "H": "QJ8",
+     "D": "KJ92",
+     "C": "K865"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1D"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1NT"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2C"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2H"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "2NT"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "4S"
+    },
+    {
+     "seat": "W",
+     "call": "Pass"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "4S",
+    "declarer": "S",
+    "explanation": "Väst: 1♦: 12–19 hp och minst fyrkortsfärg. Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.\nNord: Pass.\nSyd: 1NT i balanseringsläget: 12–14 hp med håll i ruter.\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg. (Efter balanseringen dras 3 hp av.)\nSyd: 2♥: fyra hjärter (kan också ha fyra spader). (Efter balanseringen läggs 3 hp till.)\nNord: 2NT: invit utan fit. (Efter balanseringen dras 3 hp av.)\nSyd: 4♠: partnern har visat fyra spader – vi har spaderfit. (Efter balanseringen läggs 3 hp till.)\n\nSlutkontrakt: 4♠ av Syd (Nord–Syd). 4♠ går hem med 10 stick om alla spelar perfekt."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "svår",
+    "seed": 42050050,
+    "engine": "budmotor-2",
+    "ddTricks": 10,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-1NT",
+     "STORD-PASS",
+     "NT-STAYMAN",
+     "STORD-PASS",
+     "NT-ST-HJ",
+     "STORD-PASS",
+     "ST-R-2NT",
+     "STORD-PASS",
+     "ST-O-SPADER",
+     "STORD-PASS",
+     "MALVAL-STOPP-PASS",
+     "STORD-PASS"
+    ],
+    "comment": {
+     "title": "Stayman hittar spadern",
+     "text": "Efter ditt 1NT frågar Nord med 2♣. Du visar hjärter, Nord bjuder 2NT, och eftersom Stayman utan hjärterstöd visar fyra spader kan du välja 4♠.",
+     "tip": "4♠ ger 10 stick (+420). Straffen mot 1♦ hade gett +300.",
+     "forAuction": "1D Pass Pass 1NT Pass 2C Pass 2H Pass 2NT Pass 4S Pass Pass Pass"
+    }
+   },
+   "openingLead": "HQ"
+  },
+  {
+   "id": "G42-20",
+   "section": "G:42",
+   "board": 20,
+   "dealer": "W",
+   "vulnerability": "Alla",
+   "hands": {
+    "N": {
+     "S": "K",
+     "H": "A9874",
+     "D": "K74",
+     "C": "JT63"
+    },
+    "E": {
+     "S": "8752",
+     "H": "6532",
+     "D": "J3",
+     "C": "Q84"
+    },
+    "S": {
+     "S": "AT943",
+     "H": "KQT",
+     "D": "T9",
+     "C": "972"
+    },
+    "W": {
+     "S": "QJ6",
+     "H": "J",
+     "D": "AQ8652",
+     "C": "AK5"
+    }
+   },
+   "auction": [
+    {
+     "seat": "W",
+     "call": "1D"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "1S"
+    },
+    {
+     "seat": "W",
+     "call": "3D"
+    },
+    {
+     "seat": "N",
+     "call": "Pass"
+    },
+    {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "Pass"
+    }
+   ],
+   "answer": {
+    "contract": "3D",
+    "declarer": "W",
+    "explanation": "Väst: 1♦: 12–19 hp och minst fyrkortsfärg. Längsta färgen (vid två lika långa femkortsfärger den högsta).\nNord: Pass.\nSyd: 1♠: inkliv i balanseringsläget, 8–15 hp och femkortsfärg.\nVäst: 3♦: hopp – bra sexkortsfärg och 16–18 hp.\nNord: Pass. (Efter balanseringen dras 2 hp av.)\n\nSlutkontrakt: 3♦ av Väst (Öst–Väst). Budgivningen följer systemet, men med den här kortsittningen går 3♦ en bet om alla spelar perfekt (8 stick)."
+   },
+   "meta": {
+    "theme": "Balansering",
+    "difficulty": "lätt",
+    "seed": 42050306,
+    "engine": "budmotor-2",
+    "ddTricks": 8,
+    "rules": [
+     "O-1F",
+     "MH-PASS",
+     "R1-PASS",
+     "MH-BAL-INKLIV",
+     "STORD-REO-KOMPL-HOPP",
+     "MH-A-PASS",
+     "MALVAL-STOPP-PASS",
+     "MH-PASS-TYST-PARTNER"
+    ],
+    "comment": {
+     "title": "Putta upp dem ett steg för högt",
+     "text": "Du balanserar med 1♠ och Väst hoppar till 3♦. Ni passar. Balanseringen har fått motståndarna högre än de kan klara.",
+     "tip": "3♦ går en bet (+100). Hade ni passat hade de fått hem 1♦.",
+     "forAuction": "1D Pass Pass 1S 3D Pass Pass Pass"
+    }
+   },
+   "openingLead": "SK"
+  }
+ ]
+}

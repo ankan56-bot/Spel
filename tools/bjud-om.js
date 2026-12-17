@@ -26,7 +26,7 @@ for (const f of fs.readdirSync(dir).filter((f) => /^G\d+\.json$/.test(f)).sort((
     const { calls, log } = G.bid(d);
     const before = d.auction.map((x) => x.call).join(" "), after = calls.join(" ");
     const first = log.find((x) => x.call !== "Pass");
-    if (!theme || !first || !NS(first) || !theme.ok(log)) notTheme.push(`${d.id}: ${C.pretty ? after.split(" ").map(C.pretty).join(" ") : after}`);
+    if (!theme || !first || NS(first) === !!theme.ewOpens || !theme.ok(log)) notTheme.push(`${d.id}: ${C.pretty ? after.split(" ").map(C.pretty).join(" ") : after}`);
     if (before === after && spel && d.meta && d.meta.playComment && !d.meta.playCommentNeedsReview) {
       // Samma bud: kontrollera att den ärliga spelmotorn fortfarande spelar som när kommentaren skrevs
       if (honestPlay(solver, d).play !== d.meta.playComment.forPlay) { d.meta.playCommentNeedsReview = true; playReview.push(d.id + " (spelet ändrat)"); }
@@ -36,7 +36,7 @@ for (const f of fs.readdirSync(dir).filter((f) => /^G\d+\.json$/.test(f)).sort((
     if (!ct) { notTheme.push(`${d.id}: alla passar`); return d; }
     const tricks = G.ddTricks(solver, d, ct);
     if (ct.level + 6 - tricks >= 2) notTheme.push(`${d.id}: ${C.pretty(ct.call)} går ${ct.level + 6 - tricks} bet – inte en lärorik giv längre`);
-    if (replace && notTheme.length && notTheme[notTheme.length - 1].startsWith(d.id + ":")) {
+    if (replace && !theme.tool && notTheme.length && notTheme[notTheme.length - 1].startsWith(d.id + ":")) {
       const seen = new Map(); for (const x of file.deals) { const k = x.auction.map((a) => a.call).filter((c) => c !== "Pass").join(" "); seen.set(k, (seen.get(k) || 0) + 1); }
       const nd = G.findReplacement(solver, ti, seen, 900000007 + ti * 104729 + d.board * 7777, { id: d.id, section: d.section, board: d.board });
       if (nd) { replaced.push(d.id); if (d.meta && d.meta.comment) review.push(d.id + " (ny giv – skriv ny kommentar)"); return nd; }

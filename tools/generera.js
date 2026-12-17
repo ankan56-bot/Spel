@@ -109,6 +109,7 @@ function generate(solver) {
   const usedHands = existingKeys();
   THEMES.forEach((theme, ti) => {
     if (ONLY && !ONLY.split(",").map(Number).includes(ti + 1)) return;
+    if (theme.tool) return; // temat har en egen generator
     const N = theme.n || PER; // nya teman har n = 40 och qc = true (extra kvalitetskontroll med dubbeldummy)
     const want = {}; let given = 0;
     const cls = Object.entries(theme.mix);
