@@ -1,6 +1,6 @@
 /* Håller appen uppdaterad utan att spelaren behöver göra något. Publiceringen stämplar ett nytt versionsnummer
    längst ned i index.html; här jämförs den egna med den publicerade. Appen laddar om sig själv så fort man är på
-   en lugn sida (startsidan, Utmana eller Tävling, inte vid ett bord), så att ingen giv avbryts. */
+   startsidan (och inte vid ett bord), så att ingen giv avbryts. */
 (function (root) {
   const tag = () => document.getElementById("build");
   const mine = () => (tag() ? tag().textContent.trim() : "");
@@ -12,7 +12,7 @@
     const on = (id) => el(id) && !el(id).classList.contains("hidden");
     const table = typeof Sync !== "undefined" && Sync.isOpen();
     const stuck = table && (on("players") || on("themes")) && typeof otherVersion === "function" && otherVersion();
-    if (!stuck && (table || !["home", "utmana", "tavling"].some(on))) return false;
+    if (!stuck && (table || !on("home"))) return false;
     const a = document.activeElement;
     return !(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); // inte mitt i att man skriver
   }
