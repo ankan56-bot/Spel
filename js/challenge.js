@@ -432,9 +432,11 @@
     const lead = r && r.lead ? SUIT_HTML[r.lead[0]] + rankTxt(r.lead[1]) : "";
     const ct = !r ? "—" : r.call === "PASS" ? "Pass" : callHtml(r.call) + (r.dbl ? " " + r.dbl : "") + " " + SEAT_SV[r.decl];
     const tap = r && bidKey ? ' role="button" tabindex="0" data-bids="' + bidKey + '"' : "";
-    return '<div class="rr' + (imp > 0 ? " up" : "") + (tap ? " tap" : "") + '"' + tap + '><span class="rn">' + esc(name) + '</span><span class="rc">' + ct + '</span><span class="ro">' + (r ? overTxt(r) : "") + '</span><span class="rl">' + lead + '</span><span class="rs">' + (r ? signed(r.score) : "") + '</span><span class="ri">' + (imp > 0 ? num(imp) + " IMP" : "") + "</span></div>";
+    return '<div class="rr' + (imp > 0 ? " up" : imp < 0 ? " down" : "") + (tap ? " tap" : "") + '"' + tap + '><span class="rn">' + esc(name) + '</span><span class="rc">' + ct + '</span><span class="ro">' + (r ? overTxt(r) : "") + '</span><span class="rl">' + lead + '</span><span class="rs">' + (r ? signed(r.score) : "") + '</span><span class="ri">' + (imp ? impTxt(imp) : "") + "</span></div>";
   }
   const num = (v) => String(Math.round(v * 10) / 10).replace(".", ",");
+  /* IMP alltid med tecken: det den ena får plus får den andra minus */
+  const impTxt = (v) => signed(Math.round(v * 10) / 10).replace(".", ",") + " IMP";
   const zoneTxt = (d) => esc(d.id || "") + " · zon " + esc(d.vulnerability) + " · giv " + esc(SEAT_SV[d.dealer] || d.dealer);
   const dayTxt = (t) => new Date(t).toLocaleDateString("sv-SE", { day: "numeric", month: "short" });
   const colHead = '<div class="rr rh"><span class="rn"></span><span class="rc">Kontrakt</span><span class="ro">Res.</span><span class="rl">Utspel</span><span class="rs">Poäng</span><span class="ri"></span></div>';
@@ -463,7 +465,7 @@
     let head;
     if (two) {
       const [A, B] = names;
-      head = '<div class="res-top"><div class="rt-p' + (sm.winner === 0 ? " win" : "") + '"><span>' + esc(A) + "</span><b>" + num(sm.pa) + '</b></div><div class="rt-mid">IMP</div><div class="rt-p' + (sm.winner === 1 ? " win" : "") + '"><b>' + num(sm.pb) + "</b><span>" + esc(B) + "</span></div></div>";
+      head = '<div class="res-top"><div class="rt-p' + (sm.winner === 0 ? " win" : "") + '"><span>' + esc(A) + "</span><b>" + signed(sm.pa - sm.pb) + '</b></div><div class="rt-mid">IMP</div><div class="rt-p' + (sm.winner === 1 ? " win" : "") + '"><b>' + signed(sm.pb - sm.pa) + "</b><span>" + esc(B) + "</span></div></div>";
     } else {
       const order = who.slice().sort((a, b) => ch.results[b].some(Boolean) - ch.results[a].some(Boolean) || sm.totals[b] - sm.totals[a]);
       head = '<ol class="res-rank">' + order.map((k) => "<li" + (sm.winner === k ? ' class="win"' : "") + "><span>" + esc(names[k]) + "</span><b>" + (tag(k) || (sm.totals[k] > 0 ? "+" : "") + num(sm.totals[k]) + " IMP") + "</b></li>").join("") + "</ol>";
@@ -483,7 +485,7 @@
     const counted = c.mode !== "online" || c.counted;
     const out = !counted ? "Räknas inte – bara en spelade" : w < 0 ? "Oavgjort" : w === meIdx ? "Du vann" : esc(c.players[w].name) + " vann";
     const imp = !counted ? "" : meIdx >= 0 && humans > 2 ? signed(Math.round(sm.totals[meIdx] * 10) / 10).replace(".", ",") + " IMP"
-      : num(meIdx === 1 ? sm.pb : sm.pa) + " – " + num(meIdx === 1 ? sm.pa : sm.pb) + " IMP";
+      : impTxt(c.mode !== "online" ? Math.abs(sm.pa - sm.pb) : meIdx === 1 ? sm.pb - sm.pa : sm.pa - sm.pb);
     return '<button type="button" class="ch-row ch-opp" data-date="' + esc(c.id) + '"><span><b>' + fmtDate(c.created) + "</b><small>" + out + (imp ? " · " + imp : "") + " · " + (c.deals.length === 1 ? "1 giv" : c.deals.length + " givar") + '</small></span><i aria-hidden="true">›</i></button>';
   }
   /* Alla utmaningar mot en motståndare eller ett sällskap, listade med datum */
@@ -495,7 +497,7 @@
     if (e.group) {
       const rank = [["me", "Du"]].concat(e.ids.map((id, i) => [id, e.names[i]])).sort((a, b) => (e.imp[b[0]] || 0) - (e.imp[a[0]] || 0));
       head += '<ol class="res-rank">' + rank.map(([id, n]) => "<li><span>" + esc(n) + "</span><b>" + signed(Math.round((e.imp[id] || 0) * 10) / 10).replace(".", ",") + " IMP</b></li>").join("") + "</ol>";
-    } else head += '<p class="res-verdict">Totalt IMP: du ' + num(e.won) + " – " + num(e.lost) + " " + esc(others) + "</p>";
+    } else head += '<p class="res-verdict">Totalt: du ' + impTxt(e.won - e.lost) + ", " + esc(others) + " " + impTxt(e.lost - e.won) + "</p>";
     view = { opp: key };
     paint(others, "← Utmana", head + e.list.map((c) => dateRow(c, c.turn)).join(""));
     $("#ch-again").classList.add("hidden");
@@ -547,6 +549,7 @@
   let looking = null;
   function showLook(id, i) {
     const ch = Store.get(id), d = ch.deals[i], cols = shownPlayers(ch).filter((k) => ch.results[k][i]), skip = buddyOut(ch);
+    const imp = summary(ch).rows[i].imps;
     looking = { id, i };
     $("#ch-look-body").innerHTML = "<h3>Giv " + (i + 1) + " <small>" + zoneTxt(d) + "</small></h3>" +
       '<div class="dg"><div class="dn">' + handHtml(d.hands.N) + '</div><div class="dw">' + handHtml(d.hands.W) + '</div><div class="dc">N<br>V Ö<br>S</div><div class="de">' + handHtml(d.hands.E) + '</div><div class="ds">' + handHtml(d.hands.S) + "</div></div>" +
@@ -555,7 +558,7 @@
       (ch.deals.length > 1 ? '<button type="button" class="look-btn" data-step="1"' + (i < ch.deals.length - 1 ? "" : " disabled") + ">Nästa giv →</button>" : "") + "</div>" +
       '<div class="aucs" style="--n:' + Math.max(1, cols.length) + '">' + cols.map((k) => { const r = ch.results[k][i];
         const ct = r.call === "PASS" ? "Alla passade" : callHtml(r.call) + (r.dbl ? " " + r.dbl : "") + " " + SEAT_SV[r.decl] + " " + overTxt(r);
-        return '<div class="auc"><h4>' + esc(ch.players[k].name) + (k === skip ? " <small>(jämförelse)</small>" : "") + "</h4><p>" + ct + " · " + signed(r.score) + '</p><div class="bids-one"><div class="auction-history" data-k="' + k + '"></div></div>' + playHtml(r) + "</div>"; }).join("") + "</div>";
+        return '<div class="auc"><h4>' + esc(ch.players[k].name) + (k === skip ? " <small>(jämförelse)</small>" : "") + "</h4><p>" + ct + " · " + signed(r.score) + (imp[k] === null ? "" : " · <b>" + impTxt(imp[k]) + "</b>") + '</p><div class="bids-one"><div class="auction-history" data-k="' + k + '"></div></div>' + playHtml(r) + "</div>"; }).join("") + "</div>";
     all("#ch-look-body .auction-history").forEach((el) => fillBids(el, d, ch.results[+el.dataset.k][i].bids));
     $("#ch-look").classList.remove("hidden");
   }

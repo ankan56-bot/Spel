@@ -449,7 +449,7 @@
     const tabBtn = (id, label) => '<button type="button" class="ch-tab" data-tab="' + id + '" aria-pressed="' + (tab === id) + '">' + label + "</button>";
     const rows = () => shown.map((e) => {
       const news = e.list.some((c) => c.counted && fresh(c, seen));
-      const mine = e.imp.me || 0, imp = e.group ? (mine > 0 ? "+" : "") + String(mine).replace(".", ",") + " IMP" : String(e.won).replace(".", ",") + " – " + String(e.lost).replace(".", ",") + " IMP";
+      const mine = e.imp.me || 0, v = Math.round((e.group ? mine : e.won - e.lost) * 10) / 10, imp = (v > 0 ? "+" : v < 0 ? "−" : "") + String(Math.abs(v)).replace(".", ",") + " IMP";
       return '<button type="button" class="ch-row ch-opp" data-opp="' + esc(e.key) + '"><span><b>' + esc((e.pair ? e.own + " mot " : "") + e.names.join(", ")) + "</b><small>" + (news ? "<b>Nytt resultat</b> · " : "") + many(e.w, "vinst", "vinster") + " · " + many(e.d, "oavgjord", "oavgjorda") + " · " + many(e.l, "förlust", "förluster") + " · " + imp + '</small></span><i aria-hidden="true">›</i></button>';
     }).join("") || '<p class="note">Inga utmaningar ' + (tab === "group" ? "med flera spelare" : tab === "pair" ? "i par" : "en mot en") + " ännu.</p>";
     $("#on-stats").innerHTML = '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + tabBtn("pair", "Par") + tabBtn("local", "På samma iPad") + "</div>" +
