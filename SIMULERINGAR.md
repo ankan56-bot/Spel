@@ -49,10 +49,19 @@ Givar där budet går att använda, DD, ingen i zonen. Jämfört med motorn utan
 | Lillslammar utan | 191, 96 % hem | 1 225, 73 % hem |
 
 Tre varianter av öppnarens svar på 4♣/4♦ testades. Bäst: öppnaren ställer alltid essfrågan.
-Koden ligger på grenen `slamtest`, inte på main. Simuleringsskriptet är inte sparat.
+Koden för 1NT–3♥/3♠ ligger på grenen `slamtest`, inte på main. Simuleringsskriptet är inte sparat.
 
 Uppföljning samma kväll (800 givar, 2NT–4♣/4♦, "alltid essfråga"): +4,5 IMP per giv, 772 lillslammar, 643 hem.
 I 13 givar (1,6 %) tvingas paret till slam med två nyckelkort borta, eftersom svaret redan ligger över 5 i lågfärgen; 0 av 13 går hem.
+
+Samma 1 200 givar (seed 11), olika regler för svaren efter 4♣/4♦:
+
+| Regel | IMP per giv | Lillslammar, hem | Tvingade |
+|---|---|---|---|
+| Öppnaren frågar alltid | +4,3 | 1 157, 82 % | ca 1,6 % |
+| Öppnaren frågar med 3+ nyckelkort, annars 5 (infört på main) | +3,35 | 946, 85 % | 0 |
+| Som ovan, och svararen höjer 5 till 6 med 2+ nyckelkort | +4,42 | 1 140, 84 % | 0 |
+| Som ovan, men höjer med 3+ | +3,65 | 982, 85 % | 0 |
 
 ## Budsystem och gränser
 
