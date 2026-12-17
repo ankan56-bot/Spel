@@ -31,11 +31,15 @@ body.in-game{background:radial-gradient(120% 80% at 50% 0,#0d3a2d,#06251e 70%) f
 .player-last-bid{padding:1px 7px;min-width:2.2ch;text-align:center;border-radius:6px;background:var(--ivory);color:var(--ink);font-weight:800}.player-last-bid:empty{display:none}
 .suit-symbol.red{color:var(--card-red)!important}.suit-symbol.black{color:var(--ink)!important}
 #contract{display:none}
-.backs{display:block;font-size:0;width:clamp(34px,5vw,46px);aspect-ratio:5/7;margin:4px 6px 6px 0;border:2px solid var(--ivory);border-radius:6px;background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),#1f4379;box-shadow:3px 3px 0 #e4dec9,3px 3px 0 1px #1a2f52,6px 6px 0 #e4dec9,6px 6px 0 1px #1a2f52,0 10px 16px rgba(0,0,0,.35)}
+.backs{--cw:clamp(34px,5vw,46px);display:block;position:relative;flex:none;font-size:0;width:calc(var(--cw)*2.9);height:calc(var(--cw)*1.85);margin:2px auto}
+.backs i{position:absolute;left:50%;top:2px;width:var(--cw);height:calc(var(--cw)*1.4);margin-left:calc(var(--cw)/-2);transform-origin:50% 230%;transform:rotate(calc((var(--i) - (var(--n) - 1)/2)*4.2deg));transition:transform .45s cubic-bezier(.25,.8,.3,1);border:2px solid var(--ivory);border-radius:calc(var(--cw)*.11);background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),repeating-linear-gradient(-45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),#1f4379;box-shadow:-2px 0 4px rgba(0,0,0,.3)}
+/* Öst och Västs solfjädrar vänds in mot bordet */
+.dummy.west>.backs{rotate:90deg}.dummy.east>.backs{rotate:-90deg}
+.dummy.west>.backs,.dummy.east>.backs{margin:calc(var(--cw)*.55) calc(var(--cw)*-.5)}
 /* Hand: överlappande kort med färggrupper, index uppe till vänster */
 .seat-hand{--w:min(78px,12.3cqw);display:flex;justify-content:center;width:100%;padding:8px 0 4px;min-height:calc(var(--w)*1.4 + 12px)}
 .seat-hand:empty{min-height:0;padding:0}
-.seat-hand .backs{width:calc(var(--w)*.75);margin:0}
+.seat-hand .backs{--cw:calc(var(--w)*.62);margin:0 auto}
 .card{position:relative;flex:none;width:var(--w);aspect-ratio:5/7;margin:0 0 0 calc(var(--w)*-.5);padding:0;border:1px solid #cfc8b4;border-radius:calc(var(--w)*.12);background:linear-gradient(160deg,#fff,var(--ivory) 60%,#efe9d6);color:var(--ink);font-family:Georgia,serif;box-shadow:-2px 0 5px rgba(0,0,0,.28),0 3px 6px rgba(0,0,0,.2);transition:transform .28s cubic-bezier(.25,.8,.3,1),box-shadow .28s,filter .35s}
 .card.gap{margin-left:calc(var(--w)*-.2)}.seat-hand .card:first-child{margin-left:0}.card.red{color:var(--card-red)}
 .card .r{position:absolute;left:calc(var(--w)*.08);top:calc(var(--w)*.05);font-size:calc(var(--w)*.34);font-weight:800;line-height:1;letter-spacing:-.05em}
@@ -138,7 +142,7 @@ body.in-game{background:radial-gradient(120% 80% at 50% 0,#0d3a2d,#06251e 70%) f
 .play-btn{width:100%;max-width:360px;min-height:60px;border:0;border-radius:16px;background:var(--brass);color:#14251e;font:800 1.25rem Georgia,serif;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .play-note{margin:0;color:#c3d6ca;font-size:.9rem}
 .bid-controls .double{font-size:1.25rem;font-family:Georgia,serif}.bid-controls button:disabled{opacity:.3;cursor:not-allowed}
-.seat-hand .backs{align-self:center;height:auto}
+.seat-hand .backs{align-self:center}
 .card.gray-suit{background:linear-gradient(165deg,#eceded 0%,#dfe0e2 55%,#d3d5d8 100%)}
 .auction-history{gap:5px 6px}.auction-heading{margin:0;line-height:1.1}
 .bid-history.ok{background:#a6e6bb;border-color:#d4f6df}.bid-history.bad{background:#ffa5ac;border-color:#ffd3d7}
@@ -191,7 +195,7 @@ html{scroll-behavior:auto!important}.wrap{min-height:100svh}
 .dummy.show-hand .backs{display:none}.side-hand:empty{display:none}
 .center-board.wide-sides{grid-template-columns:minmax(118px,.95fr) minmax(0,2.3fr) minmax(118px,.95fr)}
 .side-hand{display:flex;flex-direction:column;gap:3px;width:100%;align-items:center}
-.side-hand .backs{margin:2px 6px 6px 0}
+
 .suitrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3px}
 .sgl{width:1.1em;text-align:center;font-size:1.05rem;color:#f2eddc}.sgl.red,.rd{color:#ff8e96}
 .rchip{min-width:25px;height:31px;padding:0 3px;border-radius:6px;border:1px solid rgba(20,25,28,.25);background:linear-gradient(165deg,#fff,#fbf8ee 55%,#efe8d4);color:#171a1f;font:800 .95rem Georgia,serif;box-shadow:0 2px 4px rgba(0,0,0,.3)}
@@ -240,7 +244,7 @@ body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.sh
 .side-hand .face{display:none}
 @media(min-width:1100px){
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand:is(.east,.west){margin:-68px 0 -26px}
-body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .side-hand{--w:calc(min(88px,10.2dvh)*.9);gap:8px}
+body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .side-hand{--w:calc(min(88px,10.2dvh)*.95);gap:8px}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .suitrow{flex-wrap:nowrap;gap:0;padding:0;border:0;height:var(--w);min-height:var(--w)!important;align-items:stretch}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand.east .suitrow{flex-direction:row-reverse}
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.show-hand .rchip{position:relative;flex:none;width:calc(var(--w)*1.4);min-width:0;height:var(--w);padding:0;border:0;background:none;font-size:0;border-radius:calc(var(--w)*.11);box-shadow:none}
@@ -255,8 +259,8 @@ body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy.sh
 /* namnskylten vid sidan på en rad */
 body:not(.phone) #game.play-mode .center-board.wide-sides:not(.reveal) .dummy:is(.east,.west) strong{flex-direction:row;gap:8px;padding:6px 14px;border-radius:999px;white-space:nowrap}
 /* Dolda händer på iPad: Västs och Östs baksida som Nords i budgivningen; i spelet är alla tre lika stora som korten på bordet */
-@media(min-width:1100px){body:not(.phone) #game:not(.analysis) .dummy:is(.east,.west) .backs{width:calc(min(92px,10.1dvh)*.75)}
-body:not(.phone) #game.play-mode:not(.analysis) .dummy .backs{width:min(88px,10.2dvh)}}
+@media(min-width:1100px){body:not(.phone) #game:not(.analysis) .dummy:is(.east,.west) .backs{--cw:calc(min(92px,10.1dvh)*.66)}
+body:not(.phone) #game.play-mode:not(.analysis) .dummy .backs{--cw:calc(min(88px,10.2dvh)*.68)}}
 /* Spela korten / Avsluta handen visas först när sista passet syns */
 body.bids-incoming #play-wrap{visibility:hidden}
 /* Sidoträkarlens kort i färgernas egna toner */
@@ -739,10 +743,10 @@ async function startTraining(seed){if(seed===undefined)seed=Math.floor(Math.rand
 $("#start").onclick=()=>{try{if(!mixKey())localStorage.setItem("spel-senast",JSON.stringify([...s.topics]))}catch(e){}const seed=Math.floor(Math.random()*2147483647);if(s.count>=2&&s.topics.size)Sync.send("start",{topics:[...s.topics],seed,defense:!!s.defense,competitive:!!s.competitive,v:bumpVer()});s.startedAt=Date.now();startTraining(seed)};
 /* Handnummer för felrapporter: givens id i datafilen, t.ex. G10-2 eller B3-1 */
 function dealNo(d){return d.id||((d.section||"B").replace(":","")+"-"+d.board)}
-function beginB4(){if(typeof stopPlay==="function")stopPlay();taskMode(false);$("#explanation-box").classList.add("hidden");let deals=s.b4data.deals;s.deal=deals[s.dealIndex%deals.length];s.dealIndex++;s.bids=[];s.checks=[];s.engineUsed=false;s.turnIndex=0;s.passes=0;s.ended=false;$("#answer").classList.add("hidden");$("#contract").innerHTML="Giv "+dealNo(s.deal)+(s.deal.meta&&s.deal.meta.difficulty?" · "+s.deal.meta.difficulty[0].toUpperCase()+s.deal.meta.difficulty.slice(1):"")+(s.deal.defense?" · Försvar":"")+"<small>Zon "+(s.deal.realVul||s.deal.vulnerability)+" · giv "+s.deal.dealer+"</small>";$("#deal-chip").textContent="Giv "+dealNo(s.deal)+(s.deal.meta&&s.deal.meta.difficulty?" · "+s.deal.meta.difficulty[0].toUpperCase()+s.deal.meta.difficulty.slice(1):"")+(s.deal.defense?" · Försvar":"");updateSyncChip();renderCurrentHand();renderAuctionState();page("game");if(isTask())setupTask();else advanceForcedEW()}
+function beginB4(){if(typeof stopPlay==="function")stopPlay();taskMode(false);$("#explanation-box").classList.add("hidden");let deals=s.b4data.deals;s.deal=deals[s.dealIndex%deals.length];s.dealIndex++;s.bids=[];s.checks=[];s.engineUsed=false;s.turnIndex=0;s.passes=0;s.ended=false;$("#answer").classList.add("hidden");$("#contract").innerHTML="Giv "+dealNo(s.deal)+(s.deal.defense?" · Försvar":"")+"<small>Zon "+(s.deal.realVul||s.deal.vulnerability)+" · giv "+s.deal.dealer+"</small>";$("#deal-chip").textContent="Giv "+dealNo(s.deal)+(s.deal.defense?" · Försvar":"");updateSyncChip();renderCurrentHand();renderAuctionState();page("game");if(isTask())setupTask();else advanceForcedEW()}
 function renderCards(root,hand){root.innerHTML="";["S","H","D","C"].forEach(suit=>{const ORDER="AKQJT98765432",ranks=[...(hand?.[suit]||[])].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));if(!ranks.length)return;const grp=document.createElement("div");grp.className="sgroup";ranks.forEach(rank=>{let b=document.createElement("button"),glyph=suitGlyph[suit],r=rank==="T"?"10":rank;b.type="button";b.className="card"+("HD".includes(suit)?" red":"")+("HC".includes(suit)?" gray-suit":"");if("AKQJ".includes(r))b.classList.add("fc","fc-"+r+suit);b.innerHTML='<span class="r">'+r+'</span><span class="s">'+glyph+'</span><span class="pip">'+glyph+'</span>';b.setAttribute("aria-label",r+" "+glyph);grp.append(b)});root.append(grp)})}function handStats(hand){const pts={A:4,K:3,Q:2,J:1};let hp=0,shape=[];["S","H","D","C"].forEach(x=>{const c=[...(hand?.[x]||[])];shape.push(c.length);c.forEach(r=>hp+=pts[r]||0)});return{hp,shape:shape.join("-")}}
 function renderStats(seat,hand){["north","south"].forEach(x=>{const e=$("#"+x+"-stats");if(e)e.replaceChildren()});if(!hand||(seat!=="N"&&seat!=="S"))return;const el=$("#"+(seat==="N"?"north":"south")+"-stats"),b=document.createElement("button");b.type="button";b.className="stats-btn"+(s.showPts?" on":"");if(s.showPts){const st=handStats(hand),v=document.createElement("span");v.className="stats-btn";v.innerHTML="<b>"+st.hp+"</b> hp<i></i><b>"+st.shape+"</b>";el.append(v);b.className="stats-btn stats-toggle";b.textContent="Dölj poäng"}else b.textContent="Visa poäng";b.onclick=()=>{s.showPts=!s.showPts;try{sessionStorage.setItem("spel-poang",s.showPts?"visa":"dolj")}catch(e){}renderStats(seat,hand)};el.append(b)}
-function renderCurrentHand(){let seats=mySeats(),turn=auctionSeat();let seat=seats.length===1?seats[0]:seats.includes(turn)?turn:(seats.includes("N")?"N":seats.includes("S")?"S":seats[0]);$("#north-hand").innerHTML="";$("#south-hand").innerHTML="";if(seat==="N")renderCards($("#north-hand"),s.deal.hands[seat]);else if(seat==="S")renderCards($("#south-hand"),s.deal.hands[seat]);const hidden=seat==="N"?"#south-hand":seat==="S"?"#north-hand":null;if(hidden)$(hidden).innerHTML='<span class="backs" aria-label="13 kort"></span>';renderStats(seat,s.deal.hands[seat]);document.querySelector(".dummy.north").classList.toggle("hand-active",seat==="N");document.querySelector(".dummy.south").classList.toggle("hand-active",seat==="S")}
+function renderCurrentHand(){let seats=mySeats(),turn=auctionSeat();let seat=seats.length===1?seats[0]:seats.includes(turn)?turn:(seats.includes("N")?"N":seats.includes("S")?"S":seats[0]);$("#north-hand").innerHTML="";$("#south-hand").innerHTML="";if(seat==="N")renderCards($("#north-hand"),s.deal.hands[seat]);else if(seat==="S")renderCards($("#south-hand"),s.deal.hands[seat]);const hidden=seat==="N"?"#south-hand":seat==="S"?"#north-hand":null;if(hidden)$(hidden).innerHTML=window.backFan(13);renderStats(seat,s.deal.hands[seat]);document.querySelector(".dummy.north").classList.toggle("hand-active",seat==="N");document.querySelector(".dummy.south").classList.toggle("hand-active",seat==="S")}
 function auctionSeat(){if(!s.deal)return humanSeats()[0]||"N";let seat=s.deal.dealer;for(let i=0;i<s.turnIndex;i++)seat=nextSeat[seat];return seat}
 function formatCall(call){
   if(call==="Pass")return "Pass";
@@ -1009,5 +1013,9 @@ Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bi
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
 <script src="./js/single-dummy.js?v=2026-12-16m"></script>
+<script>/* Dolda händer: en solfjäder med lika många baksidor som kort kvar */
+window.backFan=function(n){return'<span class="backs" style="--n:'+n+'" aria-label="'+n+' kort">'+Array.from({length:n},function(_,i){return'<i style="--i:'+i+'"></i>'}).join("")+"</span>"};
+window.setFan=function(el,n){while(el.children.length>n)el.lastElementChild.remove();while(el.children.length<n)el.appendChild(document.createElement("i"));[].forEach.call(el.children,function(c,i){c.style.setProperty("--i",i)});el.style.setProperty("--n",n);el.setAttribute("aria-label",n+" kort")};
+document.querySelectorAll("#game .dummy>.backs").forEach(function(el){window.setFan(el,13)});</script>
 <script src="./js/play-ui.js?v=2026-12-16m"></script><script src="./js/challenge.js?v=2026-12-16m"></script><script src="./js/online.js?v=2026-12-16m"></script><script src="./js/together.js?v=2026-12-16m"></script><script>/* bildkorten hämtas direkt, så att de finns när de behövs */window.kortbilder=["A","K","Q","J"].flatMap(r=>["C","D","H","S"].map(x=>{const i=new Image();i.src="./assets/cards/"+r+x+".jpg";return i}));</script>
 <script src="./js/report.js?v=2026-12-16m"></script><script src="./js/push.js?v=2026-12-16m"></script><script src="./js/phone.js?v=2026-12-16m"></script><div class="build" id="build">v2026-12-16m</div></body></html>
