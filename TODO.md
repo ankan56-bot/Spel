@@ -62,3 +62,10 @@ Mätning (3000 slumpgivar, 2026-12-08): ca 2,4 % av givarna har en tvåfärgshan
 
 ## Spelanalys, kolumn 3 (sparat 2026-12-16)
 - [ ] **"Så gick spelet":** kort berättelse om hur sticken kom till och vilket stick som avgjorde, för givar där analysen annars bara ger en mening. Väntar.
+
+## Egna givar för Tävling och Utmana (idé 2026-12-18)
+Idé: givar som bara används i tävling och utmaning och som inte går att träna på i förväg. I dag drar båda ur bok G (1 340 givar, G1–G42): Utmana 5 slumpade givar (helst osedda), veckotävlingen 10 givar valda efter veckonumret, samma för alla. Den som tränat mycket kan alltså ha sett givarna.
+- [ ] Bestäm antal: veckotävlingen behöver ca 520 givar på ett år; Utmana klarar sig med färre, men samma givar återkommer då oftare. Förslag: några hundra till att börja med, fyll på efter hand.
+- [ ] Skapa dem med samma motor som G-givarna (budgivning kvalitetskontrollerad, dubbeldummy), men utan facit och texter i förväg; de visas först efteråt. Måste hållas utanför träningslistorna.
+- [ ] Var de ligger: i repot (GitHub Pages) kan alla läsa filerna, så det är bara en artighetsspärr bland vänner. Riktigt skydd kräver att givarna ligger i Firebase och hämtas när tävlingen startar. Att bestämma.
+- [ ] Veckotävlingen drar i dag utan hänsyn till vad man spelat förut; ev. undvika givar som någon redan spelat.
