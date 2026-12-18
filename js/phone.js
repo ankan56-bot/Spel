@@ -66,7 +66,11 @@
   function placePeek() {
     if (!peek) return;
     if (narrow.matches && peek.parentNode !== table) table.append(peek);
-    else if (!narrow.matches && peek.parentNode !== game) game.append(peek);
+    else if (!narrow.matches) {
+      const rb = document.querySelector("#range-box");
+      if (rb && rb.parentNode) { if (peek.nextElementSibling !== rb) rb.before(peek); }
+      else if (peek.parentNode !== game) game.append(peek);
+    }
   }
 
   /* Analysen i flikar: händerna syns alltid, under dem Bud, Spel eller Dubbeldummy. */
