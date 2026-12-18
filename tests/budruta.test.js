@@ -192,11 +192,19 @@ console.log("utgångskrav ok");
 {
   const c = "Pass Pass Pass 1D Pass 2D Pass 2S Pass 2NT Pass 3C Pass 3NT Pass Pass Pass".split(" ");
   let sh = B.shownAfter(c, "W", 8);
-  assert.ok(sh.S.pts[0] >= 16 && sh.S.len[1][0] >= 5, "reverse: 16+ hp, första färgen minst 5");
+  assert.ok(sh.S.pts[0] >= 16 && sh.S.len[3][0] >= 4, "reverse efter höjning: 16+ hp, andra färgen minst 4");
   sh = B.shownAfter(c, "W", 12);
   assert.strictEqual(sh.S.len[0][0], 3, "tredje färgen: minst 3 kort");
   assert.ok(B.holdAfter(c, "W", 12, sh).S[0], "tredje färgen lovar håll");
   assert.strictEqual(B.shownAfter(c, "W", 12, false).S.len[0][0], 4, "motorns eget värde är 4");
   console.log("reverse och tredje färg ok");
+}
+
+// Omvända spann från motorn (invit): bara miniminivån gäller
+{
+  const c = "Pass 1C 2D Pass 2S Pass 3D Pass 3S".split(" ");
+  const sh = B.shownAfter(c, "N", c.length);
+  for (const x of ["N", "E", "S", "W"]) assert.ok(sh[x].pts[0] <= sh[x].pts[1], "spannet får inte vara omvänt: " + x + " " + sh[x].pts);
+  console.log("omvända spann ok");
 }
 

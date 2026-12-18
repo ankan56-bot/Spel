@@ -27,12 +27,16 @@
   /* ---------- Ren logik ---------- */
   /** Vad varje plats har visat efter de k första buden: {N,E,S,W: {pts:[lo,hi], len:[[lo,hi]×4], bal}}. */
   function shownAfter(calls, dealer, k, rules) {
+    // rules: false = bara motorns bud; true/utelämnad = alla tumregler; {takeout, gf, reverse, third} = bara de som är true (för kontrollen)
+    const RL = rules === false ? {} : rules && typeof rules === "object" ? rules : { takeout: true, gf: true, reverse: true, third: true };
     const out = {};
     let all = null;
     if (k > 0) { try { all = BO().shownAll(calls.slice(0, k), dealer); } catch (e) { all = null; } }
     for (const s of SEATS) out[s] = (all && all[s]) || C.unknown();
+    // Motorn kan ge ett omvänt spann (t.ex. invit med "26 minus partnerns högst" större än taket): då gäller bara miniminivån
+    for (const s of SEATS) if (out[s].pts && out[s].pts[0] > out[s].pts[1]) out[s] = { ...out[s], pts: [out[s].pts[0], OPEN] };
     // Upplysningsdubbling: minst 3 kort i varje objuden färg, högst 3 (efter spärr 2) i färgen som dubblas. Med 17+ hp dubblar man med vad som helst; det syns först när dubblaren bjuder igen, och då tas kravet bort.
-    for (const d of (rules === false ? [] : takeouts(calls, dealer, k))) {
+    for (const d of (RL.takeout ? takeouts(calls, dealer, k) : [])) {
       const o = out[d.seat];
       if (!o || !o.len || o.pts[0] >= 17) continue; // en senare visad stark hand (17+) dubblade med vad som helst: regeln gäller inte
       o.len = o.len.map((l) => l.slice());
@@ -40,13 +44,15 @@
       if (d.target != null) o.len[d.target][1] = Math.min(o.len[d.target][1], d.preempt ? 2 : 3);
       if (d.target != null && o.len[d.target][0] > o.len[d.target][1]) o.len[d.target][0] = 0;
     }
-    if (rules !== false) {
+    if (RL.reverse || RL.third) {
       const R = suitRules(calls, dealer, k);
-      for (const r of R.reverse) { const o = out[r.seat]; if (!o || !o.pts) continue; o.pts = [Math.max(o.pts[0], 16), Math.max(16, o.pts[1])]; o.len = o.len.map((l) => l.slice()); o.len[r.first][0] = Math.max(o.len[r.first][0], 5); o.len[r.su][0] = Math.max(o.len[r.su][0], 4); }
+      if (!RL.reverse) R.reverse = [];
+      if (!RL.third) R.third = [];
+      for (const r of R.reverse) { const o = out[r.seat]; if (!o || !o.pts) continue; o.pts = [Math.max(o.pts[0], 16), Math.max(16, o.pts[1])]; o.len = o.len.map((l) => l.slice()); o.len[r.su][0] = Math.max(o.len[r.su][0], 4); }
       for (const r of R.third) { const o = out[r.seat]; if (!o || !o.len) continue; o.len = o.len.map((l) => l.slice()); if (o.len[r.su][0] === 4) o.len[r.su][0] = 3; }
     }
     // Utgångskrav utan egen poänggräns (t.ex. ny färg på 3-läget efter en överföring): paret ska ha utgång (25), alltså minst 25 minus partnerns minimum, högst 12
-    if (rules !== false && k > 0) {
+    if (RL.gf && k > 0) {
       let m = null;
       try { m = BO().meanings(calls.slice(0, k), dealer); } catch (e) { m = null; }
       if (m) for (let i = 0; i < k; i++) {
@@ -68,6 +74,11 @@
     let m = null, al = [];
     try { m = BO().meanings(calls.slice(0, k), dealer); al = BO().alerts(calls.slice(0, k), dealer) || []; } catch (e) { return res; }
     if (!m) return res;
+    const raised = (seat, su, before) => { // höjde partnern färgen su (naturligt, i 2-läget eller högre) före bud nummer before?
+      const pa = C.partnerOf(seat);
+      for (let j = before - 1; j >= 0; j--) if (C.nextSeat(dealer, j) === pa && calls[j] !== "Pass") return calls[j] === "2" + "CDHS"[su] || calls[j] === "3" + "CDHS"[su];
+      return false;
+    };
     const seen = {}; // plats -> färger i den ordning de bjöds
     let firstCall = -1;
     for (let i = 0; i < k; i++) {
@@ -78,7 +89,9 @@
       const seat = C.nextSeat(dealer, i), lvl = +q[1], su = "CDHS".indexOf(q[2]), L = seen[seat] || (seen[seat] = []);
       const n = m.get(i), len = n && n.shows && n.shows.len && n.shows.len[su], nat = !!len && len[0] >= 4 && !(n.shows && n.shows.art);
       if (L.indexOf(su) < 0) {
-        if (nat && L.length === 1 && lvl === 2 && su > L[0] && L.firstIdx === firstCall) res.reverse.push({ seat, first: L[0], su });
+        // reverse efter höjning (Jonas): öppnaren bjuder en ny, högre färg på 2-läget efter att partnern höjt öppningsfärgen = 16+ hp.
+        // Andra reverse (efter ny färg i 1-läget eller 1NT) har motorn redan som egna bud med 16+; efter 2-över-1 och i partnerns färg är det inget reverse.
+        if (nat && n.id === "MALVAL-NY-FARG" && L.length === 1 && lvl === 2 && su > L[0] && L.firstIdx === firstCall && raised(seat, L[0], i)) res.reverse.push({ seat, first: L[0], su });
         if (nat && L.length >= 2 && len[0] === 4) res.third.push({ seat, su });
         if (L.length === 0) L.firstIdx = i;
         L.push(su);
