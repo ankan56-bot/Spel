@@ -40,6 +40,11 @@
       if (d.target != null) o.len[d.target][1] = Math.min(o.len[d.target][1], d.preempt ? 2 : 3);
       if (d.target != null && o.len[d.target][0] > o.len[d.target][1]) o.len[d.target][0] = 0;
     }
+    if (rules !== false) {
+      const R = suitRules(calls, dealer, k);
+      for (const r of R.reverse) { const o = out[r.seat]; if (!o || !o.pts) continue; o.pts = [Math.max(o.pts[0], 16), Math.max(16, o.pts[1])]; o.len = o.len.map((l) => l.slice()); o.len[r.first][0] = Math.max(o.len[r.first][0], 5); }
+      for (const r of R.third) { const o = out[r.seat]; if (!o || !o.len) continue; o.len = o.len.map((l) => l.slice()); if (o.len[r.su][0] === 4) o.len[r.su][0] = 3; }
+    }
     // Utgångskrav utan egen poänggräns (t.ex. ny färg på 3-läget efter en överföring): paret ska ha utgång (25), alltså minst 25 minus partnerns minimum, högst 12
     if (rules !== false && k > 0) {
       let m = null;
@@ -54,6 +59,32 @@
       }
     }
     return out;
+  }
+  /** Tumregler ur Jonas: (1) öppnarens andra färg högre än den första på 2-läget = reverse (16+ hp, första färgen minst 5);
+      (2) tredje färgen en spelare bjuder (naturligt) lovar håll och minst 3 kort, inte 4. Returnerar {reverse:[{seat,first,su}], third:[{seat,su}]}. */
+  function suitRules(calls, dealer, k) {
+    const res = { reverse: [], third: [] };
+    if (k <= 0) return res;
+    let m = null, al = [];
+    try { m = BO().meanings(calls.slice(0, k), dealer); al = BO().alerts(calls.slice(0, k), dealer) || []; } catch (e) { return res; }
+    if (!m) return res;
+    const seen = {}; // plats -> färger i den ordning de bjöds
+    let firstCall = -1;
+    for (let i = 0; i < k; i++) {
+      const c = calls[i];
+      if (firstCall < 0 && c !== "Pass") firstCall = i;
+      const q = /^([1-7])([CDHS])$/.exec(c);
+      if (!q || al.indexOf(i) >= 0) continue;
+      const seat = C.nextSeat(dealer, i), lvl = +q[1], su = "CDHS".indexOf(q[2]), L = seen[seat] || (seen[seat] = []);
+      const n = m.get(i), len = n && n.shows && n.shows.len && n.shows.len[su], nat = !!len && len[0] >= 4 && !(n.shows && n.shows.art);
+      if (L.indexOf(su) < 0) {
+        if (nat && L.length === 1 && lvl === 2 && su > L[0] && L.firstIdx === firstCall) res.reverse.push({ seat, first: L[0], su });
+        if (nat && L.length >= 2 && len[0] === 4) res.third.push({ seat, su });
+        if (L.length === 0) L.firstIdx = i;
+        L.push(su);
+      }
+    }
+    return res;
   }
   /** Upplysningsdubblingar bland de k första buden: {i, seat, unbid:[färger ingen på motståndarsidan bjudit], target: färgen som dubblas, preempt}. */
   function takeouts(calls, dealer, k) {
@@ -182,7 +213,7 @@
       pair: { pts: pairPts, len: pairLen, fit: [3, 2, 1, 0].filter((su) => pairLen[su][0] >= FIT) },
     };
   }
-  const api = { aceInfo, takeouts, holdAfter, finalCap, shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
+  const api = { suitRules, aceInfo, takeouts, holdAfter, finalCap, shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
   if (isNode) { module.exports = api; return; }
 
   /* ---------- Gränssnitt (webbläsaren) ---------- */
@@ -272,6 +303,7 @@
         for (let su = 0; su < 4; su++) if (!said[su]) { out[x][su] = true; out[x]["H" + su] = true; } // H<färg>: håll lovat av 3NT, visas som "H" i färgkolumnen
       }
     }
+    for (const r of suitRules(calls, dealer, k).third) out[r.seat][r.su] = true; // tredje färgen lovar håll
     return out;
   }
   const holdSet = (...sets) => { const o = {}; for (const m of sets) for (const q in m || {}) if (m[q]) o[q === "B" || /^H\d$/.test(q) ? q : +q] = true; return o; };

@@ -187,3 +187,16 @@ console.log("utgångskrav ok");
   assert.strictEqual(a("1S Pass 2S Pass 3S Pass 4S"), null, "ingen essfråga");
   console.log("essfråga ok");
 }
+
+// Reverse och tredje färg
+{
+  const c = "Pass Pass Pass 1D Pass 2D Pass 2S Pass 2NT Pass 3C Pass 3NT Pass Pass Pass".split(" ");
+  let sh = B.shownAfter(c, "W", 8);
+  assert.ok(sh.S.pts[0] >= 16 && sh.S.len[1][0] >= 5, "reverse: 16+ hp, första färgen minst 5");
+  sh = B.shownAfter(c, "W", 12);
+  assert.strictEqual(sh.S.len[0][0], 3, "tredje färgen: minst 3 kort");
+  assert.ok(B.holdAfter(c, "W", 12, sh).S[0], "tredje färgen lovar håll");
+  assert.strictEqual(B.shownAfter(c, "W", 12, false).S.len[0][0], 4, "motorns eget värde är 4");
+  console.log("reverse och tredje färg ok");
+}
+
