@@ -460,8 +460,8 @@
       const mine = e.imp.me || 0, v = Math.round((e.group ? mine : e.won - e.lost) * 10) / 10, imp = (v > 0 ? "+" : v < 0 ? "−" : "") + String(Math.abs(v)).replace(".", ",") + " IMP";
       return '<button type="button" class="ch-row ch-opp" data-opp="' + esc(e.key) + '"><span><b>' + esc((e.pair ? e.own + " mot " : "") + e.names.join(", ")) + "</b><small>" + (news ? "<b>Nytt resultat</b> · " : "") + many(e.w, "vinst", "vinster") + " · " + many(e.d, "oavgjord", "oavgjorda") + " · " + many(e.l, "förlust", "förluster") + " · " + imp + '</small></span><i aria-hidden="true">›</i></button>';
     }).join("") || '<p class="note">Inga utmaningar ' + (tab === "group" ? "med flera spelare" : tab === "pair" ? "par mot par" : "en mot en") + " ännu.</p>";
-    $("#on-stats").innerHTML = '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + tabBtn("pair", "Par mot par") + tabBtn("local", "På samma iPad") + "</div>" +
-      (tab === "local" ? local || '<p class="note">Inga avslutade utmaningar på den här iPaden ännu.</p>' : rows());
+    $("#on-stats").innerHTML = '<h2>Din ställning mot andra</h2><div class="ch-tabs">' + tabBtn("one", "En mot en") + tabBtn("group", "Flera spelare") + tabBtn("pair", "Par mot par") + "</div>" +
+      rows();
   }
 
   $("#utmana").addEventListener("change", (e) => { const i = e.target.dataset && e.target.dataset.pair; if (i != null && e.target.tagName === "SELECT") { pairPick[+i] = e.target.value; drawPair(); } });

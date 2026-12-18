@@ -403,7 +403,7 @@
   /* Rutorna läggs i tre spalter: given och buden, det viktiga om spelet, bakgrunden. På smala skärmar löses spalterna upp (display:contents). */
   const COLS = [["analysis-hands", "history-box", "history-correct-box", "dds-box", "lead-box"], ["explanation-box", "story-box"], ["moments-box", "play-result"]];
   // Ordningen i sidopanelen utanför analysen
-  const HOME = ["history-box", "peek-box", "lt-side", "lead-box", "moments-box", "dds-box", "play-result", "history-correct-box", "explanation-box", "story-box", "answer"];
+  const HOME = ["history-box", "lt-side", "lead-box", "moments-box", "dds-box", "play-result", "history-correct-box", "explanation-box", "story-box", "answer"];
   function trimExplanation() {
     const el = $("#explanation"); if (!el || el.querySelector(":scope > :not(.sw)")) return;
     const t = el.textContent.replace(/\n+Slutkontrakt:[\s\S]*$/, "").replace(/ \((vid två lika|sang annars)[^()]*\)/g, "");
