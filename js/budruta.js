@@ -244,7 +244,9 @@
   /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
   function row(label, cls, raw, pts, len, hold) {
     const allPlain = (!!raw.bal && SHOW.every((su) => raw.len[su][0] < 4)) || SHOW.every((su) => len[su][0] === 2 && len[su][1] === 5); // 1NT/2NT: jämn hand, inga påhittade fördelningar
-    const cell = (l, r) => { const t = lenText(l); return '<td class="' + [l[0] > 2 ? "has" : "", t !== lenText(r) ? "der" : ""].join(" ") + '">' + t + "</td>"; };
+    // Bara "färre än …" som säger något visas (högst 4: nekar fyrkort/femkort); "≤5", "≤6" och liknande är brus och blir "–"
+    const lt = (l) => (l[0] <= 0 && l[1] >= 5 ? "–" : lenText(l));
+    const cell = (l, r) => { const t = lt(l); return '<td class="' + [l[0] > 2 ? "has" : "", t !== lt(r) ? "der" : ""].join(" ") + '">' + t + "</td>"; };
     const cells = allPlain ? '<td class="bal" colspan="4">balanserad hand</td>' : SHOW.map((su) => (raw.bal && raw.len[su][0] < 4 ? "<td>–</td>" : cell(len[su], raw.len[su]))).join("");
     const pt = ptsText(pts);
     return '<tr class="pl"><th class="who ' + cls + '">' + esc(label) + '</th><td class="pts ' + (pt !== ptsText(raw.pts) ? "der" : "") + '">' + pt + "</td>" + cells + holdCell(hold) + "</tr>";
