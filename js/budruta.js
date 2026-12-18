@@ -275,14 +275,24 @@
     return out;
   }
   const holdSet = (...sets) => { const o = {}; for (const m of sets) for (const q in m || {}) if (m[q]) o[q === "B" ? q : +q] = true; return o; };
-  const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + (set.B ? '<span class="hb" title="Balanserad hand">B</span>' : "") + "</td>";
+  const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + "</td>"; // B visas i färgkolumnerna (under ♥ och ♦), inte här
   /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
   function row(label, cls, raw, pts, len, hold) {
     const allPlain = (!!raw.bal && SHOW.every((su) => raw.len[su][0] < 4)) || SHOW.every((su) => len[su][0] === 2 && len[su][1] === 5); // 1NT/2NT: jämn hand, inga påhittade fördelningar
     // Bara "färre än …" som säger något visas (högst 4: nekar fyrkort/femkort); "≤5", "≤6" och liknande är brus och blir "–"
     const lt = (l) => (l[0] <= 0 && l[1] >= 5 ? "–" : lenText(l));
     const cell = (l, r) => { const t = lt(l); return '<td class="' + [l[0] > 2 ? "has" : "", t !== lt(r) ? "der" : "", t.charAt(0) === "≤" ? "den" : ""].join(" ") + '">' + t + "</td>"; };
-    const cells = allPlain ? '<td class="bal" colspan="4">balanserad hand</td>' : SHOW.map((su) => (raw.bal && raw.len[su][0] < 4 ? "<td>–</td>" : cell(len[su], raw.len[su]))).join("");
+    const B = '<td class="bal bb" colspan="2" title="Balanserad hand">B</td>'; // naturligt 2NT: B mitt under ♥ och ♦
+    const blank = (su) => raw.bal && raw.len[su][0] < 4 || lt(len[su]) === "–";
+    let cells;
+    if (hold.B && allPlain) cells = "<td></td>" + B + "<td></td>";
+    else {
+      const cs = SHOW.map((su) => (raw.bal && raw.len[su][0] < 4 ? "<td>–</td>" : cell(len[su], raw.len[su])));
+      if (hold.B && blank(2) && blank(1)) cells = cs[0] + B + cs[3]; // SHOW = ♠ ♥ ♦ ♣
+      else if (hold.B && blank(2)) cells = cs[0] + B.replace(' colspan="2"', "") + cs[2] + cs[3]; // ♦ upptagen: B under ♥
+      else if (hold.B && blank(1)) cells = cs[0] + cs[1] + B.replace(' colspan="2"', "") + cs[3];
+      else cells = allPlain ? '<td class="bal" colspan="4">balanserad hand</td>' : cs.join("");
+    }
     // Ett uträknat tak (av de 40 hp) på 20 eller mer säger inget för en enskild hand och döljs; det kommer fram när det blir snävare
     const shownPts = pts[1] < raw.pts[1] && pts[1] >= HIDE_CAP ? [pts[0], raw.pts[1]] : pts;
     const pt = ptsText(shownPts);
