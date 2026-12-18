@@ -513,7 +513,7 @@
     }
     // tabellen "Bästa möjliga kontrakt" (bara med DDS – den gamla lösaren tar minuter)
     if (!live()) return;
-    if (live() && await ddsReady()) startDds({ st: st || { declarer: -1, trump: null } }, live);
+    if (live()) showDds({ st: st || { declarer: -1, trump: null } }, live);
   }
 
   const suitHtml = (suit) => '<span class="' + (isRed(suit) ? "rd" : "") + '">' + glyph(suit) + "</span>";
@@ -641,7 +641,7 @@
       }
       // Resultatet står under händerna och i Viktiga ögonblick – rutan visas bara när det finns en skriven kommentar
       pr.classList.toggle("hidden", !pr.querySelector(".book").textContent);
-      ddsReady().then((ok) => { if (ok) startDds(pl); });
+      showDds(pl);
     }
     else pr.classList.add("hidden");
     drawLead(pl);
@@ -795,11 +795,28 @@
     }
     return s.ddsEngine === "dds";
   }
+  // ddtabeller.json hämtas en gång; saknas filen eller givens händer, räknas tabellen som förut
+  let ddTables = null;
+  async function preDds(deal) {
+    try {
+      if (!ddTables) ddTables = fetch("./ddtabeller.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => { ddTables = null; return {}; });
+      return typeof DdTabell !== "undefined" ? DdTabell.lookup(await ddTables, deal) : null;
+    } catch (e) { return null; }
+  }
+  // Tabellen visas om den finns förräknad, annars räknas den (kräver DDS)
+  async function showDds(pl, live) {
+    if (pl.dds || !s.deal) return;
+    if ((await preDds(s.deal)) || (await ddsReady())) startDds(pl, live);
+  }
   async function startDds(pl, live) {
     if (pl.dds || !s.deal) return;
     pl.dds = { cells: {} };
     const id = pl.id, total = 20;
     if (!live) live = () => alive(id);
+    // Förräknad tabell (ddtabeller.json) – finns den för just de här händerna räknas ingenting
+    const deal = s.deal, pre = await preDds(deal);
+    if (!live() || s.deal !== deal) return;
+    if (pre) { pl.dds.cells = pre; drawDds(pl, total, total); return; }
     let done = 0;
     // trumffärgen för det spelade kontraktet först; samma trumffärg i följd så att lösarens minne återanvänds
     const order = DEN.slice().sort((a, b) => (b === (pl.st.trump < 0 ? "NT" : "SHDC"[pl.st.trump])) - (a === (pl.st.trump < 0 ? "NT" : "SHDC"[pl.st.trump])));

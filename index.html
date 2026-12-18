@@ -573,7 +573,7 @@ body.challenge:not(.ch-report) .auction-call.c-bad .sw-s{color:#0b3f96!important
 @media(min-width:1000px){#game.analysis .side #lead-box{padding:5px 12px}#game.analysis #lead-box .c-head{margin:0 0 2px}#game.analysis #lead-box .lead-row{margin:2px 0;gap:8px;font-size:.88rem}#game.analysis #lead-box .lead-row .lbl{min-width:66px}#game.analysis #lead-box .lead-row .why{font-size:.78rem;line-height:1.2}#game.analysis #lead-box .lead-chip{min-height:24px;min-width:38px}}
 @media(min-width:1000px){#game.analysis .side .an-col:has(>#history-box){gap:6px}#game.analysis .side #dds-box{padding:4px 12px}#game.analysis #dds-box h2{font-size:.92rem;margin:0}#game.analysis #dds-box th,#game.analysis #dds-box td{line-height:1.18;font-size:.9rem}#game.analysis #dds-box .dds-best{font-size:.8rem;line-height:1.25}}
 @media(min-width:1000px) and (max-height:780px){body:not(.phone) #game.analysis .analysis-hands{padding:5px;gap:4px}#game.analysis .ah-row{font-size:.86rem}#game.analysis .side .auction-call{height:22px;min-height:22px}}
-</style><link rel="stylesheet" href="./css/phone.css?v=2026-12-17c"><link rel="stylesheet" href="./css/klubb.css?v=2026-12-17c"></head>
+</style><link rel="stylesheet" href="./css/phone.css?v=2026-12-18a"><link rel="stylesheet" href="./css/klubb.css?v=2026-12-18a"></head>
 <body>
 <section id="home" class="wrap">
 <div class="brand-space"><img src="./assets/logo.webp" width="1318" height="756" alt="Jonas Bridge budgivning – Nordisk standard" decoding="async" fetchpriority="high"></div>
@@ -626,22 +626,22 @@ const Full=(function(){
 </script>
 <div id="app-box" class="app-box hidden" role="dialog" aria-modal="false" aria-labelledby="app-box-title"><div class="app-card"><h2 id="app-box-title">Den här sidan fungerar bäst som app</h2><p class="app-lead">Spara ner och öppna den i tre korta steg:</p><ol class="app-steps"><li>Tryck på <b>Dela</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M8 10H6v11h12V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> högst upp till höger i Safari.</li><li>Tryck på <b>Visa mer</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5 12 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> och sedan på <b>Lägg till på hemskärmen</b> <svg class="ai-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>. Avsluta med <b>Lägg till</b>.</li><li>Öppna appen från hemskärmen. Den ser ut så här:<span class="app-icon-row"><img src="./assets/icon-180.png" width="72" height="72" alt="Appikonen Bridge"><span>Bridge</span></span></li></ol><button id="app-box-close" class="app-later">Fortsätt i webbläsaren ändå</button></div></div>
 <script>/* Ingen zoom vid dubbeltryck eller nypning (iPad) */(function(){let last=0;document.addEventListener("touchend",e=>{const t=e.target;if(t&&t.closest&&t.closest("input,textarea,select"))return;const now=Date.now();if(now-last<350){e.preventDefault();if(t&&t.click&&t.closest&&t.closest("button,.card"))t.closest("button,.card").click()}last=now},{passive:false});["gesturestart","gesturechange"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));document.addEventListener("dblclick",e=>e.preventDefault(),{passive:false})})();</script>
-<script src="./js/engine.js?v=2026-12-17c"></script>
-<script src="./js/dds.js?v=2026-12-17c"></script>
-<script src="./js/sync.js?v=2026-12-17c"></script>
-<script src="./js/qr.js?v=2026-12-17c"></script>
-<script src="./js/mix.js?v=2026-12-17c"></script><script src="./js/deal-rotate.js?v=2026-12-17c"></script>
-<script src="./js/play-rules.js?v=2026-12-17c"></script>
-<script src="./js/bid/core.js?v=2026-12-17c"></script>
-<script src="./js/bid/delar.js?v=2026-12-17c"></script>
-<script src="./js/bid/bas.js?v=2026-12-17c"></script>
-<script src="./js/bid/noder.js?v=2026-12-17c"></script>
-<script src="./js/bid/slam.js?v=2026-12-17c"></script>
-<script src="./js/bid/malval.js?v=2026-12-17c"></script>
-<script src="./js/bid/stord.js?v=2026-12-17c"></script>
-<script src="./js/bid/mothand.js?v=2026-12-17c"></script>
-<script src="./js/bid/ostord.js?v=2026-12-17c"></script>
-<script src="./js/bid-info.js?v=2026-12-17c"></script>
+<script src="./js/engine.js?v=2026-12-18a"></script><script src="./js/dd-tabell.js?v=2026-12-18a"></script>
+<script src="./js/dds.js?v=2026-12-18a"></script>
+<script src="./js/sync.js?v=2026-12-18a"></script>
+<script src="./js/qr.js?v=2026-12-18a"></script>
+<script src="./js/mix.js?v=2026-12-18a"></script><script src="./js/deal-rotate.js?v=2026-12-18a"></script>
+<script src="./js/play-rules.js?v=2026-12-18a"></script>
+<script src="./js/bid/core.js?v=2026-12-18a"></script>
+<script src="./js/bid/delar.js?v=2026-12-18a"></script>
+<script src="./js/bid/bas.js?v=2026-12-18a"></script>
+<script src="./js/bid/noder.js?v=2026-12-18a"></script>
+<script src="./js/bid/slam.js?v=2026-12-18a"></script>
+<script src="./js/bid/malval.js?v=2026-12-18a"></script>
+<script src="./js/bid/stord.js?v=2026-12-18a"></script>
+<script src="./js/bid/mothand.js?v=2026-12-18a"></script>
+<script src="./js/bid/ostord.js?v=2026-12-18a"></script>
+<script src="./js/bid-info.js?v=2026-12-18a"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game","utmana","ch-pass","ch-result","tavling"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -1021,11 +1021,11 @@ function requestCatchUp(){if(s.count<2||!s.deal||!s.linked)return;const pc=windo
 Sync.on("need",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;if(s.bids.length>m.bids)Sync.send("have",{deal:m.deal,calls:s.bids.map(b=>b.call)});if(window.sendPlaysFrom)window.sendPlaysFrom(Math.max(0,m.plays),m.plays>=0)});
 Sync.on("have",m=>{if(s.count<2||!s.deal||dealNo(s.deal)!==m.deal)return;while(!s.ended&&s.bids.length<m.calls.length){const c=m.calls[s.bids.length];if(!legalCall(c))break;applyCall(c)}});
 </script>
-<script src="./js/single-dummy.js?v=2026-12-17c"></script>
+<script src="./js/single-dummy.js?v=2026-12-18a"></script>
 <script>/* Dolda händer: en solfjäder med lika många baksidor som kort kvar */
 window.backFan=function(n){return'<span class="backs" style="--n:'+n+'" aria-label="'+n+' kort">'+Array.from({length:n},function(_,i){return'<i style="--i:'+i+'"></i>'}).join("")+"</span>"};
 window.setFan=function(el,n){while(el.children.length>n)el.lastElementChild.remove();while(el.children.length<n)el.appendChild(document.createElement("i"));[].forEach.call(el.children,function(c,i){c.style.setProperty("--i",i)});el.style.setProperty("--n",n);el.setAttribute("aria-label",n+" kort")};
 document.querySelectorAll("#game .dummy>.backs").forEach(function(el){window.setFan(el,13)});</script>
-<script src="./js/play-ui.js?v=2026-12-17c"></script><script src="./js/challenge.js?v=2026-12-17c"></script><script src="./js/online.js?v=2026-12-17c"></script><script src="./js/together.js?v=2026-12-17c"></script><script>/* bildkorten hämtas direkt, så att de finns när de behövs */window.kortbilder=["A","K","Q","J"].flatMap(r=>["C","D","H","S"].map(x=>{const i=new Image();i.src="./assets/cards/"+r+x+".jpg";return i}));</script>
-<script src="./js/tavling.js?v=2026-12-17c"></script>
-<script src="./js/report.js?v=2026-12-17c"></script><script src="./js/update.js?v=2026-12-17c"></script><script src="./js/push.js?v=2026-12-17c"></script><script src="./js/phone.js?v=2026-12-17c"></script><div class="build" id="build">v2026-12-17c</div></body></html>
+<script src="./js/play-ui.js?v=2026-12-18a"></script><script src="./js/challenge.js?v=2026-12-18a"></script><script src="./js/online.js?v=2026-12-18a"></script><script src="./js/together.js?v=2026-12-18a"></script><script>/* bildkorten hämtas direkt, så att de finns när de behövs */window.kortbilder=["A","K","Q","J"].flatMap(r=>["C","D","H","S"].map(x=>{const i=new Image();i.src="./assets/cards/"+r+x+".jpg";return i}));</script>
+<script src="./js/tavling.js?v=2026-12-18a"></script>
+<script src="./js/report.js?v=2026-12-18a"></script><script src="./js/update.js?v=2026-12-18a"></script><script src="./js/push.js?v=2026-12-18a"></script><script src="./js/phone.js?v=2026-12-18a"></script><div class="build" id="build">v2026-12-18a</div></body></html>
