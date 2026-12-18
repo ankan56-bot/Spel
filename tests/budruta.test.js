@@ -155,3 +155,12 @@ console.log("håll ok");
   assert.ok(!r.hold.E[0] || r.sh.E.len[0][0] >= 4, "inget håll i objudna efter stark avslöjad hand");
 }
 console.log("dubbling ok");
+
+// Utgångskrav utan egen poänggräns: partnerns minimum + bjudarens minimum = 25 (högst 12)
+{
+  const c = "1NT Pass 2D Pass 2H Pass 3C".split(" ");
+  const sh = B.shownAfter(c, "S", c.length);
+  assert.strictEqual(sh.N.pts[0], 10, "3♣ efter överföring: minst 10 (15 + 10 = 25)");
+  assert.strictEqual(B.shownAfter(c, "S", c.length, false).N.pts[0], 0, "utan tumregeln: inget minimum bjudet");
+}
+console.log("utgångskrav ok");

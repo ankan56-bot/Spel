@@ -40,6 +40,19 @@
       if (d.target != null) o.len[d.target][1] = Math.min(o.len[d.target][1], d.preempt ? 2 : 3);
       if (d.target != null && o.len[d.target][0] > o.len[d.target][1]) o.len[d.target][0] = 0;
     }
+    // Utgångskrav utan egen poänggräns (t.ex. ny färg på 3-läget efter en överföring): paret ska ha utgång (25), alltså minst 25 minus partnerns minimum, högst 12
+    if (rules !== false && k > 0) {
+      let m = null;
+      try { m = BO().meanings(calls.slice(0, k), dealer); } catch (e) { m = null; }
+      if (m) for (let i = 0; i < k; i++) {
+        const n = m.get(i);
+        if (!n || !n.shows || !n.shows.gf || n.shows.pts) continue;
+        const seat = C.nextSeat(dealer, i), o = out[seat], pa = out[C.partnerOf(seat)];
+        if (!o || !o.pts || !pa || !pa.pts) continue;
+        const lo = Math.min(12, 25 - pa.pts[0]);
+        if (lo > o.pts[0]) o.pts = [lo, Math.max(lo, o.pts[1])];
+      }
+    }
     return out;
   }
   /** Upplysningsdubblingar bland de k första buden: {i, seat, unbid:[färger ingen på motståndarsidan bjudit], target: färgen som dubblas, preempt}. */
