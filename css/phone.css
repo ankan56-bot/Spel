@@ -141,7 +141,6 @@ body.phone #game.play-mode:not(.analysis) .dummy.north #north-hand:has(.backs){d
 /* ---- Budgivningen: historiken överst, betydelseknappen uppe till höger på bordet ---- */
 body.phone #game:not(.analysis):not(.play-mode) .center-stack{justify-content:flex-start}
 body.phone #game:not(.analysis):not(.play-mode) .center-stack #history-box{justify-content:flex-start;padding-top:14px}
-body.phone .table-area .peek-toggle{position:absolute;top:8px;right:8px;bottom:auto;z-index:12;padding:6px 10px;font-size:.76rem}
 
 /* ---- Menyn ligger ovanpå bordet ---- */
 body.phone #game .game-toolbar{position:relative;z-index:50}

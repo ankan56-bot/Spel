@@ -61,18 +61,6 @@
     if (onTable && box.parentNode !== stack) stack.insertBefore(box, stack.querySelector(".bid-panel"));
     else if (!onTable && !side.contains(box)) side.prepend(box);
   }
-  /* "Visa budens betydelse" ligger uppe till höger på bordet i stället för längst ner över korten. */
-  const peek = $("#peek-toggle"), table = $(".table-area");
-  function placePeek() {
-    if (!peek) return;
-    if (narrow.matches && peek.parentNode !== table) table.append(peek);
-    else if (!narrow.matches) {
-      const rb = document.querySelector("#range-box");
-      if (rb && rb.parentNode) { if (peek.nextElementSibling !== rb) rb.before(peek); }
-      else if (peek.parentNode !== game) game.append(peek);
-    }
-  }
-
   /* Analysen i flikar: händerna syns alltid, under dem Bud, Spel eller Dubbeldummy. */
   const TABS = [["bud", "Bud", []], ["spel", "Spel", ["#lead-box", "#moments-box", "#play-result", "#story-box"]], ["dd", "Bästa kontrakt", ["#dds-box"]]];
   const tabs = document.createElement("div");
@@ -127,7 +115,6 @@
   function update() {
     document.body.classList.toggle("phone", narrow.matches);
     place();
-    placePeek();
     bids.textContent = game.classList.contains("ph-showbids") ? "Dölj budgivningen" : "Visa budgivningen";
     bids.classList.toggle("hidden", !game.classList.contains("play-mode"));
     if (!narrow.matches) { hands.forEach(clearFit); return close(); }

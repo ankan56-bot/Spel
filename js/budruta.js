@@ -291,7 +291,7 @@
   }
   const HIDE_CAP = 20;
   const nameOf = (real) => { try { return seatName[localSeat(real)] || real; } catch (e) { return real; } };
-  const active = () => typeof s !== "undefined" && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
+  const active = () => typeof s !== "undefined" && (!root.BudPeekOn || root.BudPeekOn()) && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
     !(document.body.classList.contains("challenge") && !document.body.classList.contains("ch-report")) && !document.body.classList.contains("phone");
 
   /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda), de objudna färgerna efter en upplysningsdubbling, motorns egna stopp, "B" efter ett naturligt 2NT och de objudna färgerna efter 3NT. Bara buden talar. */
