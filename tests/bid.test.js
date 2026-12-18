@@ -191,3 +191,12 @@ console.log("bid.test.js: beslut 2026-12-07 ok");
   A.strictEqual(dec("KJ4 87 Q6 T98432", ["2NT", "Pass"]), "3NT", "7 hp: 3NT");
   console.log("bid.test.js: 4♣ vid 9 hp ok");
 }
+
+// Fjärde hand (beslut 2026-12-18): svag tvåa och spärröppningar passas när alla tre före har passat
+expect("KQT965 72 Q63 84", [], "2S", "svag tvåa i första hand");
+expect("KQT965 72 Q63 84", ["Pass", "Pass", "Pass"], "Pass", "svag tvåa passas i fjärde hand");
+expect("KQJ9754 82 Q6 83", [], "3S", "spärr på trenivån i första hand");
+expect("KQJ9754 82 Q6 83", ["Pass", "Pass", "Pass"], "Pass", "spärr passas i fjärde hand");
+expect("KQJ98754 82 Q6 3", [], "4S", "spärr på fyranivån i första hand");
+expect("KQJ98754 82 Q6 3", ["Pass", "Pass", "Pass"], "Pass", "fyranivåspärr passas i fjärde hand");
+expect("AKJ965 72 Q63 K4", ["Pass", "Pass", "Pass"], "1S", "normal öppning i fjärde hand påverkas inte");

@@ -74,6 +74,7 @@
         me: seat, our: prior.map((x) => x.call), mine: R[seat], his: R[p], side, last: info.last,
         forced: !!(pls.force === "R") && !rhoActed && !(paLast && isBid(paLast.call) && (paLast.call === "3NT" || (!/NT$/.test(paLast.call) && lvl(paLast.call) >= GAMELVL(str(paLast.call)))) && !pls.ask && !pls.art), lastWasPass: paLast && paLast.call === "Pass", gf: side.gf,
         paInvite: !!pls.invite && !rhoActed, paSignoff: !!pls.signoff, paLastNatural: !pls.art, paForcingPass: !!pls.forcingPass,
+        fourth: uptoI === 3 && calls.slice(0, 3).every((c) => c === "Pass"),
         tl, theyOpened, interf, oppSuits, theirs, rhoActed, dbl: info.dbl,
         blockNT: oppSuits.length ? (h) => oppSuits.every((t) => h.stopper(t) || R[p].stop?.[t]) : null,
         ok: (c) => legal(before, dealer, c),
