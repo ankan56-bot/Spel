@@ -42,7 +42,7 @@
     }
     if (rules !== false) {
       const R = suitRules(calls, dealer, k);
-      for (const r of R.reverse) { const o = out[r.seat]; if (!o || !o.pts) continue; o.pts = [Math.max(o.pts[0], 16), Math.max(16, o.pts[1])]; o.len = o.len.map((l) => l.slice()); o.len[r.first][0] = Math.max(o.len[r.first][0], 5); }
+      for (const r of R.reverse) { const o = out[r.seat]; if (!o || !o.pts) continue; o.pts = [Math.max(o.pts[0], 16), Math.max(16, o.pts[1])]; o.len = o.len.map((l) => l.slice()); o.len[r.first][0] = Math.max(o.len[r.first][0], 5); o.len[r.su][0] = Math.max(o.len[r.su][0], 4); }
       for (const r of R.third) { const o = out[r.seat]; if (!o || !o.len) continue; o.len = o.len.map((l) => l.slice()); if (o.len[r.su][0] === 4) o.len[r.su][0] = 3; }
     }
     // Utgångskrav utan egen poänggräns (t.ex. ny färg på 3-läget efter en överföring): paret ska ha utgång (25), alltså minst 25 minus partnerns minimum, högst 12
