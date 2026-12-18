@@ -31,10 +31,10 @@
     let all = null;
     if (k > 0) { try { all = BO().shownAll(calls.slice(0, k), dealer); } catch (e) { all = null; } }
     for (const s of SEATS) out[s] = (all && all[s]) || C.unknown();
-    // Upplysningsdubbling: minst 3 kort i varje objuden färg, högst 3 (efter spärr 2) i färgen som dubblas. (Med 17+ hp dubblar man med vad som helst – det räknas inte här.)
+    // Upplysningsdubbling: minst 3 kort i varje objuden färg, högst 3 (efter spärr 2) i färgen som dubblas. Med 17+ hp dubblar man med vad som helst; det syns först när dubblaren bjuder igen, och då tas kravet bort.
     for (const d of takeouts(calls, dealer, k)) {
       const o = out[d.seat];
-      if (!o || !o.len) continue;
+      if (!o || !o.len || o.pts[0] >= 17) continue; // en senare visad stark hand (17+) dubblade med vad som helst: regeln gäller inte
       o.len = o.len.map((l) => l.slice());
       for (const su of d.unbid) o.len[su][0] = Math.max(o.len[su][0], 3);
       if (d.target != null) o.len[d.target][1] = Math.min(o.len[d.target][1], d.preempt ? 2 : 3);
@@ -226,8 +226,7 @@
   const active = () => typeof s !== "undefined" && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
     !(document.body.classList.contains("challenge") && !document.body.classList.contains("ch-report")) && !document.body.classList.contains("phone");
 
-  /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda) och, när platsen bjuder sang, alla färger utom partnerns (alertbud räknas inte som bjudna);
-   *  motorns egna stopp (competitive) läggs till. Bara buden talar. */
+  /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda), de objudna färgerna efter en upplysningsdubbling och motorns egna stopp (sang med håll i motståndarens färg). Bara buden talar. */
   function holdAfter(calls, dealer, k, shown) {
     const out = {};
     for (const x of "NESW") {
@@ -237,23 +236,7 @@
       for (const q in m) if (m[q]) o[+q] = true;
       out[x] = o;
     }
-    for (const d of takeouts(calls, dealer, k)) for (const su of d.unbid) out[d.seat][su] = true;
-    let al = [];
-    try { al = BO().alerts(calls.slice(0, k), dealer) || []; } catch (e) { al = []; }
-    for (let i = 0; i < k; i++) {
-      if (!/^[123]NT$/.test(calls[i])) continue;
-      // Sang visar håll i alla färger utom partnerns (alertade bud nämner ingen riktig färg). Ett öppnande 1NT/2NT, när ingen färg är bjuden, visar inget; 3NT fyller alltid upp.
-      const x = C.nextSeat(dealer, i), pa = C.partnerOf(x), his = {};
-      let anySuit = false;
-      for (let j = 0; j < i; j++) {
-        const m = /^[1-7]([CDHS])$/.exec(calls[j]);
-        if (!m || al.indexOf(j) >= 0) continue;
-        anySuit = true;
-        if (C.nextSeat(dealer, j) === pa) his["CDHS".indexOf(m[1])] = true;
-      }
-      if (!anySuit && calls[i] !== "3NT") continue;
-      for (let su = 0; su < 4; su++) if (!his[su]) out[x][su] = true;
-    }
+    for (const d of takeouts(calls, dealer, k)) if (!((shown[d.seat] || {}).pts && shown[d.seat].pts[0] >= 17)) for (const su of d.unbid) out[d.seat][su] = true;
     return out;
   }
   const holdSet = (...sets) => { const o = {}; for (const m of sets) for (const q in m || {}) if (m[q]) o[+q] = true; return o; };

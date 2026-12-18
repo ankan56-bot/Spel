@@ -118,7 +118,7 @@ const noFin = B.analyse(B.shownAfter(g13, "S", 12), "S");
 assert.ok(noFin.pts.N[1] > 17, "utan slutbud ingen sänkning");
 console.log("Slutbudets tak: OK");
 
-// Håll: visade färger (minst 4 kort, tvåfärgare ger båda); sang fyller alla fyra
+// Håll: visade färger (minst 4 kort, tvåfärgare ger båda) + motorns egna stopp; sang fyller inte upp
 {
   const hs = (str, d) => { const c = str.split(" "); return B.holdAfter(c, d, c.length, B.shownAfter(c, d, c.length)); };
   const keys = (o) => Object.keys(o).map(Number).sort().join("");
@@ -127,16 +127,11 @@ console.log("Slutbudets tak: OK");
   assert.strictEqual(keys(h.N), "3");
   assert.strictEqual(keys(h.E), ""); assert.strictEqual(keys(h.W), "");
   h = hs("1NT Pass 2C Pass 2D Pass 3S Pass 4S", "S");
-  assert.strictEqual(keys(h.S), "", "1NT visar inget håll i sig (3NT fyller upp)");
-  h = hs("1S Pass 2C Pass 2H Pass 3NT", "S"); // Nord bjuder 3NT
-  assert.strictEqual(keys(h.N), "01", "3NT efter 1♠ 2♣ 2♥: alla färger utom partnerns ♠ och ♥");
-  assert.strictEqual(keys(h.S), "23", "Syd: bara visade färger");
+  assert.strictEqual(keys(h.S), "", "1NT visar inget håll i sig");
   h = hs("1D Pass 1S Pass 2NT", "S");
-  assert.strictEqual(keys(h.S), "012", "1♦ 1♠ 2NT: håll i ♦ ♥ ♣, inte i partnerns ♠");
-  assert.strictEqual(keys(h.S) + keys(h.N), "0123".slice(0,3) + "3", "paret ihop: alla färger");
-  h = hs("1NT Pass 2NT", "S");
-  assert.strictEqual(keys(h.S) + keys(h.N), "", "NT utan bjuden färg visar inget");
-  assert.strictEqual(keys(B.holdAfter("1H Pass 4NT".split(" "), "S", 3, B.shownAfter("1H Pass 4NT".split(" "), "S", 3)).N), "", "4NT är inte sang som visar håll");
+  assert.strictEqual(keys(h.S), "1", "2NT: bara ♦ (egen färg), ingen uppfyllnad");
+  h = hs("1H 2C Pass 2NT Pass 3NT", "W");
+  assert.ok(h.S[2], "motorns stopp i ♥ (2NT över 2♣) visas");
 }
 console.log("håll ok");
 
@@ -153,5 +148,10 @@ console.log("håll ok");
   assert.deepStrictEqual(r.sh.E.len[0], [3, 13]); assert.deepStrictEqual(r.sh.E.len[1], [3, 13]);
   assert.strictEqual(B.takeouts(["1H", "Pass", "1S", "Double"], "S", 4).length, 1);
   assert.strictEqual(B.takeouts(["1H", "Pass", "1S", "Pass"], "S", 4).length, 0);
+  // stark hand som bjuder igen (17+) tar bort kravet på 3 kort och håll i objudna
+  r = run("Pass 1H Double Pass 1S Pass 2D Pass 3D Pass Pass Pass", "W"); // Öst dubblar, bjuder sedan egen färg med 17+
+  assert.ok(r.sh.E.pts[0] >= 17, "stark hand avslöjad");
+  assert.strictEqual(r.sh.E.len[0][0], 0, "kravet på 3+ i objuden ♣ tas bort");
+  assert.ok(!r.hold.E[0] || r.sh.E.len[0][0] >= 4, "inget håll i objudna efter stark avslöjad hand");
 }
 console.log("dubbling ok");
