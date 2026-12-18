@@ -139,3 +139,19 @@ console.log("Slutbudets tak: OK");
   assert.strictEqual(keys(B.holdAfter("1H Pass 4NT".split(" "), "S", 3, B.shownAfter("1H Pass 4NT".split(" "), "S", 3)).N), "", "4NT är inte sang som visar håll");
 }
 console.log("håll ok");
+
+// Upplysningsdubbling: minst 3 i objudna färger, högst 3 (efter spärr 2) i färgen som dubblas, håll i de objudna
+{
+  const run = (str, d) => { const c = str.split(" "); const sh = B.shownAfter(c, d, c.length); return { sh, hold: B.holdAfter(c, d, c.length, sh) }; };
+  let r = run("1H Double", "S");
+  assert.deepStrictEqual(r.sh.W.len, [[3, 13], [3, 13], [0, 3], [3, 13]], "1♥ dubblat: ♥ högst 3, övriga minst 3");
+  assert.strictEqual(r.sh.W.pts[0], 12);
+  assert.strictEqual(Object.keys(r.hold.W).sort().join(""), "013", "håll i objudna: ♣ ♦ ♠");
+  r = run("2S Double", "S");
+  assert.deepStrictEqual(r.sh.W.len[3], [0, 2], "efter spärr högst 2 i färgen");
+  r = run("1H Pass 1S Double", "S");
+  assert.deepStrictEqual(r.sh.E.len[0], [3, 13]); assert.deepStrictEqual(r.sh.E.len[1], [3, 13]);
+  assert.strictEqual(B.takeouts(["1H", "Pass", "1S", "Double"], "S", 4).length, 1);
+  assert.strictEqual(B.takeouts(["1H", "Pass", "1S", "Pass"], "S", 4).length, 0);
+}
+console.log("dubbling ok");

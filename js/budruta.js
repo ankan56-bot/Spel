@@ -31,7 +31,40 @@
     let all = null;
     if (k > 0) { try { all = BO().shownAll(calls.slice(0, k), dealer); } catch (e) { all = null; } }
     for (const s of SEATS) out[s] = (all && all[s]) || C.unknown();
+    // Upplysningsdubbling: minst 3 kort i varje objuden färg, högst 3 (efter spärr 2) i färgen som dubblas. (Med 17+ hp dubblar man med vad som helst – det räknas inte här.)
+    for (const d of takeouts(calls, dealer, k)) {
+      const o = out[d.seat];
+      if (!o || !o.len) continue;
+      o.len = o.len.map((l) => l.slice());
+      for (const su of d.unbid) o.len[su][0] = Math.max(o.len[su][0], 3);
+      if (d.target != null) o.len[d.target][1] = Math.min(o.len[d.target][1], d.preempt ? 2 : 3);
+      if (d.target != null && o.len[d.target][0] > o.len[d.target][1]) o.len[d.target][0] = 0;
+    }
     return out;
+  }
+  /** Upplysningsdubblingar bland de k första buden: {i, seat, unbid:[färger ingen på motståndarsidan bjudit], target: färgen som dubblas, preempt}. */
+  function takeouts(calls, dealer, k) {
+    const res = [];
+    if (k <= 0) return res;
+    let m = null;
+    try { m = BO().meanings(calls.slice(0, k), dealer); } catch (e) { m = null; }
+    if (!m) return res;
+    for (let i = 0; i < k; i++) {
+      const n = m.get(i);
+      if (!n || !n.shows || !n.shows.takeout || calls[i] !== "Double") continue;
+      const seat = C.nextSeat(dealer, i), pa = C.partnerOf(seat), bid = {};
+      let target = null;
+      for (let j = 0; j < i; j++) {
+        const q = /^[1-7]([CDHS])$/.exec(calls[j]);
+        if (!q) continue;
+        const sj = C.nextSeat(dealer, j);
+        if (sj === seat || sj === pa) continue;
+        const su = "CDHS".indexOf(q[1]); bid[su] = true; target = su;
+      }
+      if (target == null) continue;
+      res.push({ i, seat, target, unbid: [0, 1, 2, 3].filter((su) => !bid[su]), preempt: /SP-UD/.test(n.id || "") });
+    }
+    return res;
   }
   /** Poängspann som text: "12–21", "12+", "≤11", "–" (inget känt). top = där "uppåt öppet" börjar. */
   function ptsText(p, top) {
@@ -136,7 +169,7 @@
       pair: { pts: pairPts, len: pairLen, fit: [3, 2, 1, 0].filter((su) => pairLen[su][0] >= FIT) },
     };
   }
-  const api = { holdAfter, finalCap, shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
+  const api = { takeouts, holdAfter, finalCap, shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
   if (isNode) { module.exports = api; return; }
 
   /* ---------- Gränssnitt (webbläsaren) ---------- */
@@ -204,6 +237,7 @@
       for (const q in m) if (m[q]) o[+q] = true;
       out[x] = o;
     }
+    for (const d of takeouts(calls, dealer, k)) for (const su of d.unbid) out[d.seat][su] = true;
     let al = [];
     try { al = BO().alerts(calls.slice(0, k), dealer) || []; } catch (e) { al = []; }
     for (let i = 0; i < k; i++) {
