@@ -183,6 +183,10 @@
   try { st.open = localStorage.getItem("spel-budruta") !== "0"; } catch (e) { /* ingen lagring */ }
   let box = null;
 
+  function place() {
+    const anchor = $("#history-box");
+    if (box && anchor && anchor.parentNode && anchor.nextElementSibling !== box && box.parentNode !== null) anchor.insertAdjacentElement("afterend", box);
+  }
   function ensureBox() {
     if (box) return box;
     const anchor = $("#history-box");
@@ -190,6 +194,11 @@
     box = document.createElement("section");
     box.id = "range-box"; box.className = "bid-box range-box hidden"; box.setAttribute("aria-live", "polite");
     anchor.insertAdjacentElement("afterend", box);
+    // När analysen lämnas lägger appen tillbaka budhistoriken sist i sidopanelen; rutan ska alltid ligga direkt efter den
+    try {
+      const side = anchor.parentNode;
+      if (side && typeof MutationObserver !== "undefined") new MutationObserver(place).observe(side, { childList: true });
+    } catch (e) { /* ingen observer: place() körs ändå vid varje uppritning */ }
     box.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-rb]");
       if (!b) return;
@@ -286,6 +295,7 @@
     clearTimeout(st.timer);
     const b = ensureBox();
     if (!b) return;
+    place();
     let ok = false;
     try { ok = active(); } catch (e) { ok = false; }
     b.classList.toggle("hidden", !ok);
