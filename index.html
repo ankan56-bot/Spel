@@ -301,7 +301,7 @@ body.bids-incoming #play-wrap{visibility:hidden}
 56%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(210,180,90,.16)}
 70%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42);border-color:var(--brass)}
 100%{box-shadow:0 0 0 0 rgba(255,224,102,0),0 0 0 rgba(255,224,102,0);background:transparent;border-color:transparent}}
-.dummy.active strong,.dummy.active.bot strong{animation:none}
+.dummy.active strong{animation:turnBlink2s 2s ease-out forwards}.dummy.active.bot strong{animation:turnBlink 1s ease-in-out infinite}
 .dummy:not(.active) strong{transition:none}
 @keyframes bidFlash{0%{box-shadow:0 0 0 0 rgba(255,224,102,0)}30%{box-shadow:0 0 0 5px #ffe066,0 0 30px rgba(255,224,102,.9)}100%{box-shadow:0 0 0 0 rgba(255,224,102,0)}}
 .bidflash{animation:bidFlash 1.3s ease-out both;animation-delay:var(--d,0ms)}
@@ -747,7 +747,8 @@ function humanSeats(){if(s.count<2)return ["S"];return s.seats.flatMap(seatParts
 /* "me" = den här iPaden, "peer" = en annan människa, null = datorn */
 function seatOwner(l){return mySeats().includes(l)?"me":humanSeats().includes(l)?"peer":null}
 function peerAt(l){const r=realSeat(l);return peerList().find(p=>seatParts(p.seat).includes(r))}
-function playerName(seat){const o=seatOwner(seat);if(o==="me")return s.name||"Du";if(o==="peer")return peerAt(seat)?.name||"Spelare";return "Buddie"}function seatLabel(seat){return playerName(seat)+" ("+seatName[seat]+")"}
+function accountName(){try{const c=window.Online&&Online.ctx();return c&&c.loggedIn&&c.me&&c.me.name||""}catch(e){return ""}}
+function playerName(seat){const o=seatOwner(seat);if(o==="me")return s.name||accountName()||"Du";if(o==="peer")return peerAt(seat)?.name||"Spelare";return "Buddie"}function seatLabel(seat){return playerName(seat)+" ("+seatName[seat]+")"}
 /* Givbibliotek: tema "0-j" (Bok A, tema j+1) hör till data/B<j+1>.json. Lägg fler böcker här. */
 // Givfiler: en bok med prefix "X" har data/X1.json … data/Xn.json, en per kapitel (n = antal kapitel). Ny bok = lägg till rad i books med prefix.
 const dealFiles={};books.forEach((bk,i)=>{if(bk.prefix)bk.topics.forEach((_,j)=>dealFiles[i+"-"+j]="./data/"+bk.prefix+(j+1)+".json")});
