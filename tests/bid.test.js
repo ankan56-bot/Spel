@@ -200,3 +200,9 @@ expect("KQJ9754 82 Q6 83", ["Pass", "Pass", "Pass"], "Pass", "spärr passas i fj
 expect("KQJ98754 82 Q6 3", [], "4S", "spärr på fyranivån i första hand");
 expect("KQJ98754 82 Q6 3", ["Pass", "Pass", "Pass"], "Pass", "fyranivåspärr passas i fjärde hand");
 expect("AKJ965 72 Q63 K4", ["Pass", "Pass", "Pass"], "1S", "normal öppning i fjärde hand påverkas inte");
+
+// 15-regeln i fjärde hand: hp + spader >= 15 öppnar, annars pass
+assert.notStrictEqual(bidOf("K2 AQ54 Q983 J85", []).call, "Pass", "12 hp i första hand öppnar");
+expect("K2 AQ54 Q983 J85", ["Pass", "Pass", "Pass"], "Pass", "15-regeln: 12 hp + 2 spader = 14 passar i fjärde hand");
+assert.notStrictEqual(bidOf("KJ32 AQ5 Q983 J85", ["Pass", "Pass", "Pass"]).call, "Pass", "15-regeln: 13 hp + 4 spader öppnar i fjärde hand");
+assert.notStrictEqual(bidOf("K32 AQ5 Q983 J85", ["Pass", "Pass", "Pass"]).call, "Pass", "15-regeln: 12 hp + 3 spader = 15 öppnar");
