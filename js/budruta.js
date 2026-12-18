@@ -249,7 +249,7 @@
   const active = () => typeof s !== "undefined" && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
     !(document.body.classList.contains("challenge") && !document.body.classList.contains("ch-report")) && !document.body.classList.contains("phone");
 
-  /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda), de objudna färgerna efter en upplysningsdubbling och motorns egna stopp (sang med håll i motståndarens färg). Bara buden talar. */
+  /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda), de objudna färgerna efter en upplysningsdubbling, motorns egna stopp, "B" efter ett naturligt 2NT och de objudna färgerna efter 3NT. Bara buden talar. */
   function holdAfter(calls, dealer, k, shown) {
     const out = {};
     for (const x of "NESW") {
@@ -260,10 +260,22 @@
       out[x] = o;
     }
     for (const d of takeouts(calls, dealer, k)) if (!((shown[d.seat] || {}).pts && shown[d.seat].pts[0] >= 17)) for (const su of d.unbid) out[d.seat][su] = true;
+    // Naturligt 2NT (balanserad hand): "B" i stället för färger; 3NT lovar håll i de objudna färgerna (alertade bud nämner ingen färg)
+    let m = null, al = [];
+    try { m = BO().meanings(calls.slice(0, k), dealer); al = BO().alerts(calls.slice(0, k), dealer) || []; } catch (e) { m = null; }
+    for (let i = 0; i < k; i++) {
+      const x = C.nextSeat(dealer, i);
+      if (calls[i] === "2NT") { const n = m && m.get(i); if (n && n.shows && n.shows.bal) out[x].B = true; }
+      else if (calls[i] === "3NT") {
+        const said = {};
+        for (let j = 0; j < i; j++) { const q = /^[1-7]([CDHS])$/.exec(calls[j]); if (q && al.indexOf(j) < 0) said["CDHS".indexOf(q[1])] = true; }
+        for (let su = 0; su < 4; su++) if (!said[su]) out[x][su] = true;
+      }
+    }
     return out;
   }
-  const holdSet = (...sets) => { const o = {}; for (const m of sets) for (const q in m || {}) if (m[q]) o[+q] = true; return o; };
-  const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + "</td>";
+  const holdSet = (...sets) => { const o = {}; for (const m of sets) for (const q in m || {}) if (m[q]) o[q === "B" ? q : +q] = true; return o; };
+  const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + (set.B ? '<span class="hb" title="Balanserad hand">B</span>' : "") + "</td>";
   /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
   function row(label, cls, raw, pts, len, hold) {
     const allPlain = (!!raw.bal && SHOW.every((su) => raw.len[su][0] < 4)) || SHOW.every((su) => len[su][0] === 2 && len[su][1] === 5); // 1NT/2NT: jämn hand, inga påhittade fördelningar

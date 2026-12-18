@@ -121,7 +121,7 @@ console.log("Slutbudets tak: OK");
 // Håll: visade färger (minst 4 kort, tvåfärgare ger båda) + motorns egna stopp; sang fyller inte upp
 {
   const hs = (str, d) => { const c = str.split(" "); return B.holdAfter(c, d, c.length, B.shownAfter(c, d, c.length)); };
-  const keys = (o) => Object.keys(o).map(Number).sort().join("");
+  const keys = (o) => Object.keys(o).filter((q) => q !== "B").map(Number).sort().join("");
   let h = hs("Pass 1H Pass 1S Pass 2S", "E");
   assert.strictEqual(keys(h.S), "23", "Syd: ♥ och ♠ (2=♥, 3=♠)");
   assert.strictEqual(keys(h.N), "3");
@@ -129,7 +129,12 @@ console.log("Slutbudets tak: OK");
   h = hs("1NT Pass 2C Pass 2D Pass 3S Pass 4S", "S");
   assert.strictEqual(keys(h.S), "", "1NT visar inget håll i sig");
   h = hs("1D Pass 1S Pass 2NT", "S");
-  assert.strictEqual(keys(h.S), "1", "2NT: bara ♦ (egen färg), ingen uppfyllnad");
+  assert.strictEqual(keys(h.S), "1", "2NT: bara ♦ (egen färg), inga färger fylls i");
+  assert.ok(h.S.B, "naturligt 2NT ger B (balanserad)");
+  h = hs("Pass 1S Pass 2C Pass 2NT Pass 3NT", "W");
+  assert.strictEqual(keys(h.S), "012", "3NT: ♣ (egen) + objudna ♦ ♥");
+  assert.strictEqual(keys(h.N), "3", "Nords 2NT: ♠ + B");
+  assert.ok(h.N.B, "Nord: B");
   h = hs("1H 2C Pass 2NT Pass 3NT", "W");
   assert.ok(h.S[2], "motorns stopp i ♥ (2NT över 2♣) visas");
 }
