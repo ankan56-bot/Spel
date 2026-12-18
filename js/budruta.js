@@ -8,7 +8,7 @@
      - alla fyra händer har 40 hp tillsammans: har motståndarna visat minst X har paret högst 40 − X, och tvärtom
      - varje hand har 13 kort och varje färg 13 kort: visar paret 8 spader har motståndarna högst 5 tillsammans,
        och en hand som visat 4+ spader och 4+ hjärter har högst 5 kort i de två andra färgerna ihop
-   Uträknade värden visas kursivt. Sang/jämn hand visar minst 2 i varje färg.
+   Uträknade värden visas kursivt. 1NT/2NT visas som balanserad hand, utan påhittade fördelningar.
    OBS: motorns "pts" är hp i de flesta bud men stödpoäng i höjningar (se noder.js), så summan är ungefärlig efter en höjning.
    Det som inte bjöds (att partnern inte höjde, att motståndaren inte klev in) ligger i motorns kandidatordning, inte i siffror,
    och är inte med än.
@@ -213,10 +213,9 @@
   const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + "</td>";
   /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
   function row(label, cls, raw, pts, len, hold) {
-    const plain = (l) => raw.bal && l[0] === 2 && l[1] === 5;
-    const allPlain = SHOW.every((su) => plain(len[su]));
+    const allPlain = (!!raw.bal && SHOW.every((su) => raw.len[su][0] < 4)) || SHOW.every((su) => len[su][0] === 2 && len[su][1] === 5); // 1NT/2NT: jämn hand, inga påhittade fördelningar
     const cell = (l, r) => { const t = lenText(l); return '<td class="' + [l[0] > 2 ? "has" : "", t !== lenText(r) ? "der" : ""].join(" ") + '">' + t + "</td>"; };
-    const cells = allPlain ? '<td class="bal" colspan="4">jämn hand</td>' : SHOW.map((su) => cell(len[su], raw.len[su])).join("");
+    const cells = allPlain ? '<td class="bal" colspan="4">balanserad hand</td>' : SHOW.map((su) => (raw.bal && raw.len[su][0] < 4 ? "<td>–</td>" : cell(len[su], raw.len[su]))).join("");
     const pt = ptsText(pts);
     return '<tr class="pl"><th class="who ' + cls + '">' + esc(label) + '</th><td class="pts ' + (pt !== ptsText(raw.pts) ? "der" : "") + '">' + pt + "</td>" + cells + holdCell(hold) + "</tr>";
   }
