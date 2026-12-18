@@ -30,7 +30,7 @@
   }
   function apply() { if (latest && calm() && !tried()) reload(); }
   async function check(force) {
-    if (checking || (!force && Date.now() - lastCheck < 15000)) return apply(); // fråga servern högst var 15:e sekund (vid byte av sida) och annars varannan minut
+    if (checking || (!force && Date.now() - lastCheck < 15000)) return apply(); // fråga servern högst var 15:e sekund (vid byte av sida) och annars var 15:e minut
     checking = true; lastCheck = Date.now();
     try {
       const r = await fetch("./index.html?nc=" + Date.now(), { cache: "no-store" });
@@ -52,6 +52,6 @@
     setTimeout(() => t.remove(), 4000);
   }
   addEventListener("load", () => { done(); check(true); });
-  setInterval(() => { if (document.visibilityState === "visible" && calm()) check(); }, 120000); // på startsidan: titta efter ny version med jämna mellanrum
+  setInterval(() => { if (document.visibilityState === "visible" && calm()) check(); }, 15 * 60000); // på startsidan: var 15:e minut: titta efter ny version med jämna mellanrum
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
 })(window);
