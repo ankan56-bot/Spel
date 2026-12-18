@@ -298,6 +298,32 @@
 
   /* ---------- Spel i utmaningsläge ---------- */
   let cur = null, timer = 0;
+  /* Paus: budgivningen och de färdigspelade sticken sparas, så att man kommer tillbaka dit man slutade (inte till givens början).
+     Pågående stick spelas om från sin början. Gäller utmaningar med en iPad och tävlingen, inte par som spelar tillsammans. */
+  const RKEY = "spel-utmaning-fortsatt";
+  const resumeAll = () => { try { return JSON.parse(localStorage.getItem(RKEY) || "{}") || {}; } catch (e) { return {}; } };
+  const resumeSet = (o) => { try { localStorage.setItem(RKEY, JSON.stringify(o)); } catch (e) {} };
+  function saveProgress() {
+    if (!cur || cur.done || cur.pair || !s.deal) return;
+    const all = resumeAll();
+    const tricks = s.pl && s.pl.st && !s.pl.st.done ? (s.pl.st.history || []).map((t) => t.cards.map((c) => [c.suit, c.rank])) : [];
+    all[cur.id] = { i: cur.i, bids: s.bids.map((b) => [b.seat, b.call]), ended: !!s.ended, checks: s.checks, tricks, at: Date.now() };
+    const keep = Object.keys(all).sort((a, b) => all[b].at - all[a].at).slice(0, 12); // högst tolv sparade lägen
+    resumeSet(Object.fromEntries(keep.map((k) => [k, all[k]])));
+  }
+  function clearProgress(id) { const all = resumeAll(); if (all[id]) { delete all[id]; resumeSet(all); } }
+  function restoreProgress(id, i) {
+    const r = resumeAll()[id];
+    if (!r || r.i !== i || cur.pair || !s.deal) return;
+    clearTimeout(s.bidLockT); s.bidLock = 0; document.body.classList.remove("bids-incoming");
+    s.bids = r.bids.map(([seat, call]) => ({ seat, call }));
+    s.turnIndex = s.bids.length; s.revealAt = []; s.checks = r.checks || []; s.engineUsed = s.checks.some((c) => c.engine);
+    s.passes = 0; for (let j = s.bids.length - 1; j >= 0 && s.bids[j].call === "Pass"; j--) s.passes++;
+    s.ended = !!r.ended; s.pendingAnswer = false;
+    if (s.ended && r.tricks && r.tricks.length) { s.lastPlayed = r.tricks.map((t) => ({ cards: t.map(([suit, rank]) => ({ suit, rank })) })); cur.pre = r.tricks.length; }
+    renderAuctionState();
+    if (!s.ended) advanceForcedEW();
+  }
   const saved = {};
   let joining = 0;
   function playChallenge(id, at) {
@@ -322,6 +348,7 @@
     document.body.classList.add("challenge");
     $("#ch-next").classList.add("hidden");
     beginB4();
+    restoreProgress(id, i);
     drawChip();
     clearInterval(timer); timer = setInterval(tick, 250);
   }
@@ -345,7 +372,7 @@
     if (s.ended && !s.playing && !s.pl) {
       const fc = Engine.finalContract(s.bids);
       if (!fc) return record({ call: "PASS", dbl: "", decl: "", tricks: 0, lead: null });
-      if (!cur.started) { cur.started = true; setTimeout(() => { if (cur && !cur.done && s.ended && !s.playing) startPlay(); }, 900); }
+      if (!cur.started) { cur.started = true; setTimeout(() => { if (cur && !cur.done && s.ended && !s.playing) startPlay(false, cur.pre || 0); }, 900); }
       return;
     }
     const pl = s.pl;
@@ -359,7 +386,7 @@
   }
   function record(res) {
     const ch = Store.get(cur.id); if (!ch) return;
-    cur.done = true; clearInterval(timer);
+    cur.done = true; clearInterval(timer); clearProgress(cur.id);
     res.bids = s.bids.map((b) => b.call);
     res.score = nsScore(ch.deals[cur.i], res);
     res.at = Date.now();
@@ -404,7 +431,8 @@
     if (ch.turn !== cur.p) { leaveChallenge(true); return showPass(id); }
     playChallenge(id);
   };
-  $("#ch-pause").onclick = () => { const id = cur && cur.id; leaveChallenge(true); if (id) showPass(id); else showHub(); };
+  $("#ch-pause").onclick = () => { saveProgress(); const id = cur && cur.id; leaveChallenge(true); if (id) showPass(id); else showHub(); };
+  addEventListener("pagehide", saveProgress);
   function leaveChallenge(restore) {
     clearInterval(timer); clearInterval(joining);
     if (!cur) return;
