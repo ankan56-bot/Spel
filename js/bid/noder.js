@@ -26,12 +26,11 @@
     }, (h) => h.hp >= 6 && h.hp <= 10, (c) => ({ pts: [6, 10], len: len(str(c), 6, 6) }),
       (h, S, c) => `${pretty(c)}: svag tvåa, 6–10 hp och bra exakt sexkortsfärg.`, (c) => /^2[DHS]$/.test(c)),
     // Beslut 2026-12-07: 11 hp öppnar med sexkortsfärg eller singleton/renons (E1-1, E1-2, E1-6 m.fl. i Plus-boken)
-    // Beslut 2026-12-18: 15-regeln i fjärde hand – öppna bara om hp + antal spader är minst 15 (S.fourth), annars pass
-    K("O-1F", (h) => bid(1, openSuit(h)), (h, S) => ((h.hp >= 12 && h.hp <= 19) || (h.hp === 11 && h.len.some((l) => l >= 6 || l <= 1))) && !(S && S.fourth && h.hp + h.len[3] < 15),
+    K("O-1F", (h) => bid(1, openSuit(h)), (h) => (h.hp >= 12 && h.hp <= 19) || (h.hp === 11 && h.len.some((l) => l >= 6 || l <= 1)),
       (c) => ({ pts: [11, 19], len: len(str(c), 4) }),
       (h, S, c) => `${pretty(c)}: 12–19 hp och minst fyrkortsfärg. ${h.len[str(c)] >= 5 ? "Längsta färgen (vid två lika långa femkortsfärger den högsta)." : (h.shape === "4441" ? "Med 4–4–4–1 öppnas den lägsta fyrkortsfärgen." : "Med flera fyrkortsfärger: hjärter, sedan spader, sedan den lågfärg som har mest honnörer.")}`,
       (c) => /^1[CDHS]$/.test(c)),
-    K("O-PASS", "Pass", () => true, { pts: [0, 19] }, (h, S) => S.fourth && h.hp >= 11 && h.hp + h.len[3] < 15 ? `Pass i fjärde hand: 15-regeln – ${h.hp} hp + ${h.len[3]} spader är under 15, så handen öppnas inte.` : S.fourth && h.hp >= 6 && h.hp <= 10 && h.len.some((l) => l >= 6) ? "Pass i fjärde hand: svag tvåa och spärr öppnas inte här, alla har redan passat." : "Pass: ingen öppning passar handen."),
+    K("O-PASS", "Pass", () => true, { pts: [0, 19] }, (h, S) => S.fourth && h.hp >= 6 && h.hp <= 10 && h.len.some((l) => l >= 6) ? "Pass i fjärde hand: svag tvåa och spärr öppnas inte här, alla har redan passat." : "Pass: ingen öppning passar handen."),
   ];
 
   /* =====================================================================
