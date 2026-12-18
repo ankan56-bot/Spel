@@ -193,7 +193,7 @@
   const active = () => typeof s !== "undefined" && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
     !(document.body.classList.contains("challenge") && !document.body.classList.contains("ch-report")) && !document.body.classList.contains("phone");
 
-  /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda) och alla fyra när platsen har bjudit sang (1–3 NT);
+  /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda) och de objudna färgerna när platsen har bjudit sang (1–3 NT);
    *  motorns egna stopp (competitive) läggs till. Bara buden talar. */
   function holdAfter(calls, dealer, k, shown) {
     const out = {};
@@ -205,7 +205,11 @@
       out[x] = o;
     }
     for (let i = 0; i < k; i++) {
-      if (/^[123]NT$/.test(calls[i])) { const x = C.nextSeat(dealer, i); for (let su = 0; su < 4; su++) out[x][su] = true; }
+      if (/^[123]NT$/.test(calls[i])) { // sang visar håll i de objudna färgerna (de som ingen hade bjudit före sangbudet)
+        const x = C.nextSeat(dealer, i), said = {};
+        for (let j = 0; j < i; j++) { const m = /^[1-7]([CDHS])$/.exec(calls[j]); if (m) said["CDHS".indexOf(m[1])] = true; }
+        for (let su = 0; su < 4; su++) if (!said[su]) out[x][su] = true;
+      }
     }
     return out;
   }
