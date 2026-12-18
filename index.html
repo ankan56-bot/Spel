@@ -26,7 +26,7 @@ body.in-game{background:radial-gradient(120% 80% at 50% 0,#0d3a2d,#06251e 70%) f
 .dummy.west{grid-column:1;grid-row:2}.dummy.east{grid-column:3;grid-row:2}
 .dummy strong{display:inline-flex;align-items:center;align-self:center;gap:8px;padding:6px 13px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.12);font-size:.92rem;white-space:nowrap;transition:box-shadow .2s,border-color .2s}
 .dummy.west strong,.dummy.east strong{flex-direction:column;gap:4px;padding:8px 8px;border-radius:16px}
-.dummy.active strong{border-color:var(--brass);background:rgba(210,180,90,.16);box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35)}
+.dummy.active strong{border-color:var(--brass);background:rgba(0,0,0,.28);box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35)}
 .seat-badge{color:#b4cbbf;font-weight:600;font-size:.78rem}
 .player-last-bid{padding:1px 7px;min-width:2.2ch;text-align:center;border-radius:6px;background:var(--ivory);color:var(--ink);font-weight:800}.player-last-bid:empty{display:none}
 .suit-symbol.red{color:var(--card-red)!important}.suit-symbol.black{color:var(--ink)!important}
@@ -294,14 +294,8 @@ body.bids-incoming #play-wrap{visibility:hidden}
    Datorn (Buddie) blinkar tills den har lagt kortet/budet, även om det tar mer än 2 sekunder.
    Ramen försvinner direkt när kortet lagts eller budet getts. */
 @keyframes turnBlink{0%,100%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35)}50%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42)}}
-@keyframes turnBlink2s{0%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(210,180,90,.16);border-color:var(--brass)}
-14%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42)}
-28%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(210,180,90,.16)}
-42%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42)}
-56%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(210,180,90,.16)}
-70%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42);border-color:var(--brass)}
-100%{box-shadow:0 0 0 0 rgba(255,224,102,0),0 0 0 rgba(255,224,102,0);background:transparent;border-color:transparent}}
-.dummy.active strong{animation:turnBlink2s 2s ease-out forwards}.dummy.active.bot strong{animation:turnBlink 1s ease-in-out infinite}
+@keyframes turnBlink2s{0%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(0,0,0,.28);border-color:var(--brass)}25%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42);border-color:#ffe066}50%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(0,0,0,.28);border-color:var(--brass)}75%{box-shadow:0 0 0 5px #ffe066,0 0 34px rgba(255,224,102,.95);background:rgba(255,224,102,.42);border-color:#ffe066}100%{box-shadow:0 0 0 2px rgba(210,180,90,.35),0 0 18px rgba(210,180,90,.35);background:rgba(0,0,0,.28);border-color:var(--brass)}}
+.dummy.active strong{animation:turnBlink2s 2s ease-in-out forwards}.dummy.active.bot strong{animation:turnBlink 1.6s ease-in-out infinite}
 .dummy:not(.active) strong{transition:none}
 @keyframes bidFlash{0%{box-shadow:0 0 0 0 rgba(255,224,102,0)}30%{box-shadow:0 0 0 5px #ffe066,0 0 30px rgba(255,224,102,.9)}100%{box-shadow:0 0 0 0 rgba(255,224,102,0)}}
 .bidflash{animation:bidFlash 1.3s ease-out both;animation-delay:var(--d,0ms)}
@@ -923,10 +917,10 @@ function submitHumanCall(call){
 function hasContractBid(){return s.bids.some(bid=>bidOrder(bid.call)!==null)}
 function recordCall(seat,call){s.bids.push({seat,call});s.turnIndex++;s.passes=call==="Pass"?s.passes+1:0;const requiredPasses=hasContractBid()?3:4;if(s.passes>=requiredPasses)s.ended=true;renderAuctionState()}
 /* Datorns bud visas ett i taget (BID_STEP ms mellan buden) så att man hinner se vem som bjöd vad. Själva budgivningen är klar direkt; bara visningen dröjer. */
-const BID_STEP=500,OPEN_STEP=800; /* OPEN_STEP: buden innan du själv har bjudit */
+const BID_STEP=900,OPEN_STEP=1200,END_WAIT=1800; /* END_WAIT: paus efter sista passet innan facit och nästa rutor kommer upp */ /* OPEN_STEP: buden innan du själv har bjudit */
 function bidWait(i){const at=s.revealAt&&s.revealAt[i];return at?Math.max(0,Math.round(at-Date.now())):0}
 function lockBidding(until){s.bidLock=until;const ms=until-Date.now();document.body.classList.toggle("bids-incoming",ms>0);clearTimeout(s.bidLockT);if(ms>0)s.bidLockT=setTimeout(()=>{document.body.classList.remove("bids-incoming");if(s.deal&&!s.ended)renderAuctionState();if(s.ended&&s.deal&&s.pendingAnswer){s.pendingAnswer=false;showB4Answer()}},ms)}
-function advanceForcedEW(){if(!s.revealAt||!s.bids.length)s.revealAt=[];const opening=!s.bids.length,step=opening?OPEN_STEP:BID_STEP;const t0=Math.max(Date.now()+(opening?OPEN_STEP:250),(s.bidLock||0)+BID_STEP-450);let k=0;while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal?.auction?.[s.turnIndex];let call;if(onFacit()&&expected&&expected.seat===seat)call=expected.call;else{const r=engineCall(seat);call=r?r.call:"Pass";if(r)s.engineUsed=true}const o=bidOrder(call);if(o!==null&&o<=currentContractOrder())call="Pass";if(call==="Double"&&!canDouble(seat))call="Pass";if(call==="Redouble"&&!canRedouble(seat))call="Pass";s.revealAt[s.bids.length]=t0+k*step;k++;recordCall(seat,call)}if(k)lockBidding(t0+(k-1)*step+450);renderAuctionState();if(s.ended&&s.deal){if(k){s.pendingAnswer=true}else showB4Answer()}}
+function advanceForcedEW(){if(!s.revealAt||!s.bids.length)s.revealAt=[];const opening=!s.bids.length,step=opening?OPEN_STEP:BID_STEP;const t0=Math.max(Date.now()+(opening?OPEN_STEP:250),(s.bidLock||0)+BID_STEP-450);let k=0;while(!s.ended){let seat=auctionSeat();if(humanSeats().includes(seat))break;let expected=s.deal?.auction?.[s.turnIndex];let call;if(onFacit()&&expected&&expected.seat===seat)call=expected.call;else{const r=engineCall(seat);call=r?r.call:"Pass";if(r)s.engineUsed=true}const o=bidOrder(call);if(o!==null&&o<=currentContractOrder())call="Pass";if(call==="Double"&&!canDouble(seat))call="Pass";if(call==="Redouble"&&!canRedouble(seat))call="Pass";s.revealAt[s.bids.length]=t0+k*step;k++;recordCall(seat,call)}if(k)lockBidding(t0+(k-1)*step+450+(s.ended?END_WAIT:0));else if(s.ended&&s.deal)lockBidding(Date.now()+END_WAIT);renderAuctionState();if(s.ended&&s.deal)s.pendingAnswer=true}
 /* Färgtecknen får egna färger (♠ blå, ♥ röd, ♦ orange, ♣ grön) i förklaringarna och på hela analyssidan. Färgorden i text (hjärter osv.) lämnas ofärgade. */
 const SUIT_SYM=/[♠♥♦♣]/;
 function colorSuits(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];for(let n=w.nextNode();n;n=w.nextNode())if(SUIT_SYM.test(n.nodeValue)&&!n.parentElement.closest(".sw,.card,.rchip,option,textarea"))nodes.push(n);
