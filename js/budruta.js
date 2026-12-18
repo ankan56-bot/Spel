@@ -136,7 +136,7 @@
       pair: { pts: pairPts, len: pairLen, fit: [3, 2, 1, 0].filter((su) => pairLen[su][0] >= FIT) },
     };
   }
-  const api = { finalCap, shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
+  const api = { holdAfter, finalCap, shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
   if (isNode) { module.exports = api; return; }
 
   /* ---------- Gränssnitt (webbläsaren) ---------- */
@@ -193,8 +193,23 @@
   const active = () => typeof s !== "undefined" && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
     !(document.body.classList.contains("challenge") && !document.body.classList.contains("ch-report")) && !document.body.classList.contains("phone");
 
-  /** Håll som buden har visat (motorns stop: {färg: true}); flera händer slås ihop. */
-  const holdSet = (...shs) => { const o = {}; for (const sh of shs) { const m = (sh && sh.stop) || {}; for (const k in m) if (m[k]) o[+k] = true; } return o; };
+  /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda) och alla fyra när platsen har bjudit sang (1–3 NT);
+   *  motorns egna stopp (competitive) läggs till. Bara buden talar. */
+  function holdAfter(calls, dealer, k, shown) {
+    const out = {};
+    for (const x of "NESW") {
+      const o = {}, sh = shown[x] || {};
+      (sh.len || []).forEach((r, su) => { if (r && r[0] >= 4) o[su] = true; });
+      const m = sh.stop || {};
+      for (const q in m) if (m[q]) o[+q] = true;
+      out[x] = o;
+    }
+    for (let i = 0; i < k; i++) {
+      if (/^[123]NT$/.test(calls[i])) { const x = C.nextSeat(dealer, i); for (let su = 0; su < 4; su++) out[x][su] = true; }
+    }
+    return out;
+  }
+  const holdSet = (...sets) => { const o = {}; for (const m of sets) for (const q in m || {}) if (m[q]) o[+q] = true; return o; };
   const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + "</td>";
   /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
   function row(label, cls, raw, pts, len, hold) {
@@ -253,7 +268,7 @@
     let extra = null;
     try { extra = root.BudSamp && root.BudSamp.get ? root.BudSamp.get(calls, dealer, k) : null; } catch (e) { extra = null; }
     const fin = k === calls.length ? finalCap(calls, dealer) : null;
-    const A = analyse(shown, me, extra, fin);
+    const A = analyse(shown, me, extra, fin), HD = holdAfter(calls, dealer, k, shown);
 
     // Rubrik och stegning
     let last = "Ingen har bjudit än. Allt är öppet.";
@@ -277,9 +292,9 @@
     const order = [me, pa, ...["S", "N", "E", "W"].filter((x) => x !== me && x !== pa)]; // ditt par först, du överst
     const mineSide = (x) => x === me || x === pa;
     const cls = (x) => (x === me ? "me" : mineSide(x) ? "mine" : ""); // du: understruket, ditt par: fet
-    const table = '<table class="rb-table"><colgroup><col class="c-who"><col class="c-hp"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-hold"></colgroup>' + headRow + order.map((x) => row(nameOf(x), cls(x), shown[x], A.pts[x], A.len[x], holdSet(shown[x]))).join("") +
-      sumRow(pairName(me, pa), "mine", A.pair.pts, A.pair.len, "pair", tip, holdSet(shown[me], shown[pa])) +
-      sumRow(pairName(opps[0], opps[1]), "", A.opp.pts, A.opp.len, "opp", tip, holdSet(shown[opps[0]], shown[opps[1]])) + "</table>";
+    const table = '<table class="rb-table"><colgroup><col class="c-who"><col class="c-hp"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-hold"></colgroup>' + headRow + order.map((x) => row(nameOf(x), cls(x), shown[x], A.pts[x], A.len[x], HD[x])).join("") +
+      sumRow(pairName(me, pa), "mine", A.pair.pts, A.pair.len, "pair", tip, holdSet(HD[me], HD[pa])) +
+      sumRow(pairName(opps[0], opps[1]), "", A.opp.pts, A.opp.len, "opp", tip, holdSet(HD[opps[0]], HD[opps[1]])) + "</table>";
 
     // Förklaringen under tabellen
     let foot = "";

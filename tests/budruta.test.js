@@ -117,3 +117,20 @@ assert.ok(af.pts.N[1] <= 17, "Nord högst 32 − 15 = 17: " + af.pts.N);
 const noFin = B.analyse(B.shownAfter(g13, "S", 12), "S");
 assert.ok(noFin.pts.N[1] > 17, "utan slutbud ingen sänkning");
 console.log("Slutbudets tak: OK");
+
+// Håll: visade färger (minst 4 kort, tvåfärgare ger båda); sang fyller alla fyra
+{
+  const hs = (str, d) => { const c = str.split(" "); return B.holdAfter(c, d, c.length, B.shownAfter(c, d, c.length)); };
+  const keys = (o) => Object.keys(o).map(Number).sort().join("");
+  let h = hs("Pass 1H Pass 1S Pass 2S", "E");
+  assert.strictEqual(keys(h.S), "23", "Syd: ♥ och ♠ (2=♥, 3=♠)");
+  assert.strictEqual(keys(h.N), "3");
+  assert.strictEqual(keys(h.E), ""); assert.strictEqual(keys(h.W), "");
+  h = hs("1NT Pass 2C Pass 2D Pass 3S Pass 4S", "S");
+  assert.strictEqual(keys(h.S), "0123", "1NT: håll i alla färger");
+  h = hs("1S Pass 2C Pass 2H Pass 3NT", "S"); // Nord bjuder 3NT
+  assert.strictEqual(keys(h.N), "0123", "3NT fyller upp resten");
+  assert.strictEqual(keys(h.S), "23", "Syd: bara visade färger");
+  assert.strictEqual(keys(B.holdAfter("1H Pass 4NT".split(" "), "S", 3, B.shownAfter("1H Pass 4NT".split(" "), "S", 3)).N), "", "4NT är inte sang som visar håll");
+}
+console.log("håll ok");
