@@ -315,7 +315,7 @@
     if (!st.open) { b.innerHTML = head; b.classList.add("folded"); markCurrent(k); reserveHistory(); return; }
     b.classList.remove("folded");
 
-    const headRow = "<tr><th></th><th>hp</th>" + SHOW.map((su) => "<th>" + sw(su) + "</th>").join("") + "<th>Håll</th></tr>";
+    const headRow = "<tr><th></th><th title=\"Poäng: hp, ibland med fördelningspoäng\">hp(f)</th>" + SHOW.map((su) => "<th>" + sw(su) + "</th>").join("") + "<th>Håll</th></tr>";
     const tip = "Minst 8 kort ihop i färgen: ett fit.";
     const opps = [C.nextSeat(me, 1), C.nextSeat(me, 3)];
     const order = [me, pa, ...["S", "N", "E", "W"].filter((x) => x !== me && x !== pa)]; // ditt par först, du överst
