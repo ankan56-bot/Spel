@@ -237,12 +237,14 @@
   const colorize = (html) => html.replace(/[♠♥♦♣]/g, (c) => sw("♣♦♥♠".indexOf(c)));
   const suitSym = (txt) => colorize(esc(txt));
   const st = { k: null, deal: null, n: 0, open: true, timer: 0 };
-  try { st.open = localStorage.getItem("spel-budruta") !== "0"; } catch (e) { /* ingen lagring */ }
+  
   let box = null;
 
   function place() {
     const anchor = $("#history-box");
-    if (box && anchor && anchor.parentNode && anchor.nextElementSibling !== box && box.parentNode !== null) anchor.insertAdjacentElement("afterend", box);
+    const nx = anchor && anchor.nextElementSibling; // reglaget "Visa budens betydelse" får ligga mellan budhistoriken och rutan
+    const ok = nx === box || (nx && nx.id === "peek-toggle" && nx.nextElementSibling === box);
+    if (box && anchor && anchor.parentNode && !ok && box.parentNode !== null) anchor.insertAdjacentElement("afterend", box);
   }
   function ensureBox() {
     if (box) return box;
@@ -264,7 +266,6 @@
       if (a === "prev") st.k = Math.max(0, k - 1);
       else if (a === "next") st.k = k + 1 >= n ? null : k + 1;
       else if (a === "now") st.k = null;
-      else if (a === "fold") { st.open = !st.open; try { localStorage.setItem("spel-budruta", st.open ? "1" : "0"); } catch (x) { /* */ } }
       render();
     });
     // Tryck på ett bud i budhistoriken: stega dit (budförklaringen öppnas som förut)
@@ -463,12 +464,17 @@
       try { why = window.BidInfo ? BidInfo.explain(calls.slice(0, k), k - 1, dealer) : ""; } catch (e) { why = ""; }
       last = '<span class="player-last-bid ' + bidSuitClass(call) + '">' + formatCallHtml(call) + "</span> <b>" + esc(who) + "</b> " + suitSym(why);
     }
-    const head = '<div class="rb-head"><div class="rb-title"><button type="button" data-rb="fold" class="rb-fold" aria-label="Fäll ihop eller visa">' + (st.open ? "▾" : "▸") + "</button><h2>Visat</h2>" + '<span class="rb-wait" style="visibility:' + (root.BudSamp && root.BudSamp.pending && root.BudSamp.pending() ? "visible" : "hidden") + '">räknar …</span></div>' +
+    const pk = k === n && root.BudPeek ? root.BudPeek() : null; // vald men ännu inte bjudet bud (Visa budens betydelse)
+    if (pk) {
+      let why = "";
+      try { why = window.BidInfo ? BidInfo.explain(calls.concat(pk.call), calls.length, dealer) : ""; } catch (e) { why = ""; }
+      last = '<span class="player-last-bid ' + bidSuitClass(pk.call) + '">' + formatCallHtml(pk.call) + "</span> <b>" + esc(nameOf(C.nextSeat(dealer, calls.length))) + "</b> " + suitSym(why) + ' <small class="rb-peek-hint">Tryck på samma knapp igen för att bjuda.</small>';
+    }
+    const head = '<div class="rb-head"><span class="rb-wait" style="visibility:' + (root.BudSamp && root.BudSamp.pending && root.BudSamp.pending() ? "visible" : "hidden") + '">räknar …</span>' +
       '<div class="rb-step"><button type="button" data-rb="prev" aria-label="Föregående bud"' + (k <= 0 ? " disabled" : "") + ">◀</button>" +
       '<span class="rb-pos">' + k + " / " + s.bids.length + "</span>" +
       '<button type="button" data-rb="next" aria-label="Nästa bud"' + (k >= n ? " disabled" : "") + ">▶</button>" +
       (st.k !== null ? '<button type="button" data-rb="now" class="rb-now">Nu</button>' : "") + "</div></div>";
-    if (!st.open) { b.innerHTML = head; b.classList.add("folded"); markCurrent(k); reserveHistory(); return; }
     b.classList.remove("folded");
 
     const headRow = "<tr><th></th><th title=\"Poäng: hp, ibland med fördelningspoäng\">hp(f)</th>" + SHOW.map((su) => "<th>" + sw(su) + "</th>").join("") + "<th>Håll</th></tr>";
