@@ -269,12 +269,12 @@
       else if (calls[i] === "3NT") {
         const said = {};
         for (let j = 0; j < i; j++) { const q = /^[1-7]([CDHS])$/.exec(calls[j]); if (q && al.indexOf(j) < 0) said["CDHS".indexOf(q[1])] = true; }
-        for (let su = 0; su < 4; su++) if (!said[su]) out[x][su] = true;
+        for (let su = 0; su < 4; su++) if (!said[su]) { out[x][su] = true; out[x]["H" + su] = true; } // H<färg>: håll lovat av 3NT, visas som "H" i färgkolumnen
       }
     }
     return out;
   }
-  const holdSet = (...sets) => { const o = {}; for (const m of sets) for (const q in m || {}) if (m[q]) o[q === "B" ? q : +q] = true; return o; };
+  const holdSet = (...sets) => { const o = {}; for (const m of sets) for (const q in m || {}) if (m[q]) o[q === "B" || /^H\d$/.test(q) ? q : +q] = true; return o; };
   const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + "</td>"; // B visas i färgkolumnerna (under ♥ och ♦), inte här
   /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
   function row(label, cls, raw, pts, len, hold) {
@@ -282,17 +282,15 @@
     // Bara "färre än …" som säger något visas (högst 4: nekar fyrkort/femkort); "≤5", "≤6" och liknande är brus och blir "–"
     const lt = (l) => (l[0] <= 0 && l[1] >= 5 ? "–" : lenText(l));
     const cell = (l, r) => { const t = lt(l); return '<td class="' + [l[0] > 2 ? "has" : "", t !== lt(r) ? "der" : "", t.charAt(0) === "≤" ? "den" : ""].join(" ") + '">' + t + "</td>"; };
-    const B = '<td class="bal bb" colspan="2" title="Balanserad hand">B</td>'; // naturligt 2NT: B mitt under ♥ och ♦
-    const blank = (su) => raw.bal && raw.len[su][0] < 4 || lt(len[su]) === "–";
-    let cells;
-    if (hold.B && allPlain) cells = "<td></td>" + B + "<td></td>";
-    else {
-      const cs = SHOW.map((su) => (raw.bal && raw.len[su][0] < 4 ? "<td>–</td>" : cell(len[su], raw.len[su])));
-      if (hold.B && blank(2) && blank(1)) cells = cs[0] + B + cs[3]; // SHOW = ♠ ♥ ♦ ♣
-      else if (hold.B && blank(2)) cells = cs[0] + B.replace(' colspan="2"', "") + cs[2] + cs[3]; // ♦ upptagen: B under ♥
-      else if (hold.B && blank(1)) cells = cs[0] + cs[1] + B.replace(' colspan="2"', "") + cs[3];
-      else cells = allPlain ? '<td class="bal" colspan="4">balanserad hand</td>' : cs.join("");
-    }
+    // B = balanserad hand (naturligt 2NT) i varje färg som inte visats; H = håll lovat av 3NT i de objudna färgerna
+    const blank = (su) => (raw.bal && raw.len[su][0] < 4) || lt(len[su]) === "–";
+    const marked = !!hold.B || SHOW.some((su) => hold["H" + su]);
+    const cs = SHOW.map((su) => {
+      if (hold["H" + su] && len[su][0] < 4) return '<td class="hh" title="Håll">H</td>';
+      if (hold.B && (allPlain || blank(su))) return '<td class="bb" title="Balanserad hand">B</td>';
+      return allPlain ? "<td>–</td>" : raw.bal && raw.len[su][0] < 4 ? "<td>–</td>" : cell(len[su], raw.len[su]);
+    });
+    const cells = allPlain && !marked ? '<td class="bal" colspan="4">balanserad hand</td>' : cs.join("");
     // Ett uträknat tak (av de 40 hp) på 20 eller mer säger inget för en enskild hand och döljs; det kommer fram när det blir snävare
     const shownPts = pts[1] < raw.pts[1] && pts[1] >= HIDE_CAP ? [pts[0], raw.pts[1]] : pts;
     const pt = ptsText(shownPts);

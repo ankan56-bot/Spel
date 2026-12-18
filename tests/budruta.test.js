@@ -121,7 +121,7 @@ console.log("Slutbudets tak: OK");
 // Håll: visade färger (minst 4 kort, tvåfärgare ger båda) + motorns egna stopp; sang fyller inte upp
 {
   const hs = (str, d) => { const c = str.split(" "); return B.holdAfter(c, d, c.length, B.shownAfter(c, d, c.length)); };
-  const keys = (o) => Object.keys(o).filter((q) => q !== "B").map(Number).sort().join("");
+  const keys = (o) => Object.keys(o).filter((q) => /^\d$/.test(q)).map(Number).sort().join("");
   let h = hs("Pass 1H Pass 1S Pass 2S", "E");
   assert.strictEqual(keys(h.S), "23", "Syd: ♥ och ♠ (2=♥, 3=♠)");
   assert.strictEqual(keys(h.N), "3");
