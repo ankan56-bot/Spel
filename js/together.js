@@ -188,7 +188,7 @@
     const asked = list.some((v) => open(v)); // en öppen inbjudan i taget räcker på skärmen
     $("#tg-new").classList.toggle("hidden", hosting || asked || !c.loggedIn);
     const others = c.players || [], full = picked.size >= 3;
-    const q = query.trim().toLocaleLowerCase("sv"), found = others.filter((p) => !q || p.name.toLocaleLowerCase("sv").includes(q));
+    const q = query.trim().toLocaleLowerCase("sv"), found = others.filter((p) => !q || q === "*" || p.name.toLocaleLowerCase("sv").includes(q));
     $("#tg-search").classList.toggle("hidden", !others.length);
     $("#tg-players").innerHTML = found.map((p) => {
       const on = picked.has(p.uid);
