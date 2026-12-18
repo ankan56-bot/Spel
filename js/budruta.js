@@ -204,7 +204,6 @@
     const oppLo = A.opp.shown[0], oppHi = A.opp.shown[1];
     if (oppLo > 0 && oppHi < TOTAL) foot += '<p class="rb-calc">Motståndarna har visat ' + oppLo + "–" + oppHi + " hp. Alla fyra händer har 40, så paret har " + (TOTAL - oppHi) + "–" + (TOTAL - oppLo) + ".</p>";
     else if (oppLo > 0) foot += '<p class="rb-calc">Motståndarna har visat minst ' + oppLo + " hp. Alla fyra händer har 40, så paret har högst " + (TOTAL - oppLo) + ".</p>";
-    else if (oppHi < TOTAL) foot += '<p class="rb-calc">Motståndarna har visat högst ' + oppHi + " hp. Alla fyra händer har 40, så paret har minst " + (TOTAL - oppHi) + ".</p>";
     const pc = A.partner.calc, ps = A.partner.shown;
     if (pc[0] !== ps[0] || pc[1] !== ps[1]) foot += '<p class="rb-calc">Räknat: partner har <b>' + ptsText(pc) + " hp</b> (visat " + ptsText(ps) + ").</p>";
     if (A.pair.fit.length) {
