@@ -320,7 +320,8 @@
     return '<tr class="pl ace"><th class="who" title="' + (isT ? "Nyckelkort: fyra ess och trumfkungen (skala 0–5)" : "Ess (skala 0–4)") + '">' + (isT ? "Nyckel" : "Ess") + '</th><td class="pts">' + pt + '</td><td class="ace-t" colspan="5">' + pr + " " + what + "</td></tr>";
   }
   /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
-  function row(label, cls, raw, pts, len, hold) {
+  function row(label, cls, raw, pts, len, hold, rel) {
+    rel = rel || {};
     const allPlain = (!!raw.bal && SHOW.every((su) => raw.len[su][0] < 4)) || SHOW.every((su) => len[su][0] === 2 && len[su][1] === 5); // 1NT/2NT: jämn hand, inga påhittade fördelningar
     // Bara "färre än …" som säger något visas (högst 4: nekar fyrkort/femkort); "≤5", "≤6" och liknande är brus och blir "–"
     const lt = (l) => (l[0] <= 0 && l[1] >= 5 ? "–" : lenText(l));
@@ -328,15 +329,25 @@
     // B = balanserad hand (naturligt 2NT) i varje färg som inte visats; H = håll lovat av 3NT i de objudna färgerna
     const blank = (su) => (raw.bal && raw.len[su][0] < 4) || lt(len[su]) === "–";
     const marked = !!hold.B || SHOW.some((su) => hold["H" + su]);
+    // Relevans: bara det som bjudits (minst 3 kort) och nekanden som rör en färg partnern har visat: högst 2 kort, eller högst 3 mot en fyrkortsfärg.
+    // Allt annat (längdspann, "–", nekanden i färger ingen har visat) lämnas tomt.
+    const relevant = (su) => {
+      if (len[su][0] >= 3) return true;
+      const t = lt(len[su]);
+      if (t.charAt(0) !== "≤" || !rel.pl) return false;
+      const p = rel.pl[su][0], h = len[su][1];
+      return p >= 4 && (h <= 2 || (h <= 3 && p === 4));
+    };
     const cs = SHOW.map((su) => {
       if (hold["H" + su] && len[su][0] < 4) return '<td class="hh" title="Håll">H</td>';
       if (hold.B && (allPlain || blank(su))) return '<td class="bb" title="Balanserad hand">B</td>';
-      return allPlain ? "<td>–</td>" : raw.bal && raw.len[su][0] < 4 ? "<td>–</td>" : cell(len[su], raw.len[su]);
+      if (allPlain || !relevant(su)) return "<td></td>";
+      return cell(len[su], raw.len[su]);
     });
     const cells = allPlain && !marked ? '<td class="bal" colspan="4">balanserad hand</td>' : cs.join("");
     // Ett uträknat tak (av de 40 hp) på 20 eller mer säger inget för en enskild hand och döljs; det kommer fram när det blir snävare
     const shownPts = pts[1] < raw.pts[1] && pts[1] >= HIDE_CAP ? [pts[0], raw.pts[1]] : pts;
-    const pt = ptsText(shownPts);
+    const pt = rel.hideHp ? "" : ptsText(shownPts);
     return '<tr class="pl"><th class="who ' + cls + '">' + esc(label) + '</th><td class="pts ' + (pt !== ptsText(raw.pts) ? "der" : "") + (pt.charAt(0) === "≤" ? " den" : "") + '">' + pt + "</td>" + cells + holdCell(hold) + "</tr>";
   }
   /** Rad med summerade längder (de två paren): möjligt fit från 7, fit från 8; "≤5" när färgen inte kan bli något. */
@@ -411,8 +422,10 @@
     const opps = [C.nextSeat(me, 1), C.nextSeat(me, 3)];
     const order = [me, pa, ...["S", "N", "E", "W"].filter((x) => x !== me && x !== pa)]; // ditt par först, du överst
     const mineSide = (x) => x === me || x === pa;
+    const spoke = {}; // har platsen bjudit något annat än pass? (motståndare som bara passat: poängen är inte relevant)
+    for (let i = 0; i < k; i++) if (calls[i] !== "Pass") spoke[C.nextSeat(dealer, i)] = true;
     const cls = (x) => (x === me ? "me" : mineSide(x) ? "mine" : ""); // du: understruket, ditt par: fet
-    const table = '<table class="rb-table"><colgroup><col class="c-who"><col class="c-hp"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-hold"></colgroup>' + headRow + order.map((x) => row(nameOf(x), cls(x), bid[x], A.pts[x], A.len[x], HD[x])).join("") +
+    const table = '<table class="rb-table"><colgroup><col class="c-who"><col class="c-hp"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-hold"></colgroup>' + headRow + order.map((x) => row(nameOf(x), cls(x), bid[x], A.pts[x], A.len[x], HD[x], { pl: A.len[C.partnerOf(x)], hideHp: !mineSide(x) && !spoke[x] })).join("") +
       sumRow(pairName(me, pa), "mine", A.pair.pts, A.pair.len, "pair", tip, holdSet(HD[me], HD[pa])) +
       sumRow(pairName(opps[0], opps[1]), "", A.opp.pts, A.opp.len, "opp", tip, holdSet(HD[opps[0]], HD[opps[1]])) + aceRow(aceInfo(calls, dealer, k)) + "</table>";
 
