@@ -87,6 +87,16 @@ body.in-game{background:radial-gradient(120% 80% at 50% 0,#0d3a2d,#06251e 70%) f
 .bid-box{padding:14px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}
 .bid-box h2{margin:0 0 10px;font:700 1.15rem Georgia,serif}
 .auction-history{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+/* Budrutan (prototyp): vad buden hittills har visat om dig och partnern */
+.range-box{padding:10px 12px;margin-top:10px}.range-box .rb-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.range-box h2{margin:0;font:700 1.05rem Georgia,serif}
+.rb-step{display:flex;align-items:center;gap:6px}.rb-step button{min-width:38px;padding:5px 9px;border-radius:10px;font-size:.95rem;line-height:1.1}.rb-step button:disabled{opacity:.3;cursor:default}.rb-step .rb-now{background:var(--green);border-color:var(--gold)}.rb-pos{min-width:3.4ch;text-align:center;color:var(--muted);font-weight:700;font-size:.9rem}
+.rb-last{margin:8px 0 6px;font-size:.92rem;line-height:1.35}.rb-last .player-last-bid{display:inline-block;vertical-align:baseline;margin-right:4px}
+.rb-table{width:100%;border-collapse:collapse;font-size:.95rem}.rb-table th,.rb-table td{padding:4px 5px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}.rb-table th:first-child{text-align:left;font-weight:700;white-space:nowrap}.rb-table th small{color:var(--muted);font-weight:600;margin-left:3px;font-size:.8rem}.rb-table td{white-space:nowrap}.rb-table td.bal{font-style:italic;color:var(--muted)}.rb-table tr.pair td.pot{color:var(--muted);font-weight:700}
+.rb-table thead th,.rb-table tr:first-child th{color:var(--muted);font-weight:700}.rb-red{color:#ff8e96}.rb-table tr th.red{color:#ff8e96}.rb-table td.pts{font-weight:800;color:var(--cream)}.rb-table td{color:var(--muted)}.rb-table td.has{color:var(--cream);font-weight:800}
+.rb-table tr.pair th,.rb-table tr.pair td{border-top:2px solid var(--line);border-bottom:0;color:var(--cream);font-weight:800}.rb-table tr.pair td.fit{color:#10261d;background:var(--brass);border-radius:6px}
+.rb-fit,.rb-own{margin:7px 0 0;font-size:.92rem}.rb-own b{color:var(--brass)}.rb-note{margin:7px 0 0;font-size:.78rem;color:var(--muted)}.range-box.folded{padding-bottom:8px}
+.auction-call.rb-cur{outline:3px solid var(--brass);outline-offset:1px}
+#game.analysis #range-box,body.phone #range-box{display:none!important}
 .auction-heading{margin:0 0 2px;text-align:center;font:700 .85rem system-ui;color:var(--muted)}
 .auction-call{display:flex;align-items:center;justify-content:center;min-height:34px;border-radius:8px;background:var(--ivory);color:var(--ink);font-weight:800;font-size:.95rem}
 .auction-call.latest{box-shadow:0 0 0 2px var(--brass)}
@@ -641,7 +651,7 @@ const Full=(function(){
 <script src="./js/bid/stord.js?v=2026-12-18a"></script>
 <script src="./js/bid/mothand.js?v=2026-12-18a"></script>
 <script src="./js/bid/ostord.js?v=2026-12-18a"></script>
-<script src="./js/bid-info.js?v=2026-12-18a"></script>
+<script src="./js/bid-info.js?v=2026-12-18a"></script><script src="./js/budruta.js?v=2026-12-18a"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game","utmana","ch-pass","ch-result","tavling"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};
@@ -799,7 +809,7 @@ function fillHistory(root,bids,markLatest){
     root.append(item)
   }
 }
-function renderBidHistory(){const root=$("#history");if(root)fillHistory(root,s.bids,true)}
+function renderBidHistory(){const root=$("#history");if(root){fillHistory(root,s.bids,true);if(window.BudRuta)BudRuta.render()}}
 function renderAuctionState(){
   if(s.ended&&s.deal&&window.Account)Account.markPlayed(s.deal);
   const turn=auctionSeat();
