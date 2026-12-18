@@ -62,3 +62,6 @@ Mätning (3000 slumpgivar, 2026-12-08): ca 2,4 % av givarna har en tvåfärgshan
 
 ## Spelanalys, kolumn 3 (sparat 2026-12-16)
 - [ ] **"Så gick spelet":** kort berättelse om hur sticken kom till och vilket stick som avgjorde, för givar där analysen annars bara ger en mening. Väntar.
+
+## Öppen systemfråga (sparad 2026-12-18)
+- [ ] **Öppnarens 3♣ efter 1♠–2♣ (G19-23):** motorn bjuder 3♣ med fyra klöver (12–18 stp) och kallar det utgångskrav (`OH4-2O1-HOJ`). Nordisk standard s.3 säger bara "lägsta möjliga höjning 12–16 htp". Jonas vet inte om det är hans eget val i OSTÖRD. Inget ändrat; ta upp med experten.
