@@ -3,11 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Testversioner: när testerna gått klart på iphone- eller budmotor-grenen publiceras de under /iphone resp. /budmotor.
+  # Testversioner: när testerna gått klart på iphone-, budmotor- eller budrutan-prototyp-grenen publiceras de under /iphone, /budmotor resp. /budruta.
   # (workflow_run körs alltid från main, som är den gren som får publicera.)
   workflow_run:
     workflows: [Tester]
-    branches: [iphone, budmotor]
+    branches: [iphone, budmotor, budrutan-prototyp]
     types: [completed]
 permissions:
   contents: read
@@ -39,6 +39,12 @@ jobs:
           ref: budmotor
           path: budmotor-src
         continue-on-error: true
+      - name: Checkout budrutan-prototyp-grenen till /budruta (testadress)
+        uses: actions/checkout@v4
+        with:
+          ref: budrutan-prototyp
+          path: budruta-src
+        continue-on-error: true
       - name: Stämpla versionsnummer (så att iPaden inte använder gammal sparad kod)
         run: |
           V="$(date -u +%Y-%m-%d)-${GITHUB_SHA::7}"
@@ -68,6 +74,16 @@ jobs:
             mkdir -p budmotor/dds/dist && cp -r dds/dist/. budmotor/dds/dist/
           fi
           rm -rf budmotor-src
+        continue-on-error: true
+      - name: Lägg budrutan-prototyp-grenen under /budruta
+        run: |
+          if [ -f budruta-src/index.html ]; then
+            mkdir -p budruta
+            (cd budruta-src && git archive HEAD) | tar -x -C budruta
+            rm -rf budruta/.github budruta/tests budruta/tools 2>/dev/null || true
+            mkdir -p budruta/dds/dist && cp -r dds/dist/. budruta/dds/dist/
+          fi
+          rm -rf budruta-src
         continue-on-error: true
       - name: Configure Pages
         uses: actions/configure-pages@v5
