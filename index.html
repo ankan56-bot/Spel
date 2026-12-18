@@ -864,8 +864,7 @@ function canRedouble(seat){const l=lastCall();return !!l&&l.call==="Double"&&sid
 /* Visa budens betydelse (inte i utmaningar): första trycket på färg/Pass visar vad budet betyder, andra trycket bjuder. */
 let peekOn=false;try{peekOn=localStorage.getItem("spel-budforklaring")==="pa"}catch(e){}
 const peekAllowed=()=>!!s.deal&&!s.ended&&!document.body.classList.contains("challenge");
-const peeked=()=>s.peek&&s.peek.deal===s.deal&&s.peek.turn===s.turnIndex?s.peek.call:null;
-function tryCall(call){if(peekOn&&peekAllowed()&&peeked()!==call){s.peek={call,deal:s.deal,turn:s.turnIndex};drawBids();return}s.peek=null;submitHumanCall(call)}
+function tryCall(call){submitHumanCall(call)} /* ett tryck på färgen bjuder direkt */
 function drawPeek(){
   const btn=$("#peek-toggle");if(!btn)return;
   /* Reglaget styr budrutan: av = hela rutan är gömd. Valet sparas. Utan budruta (iPhone) finns inget reglage. */
@@ -876,11 +875,12 @@ function drawPeek(){
   if(window.BudRuta)BudRuta.render()
 }
 window.BudPeekOn=()=>peekOn;
-window.BudPeek=()=>{if(!peekOn||!peekAllowed()||!mySeats().includes(auctionSeat()))return null;const c=peeked();return c?{call:c}:null};
+/* Popup med budets betydelse när man trycker i budhistoriken finns bara kvar i analysen och på iPhone (som saknar budruta). */
+window.BidInfoSuppress=()=>{const g=$("#game");return !!g&&!g.classList.contains("analysis")&&!document.body.classList.contains("phone")};
 /* Ångra bud: tar tillbaka ditt senaste bud och allt som datorn bjöd efter det (inte vid utmaning, online eller när budgivningen är slut). */
 function undoState(){if(!s.deal||s.ended||s.count>=2||document.body.classList.contains("challenge")||isTask())return -1;const me=mySeats();for(let i=s.bids.length-1;i>=0;i--)if(me.includes(s.bids[i].seat))return i;return -1}
 function drawUndo(){const b=$("#undo-bid");if(!b)return;b.disabled=undoState()<0;$("#rebid").disabled=document.body.classList.contains("challenge")}
-function undoBid(){const i=undoState();if(i<0)return;clearTimeout(s.bidLockT);s.bidLock=0;document.body.classList.remove("bids-incoming");s.bids=s.bids.slice(0,i);s.turnIndex=i;s.passes=0;for(let j=s.bids.length-1;j>=0&&s.bids[j].call==="Pass";j--)s.passes++;s.ended=false;s.checks=s.checks.filter(c=>c.i<i);s.engineUsed=s.checks.some(c=>c.engine);if(s.revealAt)s.revealAt=s.revealAt.slice(0,i);s.selectedLevel=null;s.peek=null;renderAuctionState()}
+function undoBid(){const i=undoState();if(i<0)return;clearTimeout(s.bidLockT);s.bidLock=0;document.body.classList.remove("bids-incoming");s.bids=s.bids.slice(0,i);s.turnIndex=i;s.passes=0;for(let j=s.bids.length-1;j>=0&&s.bids[j].call==="Pass";j--)s.passes++;s.ended=false;s.checks=s.checks.filter(c=>c.i<i);s.engineUsed=s.checks.some(c=>c.engine);if(s.revealAt)s.revealAt=s.revealAt.slice(0,i);s.selectedLevel=null;renderAuctionState()}
 function drawBids(){
   const root=$("#bid-controls");if(!root)return;root.replaceChildren();
   drawPeek();drawUndo();
@@ -891,10 +891,10 @@ function drawBids(){
   for(let n=1;n<=7;n++){const b=document.createElement("button");b.type="button";b.className="bid-level"+(level===n?" selected":"");b.textContent=String(n);b.setAttribute("aria-label","Välj nivå "+n);b.disabled=bidOrder(n+"NT")<=cur;b.onclick=()=>{s.selectedLevel=level===n?null:n;drawBids()};levels.append(b)}
   root.append(levels);
   const den=document.createElement("div");den.className="suits";
-  [["C","♣"],["D","♦"],["H","♥"],["S","♠"],["NT","NT"]].forEach(([suit,label])=>{const b=document.createElement("button");b.type="button";b.className="suit-btn";b.textContent=label;b.setAttribute("aria-label",suit==="NT"?"Sang":suit);b.disabled=!level||bidOrder(level+suit)<=cur;if(peeked()===level+suit)b.classList.add("peeked");b.onclick=()=>tryCall(level+suit);den.append(b)});
+  [["C","♣"],["D","♦"],["H","♥"],["S","♠"],["NT","NT"]].forEach(([suit,label])=>{const b=document.createElement("button");b.type="button";b.className="suit-btn";b.textContent=label;b.setAttribute("aria-label",suit==="NT"?"Sang":suit);b.disabled=!level||bidOrder(level+suit)<=cur;b.onclick=()=>tryCall(level+suit);den.append(b)});
   root.append(den);
   const ex=document.createElement("div");ex.className="extras";
-  [["Pass","Pass",true],["Double","X",canDouble(seat)],["Redouble","XX",canRedouble(seat)]].forEach(([call,label,ok])=>{const b=document.createElement("button");b.type="button";b.className=call==="Pass"?"pass":"double";b.textContent=label;b.disabled=!ok;if(peeked()===call)b.classList.add("peeked");b.onclick=()=>tryCall(call);ex.append(b)});
+  [["Pass","Pass",true],["Double","X",canDouble(seat)],["Redouble","XX",canRedouble(seat)]].forEach(([call,label,ok])=>{const b=document.createElement("button");b.type="button";b.className=call==="Pass"?"pass":"double";b.textContent=label;b.disabled=!ok;b.onclick=()=>tryCall(call);ex.append(b)});
   root.append(ex)
 }
 function legalCall(call){const proposed=bidOrder(call);if(proposed!==null&&proposed<=currentContractOrder())return false;const sd=auctionSeat();if(call==="Double"&&!canDouble(sd))return false;if(call==="Redouble"&&!canRedouble(sd))return false;return true}
