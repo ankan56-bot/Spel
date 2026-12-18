@@ -197,35 +197,40 @@
   const holdSet = (...shs) => { const o = {}; for (const sh of shs) { const m = (sh && sh.stop) || {}; for (const k in m) if (m[k]) o[+k] = true; } return o; };
   const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + "</td>";
   /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
-  function row(label, mine, raw, pts, len, hold) {
+  function row(label, cls, raw, pts, len, hold) {
     const plain = (l) => raw.bal && l[0] === 2 && l[1] === 5;
     const allPlain = SHOW.every((su) => plain(len[su]));
     const cell = (l, r) => { const t = lenText(l); return '<td class="' + [l[0] > 2 ? "has" : "", t !== lenText(r) ? "der" : ""].join(" ") + '">' + t + "</td>"; };
     const cells = allPlain ? '<td class="bal" colspan="4">jämn hand</td>' : SHOW.map((su) => cell(len[su], raw.len[su])).join("");
     const pt = ptsText(pts);
-    return '<tr class="pl"><th class="who ' + (mine ? "mine" : "") + '">' + esc(label) + '</th><td class="pts ' + (pt !== ptsText(raw.pts) ? "der" : "") + '">' + pt + "</td>" + cells + holdCell(hold) + "</tr>";
+    return '<tr class="pl"><th class="who ' + cls + '">' + esc(label) + '</th><td class="pts ' + (pt !== ptsText(raw.pts) ? "der" : "") + '">' + pt + "</td>" + cells + holdCell(hold) + "</tr>";
   }
   /** Rad med summerade längder (de två paren): möjligt fit från 7, fit från 8; "≤5" när färgen inte kan bli något. */
-  function sumRow(label, mine, pts, len, extra, tip, hold) {
+  function sumRow(label, cls, pts, len, extra, tip, hold) {
     const cells = SHOW.map((su) => {
       const lo = len[su][0], hi = len[su][1];
       if (lo >= POT) return '<td class="' + (lo >= FIT ? "fit" : "pot") + '"' + (lo >= FIT ? ' title="' + esc(tip) + '"' : "") + ">" + (hi <= 10 && hi > lo ? lo + "–" + hi : lo + "+") + "</td>";
       if (hi <= 5) return '<td class="cap der">≤' + hi + "</td>";
       return "<td></td>";
     }).join("");
-    return '<tr class="' + extra + '"><th class="who ' + (mine ? "mine" : "") + '">' + esc(label) + '</th><td class="pts">' + ptsText(pts, TOTAL) + "</td>" + cells + holdCell(hold) + "</tr>";
+    return '<tr class="' + extra + '"><th class="who ' + cls + '">' + esc(label) + '</th><td class="pts">' + ptsText(pts, TOTAL) + "</td>" + cells + holdCell(hold) + "</tr>";
   }
   /** Parets namn: N/S eller Ö/V (första bokstaven i platsernas namn). */
   const pairName = (a, b) => [a, b].map((x) => nameOf(x)).sort((x, y) => "NSÖV".indexOf(x[0]) - "NSÖV".indexOf(y[0])).map((x) => x[0]).join("/");
-  /** Fem rader i historiken reserveras, så att rutan under inte hoppar när en ny rad kommer. */
+  /** Fem rader i historiken reserveras (budens höjd är orörd, tomt utrymme under), så att rutan under inte hoppar.
+      Blir det fler än fem rader krymper buden så att historiken behåller sin höjd (högst till 20 px). */
   function reserveHistory() {
     const h = $("#history");
     if (!h) return;
     h.style.minHeight = "";
-    const cells = h.querySelectorAll(".auction-call");
+    const cells = [...h.querySelectorAll(".auction-call")];
+    for (const c of cells) { c.style.height = ""; c.style.minHeight = ""; c.style.fontSize = ""; }
     if (!cells.length || h.offsetParent === null) return;
-    const rows = Math.ceil(cells.length / 4), gap = parseFloat(getComputedStyle(h).rowGap) || 0, pitch = cells[0].getBoundingClientRect().height + gap;
-    if (rows < 5) h.style.minHeight = Math.round(h.getBoundingClientRect().height + (5 - rows) * pitch) + "px";
+    const rows = Math.ceil(cells.length / 4), gap = parseFloat(getComputedStyle(h).rowGap) || 0, cellH = cells[0].getBoundingClientRect().height;
+    const head = h.getBoundingClientRect().height - rows * (cellH + gap), h5 = head + 5 * (cellH + gap);
+    if (rows <= 5) { h.style.minHeight = Math.round(h5) + "px"; return; }
+    const ch = Math.max(20, Math.round(((h5 - head) / rows - gap) * 100) / 100); // bråkdels-pixlar: historiken behåller exakt sin höjd
+    for (const c of cells) { c.style.height = ch + "px"; c.style.minHeight = ch + "px"; if (ch < 30) c.style.fontSize = ".8rem"; }
   }
 
   function render() {
@@ -271,10 +276,10 @@
     const opps = [C.nextSeat(me, 1), C.nextSeat(me, 3)];
     const order = [me, pa, ...["S", "N", "E", "W"].filter((x) => x !== me && x !== pa)]; // ditt par först, du överst
     const mineSide = (x) => x === me || x === pa;
-    const label = (x) => nameOf(x) + (x === me ? " (Du)" : "");
-    const table = '<table class="rb-table">' + headRow + order.map((x) => row(label(x), mineSide(x), shown[x], A.pts[x], A.len[x], holdSet(shown[x]))).join("") +
-      sumRow(pairName(me, pa), true, A.pair.pts, A.pair.len, "pair", tip, holdSet(shown[me], shown[pa])) +
-      sumRow(pairName(opps[0], opps[1]), false, A.opp.pts, A.opp.len, "opp", tip, holdSet(shown[opps[0]], shown[opps[1]])) + "</table>";
+    const cls = (x) => (x === me ? "me" : mineSide(x) ? "mine" : ""); // du: understruket, ditt par: fet
+    const table = '<table class="rb-table"><colgroup><col class="c-who"><col class="c-hp"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-hold"></colgroup>' + headRow + order.map((x) => row(nameOf(x), cls(x), shown[x], A.pts[x], A.len[x], holdSet(shown[x]))).join("") +
+      sumRow(pairName(me, pa), "mine", A.pair.pts, A.pair.len, "pair", tip, holdSet(shown[me], shown[pa])) +
+      sumRow(pairName(opps[0], opps[1]), "", A.opp.pts, A.opp.len, "opp", tip, holdSet(shown[opps[0]], shown[opps[1]])) + "</table>";
 
     // Förklaringen under tabellen
     let foot = "";
