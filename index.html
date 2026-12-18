@@ -94,7 +94,7 @@ body.in-game{background:radial-gradient(120% 80% at 50% 0,#0d3a2d,#06251e 70%) f
 .rb-table{width:100%;border-collapse:collapse;font-size:.95rem}.rb-table th,.rb-table td{padding:4px 5px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}.rb-table th:first-child{text-align:left;font-weight:700;white-space:nowrap}.rb-table th small{color:var(--muted);font-weight:600;margin-left:3px;font-size:.8rem}.rb-table td{white-space:nowrap}.rb-table td.bal{font-style:italic;color:var(--muted)}.rb-table tr.pair td.pot{color:var(--muted);font-weight:700}
 .rb-table thead th,.rb-table tr:first-child th{color:var(--muted);font-weight:700}.rb-red{color:#ff8e96}.rb-table tr th.red{color:#ff8e96}.rb-table td.pts{font-weight:800;color:var(--cream)}.rb-table td{color:var(--muted)}.rb-table td.has{color:var(--cream);font-weight:800}
 .rb-table tr.pair th,.rb-table tr.pair td{border-top:2px solid var(--line);border-bottom:0;color:var(--cream);font-weight:800}.rb-table tr.pair td.fit{color:#10261d;background:var(--brass);border-radius:6px}
-.rb-table td.der{font-style:italic;color:#d9cf9f}.rb-table td.cap{color:var(--muted);font-weight:600}.rb-note i{color:#d9cf9f}.rb-fit{margin:7px 0 0;font-size:.92rem}.rb-calc{margin:6px 0 0;font-size:.88rem;line-height:1.35;color:var(--muted)}.rb-calc b{color:var(--brass)}.rb-table tr.opp th,.rb-table tr.opp td{color:var(--muted);font-weight:700}.rb-table tr.opp td.fit{color:#10261d;background:#c9806b;border-radius:6px}.rb-note{margin:7px 0 0;font-size:.78rem;color:var(--muted)}.range-box.folded{padding-bottom:8px}
+.rb-table td.der{font-style:italic;color:#d9cf9f}.rb-table td.cap{color:var(--muted);font-weight:600}.rb-note i{color:#d9cf9f}.rb-wait{color:var(--brass)}.rb-fit{margin:7px 0 0;font-size:.92rem}.rb-calc{margin:6px 0 0;font-size:.88rem;line-height:1.35;color:var(--muted)}.rb-calc b{color:var(--brass)}.rb-table tr.opp th,.rb-table tr.opp td{color:var(--muted);font-weight:700}.rb-table tr.opp td.fit{color:#10261d;background:#c9806b;border-radius:6px}.rb-note{margin:7px 0 0;font-size:.78rem;color:var(--muted)}.range-box.folded{padding-bottom:8px}
 .auction-call.rb-cur{outline:3px solid var(--brass);outline-offset:1px}
 #game.analysis #range-box,body.phone #range-box{display:none!important}
 .auction-heading{margin:0 0 2px;text-align:center;font:700 .85rem system-ui;color:var(--muted)}
@@ -651,7 +651,7 @@ const Full=(function(){
 <script src="./js/bid/stord.js?v=2026-12-18a"></script>
 <script src="./js/bid/mothand.js?v=2026-12-18a"></script>
 <script src="./js/bid/ostord.js?v=2026-12-18a"></script>
-<script src="./js/bid-info.js?v=2026-12-18a"></script><script src="./js/budruta.js?v=2026-12-18a"></script>
+<script src="./js/bid-info.js?v=2026-12-18a"></script><script src="./js/budruta.js?v=2026-12-18a"></script><script src="./js/budsamp-core.js?v=2026-12-18a"></script><script src="./js/budsamp.js?v=2026-12-18a"></script>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const pages=["home","players","themes","game","utmana","ch-pass","ch-result","tavling"],s={showPts:(()=>{try{return sessionStorage.getItem("spel-poang")!=="dolj"}catch(e){return true}})(),room:"",name:"",count:0,seats:[],topics:new Set(),selectedLevel:null,bids:[],deal:null,dealIndex:0,turnIndex:0,passes:0,ended:false,checks:[]};

@@ -50,7 +50,7 @@
   }
   /** Låt de fyra poängspannen stämma med att alla händer har 40 hp tillsammans: ett spann kan inte vara större än
       40 minus de andras minimum, eller mindre än 40 minus de andras maximum. Motsägelser lämnas som de är. */
-  function tighten(R) {
+  function tighten(R, fin = null) {
     const out = {};
     for (const s of SEATS) out[s] = [Math.max(0, R[s][0]), Math.min(OPEN, R[s][1])];
     for (let it = 0; it < 8; it++) {
@@ -60,6 +60,14 @@
         for (const t of SEATS) if (t !== s) { sumLo += out[t][0]; sumHi += out[t][1]; }
         const lo = Math.max(out[s][0], TOTAL - sumHi), hi = Math.min(out[s][1], TOTAL - sumLo);
         if (lo <= hi && (lo !== out[s][0] || hi !== out[s][1])) { out[s] = [lo, hi]; changed = true; }
+      }
+      if (fin) { // slutbudets tak gäller paret som helhet: varje hand högst taket minus partnerns minimum, och motståndarna minst resten
+        for (const s of SEATS) {
+          const mate = C.partnerOf(s), onSide = fin.side.includes(s);
+          const lo = onSide ? out[s][0] : Math.max(out[s][0], TOTAL - fin.cap - out[mate][1]);
+          const hi = onSide ? Math.min(out[s][1], fin.cap - out[mate][0]) : out[s][1];
+          if (lo <= hi && (lo !== out[s][0] || hi !== out[s][1])) { out[s] = [lo, hi]; changed = true; }
+        }
       }
       if (!changed) break;
     }
@@ -86,15 +94,32 @@
     }
     return L;
   }
+  /** Tak för parets hp när budgivningen är slut (tumregel, inte lag): delkontrakt 25, utgång 32, lilla slam 36, storslam inget.
+      Gäller det par som bjöd slutkontraktet. Dubblade kontrakt och bortpassade givar ger inget tak. */
+  const CAPS = { part: 25, game: 32, small: 36 };
+  function finalCap(calls, dealer) {
+    let a, c;
+    try { a = C.auctionInfo(calls, dealer); c = a.over ? C.contract(calls, dealer) : null; } catch (e) { return null; }
+    if (!c || c.dbl || !c.declarer) return null;
+    const lv = c.level, st = c.strain; // 0=♣ 1=♦ 2=♥ 3=♠ 4=NT
+    const kind = lv >= 7 ? "grand" : lv === 6 ? "small" : st === 4 ? (lv >= 3 ? "game" : "part") : st >= 2 ? (lv >= 4 ? "game" : "part") : (lv >= 5 ? "game" : "part");
+    if (kind === "grand") return null;
+    return { cap: CAPS[kind], kind, call: c.call, side: [c.declarer, C.partnerOf(c.declarer)] };
+  }
   /** Allt rutan visar. shown = shownAfter(...), me = din plats. Bara buden används, aldrig någon hand. */
-  function analyse(shown, me) {
+  function analyse(shown, me, extra = null, fin = null) {
     const pa = C.partnerOf(me), opps = [C.nextSeat(me, 1), C.nextSeat(me, 3)];
     const R = {};
     for (const s of SEATS) R[s] = shown[s].pts.slice();
-    const T = tighten(R), L = tightenLens(shown);
+    // extra (valfri): längder som stickprovet över motorns budval visar, t.ex. "inte 4 hjärter" efter 1♠ över 1♥: {plats: {len:[[lo,hi]×4]}}
+    const base = {};
+    for (const s of SEATS) base[s] = { ...shown[s], len: shown[s].len.map((x, i) => { const e = extra && extra[s] && extra[s].len && extra[s].len[i]; if (!e) return x; const lo = Math.max(x[0], e[0]), hi = Math.min(x[1], e[1]); return lo <= hi ? [lo, hi] : x; }) };
+    const T = tighten(R, fin), L = tightenLens(base);
     // Poäng: paret och motståndarna har 40 hp tillsammans, så varandras spann begränsar varandra
     const pairRaw = [T[me][0] + T[pa][0], Math.min(TOTAL, T[me][1] + T[pa][1])];
     const oppRaw = [T[opps[0]][0] + T[opps[1]][0], Math.min(TOTAL, T[opps[0]][1] + T[opps[1]][1])];
+    // Slutbudet sätter ett tak för det par som bjöd det (se finalCap)
+    if (fin) { const r = fin.side.includes(me) ? pairRaw : oppRaw; if (r[0] <= fin.cap) r[1] = Math.min(r[1], fin.cap); }
     const meet = (raw, other, total) => { const lo = Math.max(raw[0], total - other[1]), hi = Math.min(raw[1], total - other[0]); return lo <= hi ? [lo, hi] : raw; };
     const pairPts = meet(pairRaw, oppRaw, TOTAL), oppPts = meet(oppRaw, pairRaw, TOTAL);
     // Vad motståndarna själva har visat (utan uträkning): underlag för förklaringen
@@ -111,7 +136,7 @@
       pair: { pts: pairPts, len: pairLen, fit: [3, 2, 1, 0].filter((su) => pairLen[su][0] >= FIT) },
     };
   }
-  const api = { shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
+  const api = { finalCap, shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
   if (isNode) { module.exports = api; return; }
 
   /* ---------- Gränssnitt (webbläsaren) ---------- */
@@ -202,7 +227,10 @@
     if (n < s.bids.length) st.timer = setTimeout(render, Math.max(30, bidWait(n)) + 20); // nästa bud visas strax
     const dealer = s.deal.dealer || "N", me = viewerSeat(), pa = C.partnerOf(me);
     const shown = shownAfter(calls, dealer, k);
-    const A = analyse(shown, me);
+    let extra = null;
+    try { extra = root.BudSamp && root.BudSamp.get ? root.BudSamp.get(calls, dealer, k) : null; } catch (e) { extra = null; }
+    const fin = k === calls.length ? finalCap(calls, dealer) : null;
+    const A = analyse(shown, me, extra, fin);
 
     // Rubrik och stegning
     let last = "Ingen har bjudit än. Allt är öppet.";
@@ -235,8 +263,12 @@
       const capped = A.pair.fit.filter((su) => A.opp.len[su][1] <= 5);
       if (capped.length) foot += '<p class="rb-calc">Då har motståndarna högst ' + capped.map((su) => A.opp.len[su][1] + " " + SYM[su]).join(" och ") + " tillsammans.</p>";
     }
+    if (fin) {
+      const ours = fin.side.includes(me), who = ours ? "paret" : "motståndarna", what = fin.kind === "part" ? "ingen utgång" : fin.kind === "game" ? "inte slamvärden" : "inte storslam";
+      foot += '<p class="rb-calc">Slutbudet ' + C.pretty(fin.call) + ": " + who + " har " + what + ", högst ungefär " + fin.cap + " hp ihop." + (ours ? "" : " Då har ni minst " + (TOTAL - fin.cap) + ".") + "</p>";
+    }
     b.innerHTML = head + '<p class="rb-last">' + last + "</p>" + table + foot.replace(/([♥♦])/g, '<span class="rb-red">$1</span>') +
-      '<p class="rb-note">Bara buden talar. <i>Kursivt</i> är uträknat av 40 hp och 13 kort per färg. Gult är minst 8 kort ihop (fit).</p>';
+      '<p class="rb-note">Bara buden talar. <i>Kursivt</i> är uträknat av 40 hp, 13 kort per färg' + (extra ? ' och vad buden uteslöt' : '') + '. Gult är minst 8 kort ihop (fit).' + (root.BudSamp && root.BudSamp.pending && root.BudSamp.pending() ? ' <span class="rb-wait">Räknar vidare …</span>' : '') + '</p>';
     markCurrent(k);
   }
 

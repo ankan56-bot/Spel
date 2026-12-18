@@ -92,3 +92,28 @@ assert.doesNotThrow(() => B.analyse(B.shownAfter([], "N", 0), "S"));
 assert.strictEqual(B.analyse.length, 2, "analyse tar bara buden och din plats, ingen hand");
 
 console.log("budruta.test.js: OK");
+
+// Slutbudet sätter ett tak (tumregel): delkontrakt 25, utgång 32, lilla slam 36, storslam inget
+const fc = (s, d) => B.finalCap(s.split(" "), d);
+assert.strictEqual(fc("1NT Pass 2C Pass 2D Pass 3S Pass 4S Pass Pass Pass", "S").cap, 32, "4♠ är utgång");
+assert.strictEqual(fc("1H Pass 2H Pass Pass Pass", "N").cap, 25, "2♥ är delkontrakt");
+assert.strictEqual(fc("1C Pass 4C Pass Pass Pass", "N").kind, "part", "4♣ är delkontrakt");
+assert.strictEqual(fc("1C Pass 5C Pass Pass Pass", "N").kind, "game", "5♣ är utgång (lågfärg)");
+assert.strictEqual(fc("1H Pass 3H Pass Pass Pass", "N").kind, "part", "3♥ är delkontrakt");
+assert.strictEqual(fc("1NT Pass 3NT Pass Pass Pass", "N").kind, "game", "3NT är utgång");
+assert.strictEqual(fc("1S Pass 6S Pass Pass Pass", "N").cap, 36, "6♠ lilla slam");
+assert.strictEqual(fc("1S Pass 7S Pass Pass Pass", "N"), null, "storslam: inget tak");
+assert.strictEqual(fc("1S Pass 2S Pass 3S", "N"), null, "budgivningen är inte slut");
+assert.strictEqual(fc("1S Double Pass Pass Pass", "N"), null, "ingen budgivning utan kontrakt är inget tak");
+assert.strictEqual(fc("1S Pass 4S Double Pass Pass Pass", "N"), null, "dubblat: inget tak");
+const g13 = "1NT Pass 2C Pass 2D Pass 3S Pass 4S Pass Pass Pass".split(" "), f13 = B.finalCap(g13, "S");
+const af = B.analyse(B.shownAfter(g13, "S", 12), "S", null, f13);
+assert.ok(af.pair.pts[1] <= 32, "paret högst 32 efter 4♠: " + af.pair.pts);
+assert.ok(af.opp.pts[0] >= 8, "motståndarna minst 8: " + af.opp.pts);
+const ao = B.analyse(B.shownAfter(g13, "S", 12), "W", null, f13); // sett från motståndarna
+assert.ok(ao.opp.pts[1] <= 32 && ao.pair.pts[0] >= 8, "motståndarnas slutbud ger ert minimum");
+assert.strictEqual(B.analyse.length, 2, "tillvalsparametrar räknas inte");
+assert.ok(af.pts.N[1] <= 17, "Nord högst 32 − 15 = 17: " + af.pts.N);
+const noFin = B.analyse(B.shownAfter(g13, "S", 12), "S");
+assert.ok(noFin.pts.N[1] > 17, "utan slutbud ingen sänkning");
+console.log("Slutbudets tak: OK");
