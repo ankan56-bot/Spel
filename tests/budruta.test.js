@@ -129,8 +129,13 @@ console.log("Slutbudets tak: OK");
   h = hs("1NT Pass 2C Pass 2D Pass 3S Pass 4S", "S");
   assert.strictEqual(keys(h.S), "", "1NT visar inget håll i sig (3NT fyller upp)");
   h = hs("1S Pass 2C Pass 2H Pass 3NT", "S"); // Nord bjuder 3NT
-  assert.strictEqual(keys(h.N), "01", "3NT efter 1♠ 2♣ 2♥: Nord har ♣ (visad) och ♦ (objuden), inte ♠ och ♥");
+  assert.strictEqual(keys(h.N), "01", "3NT efter 1♠ 2♣ 2♥: alla färger utom partnerns ♠ och ♥");
   assert.strictEqual(keys(h.S), "23", "Syd: bara visade färger");
+  h = hs("1D Pass 1S Pass 2NT", "S");
+  assert.strictEqual(keys(h.S), "012", "1♦ 1♠ 2NT: håll i ♦ ♥ ♣, inte i partnerns ♠");
+  assert.strictEqual(keys(h.S) + keys(h.N), "0123".slice(0,3) + "3", "paret ihop: alla färger");
+  h = hs("1NT Pass 2NT", "S");
+  assert.strictEqual(keys(h.S) + keys(h.N), "", "NT utan bjuden färg visar inget");
   assert.strictEqual(keys(B.holdAfter("1H Pass 4NT".split(" "), "S", 3, B.shownAfter("1H Pass 4NT".split(" "), "S", 3)).N), "", "4NT är inte sang som visar håll");
 }
 console.log("håll ok");

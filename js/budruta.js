@@ -193,7 +193,7 @@
   const active = () => typeof s !== "undefined" && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
     !(document.body.classList.contains("challenge") && !document.body.classList.contains("ch-report")) && !document.body.classList.contains("phone");
 
-  /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda) och de objudna färgerna när platsen har bjudit 3NT (alertbud räknas inte som bjudna);
+  /** Håll per plats: färger som buden har visat (minst 4 kort, en tvåfärgare ger båda) och, när platsen bjuder sang, alla färger utom partnerns (alertbud räknas inte som bjudna);
    *  motorns egna stopp (competitive) läggs till. Bara buden talar. */
   function holdAfter(calls, dealer, k, shown) {
     const out = {};
@@ -207,11 +207,18 @@
     let al = [];
     try { al = BO().alerts(calls.slice(0, k), dealer) || []; } catch (e) { al = []; }
     for (let i = 0; i < k; i++) {
-      if (calls[i] === "3NT") { // först 3NT fyller upp: håll i färgerna som ingen har bjudit (alertade bud nämner ingen riktig färg)
-        const x = C.nextSeat(dealer, i), said = {};
-        for (let j = 0; j < i; j++) { const m = /^[1-7]([CDHS])$/.exec(calls[j]); if (m && al.indexOf(j) < 0) said["CDHS".indexOf(m[1])] = true; }
-        for (let su = 0; su < 4; su++) if (!said[su]) out[x][su] = true;
+      if (!/^[123]NT$/.test(calls[i])) continue;
+      // Sang visar håll i alla färger utom partnerns (alertade bud nämner ingen riktig färg). Ett öppnande 1NT/2NT, när ingen färg är bjuden, visar inget; 3NT fyller alltid upp.
+      const x = C.nextSeat(dealer, i), pa = C.partnerOf(x), his = {};
+      let anySuit = false;
+      for (let j = 0; j < i; j++) {
+        const m = /^[1-7]([CDHS])$/.exec(calls[j]);
+        if (!m || al.indexOf(j) >= 0) continue;
+        anySuit = true;
+        if (C.nextSeat(dealer, j) === pa) his["CDHS".indexOf(m[1])] = true;
       }
+      if (!anySuit && calls[i] !== "3NT") continue;
+      for (let su = 0; su < 4; su++) if (!his[su]) out[x][su] = true;
     }
     return out;
   }
