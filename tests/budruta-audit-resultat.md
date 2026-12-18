@@ -64,9 +64,9 @@ Vad siffrorna betyder:
   regel gf      ändrar    272 | rätt   272 | NYTT FEL     0 (0.0 %) | rättat 0 | fel kvar 0
 
 == Håll och B (slutläget) ==
-  3NT: objuden färg (H)                   n=  2512  stämmer 72.0 %
   färg bjuden (minst 4 kort)              n= 11644  stämmer 94.4 %
-  upplysningsdubbling / tredje färg       n=  1336  stämmer 87.8 %
+  upplysningsdubbling / tredje färg       n=  1344  stämmer 87.8 %
+  3NT: objuden färg (H)                   n=  1046  stämmer 75.5 %
   B: balanserad (4333/4432/5332)          n=   456  stämmer 100.0 %
   motorns eget stopp                      n=   470  stämmer 98.7 %
 

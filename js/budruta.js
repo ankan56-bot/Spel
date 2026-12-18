@@ -312,8 +312,17 @@
       if (calls[i] === "2NT") { const n = m && m.get(i); if (n && n.shows && n.shows.bal) out[x].B = true; }
       else if (calls[i] === "3NT") {
         const said = {};
-        for (let j = 0; j < i; j++) { const q = /^[1-7]([CDHS])$/.exec(calls[j]); if (q && al.indexOf(j) < 0) said["CDHS".indexOf(q[1])] = true; }
-        for (let su = 0; su < 4; su++) if (!said[su]) { out[x][su] = true; out[x]["H" + su] = true; } // H<färg>: håll lovat av 3NT, visas som "H" i färgkolumnen
+        let ours = false; // har paret själv bjudit en naturlig färg? Annars är 3NT bara ett utgångsbud (1NT–Stayman–3NT, överföring, 2NT–3NT) och lovar inget om de objudna färgerna
+        for (let j = 0; j < i; j++) { const q = /^[1-7]([CDHS])$/.exec(calls[j]); if (q && al.indexOf(j) < 0) { said["CDHS".indexOf(q[1])] = true; const sj = C.nextSeat(dealer, j); if (sj === x || sj === C.partnerOf(x)) ours = true; } }
+        // ... och paret har bara bjudit naturligt (inga alertade bud och ingen NT-öppning): efter Stayman, överföring, Stenberg och 2♣ är 3NT inget löfte om håll
+        let natural = true, firstOurs = true;
+        for (let j = 0; j < i; j++) {
+          const sj = C.nextSeat(dealer, j);
+          if ((sj !== x && sj !== C.partnerOf(x)) || calls[j] === "Pass" || calls[j] === "Double" || calls[j] === "Redouble") continue;
+          if (al.indexOf(j) >= 0 || (firstOurs && /^[1-3]NT$/.test(calls[j]))) natural = false; // alertat bud, eller paret öppnade i NT
+          firstOurs = false;
+        }
+        if (ours && natural) for (let su = 0; su < 4; su++) if (!said[su]) { out[x][su] = true; out[x]["H" + su] = true; } // H<färg>: håll lovat av 3NT, visas som "H" i färgkolumnen
       }
     }
     for (const r of suitRules(calls, dealer, k).third) out[r.seat][r.su] = true; // tredje färgen lovar håll
