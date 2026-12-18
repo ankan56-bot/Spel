@@ -169,3 +169,21 @@ console.log("dubbling ok");
   assert.strictEqual(B.shownAfter(c, "S", c.length, false).N.pts[0], 0, "utan tumregeln: inget minimum bjudet");
 }
 console.log("utgångskrav ok");
+
+// Essfråga: skala och gränser
+{
+  const a = (str, d) => { const c = str.split(" "); return B.aceInfo(c, d || "N", c.length); };
+  assert.strictEqual(a("1S Pass 3S Pass 4NT").stage, "ask");
+  let r = a("1S Pass 3S Pass 4NT Pass 5H");
+  assert.ok(r.trump === 3 && r.total === 5 && r.lo === 2 && r.hi === 5, "trumf: svar 5♥ = 2 av 5, paret minst 2");
+  r = a("1S Pass 3S Pass 4NT Pass 5H Pass Pass Pass");
+  assert.ok(r.lo === 2 && r.hi === 3, "stannar på 5: högst 3 av 5");
+  r = a("1S Pass 3S Pass 4NT Pass 5H Pass 6S Pass Pass Pass");
+  assert.ok(r.lo === 4 && r.hi === 5, "6: minst 4 av 5");
+  r = a("1NT Pass 3NT Pass 4NT Pass 5D Pass 6NT");
+  assert.ok(r.trump === null && r.total === 4 && r.lo === 3, "sang: 5♦ = 1 ess, 6NT = minst 3 av 4");
+  r = a("1NT Pass 3NT Pass 4NT Pass 5H Pass Pass");
+  assert.ok(r.lo === 2 && r.hi === 2, "sang: stannar efter 2 ess");
+  assert.strictEqual(a("1S Pass 2S Pass 3S Pass 4S"), null, "ingen essfråga");
+  console.log("essfråga ok");
+}

@@ -182,7 +182,7 @@
       pair: { pts: pairPts, len: pairLen, fit: [3, 2, 1, 0].filter((su) => pairLen[su][0] >= FIT) },
     };
   }
-  const api = { takeouts, holdAfter, finalCap, shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
+  const api = { aceInfo, takeouts, holdAfter, finalCap, shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
   if (isNode) { module.exports = api; return; }
 
   /* ---------- Gränssnitt (webbläsaren) ---------- */
@@ -276,6 +276,49 @@
   }
   const holdSet = (...sets) => { const o = {}; for (const m of sets) for (const q in m || {}) if (m[q]) o[q === "B" || /^H\d$/.test(q) ? q : +q] = true; return o; };
   const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + "</td>"; // B visas i färgkolumnerna (under ♥ och ♦), inte här
+  /** Essfråga (4NT med ask) och svaret på den, ur buden ensamt. Skalan skiljer: trumf = nyckelkort (4 ess + trumfkungen, av 5), sang = ess (av 4).
+      Svaret visar partnerns antal; frågarens egna ess syns inte, så paret har minst svararens antal. Frågarens nästa bud:
+      pass eller 5 i en färg = minst två saknas (högst K−2), 6 = högst ett saknas (minst K−1), 7 = alla. Returnerar null utan essfråga. */
+  function aceInfo(calls, dealer, k) {
+    let m = null;
+    try { m = BO().meanings(calls.slice(0, k), dealer); } catch (e) { return null; }
+    if (!m) return null;
+    let ask = -1;
+    for (let i = 0; i < k; i++) { const n = m.get(i); if (n && n.id === "SLAM-ESSFRAGA" && n.shows && n.shows.ask && !n.shows.quant) ask = i; }
+    if (ask < 0) return null;
+    const askSeat = C.nextSeat(dealer, ask), tr = m.get(ask).shows.trump, isT = tr != null && tr < 4, K = isT ? 5 : 4;
+    const out = { seat: askSeat, pair: "NS".indexOf(askSeat) >= 0 ? "NS" : "EW", trump: isT ? tr : null, total: K, resp: null, opts: null, lo: null, hi: null, stage: "ask" };
+    let ri = -1;
+    for (let i = ask + 1; i < k; i++) { const n = m.get(i); if (C.nextSeat(dealer, i) === C.partnerOf(askSeat) && n && n.shows && n.shows.resp) { ri = i; break; } if (calls[i] !== "Pass") break; }
+    if (ri < 0) return out;
+    const resp = calls[ri];
+    const opts = (isT ? { "5C": [0, 4], "5D": [1, 5], "5H": [2], "5S": [3] } : { "5C": [0, 4], "5D": [1], "5H": [2], "5S": [3] })[resp];
+    if (!opts) return out;
+    out.resp = resp; out.opts = opts; out.lo = Math.min(...opts); out.hi = K; out.stage = "resp";
+    for (let j = ri + 1; j < k; j++) {
+      if (C.nextSeat(dealer, j) === askSeat) {
+        const c = calls[j], lv = /^\d/.test(c) ? +c[0] : 0;
+        if (c === "Pass" || (lv === 5 && c !== "5NT")) { out.hi = K - 2; out.stage = "stop"; }
+        else if (lv === 6 && !(c === "6NT" && !isT && resp === "5S")) { out.lo = Math.max(out.lo, K - 1); out.stage = "slam"; if (/^7/.test(c)) out.lo = K; }
+        else if (lv === 7) { out.lo = K; out.stage = "grand"; }
+        break;
+      }
+      if (calls[j] !== "Pass") break; // motståndarna har lagt sig i: ett pass säger inget
+    }
+    if (out.hi < out.lo) out.hi = out.lo;
+    return out;
+  }
+  /** Rad "Ess" (sang) eller "Nyckel" (trumf): vad paret har visat efter en essfråga. */
+  function aceRow(a) {
+    if (!a) return "";
+    const pr = a.pair === "NS" ? "N/S" : "Ö/V", isT = a.trump != null;
+    let pt;
+    if (a.stage === "ask") pt = "?";
+    else if (a.opts.length > 1 && a.lo === Math.min(...a.opts) && a.hi === a.total) pt = a.opts.join("/") + "+";
+    else pt = a.lo === a.hi ? String(a.lo) : a.hi === a.total ? a.lo + "+" : a.lo <= 0 ? "≤" + a.hi : a.lo + "–" + a.hi;
+    const what = a.stage === "ask" ? "essfråga, inget svar än" : "av " + a.total + (a.resp ? " · svar " + C.pretty(a.resp) : "");
+    return '<tr class="pl ace"><th class="who" title="' + (isT ? "Nyckelkort: fyra ess och trumfkungen (skala 0–5)" : "Ess (skala 0–4)") + '">' + (isT ? "Nyckel" : "Ess") + '</th><td class="pts">' + pt + '</td><td class="ace-t" colspan="5">' + pr + " " + what + "</td></tr>";
+  }
   /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
   function row(label, cls, raw, pts, len, hold) {
     const allPlain = (!!raw.bal && SHOW.every((su) => raw.len[su][0] < 4)) || SHOW.every((su) => len[su][0] === 2 && len[su][1] === 5); // 1NT/2NT: jämn hand, inga påhittade fördelningar
@@ -371,7 +414,7 @@
     const cls = (x) => (x === me ? "me" : mineSide(x) ? "mine" : ""); // du: understruket, ditt par: fet
     const table = '<table class="rb-table"><colgroup><col class="c-who"><col class="c-hp"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-hold"></colgroup>' + headRow + order.map((x) => row(nameOf(x), cls(x), bid[x], A.pts[x], A.len[x], HD[x])).join("") +
       sumRow(pairName(me, pa), "mine", A.pair.pts, A.pair.len, "pair", tip, holdSet(HD[me], HD[pa])) +
-      sumRow(pairName(opps[0], opps[1]), "", A.opp.pts, A.opp.len, "opp", tip, holdSet(HD[opps[0]], HD[opps[1]])) + "</table>";
+      sumRow(pairName(opps[0], opps[1]), "", A.opp.pts, A.opp.len, "opp", tip, holdSet(HD[opps[0]], HD[opps[1]])) + aceRow(aceInfo(calls, dealer, k)) + "</table>";
 
     // Förklaringen under tabellen
     let foot = "";
