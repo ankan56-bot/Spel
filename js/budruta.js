@@ -1,11 +1,17 @@
 /* Budrutan (PROTOTYP): rutan under budhistoriken som visar vad buden hittills har sagt om dig, partnern och motståndarna –
-   poängspann och minsta färglängd – och som smalnar av för varje bud. Man kan stega bud för bud (◀ ▶) eller trycka på ett bud.
-   Underlaget är budmotorns egen tolkning (BidOstord.shownAll), alltså samma som "tryck på ett bud", aldrig händerna.
+   poängspann och färglängder – och som smalnar av för varje bud. Man kan stega bud för bud (◀ ▶) eller trycka på ett bud.
 
-   Parets summa räknas så här: alla fyra händer har tillsammans 40 hp. Motståndarnas visade poäng dras därför av
-   (de har minst X, alltså har ni högst 40 − X), och dina egna riktiga hp gör partnerns spann smalare. Färgfit räknas på din
-   riktiga hand: dina kort i färgen + partnerns visade minimum (en jämn hand/sang visar minst 2 i varje färg).
+   BARA BUDEN TALAR: rutan använder aldrig någons riktiga hand, inte heller din. Underlaget är budmotorns tolkning av buden
+   (BidOstord.shownAll), alltså samma som "tryck på ett bud".
+
+   Det indirekta, det som bridge handlar om, räknas ut ur två fasta fakta:
+     - alla fyra händer har 40 hp tillsammans: har motståndarna visat minst X har paret högst 40 − X, och tvärtom
+     - varje hand har 13 kort och varje färg 13 kort: visar paret 8 spader har motståndarna högst 5 tillsammans,
+       och en hand som visat 4+ spader och 4+ hjärter har högst 5 kort i de två andra färgerna ihop
+   Uträknade värden visas kursivt. Sang/jämn hand visar minst 2 i varje färg.
    OBS: motorns "pts" är hp i de flesta bud men stödpoäng i höjningar (se noder.js), så summan är ungefärlig efter en höjning.
+   Det som inte bjöds (att partnern inte höjde, att motståndaren inte klev in) ligger i motorns kandidatordning, inte i siffror,
+   och är inte med än.
 
    Den rena logiken längst upp fungerar utan gränssnitt (tests/budruta.test.js); gränssnittet längst ned hakar i index.html. */
 (function (root) {
@@ -35,15 +41,14 @@
     if (lo <= 0) return "≤" + hi;
     return lo === hi ? String(lo) : lo + "–" + hi;
   }
-  /** Färglängd som text: "4+", "5", "2–5", "≤3", "–". */
+  /** Färglängd som text: "4+", "5", "2–5", "≤3", "–". Ett högsta värde över 6 är ointressant och visas inte. */
   function lenText(l) {
     const lo = l[0], hi = l[1];
-    if (lo <= 0 && hi >= 13) return "–";
-    if (hi >= 13) return lo + "+";
+    if (hi > 6) return lo > 0 ? lo + "+" : "–";
     if (lo <= 0) return "≤" + hi;
     return lo === hi ? String(lo) : lo + "–" + hi;
   }
-  /** Låt de fyra spannen stämma med att alla händer har 40 hp tillsammans: varje spann kan inte vara större än
+  /** Låt de fyra poängspannen stämma med att alla händer har 40 hp tillsammans: ett spann kan inte vara större än
       40 minus de andras minimum, eller mindre än 40 minus de andras maximum. Motsägelser lämnas som de är. */
   function tighten(R) {
     const out = {};
@@ -60,31 +65,53 @@
     }
     return out;
   }
-  /** Allt rutan visar utöver de visade spannen.
-      shown = shownAfter(...), me = din plats, own = {hp, len:[♣,♦,♥,♠]} (din riktiga hand) eller null om den inte ska användas. */
-  function analyse(shown, me, own) {
+  /** Samma sak för färglängderna: varje hand har 13 kort och varje färg 13 kort på de fyra händerna. */
+  function tightenLens(shown) {
+    const L = {};
+    for (const s of SEATS) L[s] = shown[s].len.map((x) => [Math.max(0, x[0]), Math.min(13, x[1])]);
+    const set = (s, su, lo, hi) => { if (lo <= hi && (lo !== L[s][su][0] || hi !== L[s][su][1])) { L[s][su] = [lo, hi]; return true; } return false; };
+    for (let it = 0; it < 12; it++) {
+      let changed = false;
+      for (const s of SEATS) for (let su = 0; su < 4; su++) { // inom en hand: 13 kort
+        let lo = 0, hi = 0;
+        for (let v = 0; v < 4; v++) if (v !== su) { lo += L[s][v][0]; hi += L[s][v][1]; }
+        changed = set(s, su, Math.max(L[s][su][0], 13 - hi), Math.min(L[s][su][1], 13 - lo)) || changed;
+      }
+      for (let su = 0; su < 4; su++) for (const s of SEATS) { // inom en färg: 13 kort på fyra händer
+        let lo = 0, hi = 0;
+        for (const t of SEATS) if (t !== s) { lo += L[t][su][0]; hi += L[t][su][1]; }
+        changed = set(s, su, Math.max(L[s][su][0], 13 - hi), Math.min(L[s][su][1], 13 - lo)) || changed;
+      }
+      if (!changed) break;
+    }
+    return L;
+  }
+  /** Allt rutan visar. shown = shownAfter(...), me = din plats. Bara buden används, aldrig någon hand. */
+  function analyse(shown, me) {
     const pa = C.partnerOf(me), opps = [C.nextSeat(me, 1), C.nextSeat(me, 3)];
     const R = {};
     for (const s of SEATS) R[s] = shown[s].pts.slice();
-    if (own) R[me] = [own.hp, own.hp];
-    const T = tighten(R);
-    // Paret och motståndarna har 40 hp tillsammans: varandras spann begränsar varandra
+    const T = tighten(R), L = tightenLens(shown);
+    // Poäng: paret och motståndarna har 40 hp tillsammans, så varandras spann begränsar varandra
     const pairRaw = [T[me][0] + T[pa][0], Math.min(TOTAL, T[me][1] + T[pa][1])];
     const oppRaw = [T[opps[0]][0] + T[opps[1]][0], Math.min(TOTAL, T[opps[0]][1] + T[opps[1]][1])];
-    const meet = (raw, other) => { const lo = Math.max(raw[0], TOTAL - other[1]), hi = Math.min(raw[1], TOTAL - other[0]); return lo <= hi ? [lo, hi] : raw; };
-    const pairPts = meet(pairRaw, oppRaw), oppPts = meet(oppRaw, pairRaw);
+    const meet = (raw, other, total) => { const lo = Math.max(raw[0], total - other[1]), hi = Math.min(raw[1], total - other[0]); return lo <= hi ? [lo, hi] : raw; };
+    const pairPts = meet(pairRaw, oppRaw, TOTAL), oppPts = meet(oppRaw, pairRaw, TOTAL);
     // Vad motståndarna själva har visat (utan uträkning): underlag för förklaringen
     const oppShown = [shown[opps[0]].pts[0] + shown[opps[1]].pts[0], shown[opps[0]].pts[1] >= OPEN || shown[opps[1]].pts[1] >= OPEN ? TOTAL : Math.min(TOTAL, shown[opps[0]].pts[1] + shown[opps[1]].pts[1])];
+    // Längder: paret och motståndarna har 13 kort i varje färg tillsammans
     const suits = [0, 1, 2, 3];
-    const myLen = own ? own.len : suits.map((su) => shown[me].len[su][0]);
-    const len = suits.map((su) => myLen[su] + shown[pa].len[su][0]);
+    const sumLen = (a, b) => suits.map((su) => [L[a][su][0] + L[b][su][0], Math.min(13, L[a][su][1] + L[b][su][1])]);
+    const pairRawL = sumLen(me, pa), oppRawL = sumLen(opps[0], opps[1]);
+    const pairLen = suits.map((su) => meet(pairRawL[su], oppRawL[su], 13)), oppLen = suits.map((su) => meet(oppRawL[su], pairRawL[su], 13));
     return {
+      pts: T, len: L,
       partner: { shown: shown[pa].pts, calc: T[pa] },
-      opp: { pts: oppPts, shown: oppShown, len: suits.map((su) => shown[opps[0]].len[su][0] + shown[opps[1]].len[su][0]) },
-      pair: { pts: pairPts, len, myLen, partnerLen: suits.map((su) => shown[pa].len[su][0]), basis: own ? "hand" : "visat", fit: [3, 2, 1, 0].filter((su) => len[su] >= FIT) },
+      opp: { pts: oppPts, shown: oppShown, len: oppLen },
+      pair: { pts: pairPts, len: pairLen, fit: [3, 2, 1, 0].filter((su) => pairLen[su][0] >= FIT) },
     };
   }
-  const api = { shownAfter, ptsText, lenText, tighten, analyse, OPEN, TOTAL };
+  const api = { shownAfter, ptsText, lenText, tighten, tightenLens, analyse, OPEN, TOTAL };
   if (isNode) { module.exports = api; return; }
 
   /* ---------- Gränssnitt (webbläsaren) ---------- */
@@ -116,13 +143,10 @@
     // Tryck på ett bud i budhistoriken: stega dit (budförklaringen öppnas som förut)
     document.addEventListener("click", (e) => {
       const cell = e.target.closest && e.target.closest("#history .auction-call");
-      if (cell && cell.style.visibility !== "hidden") {
-        const cells = [...document.querySelectorAll("#history .auction-call")].filter((c) => c.style.visibility !== "hidden");
-        const i = cells.indexOf(cell);
-        if (i >= 0) { st.k = i + 1 >= visibleCount() ? null : i + 1; render(); }
-      }
-      // "Visa hp / Dölj hp": dolda poäng ska inte avslöjas av rutan
-      if (e.target.closest && e.target.closest(".stats-btn")) setTimeout(render, 0);
+      if (!cell || cell.style.visibility === "hidden") return;
+      const cells = [...document.querySelectorAll("#history .auction-call")].filter((c) => c.style.visibility !== "hidden");
+      const i = cells.indexOf(cell);
+      if (i >= 0) { st.k = i + 1 >= visibleCount() ? null : i + 1; render(); }
     }, true);
     return box;
   }
@@ -141,19 +165,24 @@
   const active = () => typeof s !== "undefined" && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
     !(document.body.classList.contains("challenge") && !document.body.classList.contains("ch-report")) && !document.body.classList.contains("phone");
 
-  /** Rad för det en spelare har visat (Du, Partner). */
-  function row(who, seat, r, extra) {
-    // Jämn hand: 2–5 i varje färg är bara en följd av "jämn" och visas som en enda cell (annars blir det brus)
-    const plain = (l) => r.bal && l[0] === 2 && l[1] === 5;
-    const allPlain = SHOW.every((su) => plain(r.len[su]));
-    const cells = allPlain ? '<td class="bal" colspan="4">jämn hand</td>' :
-      SHOW.map((su) => '<td class="' + (r.len[su][0] > 2 ? "has" : "") + '">' + (plain(r.len[su]) ? "" : lenText(r.len[su])) + "</td>").join("");
-    return '<tr class="' + (extra || "") + '"><th>' + esc(who) + (seat ? " <small>" + esc(seat) + "</small>" : "") + '</th><td class="pts">' + ptsText(r.pts) + "</td>" + cells + "</tr>";
+  /** Rad för det en spelare har visat (Du, Partner). Kursivt = uträknat, inte bjudet. */
+  function row(who, seat, raw, pts, len) {
+    const plain = (l) => raw.bal && l[0] === 2 && l[1] === 5;
+    const allPlain = SHOW.every((su) => plain(len[su]));
+    const cell = (l, r) => { const t = lenText(l); return '<td class="' + [l[0] > 2 ? "has" : "", t !== lenText(r) ? "der" : ""].join(" ") + '">' + t + "</td>"; };
+    const cells = allPlain ? '<td class="bal" colspan="4">jämn hand</td>' : SHOW.map((su) => cell(len[su], raw.len[su])).join("");
+    const pt = ptsText(pts);
+    return "<tr><th>" + esc(who) + " <small>" + esc(seat) + '</small></th><td class="pts ' + (pt !== ptsText(raw.pts) ? "der" : "") + '">' + pt + "</td>" + cells + "</tr>";
   }
-  /** Rad med summerade färglängder (Motstånd, Paret): visas först när ett fit är möjligt. */
-  function sumRow(label, small, pts, len, extra) {
-    const cells = SHOW.map((su) => '<td class="' + (len[su] >= FIT ? "fit" : len[su] >= POT ? "pot" : "") + '">' + (len[su] >= POT ? len[su] + "+" : "") + "</td>").join("");
-    return '<tr class="' + extra + '"><th>' + esc(label) + (small ? " <small>" + esc(small) + "</small>" : "") + '</th><td class="pts">' + ptsText(pts, TOTAL) + "</td>" + cells + "</tr>";
+  /** Rad med summerade längder (Motstånd, Paret): möjligt fit från 7, fit från 8; "≤5" när färgen inte kan bli något. */
+  function sumRow(label, pts, len, extra, tip) {
+    const cells = SHOW.map((su) => {
+      const lo = len[su][0], hi = len[su][1];
+      if (lo >= POT) return '<td class="' + (lo >= FIT ? "fit" : "pot") + '"' + (lo >= FIT ? ' title="' + esc(tip) + '"' : "") + ">" + (hi <= 10 && hi > lo ? lo + "–" + hi : lo + "+") + "</td>";
+      if (hi <= 5) return '<td class="cap der">≤' + hi + "</td>";
+      return "<td></td>";
+    }).join("");
+    return '<tr class="' + extra + '"><th>' + esc(label) + '</th><td class="pts">' + ptsText(pts, TOTAL) + "</td>" + cells + "</tr>";
   }
 
   function render() {
@@ -173,10 +202,7 @@
     if (n < s.bids.length) st.timer = setTimeout(render, Math.max(30, bidWait(n)) + 20); // nästa bud visas strax
     const dealer = s.deal.dealer || "N", me = viewerSeat(), pa = C.partnerOf(me);
     const shown = shownAfter(calls, dealer, k);
-    // Din riktiga hand används bara om poängen är synliga (annars skulle rutan avslöja det du dolt)
-    let own = null;
-    if (s.showPts) { try { const h = C.hand(s.deal.hands[me]); own = { hp: h.hp, len: h.len }; } catch (e) { own = null; } }
-    const A = analyse(shown, me, own);
+    const A = analyse(shown, me);
 
     // Rubrik och stegning
     let last = "Ingen har bjudit än. Allt är öppet.";
@@ -194,23 +220,23 @@
     if (!st.open) { b.innerHTML = head; b.classList.add("folded"); markCurrent(k); return; }
     b.classList.remove("folded");
 
-    const opps = [C.nextSeat(me, 1), C.nextSeat(me, 3)];
     const headRow = "<tr><th></th><th>hp</th>" + SHOW.map((su) => '<th class="' + (su === 1 || su === 2 ? "red" : "") + '">' + SYM[su] + "</th>").join("") + "</tr>";
-    const table = '<table class="rb-table">' + headRow + row("Du", nameOf(me), shown[me], "me") + row("Partner", nameOf(pa), shown[pa], "pa") +
-      sumRow("Motstånd", "", A.opp.pts, A.opp.len, "opp") + sumRow("Paret", A.pair.basis === "hand" ? "din hand" : "visat", A.pair.pts, A.pair.len, "pair") + "</table>";
+    const tip = "Minst 8 kort ihop i färgen: ett fit.";
+    const table = '<table class="rb-table">' + headRow + row("Du", nameOf(me), shown[me], A.pts[me], A.len[me]) + row("Partner", nameOf(pa), shown[pa], A.pts[pa], A.len[pa]) +
+      sumRow("Motstånd", A.opp.pts, A.opp.len, "opp", tip) + sumRow("Paret", A.pair.pts, A.pair.len, "pair", tip) + "</table>";
 
-    // Förklaringen under tabellen: varifrån parets spann kommer
+    // Förklaringen under tabellen
     let foot = "";
     const oppLo = A.opp.shown[0], oppHi = A.opp.shown[1];
     if (oppLo > 0 && oppHi < TOTAL) foot += '<p class="rb-calc">Motståndarna har visat ' + oppLo + "–" + oppHi + " hp. Alla fyra händer har 40, så paret har " + (TOTAL - oppHi) + "–" + (TOTAL - oppLo) + ".</p>";
     else if (oppLo > 0) foot += '<p class="rb-calc">Motståndarna har visat minst ' + oppLo + " hp. Alla fyra händer har 40, så paret har högst " + (TOTAL - oppLo) + ".</p>";
-    const pc = A.partner.calc, ps = A.partner.shown;
-    if (pc[0] !== ps[0] || pc[1] !== ps[1]) foot += '<p class="rb-calc">Räknat: partner har <b>' + ptsText(pc) + " hp</b> (visat " + ptsText(ps) + ").</p>";
     if (A.pair.fit.length) {
-      foot += '<p class="rb-fit">Fit: ' + A.pair.fit.map((su) => SYM[su] + " minst " + A.pair.len[su] + " (" + (A.pair.basis === "hand" ? "dina " : "dina visade ") + A.pair.myLen[su] + " + partnerns minst " + A.pair.partnerLen[su] + ")").join(", ") + ".</p>";
+      foot += '<p class="rb-fit">Fit: ' + A.pair.fit.map((su) => SYM[su] + " minst " + A.pair.len[su][0] + " (du " + A.len[me][su][0] + " + partner " + A.len[pa][su][0] + ")").join(", ") + ".</p>";
+      const capped = A.pair.fit.filter((su) => A.opp.len[su][1] <= 5);
+      if (capped.length) foot += '<p class="rb-calc">Då har motståndarna högst ' + capped.map((su) => A.opp.len[su][1] + " " + SYM[su]).join(" och ") + " tillsammans.</p>";
     }
     b.innerHTML = head + '<p class="rb-last">' + last + "</p>" + table + foot.replace(/([♥♦])/g, '<span class="rb-red">$1</span>') +
-      '<p class="rb-note">' + (own ? "Paret räknas med dina egna hp och dina kort." : "Paret räknas bara på vad buden visat.") + "</p>";
+      '<p class="rb-note">Bara buden talar. <i>Kursivt</i> är uträknat av 40 hp och 13 kort per färg. Gult är minst 8 kort ihop (fit).</p>';
     markCurrent(k);
   }
 
@@ -220,5 +246,5 @@
     cells.forEach((c, i) => c.classList.toggle("rb-cur", st.k !== null && i === k - 1));
   }
 
-  root.BudRuta = { render, shownAfter, ptsText, lenText, analyse, tighten };
+  root.BudRuta = { render, shownAfter, ptsText, lenText, analyse, tighten, tightenLens };
 })(typeof window !== "undefined" ? window : globalThis);
