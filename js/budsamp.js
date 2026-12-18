@@ -11,7 +11,7 @@
 
   function start() {
     if (workers || broken) return;
-    try { workers = [0, 1].map(() => { const w = new Worker("./js/budsamp-worker.js?v=2026-12-18n"); w.addEventListener("error", () => { broken = true; queue.length = 0; pend.clear(); redraw(); }); return w; }); }
+    try { workers = [0, 1].map(() => { const w = new Worker("./js/budsamp-worker.js?v=2026-12-18o"); w.addEventListener("error", () => { broken = true; queue.length = 0; pend.clear(); redraw(); }); return w; }); }
     catch (e) { broken = true; }
   }
   function redraw() { setTimeout(() => { try { if (root.BudRuta && root.BudRuta.render) root.BudRuta.render(); } catch (e) { /* rutan får klara sig */ } }, 0); }

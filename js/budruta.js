@@ -222,6 +222,7 @@
   function viewerSeat() {
     try { const m = typeof mySeats === "function" ? mySeats() : ["S"]; return typeof realSeat === "function" ? realSeat(m[0]) : m[0]; } catch (e) { return "S"; }
   }
+  const HIDE_CAP = 20;
   const nameOf = (real) => { try { return seatName[localSeat(real)] || real; } catch (e) { return real; } };
   const active = () => typeof s !== "undefined" && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
     !(document.body.classList.contains("challenge") && !document.body.classList.contains("ch-report")) && !document.body.classList.contains("phone");
@@ -248,7 +249,9 @@
     const lt = (l) => (l[0] <= 0 && l[1] >= 5 ? "–" : lenText(l));
     const cell = (l, r) => { const t = lt(l); return '<td class="' + [l[0] > 2 ? "has" : "", t !== lt(r) ? "der" : "", t.charAt(0) === "≤" ? "den" : ""].join(" ") + '">' + t + "</td>"; };
     const cells = allPlain ? '<td class="bal" colspan="4">balanserad hand</td>' : SHOW.map((su) => (raw.bal && raw.len[su][0] < 4 ? "<td>–</td>" : cell(len[su], raw.len[su]))).join("");
-    const pt = ptsText(pts);
+    // Ett uträknat tak (av de 40 hp) på 20 eller mer säger inget för en enskild hand och döljs; det kommer fram när det blir snävare
+    const shownPts = pts[1] < raw.pts[1] && pts[1] >= HIDE_CAP ? [pts[0], raw.pts[1]] : pts;
+    const pt = ptsText(shownPts);
     return '<tr class="pl"><th class="who ' + cls + '">' + esc(label) + '</th><td class="pts ' + (pt !== ptsText(raw.pts) ? "der" : "") + (pt.charAt(0) === "≤" ? " den" : "") + '">' + pt + "</td>" + cells + holdCell(hold) + "</tr>";
   }
   /** Rad med summerade längder (de två paren): möjligt fit från 7, fit från 8; "≤5" när färgen inte kan bli något. */
