@@ -142,7 +142,10 @@
   /* ---------- Gränssnitt (webbläsaren) ---------- */
   const $ = (q) => document.querySelector(q);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-  const suitSym = (txt) => esc(txt).replace(/([♥♦])/g, '<span class="rb-red">$1</span>');
+  /** Färgsymboler i appens vanliga färger: ♠ blå, ♥ röd, ♦ orange, ♣ grön (klasserna sw-s/h/d/c finns i index.html). */
+  const sw = (su) => '<span class="sw sw-' + "cdhs"[su] + '">' + SYM[su] + "</span>";
+  const colorize = (html) => html.replace(/[♠♥♦♣]/g, (c) => sw("♣♦♥♠".indexOf(c)));
+  const suitSym = (txt) => colorize(esc(txt));
   const st = { k: null, deal: null, n: 0, open: true, timer: 0 };
   try { st.open = localStorage.getItem("spel-budruta") !== "0"; } catch (e) { /* ingen lagring */ }
   let box = null;
@@ -190,24 +193,39 @@
   const active = () => typeof s !== "undefined" && !!s.deal && !(typeof isTask === "function" && isTask()) && !s.playing &&
     !(document.body.classList.contains("challenge") && !document.body.classList.contains("ch-report")) && !document.body.classList.contains("phone");
 
-  /** Rad för det en spelare har visat (Du, Partner). Kursivt = uträknat, inte bjudet. */
-  function row(who, seat, raw, pts, len) {
+  /** Håll som buden har visat (motorns stop: {färg: true}); flera händer slås ihop. */
+  const holdSet = (...shs) => { const o = {}; for (const sh of shs) { const m = (sh && sh.stop) || {}; for (const k in m) if (m[k]) o[+k] = true; } return o; };
+  const holdCell = (set) => '<td class="hold">' + SHOW.filter((su) => set[su]).map(sw).join("") + "</td>";
+  /** Rad för det en spelare har visat. Kursivt = uträknat, inte bjudet. label = platsens namn, mine = på ditt par (fetstil). */
+  function row(label, mine, raw, pts, len, hold) {
     const plain = (l) => raw.bal && l[0] === 2 && l[1] === 5;
     const allPlain = SHOW.every((su) => plain(len[su]));
     const cell = (l, r) => { const t = lenText(l); return '<td class="' + [l[0] > 2 ? "has" : "", t !== lenText(r) ? "der" : ""].join(" ") + '">' + t + "</td>"; };
     const cells = allPlain ? '<td class="bal" colspan="4">jämn hand</td>' : SHOW.map((su) => cell(len[su], raw.len[su])).join("");
     const pt = ptsText(pts);
-    return "<tr><th>" + esc(who) + " <small>" + esc(seat) + '</small></th><td class="pts ' + (pt !== ptsText(raw.pts) ? "der" : "") + '">' + pt + "</td>" + cells + "</tr>";
+    return '<tr class="pl"><th class="who ' + (mine ? "mine" : "") + '">' + esc(label) + '</th><td class="pts ' + (pt !== ptsText(raw.pts) ? "der" : "") + '">' + pt + "</td>" + cells + holdCell(hold) + "</tr>";
   }
-  /** Rad med summerade längder (Motstånd, Paret): möjligt fit från 7, fit från 8; "≤5" när färgen inte kan bli något. */
-  function sumRow(label, pts, len, extra, tip) {
+  /** Rad med summerade längder (de två paren): möjligt fit från 7, fit från 8; "≤5" när färgen inte kan bli något. */
+  function sumRow(label, mine, pts, len, extra, tip, hold) {
     const cells = SHOW.map((su) => {
       const lo = len[su][0], hi = len[su][1];
       if (lo >= POT) return '<td class="' + (lo >= FIT ? "fit" : "pot") + '"' + (lo >= FIT ? ' title="' + esc(tip) + '"' : "") + ">" + (hi <= 10 && hi > lo ? lo + "–" + hi : lo + "+") + "</td>";
       if (hi <= 5) return '<td class="cap der">≤' + hi + "</td>";
       return "<td></td>";
     }).join("");
-    return '<tr class="' + extra + '"><th>' + esc(label) + '</th><td class="pts">' + ptsText(pts, TOTAL) + "</td>" + cells + "</tr>";
+    return '<tr class="' + extra + '"><th class="who ' + (mine ? "mine" : "") + '">' + esc(label) + '</th><td class="pts">' + ptsText(pts, TOTAL) + "</td>" + cells + holdCell(hold) + "</tr>";
+  }
+  /** Parets namn: N/S eller Ö/V (första bokstaven i platsernas namn). */
+  const pairName = (a, b) => [a, b].map((x) => nameOf(x)).sort((x, y) => "NSÖV".indexOf(x[0]) - "NSÖV".indexOf(y[0])).map((x) => x[0]).join("/");
+  /** Fem rader i historiken reserveras, så att rutan under inte hoppar när en ny rad kommer. */
+  function reserveHistory() {
+    const h = $("#history");
+    if (!h) return;
+    h.style.minHeight = "";
+    const cells = h.querySelectorAll(".auction-call");
+    if (!cells.length || h.offsetParent === null) return;
+    const rows = Math.ceil(cells.length / 4), gap = parseFloat(getComputedStyle(h).rowGap) || 0, pitch = cells[0].getBoundingClientRect().height + gap;
+    if (rows < 5) h.style.minHeight = Math.round(h.getBoundingClientRect().height + (5 - rows) * pitch) + "px";
   }
 
   function render() {
@@ -217,7 +235,7 @@
     let ok = false;
     try { ok = active(); } catch (e) { ok = false; }
     b.classList.toggle("hidden", !ok);
-    if (!ok) return;
+    if (!ok) { const hh = $("#history"); if (hh) hh.style.minHeight = ""; return; }
     if (st.deal !== s.deal) { st.deal = s.deal; st.k = null; st.n = 0; }
     const calls = s.bids.map((x) => x.call), n = visibleCount();
     if (n > st.n) st.k = null; // ett nytt bud har lagts: följ det senaste
@@ -240,18 +258,23 @@
       try { why = window.BidInfo ? BidInfo.explain(calls.slice(0, k), k - 1, dealer) : ""; } catch (e) { why = ""; }
       last = '<span class="player-last-bid ' + bidSuitClass(call) + '">' + formatCallHtml(call) + "</span> <b>" + esc(who) + "</b> " + suitSym(why);
     }
-    const head = '<div class="rb-head"><div class="rb-title"><button type="button" data-rb="fold" class="rb-fold" aria-label="Fäll ihop eller visa">' + (st.open ? "▾" : "▸") + "</button><h2>Visat</h2></div>" +
+    const head = '<div class="rb-head"><div class="rb-title"><button type="button" data-rb="fold" class="rb-fold" aria-label="Fäll ihop eller visa">' + (st.open ? "▾" : "▸") + "</button><h2>Visat</h2>" + '<span class="rb-wait" style="visibility:' + (root.BudSamp && root.BudSamp.pending && root.BudSamp.pending() ? "visible" : "hidden") + '">räknar …</span></div>' +
       '<div class="rb-step"><button type="button" data-rb="prev" aria-label="Föregående bud"' + (k <= 0 ? " disabled" : "") + ">◀</button>" +
       '<span class="rb-pos">' + k + " / " + s.bids.length + "</span>" +
       '<button type="button" data-rb="next" aria-label="Nästa bud"' + (k >= n ? " disabled" : "") + ">▶</button>" +
       (st.k !== null ? '<button type="button" data-rb="now" class="rb-now">Nu</button>' : "") + "</div></div>";
-    if (!st.open) { b.innerHTML = head; b.classList.add("folded"); markCurrent(k); return; }
+    if (!st.open) { b.innerHTML = head; b.classList.add("folded"); markCurrent(k); reserveHistory(); return; }
     b.classList.remove("folded");
 
-    const headRow = "<tr><th></th><th>hp</th>" + SHOW.map((su) => '<th class="' + (su === 1 || su === 2 ? "red" : "") + '">' + SYM[su] + "</th>").join("") + "</tr>";
+    const headRow = "<tr><th></th><th>hp</th>" + SHOW.map((su) => "<th>" + sw(su) + "</th>").join("") + "<th>Håll</th></tr>";
     const tip = "Minst 8 kort ihop i färgen: ett fit.";
-    const table = '<table class="rb-table">' + headRow + row("Du", nameOf(me), shown[me], A.pts[me], A.len[me]) + row("Partner", nameOf(pa), shown[pa], A.pts[pa], A.len[pa]) +
-      sumRow("Motstånd", A.opp.pts, A.opp.len, "opp", tip) + sumRow("Paret", A.pair.pts, A.pair.len, "pair", tip) + "</table>";
+    const opps = [C.nextSeat(me, 1), C.nextSeat(me, 3)];
+    const order = [me, pa, ...["S", "N", "E", "W"].filter((x) => x !== me && x !== pa)]; // ditt par först, du överst
+    const mineSide = (x) => x === me || x === pa;
+    const label = (x) => nameOf(x) + (x === me ? " (Du)" : "");
+    const table = '<table class="rb-table">' + headRow + order.map((x) => row(label(x), mineSide(x), shown[x], A.pts[x], A.len[x], holdSet(shown[x]))).join("") +
+      sumRow(pairName(me, pa), true, A.pair.pts, A.pair.len, "pair", tip, holdSet(shown[me], shown[pa])) +
+      sumRow(pairName(opps[0], opps[1]), false, A.opp.pts, A.opp.len, "opp", tip, holdSet(shown[opps[0]], shown[opps[1]])) + "</table>";
 
     // Förklaringen under tabellen
     let foot = "";
@@ -267,9 +290,9 @@
       const ours = fin.side.includes(me), who = ours ? "paret" : "motståndarna", what = fin.kind === "part" ? "ingen utgång" : fin.kind === "game" ? "inte slamvärden" : "inte storslam";
       foot += '<p class="rb-calc">Slutbudet ' + C.pretty(fin.call) + ": " + who + " har " + what + ", högst ungefär " + fin.cap + " hp ihop." + (ours ? "" : " Då har ni minst " + (TOTAL - fin.cap) + ".") + "</p>";
     }
-    b.innerHTML = head + '<p class="rb-last">' + last + "</p>" + table + foot.replace(/([♥♦])/g, '<span class="rb-red">$1</span>') +
-      '<p class="rb-note">Bara buden talar. <i>Kursivt</i> är uträknat av 40 hp, 13 kort per färg' + (extra ? ' och vad buden uteslöt' : '') + '. Gult är minst 8 kort ihop (fit).' + (root.BudSamp && root.BudSamp.pending && root.BudSamp.pending() ? ' <span class="rb-wait">Räknar vidare …</span>' : '') + '</p>';
+    b.innerHTML = head + '<p class="rb-last">' + last + "</p>" + table + '<div class="rb-foot">' + colorize(foot) + "</div>";
     markCurrent(k);
+    reserveHistory();
   }
 
   /** Markera budet i historiken som rutan just visar. */
