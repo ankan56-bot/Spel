@@ -104,6 +104,7 @@
     box.style.left = left + "px"; box.style.top = top + "px";
   }
   function show(item, calls, i, dealer, who) {
+    if (root.BidInfoSuppress && root.BidInfoSuppress()) return;
     if (!box) create();
     if (current) current.classList.remove("info-open");
     current = item; item.classList.add("info-open");

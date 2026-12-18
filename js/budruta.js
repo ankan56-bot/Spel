@@ -464,12 +464,6 @@
       try { why = window.BidInfo ? BidInfo.explain(calls.slice(0, k), k - 1, dealer) : ""; } catch (e) { why = ""; }
       last = '<span class="player-last-bid ' + bidSuitClass(call) + '">' + formatCallHtml(call) + "</span> <b>" + esc(who) + "</b> " + suitSym(why);
     }
-    const pk = k === n && root.BudPeek ? root.BudPeek() : null; // vald men ännu inte bjudet bud (Visa budens betydelse)
-    if (pk) {
-      let why = "";
-      try { why = window.BidInfo ? BidInfo.explain(calls.concat(pk.call), calls.length, dealer) : ""; } catch (e) { why = ""; }
-      last = '<span class="player-last-bid ' + bidSuitClass(pk.call) + '">' + formatCallHtml(pk.call) + "</span> <b>" + esc(nameOf(C.nextSeat(dealer, calls.length))) + "</b> " + suitSym(why) + ' <small class="rb-peek-hint">Tryck på samma knapp igen för att bjuda.</small>';
-    }
     const head = '<div class="rb-head"><span class="rb-wait" style="visibility:' + (root.BudSamp && root.BudSamp.pending && root.BudSamp.pending() ? "visible" : "hidden") + '">räknar …</span>' +
       '<div class="rb-step"><button type="button" data-rb="prev" aria-label="Föregående bud"' + (k <= 0 ? " disabled" : "") + ">◀</button>" +
       '<span class="rb-pos">' + k + " / " + s.bids.length + "</span>" +
