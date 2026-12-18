@@ -26,13 +26,13 @@
 
   /* ---------- Ren logik ---------- */
   /** Vad varje plats har visat efter de k första buden: {N,E,S,W: {pts:[lo,hi], len:[[lo,hi]×4], bal}}. */
-  function shownAfter(calls, dealer, k) {
+  function shownAfter(calls, dealer, k, rules) {
     const out = {};
     let all = null;
     if (k > 0) { try { all = BO().shownAll(calls.slice(0, k), dealer); } catch (e) { all = null; } }
     for (const s of SEATS) out[s] = (all && all[s]) || C.unknown();
     // Upplysningsdubbling: minst 3 kort i varje objuden färg, högst 3 (efter spärr 2) i färgen som dubblas. Med 17+ hp dubblar man med vad som helst; det syns först när dubblaren bjuder igen, och då tas kravet bort.
-    for (const d of takeouts(calls, dealer, k)) {
+    for (const d of (rules === false ? [] : takeouts(calls, dealer, k))) {
       const o = out[d.seat];
       if (!o || !o.len || o.pts[0] >= 17) continue; // en senare visad stark hand (17+) dubblade med vad som helst: regeln gäller inte
       o.len = o.len.map((l) => l.slice());
@@ -293,7 +293,7 @@
     const k = st.k === null ? n : st.k;
     if (n < s.bids.length) st.timer = setTimeout(render, Math.max(30, bidWait(n)) + 20); // nästa bud visas strax
     const dealer = s.deal.dealer || "N", me = viewerSeat(), pa = C.partnerOf(me);
-    const shown = shownAfter(calls, dealer, k);
+    const shown = shownAfter(calls, dealer, k), bid = shownAfter(calls, dealer, k, false); // bid = bara det som är bjudet; tumregeln för dubbling skrivs kursivt
     let extra = null;
     try { extra = root.BudSamp && root.BudSamp.get ? root.BudSamp.get(calls, dealer, k) : null; } catch (e) { extra = null; }
     const fin = k === calls.length ? finalCap(calls, dealer) : null;
@@ -321,7 +321,7 @@
     const order = [me, pa, ...["S", "N", "E", "W"].filter((x) => x !== me && x !== pa)]; // ditt par först, du överst
     const mineSide = (x) => x === me || x === pa;
     const cls = (x) => (x === me ? "me" : mineSide(x) ? "mine" : ""); // du: understruket, ditt par: fet
-    const table = '<table class="rb-table"><colgroup><col class="c-who"><col class="c-hp"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-hold"></colgroup>' + headRow + order.map((x) => row(nameOf(x), cls(x), shown[x], A.pts[x], A.len[x], HD[x])).join("") +
+    const table = '<table class="rb-table"><colgroup><col class="c-who"><col class="c-hp"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-s"><col class="c-hold"></colgroup>' + headRow + order.map((x) => row(nameOf(x), cls(x), bid[x], A.pts[x], A.len[x], HD[x])).join("") +
       sumRow(pairName(me, pa), "mine", A.pair.pts, A.pair.len, "pair", tip, holdSet(HD[me], HD[pa])) +
       sumRow(pairName(opps[0], opps[1]), "", A.opp.pts, A.opp.len, "opp", tip, holdSet(HD[opps[0]], HD[opps[1]])) + "</table>";
 
