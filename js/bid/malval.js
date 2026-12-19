@@ -107,11 +107,7 @@
         // Beslut 2026-12-07: utgång i högfärg först, sedan sang och sist lågfärg (minst åtta gemensamma kort). Före lågfärgsutgång letas sang:
         // objuden färg bjuds (fyrkortsfärg, annars den där vi saknar håll); fjärde färg lovar att bjudaren SAKNAR håll.
         if (strain < 2 && !S.theirs && !comp) { const ns = ntSearch(h, S, sum, R, strain); if (ns) return ns; }
-        // Håll i sista objudna färgen efter partnerns tredje färg: 3NT direkt när poängen räcker till utgång och slam inte är möjlig, annars 2NT (beslut 2026-12-07)
-        if (strain === 4 && !S.theirs && !comp) {
-          const lu = lastUnbidSuit(S);
-          if (lu != null && h.stopper(lu) && Tmin >= 29 && S.ok("2NT")) return R("2NT", "MALVAL-2NT-HALL", `${sum} – håll i ${NAME[lu]}, slam kan finnas: 2NT i stället för 3NT.`);
-        }
+        // Beslut 2026-12-19: med håll och poäng till utgång bjuds 3NT direkt (NS s.4); 2NT efter tredje färgen är bara invit, inget slamförsök
         const gl = GAMELVL(strain);
         if (cur && cur.strain === strain && cur.level >= gl && !must) return R("Pass", "MALVAL-I-UTGANG", `${sum}, utgång är redan nådd.`);
         if (S.ok(bid(gl, strain))) return R(bid(gl, strain), "MALVAL-UTGANG", `${sum} – utgång${S.paInvite ? " (accepterar inviten)" : ""}.`);
