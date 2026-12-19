@@ -141,6 +141,18 @@ Sedan 2026-12-16 slumpar datorn upp till 64 fördelningar per kort.
 ## Spelanalysen
 120 simulerade givar: "du spelade perfekt" visas i 48.
 
+## Budrutan: sammanslagning av visat spann (2026-12-19)
+Fråga: 17 av 23 fel i `MALVAL-INVIT` är att budets eget spann (stödpoäng) skärs mot det budgivaren visade tidigare (vanliga hp), t.ex. 1♦ visar 6–11 och invit 3♠ visar 11–12 stp, och sammanslagningen blir 11–11 trots att handen har 10 hp och 12 stp. Test: gör `narrow` mindre strikt för MÅLVAL-bud genom att höja den tidigare övre gränsen med W stp innan skärningen (A = nuvarande regel, B = ny regel).
+
+| Mätning | Resultat |
+|---|---|
+| 100 000 slumpgivar, W=+2 | 502 givar (0,5 %) får annan budgivning, snitt −0,16 IMP per ändrad giv (±0,38), −0,8 IMP per 1000 givar |
+| 100 000 slumpgivar, W=+3 | 577 givar (0,6 %) ändras, snitt −0,14 IMP per ändrad giv (±0,38), −0,8 IMP per 1000 givar |
+| Slutsats | Ingen skillnad i resultat (inom felmarginalen). Beslutet i motorn är inte felet. |
+| Konfliktprov W=+3 | `budruta.test.js` fallerar ("poängspannet vidgades", `narrow` är avsiktligt monoton), 7 genererade givar ändras (G15-17, G18-1, G18-2, G18-8, G39-5, G39-18, G39-28), felen i `MALVAL-INVIT` går från 63 till 46 av ca 710 bud, valda av `MALVAL-INVIT` 23 → 7 |
+
+Metod: samma givar bjuds två gånger (A och B), DDS körs bara på givar där slutkontraktet skiljer sig, poäng utan zon och utan dubblade kontrakt, IMP-tabellen. Provet gjordes med en tillfällig global flagga i `js/bid/ostord.js` som inte checkades in.
+
 ## Verktyg i repot
 `tools/budsim.js` (självspel, `--dds`), `tools/jamfor.js` (två motorversioner i IMP), `tools/luckor.js`, `tools/measure.js`, `tools/measure-bud.js`, `tools/spelteknik.js`.
 
