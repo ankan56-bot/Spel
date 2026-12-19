@@ -503,9 +503,12 @@
       const head = headHtml(st.level, st.trump, fc.dbl, st.declarer);
       setCenter(head, "", "Räknar …");
       try {
-        const ns = await ddsAsk({ hands: st.hands, trump: st.trump, turn: st.turn });
+        let tricks = await preTricks(deal, st.declarer, st.trump);
+        if (tricks == null) {
+          const ns = await ddsAsk({ hands: st.hands, trump: st.trump, turn: st.turn });
+          tricks = Engine.side(st.declarer) === 0 ? ns : 13 - ns;
+        }
         if (!live()) return;
-        const tricks = Engine.side(st.declarer) === 0 ? ns : 13 - ns;
         setCenter(head, outcome(tricks - Engine.needed(st)), "med bästa spel");
       } catch (e) {
         if (live()) setCenter(head, "");
@@ -797,12 +800,23 @@
   }
   // ddtabeller.json hämtas en gång; saknas filen eller givens händer, räknas tabellen som förut
   let ddTables = null;
+  // Filen hämtas i bakgrunden redan när appen startar (se sista raden i den här blocken), så den ligger klar när given är slut
+  function loadDdTables() {
+    if (!ddTables) ddTables = fetch("./ddtabeller.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => { ddTables = null; return {}; });
+    return ddTables;
+  }
   async function preDds(deal) {
     try {
-      if (!ddTables) ddTables = fetch("./ddtabeller.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => { ddTables = null; return {}; });
-      return typeof DdTabell !== "undefined" ? DdTabell.lookup(await ddTables, deal) : null;
+      return typeof DdTabell !== "undefined" ? DdTabell.lookup(await loadDdTables(), deal) : null;
     } catch (e) { return null; }
   }
+  // Spelförarens stick med bästa spel ur den förräknade tabellen (null om givens händer saknas där)
+  async function preTricks(deal, declarer, trump) {
+    const cells = await preDds(deal);
+    const v = cells && cells[declarer + DEN[trump + 1]];
+    return typeof v === "number" ? v : null;
+  }
+  setTimeout(loadDdTables, 0);
   // Tabellen visas om den finns förräknad, annars räknas den (kräver DDS)
   async function showDds(pl, live) {
     if (pl.dds || !s.deal) return;
@@ -1209,6 +1223,11 @@
   // Dubbeldummy-stick för ett kontrakt (bara med DDS – annars null). Används av jämförelsen med facit.
   window.ddContractTricks = async (call, declarer) => {
     try {
+      const m = /^\d(NT|N|[SHDC])$/.exec(call);
+      if (m && s.deal) {
+        const t = await preTricks(s.deal, Engine.SEATS.indexOf(declarer), m[1][0] === "N" ? -1 : SUITCH.indexOf(m[1]));
+        if (t != null) return t;
+      }
       if (!(await ddsReady())) return null;
       const st = Engine.newPlay({ hands: s.deal.hands, contract: call, declarer });
       const ns = await ddsAsk({ hands: st.hands, trump: st.trump, turn: st.turn });
