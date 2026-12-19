@@ -187,7 +187,9 @@
       K("MH-IR-3NT", "3NT", (h) => h.hp >= 14 && h.stopper(X) && Y < 2, { pts: [14, 17], stop: X, signoff: true }, `3NT: extra styrka och håll i ${NAME[X]}.`),
       K("MH-IR-STOD", (h, S) => (zSup(h) ? (h.hp >= 14 && S.cheapestLevel(Z) + 1 <= B.GAMELVL(Z) ? bid(S.cheapestLevel(Z) + 1, Z) : S.cheapest(Z)) : null), () => true,
         (c, S) => ({ pts: [10, 17], len: len(Z, 3) }), (h, S, c) => `${pretty(c)}: stöd till partnerns ${NAME[Z]}.`, (c) => Z != null && isSuit(c) && str(c) === Z),
-      K("MH-IR-MIN", (h, S) => S.cheapest(Y), () => true, { pts: [10, 13], len: len(Y, 5) }, (h, S, c) => `${pretty(c)}: minimalt inkliv – billigaste bud i egen färg.`, (c, S) => c === S.cheapest(Y)),
+      // Beslut 2026-12-19: billigaste bud är också det enda budet för starka lågfärgshänder utan utgång/håll, så spannet är 10–17;
+      // efter ett svagt hoppinkliv (redan visat högst 10 hp) säger återbudet inget nytt om styrkan.
+      K("MH-IR-MIN", (h, S) => S.cheapest(Y), () => true, (c, S) => ({ pts: S.mine && S.mine.pts && S.mine.pts[1] <= 10 ? [0, 37] : [10, 17], len: len(Y, 5) }), (h, S, c) => `${pretty(c)}: billigaste bud i egen färg.`, (c, S) => c === S.cheapest(Y)),
     ];
   }
   /* ---------- Balansering (OSTÖRD v14 kap 9: 2–3 hp svagare; 1NT 12–14, 2NT 19–21) ----------
