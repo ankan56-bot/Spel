@@ -153,6 +153,18 @@ Fråga: 17 av 23 fel i `MALVAL-INVIT` är att budets eget spann (stödpoäng) sk
 
 Metod: samma givar bjuds två gånger (A och B), DDS körs bara på givar där slutkontraktet skiljer sig, poäng utan zon och utan dubblade kontrakt, IMP-tabellen. Provet gjordes med en tillfällig global flagga i `js/bid/ostord.js` som inte checkades in.
 
+## Budrutan: stoppbud som tolkas som invit (2026-12-19)
+Fråga: 15 av de 63 felen i `MALVAL-INVIT` är stoppbud (preferens, billigaste bud i fitfärgen) som tolkningen läser som invit eftersom budet ligger på nivån före utgång eller är en lågfärg på 3-nivån. Test i en kopia av repot: ett billigaste bud i färgen tolkas som "stopp eller invit" (poängspann från 0 resp. min(nedre gräns, 6)) i stället för enbart invit.
+
+| Mätning | Resultat |
+|---|---|
+| Fel i budrutan (6000 givar) | 63 → 45 i `MALVAL-INVIT`, 82 → 72 i `MALVAL-UTGANG`, 14 preferensfel kvar |
+| 50 000 slumpgivar mot DDS | 1633 givar (3,3 %) får annan budgivning, snitt −0,07 IMP per ändrad giv (±0,25), −2,2 IMP per 1000 givar |
+| Vanligaste ändringen | `MALVAL-UTGANG` → `MALVAL-STOPP-PASS` i 1263 givar, −0,14 IMP per giv |
+| Konfliktprov | `bid.test.js` och `budruta.test.js` går igenom, men 44 av 1340 biblioteksgivar skulle få ny budgivning |
+
+Slutsats: tolkningen är ett luckfyllnadsval (NS är tyst), men ändringen ger ingen vinst och påverkar för många givar. Inget infört i motorn.
+
 ## Verktyg i repot
 `tools/budsim.js` (självspel, `--dds`), `tools/jamfor.js` (två motorversioner i IMP), `tools/luckor.js`, `tools/measure.js`, `tools/measure-bud.js`, `tools/spelteknik.js`.
 
