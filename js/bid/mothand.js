@@ -246,32 +246,32 @@
        2NT används inte. Samma regler i balanseringsläget (pass–pass efter 1NT).
      ===================================================================== */
   const landyDirect = () => [
-    K("MH-L-DBL", "Double", (h) => h.hp >= 17, { pts: [17, 37], penalty: true }, "Dubbelt: straff – 17+ hp mot deras 1NT (15–17 hp)."),
+    K("MH-L-DBL", "Double", (h) => h.hp >= 17, { pts: [17, 37], penalty: true }, "Dubbelt: ni tror att motståndarna går bet. Handen är mycket stark (17 hp eller mer)."),
     K("MH-L-2C", "2C", (h) => h.hp >= 10 && h.hp <= 16 && h.len[2] >= 4 && h.len[3] >= 4 && Math.max(h.len[2], h.len[3]) >= 5 && h.top3(2) + h.top3(3) >= 2,
-      { pts: [10, 16], len: { 2: [4, 13], 3: [4, 13] }, art: true, force: "R" }, "2♣ (Landy): båda högfärgerna, minst 5–4 och 10–16 hp. Partnern bjuder sin bästa högfärg."),
+      { pts: [10, 16], len: { 2: [4, 13], 3: [4, 13] }, art: true, force: "R" }, "2♣ betyder här inte klöver. Det visar hjärter och spader: minst fem kort i den ena och fyra i den andra. Partnern väljer högfärg."),
     ...[3, 2, 1].map((y) => K("MH-L-2" + "CDHS"[y], bid(2, y), (h, S) => h.hp >= 10 && h.hp <= 16 && h.len[y] >= 6 && B.goodSuit(h, y, S),
-      { pts: [10, 16], len: len(y, 6) }, `${pretty(bid(2, y))}: naturligt – sexkortsfärg och 10–16 hp.`)),
+      { pts: [10, 16], len: len(y, 6) }, `${pretty(bid(2, y))}: egen lång färg – sex kort eller fler – och en hyfsad hand (10–16 hp).`)),
     K("MH-L-PASS", "Pass", () => true, {}, "Pass."),
   ];
   /** Partnerns svar på Landy eller på ett naturligt inkliv. k = platsen i budlistan där partnern bjöd, bid = partnerns bud. */
   function landyAdvancer(bidc) {
-    if (bidc === "Double") return [K("MH-L-X-PASS", "Pass", () => true, {}, "Pass: partnern har dubblat 1NT för straff.")];
+    if (bidc === "Double") return [K("MH-L-X-PASS", "Pass", () => true, {}, "Pass: partnern har dubblat och tror att motståndarna går bet.")];
     if (bidc === "2C") {
       const maj = (h) => (h.len[2] >= h.len[3] ? 2 : 3); // lika långa: hjärter – öppnaren korrigerar med femkorts spader
       const fit = (h) => { const m = maj(h); return h.len[m] >= 4 ? m : null; };
       return [
         K("MH-L-A-UTG", (h) => { const m = fit(h); return m != null && h.hp >= 13 ? bid(4, m) : null; }, () => true, (c) => ({ pts: [13, 37], len: len(str(c), 4), signoff: true }),
-          (h, S, c) => `${pretty(c)}: utgång – minst fyra kort i högfärgen och 13+ hp.`, (c) => /^4[HS]$/.test(c)),
+          (h, S, c) => `${pretty(c)}: utgång – minst fyra kort i högfärgen och en stark hand.`, (c) => /^4[HS]$/.test(c)),
         K("MH-L-A-INVIT", (h) => { const m = fit(h); return m != null && h.hp >= 10 && h.hp <= 12 ? bid(3, m) : null; }, () => true, (c) => ({ pts: [10, 12], len: len(str(c), 4), invite: true }),
-          (h, S, c) => `${pretty(c)}: invit – minst fyra kort i högfärgen och 10–12 hp.`, (c) => /^3[HS]$/.test(c)),
-        K("MH-L-A-VAL", (h) => bid(2, maj(h)), () => true, () => ({}), (h, S, c) => `${pretty(c)}: pass eller korrigera – min längsta högfärg. Partnern passar eller korrigerar till spader.`, (c) => c === "2H" || c === "2S"),
+          (h, S, c) => `${pretty(c)}: minst fyra kort i högfärgen och en ganska bra hand – frågar om partnern har extra.`, (c) => /^3[HS]$/.test(c)),
+        K("MH-L-A-VAL", (h) => bid(2, maj(h)), () => true, () => ({}), (h, S, c) => `${pretty(c)}: välj högfärg – det är den högfärg jag har flest kort i (lika långa: hjärter). Partnern passar eller byter till sin längre.`, (c) => c === "2H" || c === "2S"),
       ];
     }
     const y = str(bidc);
     if (y < 2) return [K("MH-L-A-PASS", "Pass", () => true, {}, "Pass.")];
     return [
-      K("MH-L-A-UTG", (h) => (h.len[y] >= 3 && h.hp >= 13 ? bid(4, y) : null), () => true, (c) => ({ pts: [13, 37], len: len(y, 3), signoff: true }), (h, S, c) => `${pretty(c)}: utgång – stöd och 13+ hp.`, (c) => c === bid(4, y)),
-      K("MH-L-A-INVIT", (h) => (h.len[y] >= 3 && h.hp >= 10 && h.hp <= 12 ? bid(3, y) : null), () => true, (c) => ({ pts: [10, 12], len: len(y, 3), invite: true }), (h, S, c) => `${pretty(c)}: invit – stöd och 10–12 hp.`, (c) => c === bid(3, y)),
+      K("MH-L-A-UTG", (h) => (h.len[y] >= 3 && h.hp >= 13 ? bid(4, y) : null), () => true, (c) => ({ pts: [13, 37], len: len(y, 3), signoff: true }), (h, S, c) => `${pretty(c)}: utgång – jag har stöd (minst tre kort) och en stark hand.`, (c) => c === bid(4, y)),
+      K("MH-L-A-INVIT", (h) => (h.len[y] >= 3 && h.hp >= 10 && h.hp <= 12 ? bid(3, y) : null), () => true, (c) => ({ pts: [10, 12], len: len(y, 3), invite: true }), (h, S, c) => `${pretty(c)}: jag har stöd (minst tre kort) och en ganska bra hand – frågar om partnern har extra.`, (c) => c === bid(3, y)),
       K("MH-L-A-PASS", "Pass", () => true, {}, "Pass."),
     ];
   }
@@ -280,13 +280,13 @@
     const m = isSuit(resp) ? str(resp) : null;
     if (ours === "2C" && (resp === "2H" || resp === "2S")) {
       return resp === "2H" ? [
-        K("MH-L-R-KORR", "2S", (h) => h.len[3] > h.len[2], { len: len(3, 5) }, "2♠: korrigerar – femkorts spader och bara fyra hjärter."),
-        K("MH-L-R-PASS", "Pass", () => true, {}, "Pass: partnern har valt hjärter, och vi har minst lika många hjärter som spader."),
-      ] : [K("MH-L-R-PASS", "Pass", () => true, {}, "Pass: partnern har valt spader.")];
+        K("MH-L-R-KORR", "2S", (h) => h.len[3] > h.len[2], { len: len(3, 5) }, "2♠: jag byter – jag har fem spader och bara fyra hjärter."),
+        K("MH-L-R-PASS", "Pass", () => true, {}, "Pass: partnerns hjärter passar mig bra."),
+      ] : [K("MH-L-R-PASS", "Pass", () => true, {}, "Pass: partnerns spader passar mig bra.")];
     }
     if (m != null && m >= 2 && lvl(resp) === 3 && (ours === "2C" || (isSuit(ours) && str(ours) === m)))
-      return [K("MH-L-R-UTG", (h) => (h.hp >= 13 ? bid(4, m) : null), () => true, (c) => ({ pts: [13, 16], len: len(m, 4), signoff: true }), (h, S, c) => `${pretty(c)}: utgång – partnern bjöd invit och jag har ${h.hp} hp (högt i spannet).`, (c) => c === bid(4, m)),
-        K("MH-L-R-PASS", "Pass", () => true, {}, "Pass: minimum, nej till inviten.")];
+      return [K("MH-L-R-UTG", (h) => (h.hp >= 13 ? bid(4, m) : null), () => true, (c) => ({ pts: [13, 16], len: len(m, 4), signoff: true }), (h, S, c) => `${pretty(c)}: utgång – partnern frågade om jag har extra, och det har jag.`, (c) => c === bid(4, m)),
+        K("MH-L-R-PASS", "Pass", () => true, {}, "Pass: jag har ingen extra styrka, så svaret är nej.")];
     return [K("MH-L-R-PASS", "Pass", () => true, {}, "Pass.")];
   }
   /** Läget efter motståndarnas 1NT. Returnerar null för lägen som Landy inte täcker (då gäller MÅLVAL). */
