@@ -1153,50 +1153,58 @@
    "id": "G1-11",
    "section": "G:1",
    "board": 11,
-   "dealer": "E",
+   "dealer": "W",
    "vulnerability": "Ingen",
    "hands": {
     "N": {
-     "S": "T",
-     "H": "QJT6",
-     "D": "KJ94",
-     "C": "A854"
+     "S": "JT",
+     "H": "AK5",
+     "D": "Q9742",
+     "C": "AK6"
     },
     "E": {
-     "S": "765",
-     "H": "82",
-     "D": "T87",
-     "C": "QJT72"
+     "S": "9653",
+     "H": "Q6",
+     "D": "AT65",
+     "C": "T82"
     },
     "S": {
-     "S": "QJ83",
-     "H": "A94",
-     "D": "AQ65",
-     "C": "K6"
+     "S": "A874",
+     "H": "J7432",
+     "D": "K8",
+     "C": "53"
     },
     "W": {
-     "S": "AK942",
-     "H": "K753",
-     "D": "32",
-     "C": "93"
+     "S": "KQ2",
+     "H": "T98",
+     "D": "J3",
+     "C": "QJ974"
     }
    },
    "auction": [
     {
-     "seat": "E",
+     "seat": "W",
      "call": "Pass"
     },
     {
-     "seat": "S",
+     "seat": "N",
      "call": "1NT"
     },
     {
+     "seat": "E",
+     "call": "Pass"
+    },
+    {
+     "seat": "S",
+     "call": "2C"
+    },
+    {
      "seat": "W",
      "call": "Pass"
     },
     {
      "seat": "N",
-     "call": "2C"
+     "call": "2D"
     },
     {
      "seat": "E",
@@ -1204,7 +1212,7 @@
     },
     {
      "seat": "S",
-     "call": "2S"
+     "call": "2H"
     },
     {
      "seat": "W",
@@ -1212,7 +1220,7 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "4H"
     },
     {
      "seat": "E",
@@ -1228,37 +1236,39 @@
     }
    ],
    "answer": {
-    "contract": "3NT",
+    "contract": "4H",
     "declarer": "S",
-    "explanation": "Syd: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nNord: 2♣: Stayman – frågar efter fyrkortshögfärg.\nSyd: 2♠: fyra spader, inte fyra hjärter.\nNord: 3NT: utgångsstyrka utan fit.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "explanation": "Nord: 1NT: 15–17 hp och balanserad hand (har alltid företräde, även med femkortshögfärg).\nSyd: 2♣: Stayman – frågar efter fyrkortshögfärg (5–4 i högfärgerna).\nNord: 2♦: ingen fyrkortshögfärg.\nSyd: 2♥: femkortsfärg och fyra i andra högfärgen, 7–9 hp – invit.\nNord: Accepterar inviten med trekortsstöd och 16–17 hp.\n\nSlutkontrakt: 4♥ av Syd (Nord–Syd). 4♥ går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "1NT – Stayman",
-    "difficulty": "medel",
-    "seed": 1001054,
+    "difficulty": "svår",
+    "seed": 900085834,
     "engine": "budmotor-2",
     "ddTricks": 10,
     "rules": [
      "O-PASS",
      "O-1NT",
-     "MH-PASS-STARK",
-     "NT-STAYMAN",
+     "MH-L-PASS",
+     "NT-STAYMAN-54",
      "MH-PASS-TYST-PARTNER",
-     "NT-ST-SP",
+     "NT-ST-NEJ",
      "MH-PASS-TYST-PARTNER",
-     "ST-R-3NT",
+     "ST-R-SVAG54",
      "MH-PASS-TYST-PARTNER",
-     "ST-O-PASS",
+     "ST-O-54-UTG",
+     "MH-PASS-TYST-PARTNER",
+     "MALVAL-RESPEKT-SLUTBUD",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Ingen fit, men gott om poäng",
-     "text": "Nord frågar med Stayman för att hitta en hjärterfit. Syd visar spader, så ingen högfärg passar. Med 11 hp bjuder Nord utgång i sang. Tio stick finns. 2NT vore fel, eftersom paret har minst 26 hp redan mot en minimiöppning. Ruterfärgen är inget att visa, eftersom 5♦ kräver två stick mer än 3NT.",
-     "tip": "11 hp mittemot 1NT är alltid utgång.",
-     "forAuction": "Pass 1NT Pass 2C Pass 2S Pass 3NT Pass Pass Pass"
+     "title": "Stayman med 5–4: invit i hjärter",
+     "text": "Syd har fem hjärter och fyra spader och frågar därför med Stayman i stället för att överföra, så att en spaderfit inte missas. När Nord svarar 2♦ bjuder Syd 2♥: femkortsfärg och 7–9 hp är en invit. Nord har 17 hp, det högsta för 1NT, och trekortsstöd, så Nord tackar ja med 4♥. Tio stick finns.",
+     "tip": "Efter Stayman visar 2♥ eller 2♠ med femkortsfärg en invit. Öppnaren accepterar med maximum och stöd.",
+     "forAuction": "Pass 1NT Pass 2C Pass 2D Pass 2H Pass 4H Pass Pass Pass"
     }
    },
-   "openingLead": "H5"
+   "openingLead": "CQ"
   },
   {
    "id": "G1-12",

@@ -200,3 +200,35 @@ expect("KQJ9754 82 Q6 83", ["Pass", "Pass", "Pass"], "Pass", "spärr passas i fj
 expect("KQJ98754 82 Q6 3", [], "4S", "spärr på fyranivån i första hand");
 expect("KQJ98754 82 Q6 3", ["Pass", "Pass", "Pass"], "Pass", "fyranivåspärr passas i fjärde hand");
 expect("AKJ965 72 Q63 K4", ["Pass", "Pass", "Pass"], "1S", "normal öppning i fjärde hand påverkas inte");
+
+// Landy mot motståndarnas 1NT (beslut 2026-12-19): 2♣ båda högfärgerna, naturliga 2♦/2♥/2♠, dubbelt straff, pass eller korrigera
+{
+  const L = "1NT";
+  expect("AKJ52 Q974 63 K5", [L], "2C", "Landy: 5–4 i högfärgerna och 13 hp");
+  expect("KJ52 AJ74 73 Q82", [L], "Pass", "4–4 i högfärgerna räcker inte till Landy");
+  expect("AKJ52 Q974 63 J5", [L], "2C", "Landy med 5–4 och tillräckliga honnörer");
+  expect("AJ952 8743 63 K5", [L], "Pass", "Landy kräver 10 hp");
+  expect("KQJ952 73 A4 862", [L], "2S", "naturligt 2♠: sexkortsfärg och 10 hp");
+  expect("873 73 A4 KQJ962", [L], "Pass", "sexkorts klöver finns inte i Landy");
+  expect("AKQ4 KJ2 AQ3 J52", [L], "Double", "straffdubbling med 20 hp");
+  expect("AKQ4 KJ2 K63 652", [L], "Pass", "16 hp utan Landyform passar");
+  // Balanseringsläget: samma regler
+  expect("AKJ52 Q974 63 K5", [L, "Pass", "Pass"], "2C", "Landy även i fjärde hand");
+  // Partnerns svar på 2♣
+  const A = ["1NT", "2C", "Pass"], dealerW = (hand, calls, want, msg) => expect(hand, calls, want, msg);
+  dealerW("Q9852 K73 J4 Q85", A, "2S", "svar: längsta högfärgen, spader");
+  dealerW("Q985 K973 J4 Q85", A, "2H", "svar: lika långa – hjärter (öppnaren korrigerar)");
+  dealerW("KJ85 A973 Q4 K85", A, "4H", "svar: utgång med fyra kort och 13 hp");
+  dealerW("KJ85 Q973 AQ4 85", A, "3H", "svar: invit med fyra kort och 10–12 hp");
+  // Landybudarens andra bud
+  const R = ["1NT", "2C", "Pass", "2H", "Pass"];
+  expect("AKJ52 Q974 63 K5", R, "2S", "korrigerar till spader med 5–4");
+  expect("AJ4 KQ974 63 KJ5", R, "Pass", "passar partnerns hjärter");
+  expect("AKJ52 Q974 63 K5", ["1NT", "2C", "Pass", "3H", "Pass"], "4H", "invit accepteras med 13 hp");
+  expect("AJ952 Q974 63 K5", ["1NT", "2C", "Pass", "3H", "Pass"], "Pass", "invit avslås med minimum");
+  // Tolkningen: 2♣ visar båda högfärgerna och är konstgjort (alert)
+  const sh = O.shownAll(["1NT", "2C", "Pass"], "N");
+  assert.ok(sh.alert.includes(1), "2♣ över 1NT alertas");
+  assert.deepStrictEqual(sh.E.len[2][0] >= 4 && sh.E.len[3][0] >= 4, true, "2♣ visar minst fyra hjärter och fyra spader");
+  console.log("bid.test.js: Landy ok");
+}

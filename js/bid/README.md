@@ -33,6 +33,7 @@ Grund: Jonas regelbok OSTÖRD v14 / STÖRD v1. MOTHAND byggs på Nordisk Standar
 | 1NT–2♠ | Används inte |
 | 1♥–(1♠)–2NT | Stenberg 13+ stp |
 | Utspel och markeringar | Spels nuvarande regler |
+| Försvar mot 1NT (Landy, 2026-12-19) | 2♣ båda högfärgerna (minst 5–4, 10–16 hp, alert); 2♦/2♥/2♠ naturligt med sexkortsfärg och 10–16 hp; dubbelt = straff 17+ hp; svar på 2♣: bästa högfärgen (pass eller korrigera), 3M invit 10–12 hp, 4M 13+ hp |
 
 ## Status
 
