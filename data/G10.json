@@ -67,7 +67,7 @@
     },
     {
      "seat": "S",
-     "call": "3H"
+     "call": "3NT"
     },
     {
      "seat": "W",
@@ -75,25 +75,17 @@
     },
     {
      "seat": "N",
-     "call": "3NT"
+     "call": "Pass"
     },
     {
      "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "Pass"
-    },
-    {
-     "seat": "W",
      "call": "Pass"
     }
    ],
    "answer": {
     "contract": "3NT",
-    "declarer": "N",
-    "explanation": "Nord: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 3♦: femkortsfärg – utgångskrav.\nSyd: 3♥: 6+ hp och fyrkortshögfärg.\nNord: 3NT: tillsammans 20–25 hp – utgång i sang.\n\nSlutkontrakt: 3NT av Nord (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
+    "declarer": "S",
+    "explanation": "Nord: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nSyd: 2♦: väntbud – säger inget om styrkan ännu.\nNord: 3♦: femkortsfärg – utgångskrav.\nSyd: 3NT: 6+ hp och jämn hand.\n\nSlutkontrakt: 3NT av Syd (Nord–Syd). 3NT går hem med 10 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stark 2♣ och Herbert",
@@ -109,21 +101,19 @@
      "MH-PASS-TYST-PARTNER",
      "2C-FARG",
      "MH-PASS-TYST-PARTNER",
-     "2C-HO4",
+     "2C-3NT",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-3NT",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "MALVAL-I-UTGANG",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "title": "Stark 2♣ och väntbud",
-     "text": "Nord öppnar 2♣ och visar rutern, och Syd visar hjärtern med 3♥. Nord väljer 3NT trots fyra hjärter. Tio stick går hem. 4♥ hade gett elva, så här missades en fyrkortsfit som borde ha stöttats. En fyrkortsfit går normalt före sang, även med jämn hand.",
-     "tip": "Fyrkortsfit efter 3♥: stöd hjärtern före 3NT.",
-     "forAuction": "Pass 2C Pass 2D Pass 3D Pass 3H Pass 3NT Pass Pass Pass"
+     "title": "Stark 2♣ och Herbert",
+     "text": "Nord öppnar 2♣ och visar rutern efter Syds väntbud. Syd har 11 hp och fyra hjärter, men 3♥ vore Herbertavslag (0–5 hp), eftersom det är närmaste bud över 3♦. Syd bjuder därför 3NT i stället. Tio stick går hem. 4♥ hade gett elva, men fyrkortsfiten kan inte visas utan att lova för lite styrka.",
+     "tip": "Närmaste bud efter öppnarens färg är Herbertavslag: ett positivt svar bjuder något annat.",
+     "forAuction": "Pass 2C Pass 2D Pass 3D Pass 3NT Pass Pass Pass"
     }
    },
-   "openingLead": "S3"
+   "openingLead": "S5"
   },
   {
    "id": "G10-2",
@@ -184,23 +174,7 @@
     },
     {
      "seat": "N",
-     "call": "3H"
-    },
-    {
-     "seat": "E",
-     "call": "Pass"
-    },
-    {
-     "seat": "S",
-     "call": "3S"
-    },
-    {
-     "seat": "W",
-     "call": "Pass"
-    },
-    {
-     "seat": "N",
-     "call": "6H"
+     "call": "4H"
     },
     {
      "seat": "E",
@@ -216,9 +190,9 @@
     }
    ],
    "answer": {
-    "contract": "6H",
+    "contract": "4H",
     "declarer": "N",
-    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 3♦: femkortsfärg – utgångskrav.\nNord: 3♥: 6+ hp och fyrkortshögfärg.\nSyd: 3♠: ny färg, krav – tillsammans 22–27 hp, söker rätt utgång.\nNord: 6♥: tillsammans minst 33 stp – lillslam.\n\nSlutkontrakt: 6♥ av Nord (Nord–Syd). 6♥ går hem med 13 stick om alla spelar perfekt."
+    "explanation": "Syd: 2♣: 20+ hp med obalanserad hand – utgångskrav.\nNord: 2♦: väntbud – säger inget om styrkan ännu.\nSyd: 3♦: femkortsfärg – utgångskrav.\nNord: 4♥: 6+ hp och femkortsfärg i det närmaste budet – bjuds med hopp, eftersom det billiga budet är Herbertavslag.\n\nSlutkontrakt: 4♥ av Nord (Nord–Syd). 4♥ går hem med 13 stick om alla spelar perfekt."
    },
    "meta": {
     "theme": "Stark 2♣ och Herbert",
@@ -233,17 +207,14 @@
      "MH-PASS-TYST-PARTNER",
      "2C-FARG",
      "MH-PASS-TYST-PARTNER",
-     "2C-HO4",
+     "2C-NARMAST-HOPP",
      "MH-PASS-TYST-PARTNER",
-     "MALVAL-KRAV-NY-FARG",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-LILLSLAM",
-     "MH-PASS-TYST-PARTNER",
-     "MALVAL-RESPEKT-SLUTBUD",
+     "MALVAL-I-UTGANG",
      "MH-PASS-TYST-PARTNER"
     ],
     "comment": {
-     "text": "Syd öppnar 2♣, visar rutern och sedan 3♠, och Nord bjuder 6♥ med sexkortsfärg och 11 hp. Tretton stick finns, så 7♥ hade gått hem. Att stanna i lillslam är ändå klokt utan säkra besked om ess. Essfråga hade kunnat klargöra om storslammen var säker."
+     "text": "Syd öppnar 2♣ och visar rutern efter Nords väntbud. Nord har 11 hp och sex hjärter. Närmaste bud, 3♥, vore Herbertavslag, så hjärtern bjuds med hopp: 4♥. Syd passar. Tretton stick finns, så 7♥ hade gått hem. Med 22 hp mot minst 6 räcker poängen inte till essfråga, och ett hopp till utgång lovar inte slam.",
+     "forAuction": "2C Pass 2D Pass 3D Pass 4H Pass Pass Pass"
     }
    },
    "openingLead": "ST"
