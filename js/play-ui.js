@@ -212,6 +212,7 @@
     root.style.position = "relative"; root.style.left = dx + "px";
   }
   /* ---------- Mjuka rörelser: korten glider till sina nya platser i stället för att hoppa (FLIP) ---------- */
+  const GAP_DELAY = 140; // ms: det spelade kortet har lämnat handen innan luckan sluts
   const HAND_SEL = "#north-hand,#south-hand,#east-hand,#west-hand";
   // Kortets plats i layouten (utan pågående rörelser) och hur långt från den det syns just nu.
   function cardPos(el) {
@@ -236,11 +237,13 @@
       if (p0.el === el && p0.x === p1.x && p0.y === p1.y) return; // samma plats: en pågående glidning får löpa klart
       const dx = p0.x + p0.tx - p1.x, dy = p0.y + p0.ty - p1.y;
       if (el._glide) el._glide.cancel();
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
-      const moving = !!(p0.tx || p0.ty); // redan i rörelse: fortsätt direkt, annars mjuk start
+      if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return; // under 2 px syns inte – en sådan glidning gjorde bara att kortet startade annorlunda än sina grannar
+      // Alla kort i handen får exakt samma start och kurva, så handen sluter sig som en enhet
+      // (inget "redan i rörelse"-läge som fick vissa kort att starta före andra).
+      // Luckan sluts först när det spelade kortet hunnit lämna handen.
       el._glide = el.animate([{ translate: dx + "px " + dy + "px" }, { translate: "0px 0px" }], {
-        duration: Math.min(720, 500 + Math.hypot(dx, dy)), delay: moving ? 0 : 90, // det spelade kortet hinner lämna handen innan luckan sluts
-        easing: moving ? "cubic-bezier(.25,.6,.3,1)" : "cubic-bezier(.4,0,.2,1)", fill: "backwards" }); // backwards: annars kan kortet blinka till på sin nya plats första bildrutan
+        duration: Math.min(520, 340 + Math.hypot(dx, dy) * .8), delay: GAP_DELAY,
+        easing: "cubic-bezier(.33,0,.2,1)", fill: "backwards" }); // backwards: annars kan kortet blinka till på sin nya plats första bildrutan
     }));
   }
   // Byter innehåll utan att flytta noder som redan ligger rätt, så att korten lever kvar och kan röra sig mjukt.
@@ -580,7 +583,7 @@
       const card = pl.src && pl.src.seat === flyEl.c.seat ? pl.src.rect : held;
       const from = card || (document.querySelector(".dummy." + P(flyEl.c.seat)) || document.body).getBoundingClientRect();
       const to = flyEl.el.getBoundingClientRect();
-      const size = phone && card && to.width ? Math.min(1.5, Math.max(.5, card.width / to.width)) : .85;
+      const size = card && card.width && to.width ? Math.min(1.5, Math.max(.5, card.width / to.width)) : .85;
       pl.fly = { suit: flyEl.c.suit, rank: flyEl.c.rank, t0: performance.now(), size, dx: from.left + from.width / 2 - (to.left + to.width / 2), dy: from.top + from.height / 2 - (to.top + to.height / 2) };
     }
     if (flyEl && pl.fly && pl.fly.suit === flyEl.c.suit && pl.fly.rank === flyEl.c.rank) {
