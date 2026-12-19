@@ -280,15 +280,21 @@
   function C2_RR(X) {
     const herbert = { 2: "2S", 3: "2NT", 0: "3D", 1: "3H" }[X];
     const major = X >= 2;
+    // Närmaste bud över öppnarens färg är Herbertavslaget. En positiv hand vars färg ligger på det budet kan inte bjuda den billigt
+    // (partnern läser det som 0–5 hp): färgen bjuds i stället med hopp (NS s.6 Herbertavslag; beslut 2026-12-18).
+    const nearSuit = { 2: 3, 0: 1, 1: 2 }[X];
+    const nearJump = nearSuit == null ? null : bid(X === 2 ? 3 : 4, nearSuit);
     return [
       K("2C-STOLD", major ? bid(4, X) : bid(5, X), (h) => h.hp <= 5 && h.len[X] >= 4 && h.shortPts(X) >= 2,
         { pts: [0, 5], len: len(X, 4) }, `${major ? "4" : "5"}${S_(X)}: 0–5 hp med bra trumfstöd och stöldvärde.`),
       K("2C-HERBERT", herbert, (h) => h.hp <= 5, { pts: [0, 5], art: true, herbert: true }, `${pretty(herbert)}: Herbertavslag – 0–5 hp, säger inget om färgen.`),
       K("2C-STOD3", bid(3, X), (h) => major && h.len[X] >= 3, { pts: [6, 37], len: len(X, 3), fit: X }, `3${S_(X)}: 6+ hp och minst trekortsstöd.`),
-      K("2C-HO4", (h) => { const s = [2, 3].filter((s) => s !== X && h.len[s] >= 4); return !major && s.length ? bid(3, pickSuit(h, s)) : null; }, () => true,
+      K("2C-HO4", (h) => { const s = [2, 3].filter((s) => s !== X && h.len[s] >= 4 && bid(3, s) !== herbert); return !major && s.length ? bid(3, pickSuit(h, s)) : null; }, () => true,
         (c) => ({ pts: [6, 37], len: len(str(c), 4) }), (h, S, c) => `${pretty(c)}: 6+ hp och fyrkortshögfärg.`, (c) => !major && (c === "3H" || c === "3S")),
-      K("2C-NYFARG", (h, S) => { const s = [0, 1, 2, 3].filter((s) => s !== X && h.len[s] >= 5); if (!s.length) return null; const t = pickSuit(h, s); return S.cheapest(t); }, () => true,
+      K("2C-NYFARG", (h, S) => { const s = [0, 1, 2, 3].filter((s) => s !== X && s !== nearSuit && h.len[s] >= 5); if (!s.length) return null; const t = pickSuit(h, s); return S.cheapest(t); }, () => true,
         (c) => ({ pts: [6, 37], len: len(str(c), 5) }), (h, S, c) => `${pretty(c)}: 6+ hp och femkortsfärg.`, (c) => isBid(c) && str(c) < 4 && str(c) !== X && lvl(c) <= 3),
+      K("2C-NARMAST-HOPP", () => nearJump, (h) => nearSuit != null && h.len[nearSuit] >= 5, () => ({ pts: [6, 37], len: len(nearSuit, 5) }),
+        (h, S, c) => `${pretty(c)}: 6+ hp och femkortsfärg i det närmaste budet – bjuds med hopp, eftersom det billiga budet är Herbertavslag.`, (c) => nearJump != null && c === nearJump),
       K("2C-LAGSTOD", bid(4, X), (h) => !major && h.len[X] >= 3 && !h.balanced, { pts: [6, 37], len: len(X, 3) }, `4${S_(X)}: 6+ hp, stöd och slamintresse.`),
       K("2C-3NT", "3NT", () => true, { pts: [6, 37] }, "3NT: 6+ hp och jämn hand."),
     ];
